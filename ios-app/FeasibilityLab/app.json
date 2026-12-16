@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Face Chaos",
+    "slug": "face-chaos",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "appleTeamId": "CRZ3NRC49Q",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.facechaos.mobile.lab",
+      "buildNumber": "15",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Use the front camera to test facial controls and optional camera/game recordings.",
+        "NSMicrophoneUsageDescription": "Measure sound level on-device to test sound-controlled jumps. Test videos are silent.",
+        "NSPhotoLibraryAddUsageDescription": "Save a test recording to Photos only when you choose Save to Photos.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSpeechRecognitionUsageDescription": "Recognise country names on-device when you choose Speak answer in Flag World Tour."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "facechaos-lab",
+    "platforms": [
+      "ios"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2db16bab-1297-4cc6-9480-25380e942c9a"
+      }
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

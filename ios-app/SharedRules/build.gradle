@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'org.teavm' version '0.17.0'
+}
+repositories { mavenCentral() }
+dependencies { implementation teavm.libs.jso }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+def compatibleSources = layout.buildDirectory.dir('compatible')
+tasks.register('prepareCompatibleSources') {
+    inputs.file('../../android-app/app/src/main/java/com/facechaos/mobile/FlagQuiz.java')
+    outputs.dir(compatibleSources)
+    doLast {
+        def target = compatibleSources.get().file('com/facechaos/mobile/FlagQuiz.java').asFile
+        target.parentFile.mkdirs()
+        target.setText(file('../../android-app/app/src/main/java/com/facechaos/mobile/FlagQuiz.java').getText('UTF-8')
+            .replace('import java.text.Normalizer;', 'import org.teavm.jso.JSBody;')
+            .replace(' static String normalize(String input)', ' @JSBody(params={"text"},script="return text.normalize(\'NFD\');")\n private static native String decompose(String text);\n static String normalize(String input)')
+            .replace('Normalizer.normalize(input,Normalizer.Form.NFD)', 'decompose(input)'), 'UTF-8')
+    }
+}
+tasks.named('compileJava') { dependsOn 'prepareCompatibleSources' }
+sourceSets.main.java {
+    srcDirs = ['src', compatibleSources]
+    srcDir '../../android-app/app/src/main/java'
+    include 'com/facechaos/mobile/AppleRules.java'
+    ['MiniGame','RacingGame','GameSections','GamePolicy','StageRules','AnimalPatterns','AnimalGuide','MelodyCourse','VoiceCourse','GameCatalog','EmojiGatesRenderer','GateExtraArt','EscapeArt','VoiceArt','VoiceCourseArt','DuetArt','CollectionArt','ExtrasArt','RacingArt','SectionArt','FlagArt','InstructionPanel','OverlayLayout','TutorialArt','SoundEvents','FaceSignals','HeadSignals','FaceGameInput','TeethEvidence','SoundGate','R','Strings','AppText','GameLanguage','LocalizedCanvas'].each { include "com/facechaos/mobile/${it}.java" }
+    include 'android/**'
+    exclude { it.file.absolutePath.contains('android-app') && ['AppText.java','GameLanguage.java','LocalizedCanvas.java'].contains(it.file.name) }
+    include 'com/facechaos/mobile/FlagQuiz.java'
+    exclude { it.file.name == 'FlagQuiz.java' && it.file.absolutePath.contains('android-app') }
+}
+teavm.js {
+    mainClass = 'com.facechaos.mobile.AppleRules'
+    targetFileName = 'face-chaos-rules.js'
+    obfuscated = false
+    moduleType = org.teavm.gradle.api.JSModuleType.COMMON_JS
+}
+tasks.register('packageAppleRules', Copy) {
+    dependsOn 'generateJavaScript'
+    from layout.buildDirectory.file('generated/teavm/js/face-chaos-rules.js')
+    into '../FeasibilityLab/modules/face-chaos-lab/ios/Resources'
+}
+tasks.register('packageAppleArtwork', Copy) {
+    from '../../android-app/app/src/main/res/drawable-nodpi'
+    include '*atlas.png'
+    into '../FeasibilityLab/modules/face-chaos-lab/ios/Resources'
+}
+tasks.named('packageAppleRules') { dependsOn 'packageAppleArtwork' }
+
+tasks.register('packageAppleAudio', Copy) {
+    from '../../android-app/app/src/main/res/raw'
+    include '*.wav'
+    into '../FeasibilityLab/modules/face-chaos-lab/ios/Resources'
+}
+tasks.named('packageAppleRules') { dependsOn 'packageAppleAudio' }
+tasks.register('exportApplePort', Exec) {
+    dependsOn 'packageAppleRules'
+    commandLine 'node', 'export.cjs'
+}
+
+tasks.register('packageAppleFaceModel', Copy) {
+    from '../../android-app/app/src/main/assets'
+    include 'face_landmarker.task'
+    into '../FeasibilityLab/modules/face-chaos-lab/ios/Resources'
+}
+tasks.named('packageAppleRules') { dependsOn 'packageAppleFaceModel' }

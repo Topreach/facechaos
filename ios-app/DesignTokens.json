@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "platform": "iOS / iPadOS",
+  "status": "Design specification, not measured native performance",
+  "type": {
+    "family": "SF system; rounded display where appropriate",
+    "welcomeTitle": 38,
+    "sheetTitle": 25,
+    "body": 16,
+    "secondary": 13,
+    "caption": 11,
+    "scalesWithDynamicType": true
+  },
+  "color": {
+    "light": {"background": "#FFFAF0", "ink": "#193E40", "secondary": "#617970", "mint": "#DCEEE4", "gold": "#F5D555", "lavender": "#E8E0F7", "failure": "#B74549"},
+    "darkProposal": {"background": "#17332F", "ink": "#FFF8EB", "secondary": "#B8CFC3", "mint": "#294B40", "gold": "#F5D555", "lavender": "#4D4660", "failure": "#F19494"}
+  },
+  "spacing": [4, 8, 12, 16, 20, 24, 32, 48],
+  "radius": {"card": 18, "sheet": 28, "button": 18, "pill": 999},
+  "controls": {"minimumHitTargetPoints": 44, "primaryHeightPoints": 54, "captureDiameterPoints": 76, "captureInnerDiameterPoints": 59},
+  "layout": {"compactSheet": "Available width minus safe margins", "regularSheetMaxWidthPoints": 520, "gameLogicalWidth": 390, "portraitGamePlacement": "Lower camera region", "landscapeGamePlacement": "Beside the face when height is constrained", "minimumWindowWidthPoints": 320},
+  "motion": {"transitionMilliseconds": 180, "respectReduceMotion": true, "hapticsOptional": true},
+  "camera": {"default": "Auto", "modernDeviceTarget": "1080p 30 fps where supported", "fallback": "720p / reduced analysis rate", "mirrorCameraOnly": true, "analysisUsesOriginalPixels": true},
+  "deviceReviewFramesPoints": {"smallPhone": [375, 667], "phone": [390, 844], "tablet": [820, 1180], "tabletWindow": [375, 1024]}
+}

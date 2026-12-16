@@ -1,0 +1,2 @@
+package android.graphics;
+public final class LinearGradient extends Shader {public LinearGradient(float x,float y,float x2,float y2,int a,int b,TileMode mode){this(x,y,x2,y2,new int[]{a,b},null,mode);}public LinearGradient(float x,float y,float x2,float y2,int[] colors,float[] positions,TileMode mode){json="[0,"+x+","+y+","+x2+","+y2+","+Canvas.colors(colors)+","+Canvas.positions(positions)+"]";}}

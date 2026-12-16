@@ -1,0 +1,1 @@
+package android.graphics;public final class BitmapFactory {public static class Options{public boolean inScaled;}public static Bitmap decodeResource(Object resources,int id){return new Bitmap(id);}public static Bitmap decodeResource(Object resources,int id,Options options){return new Bitmap(id);}}

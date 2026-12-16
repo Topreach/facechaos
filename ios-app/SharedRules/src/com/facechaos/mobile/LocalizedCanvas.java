@@ -1,0 +1,1 @@
+package com.facechaos.mobile;import android.content.Context;import android.graphics.*;final class LocalizedCanvas {static void draw(Context context,Canvas c,Paint p,String text,float x,float y,boolean centre,int width){c.drawText(text,centre?x-p.measureText(text)/2:x,y,p);}}

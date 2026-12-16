@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Face Chaos — iPhone &amp; iPad design</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="studio-header"><a class="studio-brand" href="#" aria-label="Face Chaos design home"><span class="brand-mark">◡</span> FACE CHAOS</a><span class="edition">iPhone + iPad · Design 02</span></header>
+  <main class="studio">
+    <aside class="review-rail">
+      <span class="eyebrow">A LITTLE EXPRESSION. A LOT OF PLAY.</span>
+      <h1>Your face.<br>Your voice.<br><em>Your moment.</em></h1>
+      <p class="intro">A camera-first playground, designed for iPhone and iPad.</p>
+      <nav class="screen-nav" aria-label="Preview a screen">
+        <button data-preview="welcome" class="selected">01 <span>Welcome</span><b>↗</b></button>
+        <button data-preview="camera">02 <span>Camera</span><b>↗</b></button>
+        <button data-preview="games">03 <span>Choose a game</span><b>↗</b></button>
+        <button data-preview="play">04 <span>Play &amp; record</span><b>↗</b></button>
+        <button data-preview="records">05 <span>My recordings</span><b>↗</b></button>
+        <button data-preview="language">06 <span>Language</span><b>↗</b></button>
+      </nav>
+      <div class="simulation" aria-label="Simulated game input">
+        <span class="eyebrow">TRY THE INTERACTIONS</span>
+        <button data-simulate="match">Match a cue <span>+1</span></button>
+        <button data-simulate="fail">Collision / missed cue <span>↘</span></button>
+        <button data-simulate="complete">Complete this stage <span>★</span></button>
+      </div>
+      <p class="disclosure">Interactive design preview. The player is fictional; camera input, game actions, recordings and purchases are simulated. No camera or microphone is accessed, and no video file is created.</p>
+    </aside>
+    <section class="preview-area" aria-label="Adaptive application design">
+      <div class="device-toolbar">
+        <div class="segmented" aria-label="Device size">
+          <button data-device="phone" aria-pressed="true">iPhone</button><button data-device="small" aria-pressed="false">Small iPhone</button><button data-device="tablet" aria-pressed="false">iPad</button><button data-device="split" aria-pressed="false">iPad window</button>
+        </div>
+        <button class="rotate-control" id="rotate" aria-label="Rotate device">↻ <span>Rotate</span></button>
+      </div>
+      <div class="device-stage" id="device-stage">
+        <div class="device-fit" id="device-fit">
+          <div class="device" id="device" data-size="phone" data-landscape="false">
+            <div class="device-screen" id="app" lang="en" dir="ltr">
+              <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="island"></span><span>▴ ▰</span></div>
+              <div id="main-screen"></div>
+              <div id="sheet-layer"></div>
+              <div id="toast" role="status" aria-live="polite"></div>
+              <div class="home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="preview-caption"><span class="status-dot"></span><span id="preview-caption">Welcome · iPhone portrait</span><button id="reset-preview">Reset preview</button></footer>
+    </section>
+  </main>
+  <script src="catalog.js"></script>
+  <script src="strings.js"></script>
+  <script src="instructions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
