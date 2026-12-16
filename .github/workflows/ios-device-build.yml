@@ -1,6 +1,9 @@
 name: iOS device build (signed, no EAS)
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/play-console-quality
 permissions:
   contents: read
 jobs:
