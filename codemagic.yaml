@@ -8,18 +8,16 @@ workflows:
         - ios_signing # CM_CERTIFICATE, CM_CERTIFICATE_PASSWORD, CM_PROVISIONING_PROFILE, CM_KEYCHAIN_PASSWORD
       node: 24
     scripts:
-      - name: Install JS dependencies
-        working-directory: ios-app/FeasibilityLab
-        script: npm ci
-      - name: JS checks
-        working-directory: ios-app/FeasibilityLab
-        script: npm test && npm run typecheck && npm run lint
-      - name: Prebuild iOS project
-        working-directory: ios-app/FeasibilityLab
-        script: npx expo prebuild --platform ios --no-install
-      - name: Install pods
-        working-directory: ios-app/FeasibilityLab
-        script: pod install --project-directory=ios
+      - name: Install JS dependencies and run checks
+        script: |
+          cd ios-app/FeasibilityLab
+          npm ci
+          npm test && npm run typecheck && npm run lint
+      - name: Prebuild iOS project and install pods
+        script: |
+          cd ios-app/FeasibilityLab
+          npx expo prebuild --platform ios --no-install
+          pod install --project-directory=ios
       - name: Keychain and signing setup
         script: |
           keychain initialize -p "$CM_KEYCHAIN_PASSWORD"
@@ -28,15 +26,15 @@ workflows:
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           echo "$CM_PROVISIONING_PROFILE" | base64 --decode > "$HOME/Library/MobileDevice/Provisioning Profiles/323d28e8-f462-4f3f-a99b-80c2f89e3dfc.mobileprovision"
       - name: Archive for device
-        working-directory: ios-app/FeasibilityLab
         script: |
           set -o pipefail
+          cd ios-app/FeasibilityLab
           ws=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
           scheme=$(basename "$ws" .xcworkspace)
           xcodebuild -workspace "$ws" -scheme "$scheme" -configuration Release -destination 'generic/platform=iOS' -archivePath build/FaceChaos.xcarchive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=CRZ3NRC49Q PROVISIONING_PROFILE_SPECIFIER='323d28e8-f462-4f3f-a99b-80c2f89e3dfc' archive
       - name: Export signed IPA
-        working-directory: ios-app/FeasibilityLab
         script: |
+          cd ios-app/FeasibilityLab
           cat > export.plist <<'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
