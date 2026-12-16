@@ -37,5 +37,5 @@ yarn-error.*
 *.tsbuildinfo
 
 # generated native folders
-/ios
 /android
+# ios/ is committed so Xcode Cloud can build the app without expo prebuild.
