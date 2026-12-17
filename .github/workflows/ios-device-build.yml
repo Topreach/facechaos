@@ -52,7 +52,7 @@ jobs:
           set -o pipefail
           ws=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
           scheme=$(basename "$ws" .xcworkspace)
-          xcodebuild -workspace "$ws" -scheme "$scheme" -configuration Release -destination 'generic/platform=iOS' -archivePath build/FaceChaos.xcarchive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=CRZ3NRC49Q PROVISIONING_PROFILE_SPECIFIER='323d28e8-f462-4f3f-a99b-80c2f89e3dfc' archive | tee archive.log
+          xcodebuild -workspace "$ws" -scheme "$scheme" -configuration Release -destination 'generic/platform=iOS' -archivePath build/FaceChaos.xcarchive CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Apple Distribution' DEVELOPMENT_TEAM=CRZ3NRC49Q PROVISIONING_PROFILE_SPECIFIER='323d28e8-f462-4f3f-a99b-80c2f89e3dfc' archive | tee archive.log
       - name: Export signed IPA
         run: |
           cat > export.plist <<'EOF'
