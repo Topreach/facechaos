@@ -119,10 +119,9 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     if let connection = video.connection(with: .video) {
       if connection.isVideoOrientationSupported { connection.videoOrientation = .portrait }
       if #available(iOS 17.0, *) {
-        let supported = connection.supportedVideoRotationAngles
         // Only override when the connection reports it supports rotation; videoOrientation
         // already delivers portrait buffers on current iOS, so prefer not to double-rotate.
-        if !connection.isVideoOrientationSupported, let first = supported.first { connection.videoRotationAngle = first.intValue }
+        if !connection.isVideoOrientationSupported, connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
       }
       if connection.isVideoMirroringSupported { connection.automaticallyAdjustsVideoMirroring = false; connection.isVideoMirrored = true }
     }

@@ -30,7 +30,7 @@ final class AndroidFaceInput {
     let scale=min(480.0/Double(width),1040.0/Double(height))
     guard scale<0.95 else {return buffer}
     let targetW=max(2,Int((Double(width)*scale)/2)*2),targetH=max(2,Int((Double(height)*scale)/2)*2)
-    if scaledBuffer==nil||scaledWidth!=targetW||scaledHeight!=targetH {
+    if scaledBuffer==nil||scaledWidth != targetW||scaledHeight != targetH {
       var created:CVPixelBuffer?
       let attributes:[String:Any]=[kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA,kCVPixelBufferWidthKey as String:targetW,kCVPixelBufferHeightKey as String:targetH,kCVPixelBufferIOSurfacePropertiesKey as String:[String:Any]()]
       guard CVPixelBufferCreate(kCFAllocatorDefault,targetW,targetH,kCVPixelFormatType_32BGRA,attributes as CFDictionary,&created)==kCVReturnSuccess,let buffer=created else {
