@@ -26,6 +26,12 @@ jobs:
           cache: npm
           cache-dependency-path: ios-app/FeasibilityLab/package-lock.json
       - run: npm ci
+      - name: Patch expo-modules-jsi Swift 6 sending error
+        run: |
+          f=node_modules/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Runtime/Values/JavaScriptObject.swift
+          perl -pi -e 's/nonisolated\(unsafe\) let slot = buffer\.baseAddress!/nonisolated(unsafe) let slot = buffer.baseAddress!\n    let sendableSlot = UncheckedSendableBox(slot)/' "$f"
+          perl -pi -e 's/JavaScriptValue\.Slot\(slot\), runtime/JavaScriptValue.Slot(sendableSlot.value), runtime/' "$f"
+          grep -n "sendableSlot" "$f"
       - run: npm test && npm run typecheck && npm run lint
       - run: npx expo prebuild --platform ios --no-install
         env:
