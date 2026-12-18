@@ -2740,7 +2740,42 @@ cfm_AppleRules_listening$exported$31 = (var$1, var$2) => {
             var$1.$quizListening = var$4;
     }
 },
-cfm_AppleRules_snapshot$exported$32 = () => {
+cfm_AppleRules_quizTap$exported$32 = (var$1, var$2) => {
+    let var$3, var$4, var$5;
+    cfm_AppleRules_$callClinit();
+    var$3 = var$1;
+    var$4 = var$2;
+    a: {
+        if (var$3 == cfm_AppleRules_generation) {
+            var$1 = cfm_AppleRules_game;
+            if (var$1 !== null) {
+                b: {
+                    var$5 = var$4;
+                    if (var$1.$quiz !== null && !var$1.$paused && !var$1.$finished && !(var$1.$countdown > 0.0) && !var$1.$resolved) {
+                        var$3 = 0;
+                        while (var$3 < var$1.$quizRows) {
+                            if (var$5 >= var$1.$quizRowTop.data[var$3] - 6.0 && var$5 <= var$1.$quizRowBottom.data[var$3] + 6.0) {
+                                cfm_MiniGame_quizAnswer(var$1, var$3 ? (var$3 == 1 ? $rt_s(141) : $rt_s(142)) : $rt_s(143));
+                                var$3 = 1;
+                                break b;
+                            }
+                            var$3 = var$3 + 1 | 0;
+                        }
+                        var$3 = 0;
+                    } else
+                        var$3 = 0;
+                }
+                if (var$3) {
+                    var$3 = 1;
+                    break a;
+                }
+            }
+        }
+        var$3 = 0;
+    }
+    return !!var$3;
+},
+cfm_AppleRules_snapshot$exported$33 = () => {
     cfm_AppleRules_$callClinit();
     return $rt_ustr(cfm_AppleRules_snapshot());
 },
@@ -2775,7 +2810,7 @@ otci_IntegerUtil_toUnsignedLogRadixString = (var$1, $radixLog2) => {
         }
         return jl_String__init_0($chars);
     }
-    return $rt_s(141);
+    return $rt_s(144);
 },
 ju_Comparator = $rt_classWithoutFields(0),
 jl_String$_clinit_$lambda$_123_0 = $rt_classWithoutFields(),
@@ -2860,7 +2895,7 @@ cfm_FaceSignals_lost = $this => {
         $this.$smileBase = 0.0;
         $this.$jawBase = 0.0;
     }
-    $this.$status = $rt_s(142);
+    $this.$status = $rt_s(145);
 },
 cfm_FaceSignals_squeezeScore = ($blink, $squint, $cheek, $brow, $nose) => {
     return jl_Math_min($blink, jl_Math_max(jl_Math_max($squint, $cheek), jl_Math_max($brow, $nose)));
@@ -2904,12 +2939,12 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
                 $expected = $rt_compare($action, (-1));
                 if ($expected) {
                     var$18 = cfm_FaceSignals_name($action);
-                    var$19 = $this.$armed ? $rt_s(143) : $rt_s(144);
+                    var$19 = $this.$armed ? $rt_s(146) : $rt_s(147);
                     var$20 = jl_StringBuilder__init_();
                     jl_StringBuilder_append(jl_StringBuilder_append(var$20, var$18), var$19);
                     var$18 = jl_StringBuilder_toString(var$20);
                 } else
-                    var$18 = $rt_s(145);
+                    var$18 = $rt_s(148);
                 $this.$status = var$18;
                 if ($action != $this.$candidate) {
                     $this.$candidate = $action;
@@ -2937,11 +2972,11 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
                 $this.$wideBase = $this.$wideBase * 0.9900000095367432 + $wide * 0.009999999776482582;
             }
             $this.$candidate = (-1);
-            $this.$status = $this.$armed ? $rt_s(146) : $rt_s(147);
+            $this.$status = $this.$armed ? $rt_s(149) : $rt_s(150);
             return (-1);
         }
         if ($blink >= 0.3499999940395355 && $jaw < 0.23999999463558197 && $smile < 0.44999998807907104 && $teeth < 0.3499999940395355) {
-            $this.$status = $rt_s(148);
+            $this.$status = $rt_s(151);
             return (-1);
         }
         if (!($jaw >= 0.23999999463558197) && !($smile >= 0.44999998807907104) && !($teeth >= 0.3499999940395355) && !($wide >= 0.699999988079071) && !($squeeze >= 0.3499999940395355)) {
@@ -2961,7 +2996,7 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
             $this.$neutralFrames = $this.$neutralFrames + 1 | 0;
             $expected = jl_Math_min0(99, Long_lo(Long_asIntN(64, Long_asIntN(64, Long_asIntN(64, $now - $this.$neutralSince) * 100n) / 650n)));
             var$18 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$18, $rt_s(149)), $expected), $rt_s(150));
+            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$18, $rt_s(152)), $expected), $rt_s(153));
             $this.$status = jl_StringBuilder_toString(var$18);
             $expected = $this.$neutralFrames;
             if ($expected >= 6 && Long_asIntN(64, $now - $this.$neutralSince) >= 650n) {
@@ -2981,14 +3016,14 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
         $this.$wideBase = 0.0;
         $this.$smileBase = 0.0;
         $this.$jawBase = 0.0;
-        $this.$status = $rt_s(151);
+        $this.$status = $rt_s(154);
         return (-1);
     }
     cfm_FaceSignals_lost($this);
     return (-1);
 },
 cfm_FaceSignals_name = $action => {
-    return $action ? ($action != 1 ? ($action != 2 ? ($action != 3 ? ($action != 4 ? ($action == 5 ? $rt_s(152) : $rt_s(153)) : $rt_s(154)) : $rt_s(155)) : $rt_s(156)) : $rt_s(157)) : $rt_s(158);
+    return $action ? ($action != 1 ? ($action != 2 ? ($action != 3 ? ($action != 4 ? ($action == 5 ? $rt_s(155) : $rt_s(156)) : $rt_s(157)) : $rt_s(158)) : $rt_s(159)) : $rt_s(160)) : $rt_s(161);
 };
 function cfm_HeadSignals() {
     let a = this; jl_Object.call(a);
@@ -3009,7 +3044,7 @@ let cfm_HeadSignals_lost = $this => {
     $this.$ready1 = 0;
     $this.$lane = 0;
     $this.$offset = 0.0;
-    $this.$status0 = $rt_s(159);
+    $this.$status0 = $rt_s(162);
 },
 cfm_HeadSignals_accept = ($this, $noseX, $faceWidth, $sensitivity) => {
     let var$4, var$5, $scale;
@@ -3028,21 +3063,21 @@ cfm_HeadSignals_accept = ($this, $noseX, $faceWidth, $sensitivity) => {
                 $this.$samples0 = var$4;
                 var$5 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$5);
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(160)), var$4), $rt_s(161));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(163)), var$4), $rt_s(164));
                 $this.$status0 = jl_AbstractStringBuilder_toString(var$5);
                 if ($this.$samples0 >= 8) {
                     $this.$center = $this.$sumX / 8.0;
                     $this.$width1 = $this.$sumWidth / 8.0;
                     $this.$ready1 = 1;
                     $this.$lane = 0;
-                    $this.$status0 = $rt_s(162);
+                    $this.$status0 = $rt_s(165);
                 }
                 return;
             }
             $this.$samples0 = 0;
             $this.$sumWidth = 0.0;
             $this.$sumX = 0.0;
-            $this.$status0 = $rt_s(163);
+            $this.$status0 = $rt_s(166);
             return;
         }
         $scale = $this.$width1 * 0.8500000238418579 + $faceWidth * 0.15000000596046448;
@@ -3058,7 +3093,7 @@ cfm_HeadSignals_accept = ($this, $noseX, $faceWidth, $sensitivity) => {
         } else
             $this.$lane = (-1);
         var$4 = $this.$lane;
-        $this.$status0 = var$4 >= 0 ? (var$4 > 0 ? $rt_s(164) : $rt_s(165)) : $rt_s(166);
+        $this.$status0 = var$4 >= 0 ? (var$4 > 0 ? $rt_s(167) : $rt_s(168)) : $rt_s(169);
         return;
     }
     cfm_HeadSignals_lost($this);
@@ -3139,9 +3174,9 @@ let cfm_SoundEvents_observe = ($this, $game, $nowPlaying) => {
         if ($game === $this.$last) {
             var$5 = $game.$finished;
             if (var$5 && !$this.$finished0)
-                $event = !$game.$stopped ? ($game.$won ? ($game.$stage < 5 ? $rt_s(167) : $rt_s(168)) : $rt_s(169)) : $rt_s(170);
+                $event = !$game.$stopped ? ($game.$won ? ($game.$stage < 5 ? $rt_s(170) : $rt_s(171)) : $rt_s(172)) : $rt_s(173);
             else if ($nowPlaying && !$this.$playing && $game.$countdown > 0.0)
-                $event = $rt_s(171);
+                $event = $rt_s(174);
             else if ($nowPlaying) {
                 if ($game.$hearts >= $this.$hearts0) {
                     if ($game.$coins <= $this.$coins1) {
@@ -3152,19 +3187,19 @@ let cfm_SoundEvents_observe = ($this, $game, $nowPlaying) => {
                                 if ($this.$matched)
                                     break b;
                             }
-                            $event = $rt_s(172);
+                            $event = $rt_s(175);
                             break a;
                         }
                         if ($nextCount < $this.$count)
-                            $event = !$nextCount ? $rt_s(173) : $rt_s(174);
+                            $event = !$nextCount ? $rt_s(176) : $rt_s(177);
                     } else
-                        $event = $rt_s(175);
+                        $event = $rt_s(178);
                 } else
-                    $event = $rt_s(176);
+                    $event = $rt_s(179);
             } else if ($this.$playing && !var$5)
-                $event = $rt_s(170);
+                $event = $rt_s(173);
         } else
-            $event = $nowPlaying ? $rt_s(171) : null;
+            $event = $nowPlaying ? $rt_s(174) : null;
     }
     $this.$last = $game;
     $this.$score0 = $game.$score;
@@ -3194,31 +3229,31 @@ cfm_Strings__clinit_ = () => {
     let var$1, var$2;
     var$1 = $rt_createArray($rt_arraycls(jl_String), 5);
     var$2 = var$1.data;
-    var$2[0] = $rt_wrapArray(jl_String, [$rt_s(177), $rt_s(178), $rt_s(179), $rt_s(180), $rt_s(181), $rt_s(182), $rt_s(183), $rt_s(184), $rt_s(185), $rt_s(186), $rt_s(187), $rt_s(188), $rt_s(189), $rt_s(190), $rt_s(191), $rt_s(192), $rt_s(193), $rt_s(194), $rt_s(195), $rt_s(196), $rt_s(197), $rt_s(198), $rt_s(199), $rt_s(200), $rt_s(201), $rt_s(202), $rt_s(203), $rt_s(204), $rt_s(205), $rt_s(206), $rt_s(207), $rt_s(208), $rt_s(209), $rt_s(210), $rt_s(211), $rt_s(212), $rt_s(213), $rt_s(214), $rt_s(215), $rt_s(216),
-    $rt_s(217), $rt_s(218), $rt_s(219), $rt_s(220), $rt_s(221), $rt_s(222), $rt_s(223), $rt_s(224), $rt_s(225), $rt_s(226), $rt_s(227), $rt_s(228), $rt_s(229), $rt_s(230), $rt_s(231), $rt_s(232), $rt_s(233), $rt_s(234), $rt_s(235), $rt_s(236), $rt_s(237), $rt_s(238), $rt_s(239), $rt_s(240), $rt_s(241), $rt_s(242), $rt_s(243), $rt_s(244), $rt_s(245), $rt_s(246), $rt_s(247), $rt_s(248), $rt_s(249), $rt_s(250), $rt_s(251), $rt_s(252), $rt_s(253), $rt_s(126), $rt_s(254), $rt_s(255), $rt_s(256), $rt_s(257), $rt_s(258),
-    $rt_s(259), $rt_s(260), $rt_s(261), $rt_s(262), $rt_s(263), $rt_s(264), $rt_s(265), $rt_s(266), $rt_s(267), $rt_s(268), $rt_s(269), $rt_s(270), $rt_s(271), $rt_s(272), $rt_s(273), $rt_s(274), $rt_s(275), $rt_s(276), $rt_s(277), $rt_s(278), $rt_s(279), $rt_s(280), $rt_s(281), $rt_s(282), $rt_s(283), $rt_s(284), $rt_s(285), $rt_s(286), $rt_s(287), $rt_s(288), $rt_s(289), $rt_s(290), $rt_s(291), $rt_s(292), $rt_s(293), $rt_s(294), $rt_s(295), $rt_s(296), $rt_s(297), $rt_s(298), $rt_s(299), $rt_s(300), $rt_s(301),
-    $rt_s(302), $rt_s(303), $rt_s(304), $rt_s(305), $rt_s(306), $rt_s(307), $rt_s(308), $rt_s(309), $rt_s(310), $rt_s(311), $rt_s(312), $rt_s(313), $rt_s(314), $rt_s(315), $rt_s(316), $rt_s(317), $rt_s(318), $rt_s(319), $rt_s(320), $rt_s(321), $rt_s(322), $rt_s(323), $rt_s(324), $rt_s(325), $rt_s(326), $rt_s(327), $rt_s(328), $rt_s(329), $rt_s(330), $rt_s(331), $rt_s(332), $rt_s(333), $rt_s(334), $rt_s(335), $rt_s(336), $rt_s(337), $rt_s(338), $rt_s(339), $rt_s(340), $rt_s(341), $rt_s(342), $rt_s(343), $rt_s(344),
-    $rt_s(345), $rt_s(346), $rt_s(347), $rt_s(348), $rt_s(349), $rt_s(350), $rt_s(351), $rt_s(352), $rt_s(353), $rt_s(354), $rt_s(355), $rt_s(356), $rt_s(357), $rt_s(358), $rt_s(359), $rt_s(360)]);
-    var$2[1] = $rt_wrapArray(jl_String, [$rt_s(361), $rt_s(362), $rt_s(363), $rt_s(364), $rt_s(365), $rt_s(366), $rt_s(367), $rt_s(368), $rt_s(369), $rt_s(370), $rt_s(371), $rt_s(372), $rt_s(373), $rt_s(374), $rt_s(375), $rt_s(376), $rt_s(377), $rt_s(378), $rt_s(379), $rt_s(380), $rt_s(381), $rt_s(382), $rt_s(383), $rt_s(384), $rt_s(385), $rt_s(386), $rt_s(387), $rt_s(388), $rt_s(389), $rt_s(390), $rt_s(391), $rt_s(392), $rt_s(393), $rt_s(394), $rt_s(395), $rt_s(396), $rt_s(397), $rt_s(398), $rt_s(399), $rt_s(400),
-    $rt_s(401), $rt_s(402), $rt_s(403), $rt_s(404), $rt_s(405), $rt_s(406), $rt_s(407), $rt_s(408), $rt_s(409), $rt_s(410), $rt_s(411), $rt_s(412), $rt_s(413), $rt_s(414), $rt_s(415), $rt_s(416), $rt_s(417), $rt_s(418), $rt_s(419), $rt_s(420), $rt_s(421), $rt_s(422), $rt_s(423), $rt_s(424), $rt_s(425), $rt_s(426), $rt_s(427), $rt_s(428), $rt_s(429), $rt_s(430), $rt_s(431), $rt_s(432), $rt_s(433), $rt_s(434), $rt_s(435), $rt_s(436), $rt_s(437), $rt_s(438), $rt_s(439), $rt_s(440), $rt_s(441), $rt_s(442), $rt_s(443),
-    $rt_s(444), $rt_s(445), $rt_s(446), $rt_s(447), $rt_s(448), $rt_s(449), $rt_s(450), $rt_s(451), $rt_s(452), $rt_s(453), $rt_s(454), $rt_s(455), $rt_s(456), $rt_s(457), $rt_s(458), $rt_s(459), $rt_s(460), $rt_s(461), $rt_s(462), $rt_s(463), $rt_s(464), $rt_s(465), $rt_s(466), $rt_s(467), $rt_s(468), $rt_s(469), $rt_s(470), $rt_s(471), $rt_s(472), $rt_s(473), $rt_s(474), $rt_s(475), $rt_s(476), $rt_s(477), $rt_s(478), $rt_s(479), $rt_s(480), $rt_s(481), $rt_s(482), $rt_s(483), $rt_s(484), $rt_s(485), $rt_s(486),
-    $rt_s(487), $rt_s(488), $rt_s(489), $rt_s(490), $rt_s(491), $rt_s(492), $rt_s(493), $rt_s(494), $rt_s(495), $rt_s(496), $rt_s(497), $rt_s(498), $rt_s(499), $rt_s(500), $rt_s(501), $rt_s(502), $rt_s(503), $rt_s(504), $rt_s(505), $rt_s(506), $rt_s(507), $rt_s(508), $rt_s(509), $rt_s(510), $rt_s(511), $rt_s(512), $rt_s(513), $rt_s(514), $rt_s(515), $rt_s(516), $rt_s(517), $rt_s(518), $rt_s(519), $rt_s(520), $rt_s(521), $rt_s(522), $rt_s(523), $rt_s(524), $rt_s(525), $rt_s(526), $rt_s(527), $rt_s(528), $rt_s(529),
-    $rt_s(530), $rt_s(531), $rt_s(532), $rt_s(533), $rt_s(534), $rt_s(386), $rt_s(535), $rt_s(536), $rt_s(537), $rt_s(538), $rt_s(539), $rt_s(540), $rt_s(541), $rt_s(542), $rt_s(543), $rt_s(544)]);
-    var$2[2] = $rt_wrapArray(jl_String, [$rt_s(545), $rt_s(546), $rt_s(547), $rt_s(548), $rt_s(549), $rt_s(550), $rt_s(551), $rt_s(552), $rt_s(553), $rt_s(554), $rt_s(555), $rt_s(556), $rt_s(557), $rt_s(558), $rt_s(559), $rt_s(560), $rt_s(561), $rt_s(562), $rt_s(563), $rt_s(564), $rt_s(565), $rt_s(566), $rt_s(567), $rt_s(568), $rt_s(569), $rt_s(570), $rt_s(571), $rt_s(572), $rt_s(573), $rt_s(574), $rt_s(575), $rt_s(576), $rt_s(577), $rt_s(578), $rt_s(579), $rt_s(580), $rt_s(581), $rt_s(582), $rt_s(583), $rt_s(584),
-    $rt_s(585), $rt_s(586), $rt_s(587), $rt_s(588), $rt_s(589), $rt_s(590), $rt_s(591), $rt_s(592), $rt_s(593), $rt_s(594), $rt_s(595), $rt_s(596), $rt_s(597), $rt_s(230), $rt_s(598), $rt_s(599), $rt_s(600), $rt_s(601), $rt_s(602), $rt_s(603), $rt_s(604), $rt_s(605), $rt_s(606), $rt_s(607), $rt_s(608), $rt_s(609), $rt_s(610), $rt_s(611), $rt_s(245), $rt_s(612), $rt_s(613), $rt_s(614), $rt_s(615), $rt_s(616), $rt_s(617), $rt_s(618), $rt_s(619), $rt_s(620), $rt_s(621), $rt_s(622), $rt_s(623), $rt_s(624), $rt_s(625),
-    $rt_s(626), $rt_s(627), $rt_s(628), $rt_s(629), $rt_s(630), $rt_s(631), $rt_s(632), $rt_s(633), $rt_s(634), $rt_s(635), $rt_s(636), $rt_s(637), $rt_s(638), $rt_s(639), $rt_s(640), $rt_s(641), $rt_s(642), $rt_s(643), $rt_s(644), $rt_s(645), $rt_s(646), $rt_s(647), $rt_s(648), $rt_s(649), $rt_s(650), $rt_s(651), $rt_s(652), $rt_s(653), $rt_s(654), $rt_s(655), $rt_s(656), $rt_s(657), $rt_s(658), $rt_s(659), $rt_s(660), $rt_s(661), $rt_s(662), $rt_s(663), $rt_s(664), $rt_s(665), $rt_s(666), $rt_s(667), $rt_s(668),
-    $rt_s(669), $rt_s(670), $rt_s(671), $rt_s(672), $rt_s(673), $rt_s(674), $rt_s(675), $rt_s(676), $rt_s(677), $rt_s(678), $rt_s(679), $rt_s(680), $rt_s(681), $rt_s(682), $rt_s(683), $rt_s(684), $rt_s(685), $rt_s(686), $rt_s(687), $rt_s(688), $rt_s(689), $rt_s(690), $rt_s(691), $rt_s(692), $rt_s(693), $rt_s(694), $rt_s(695), $rt_s(696), $rt_s(697), $rt_s(698), $rt_s(699), $rt_s(700), $rt_s(701), $rt_s(702), $rt_s(703), $rt_s(704), $rt_s(705), $rt_s(706), $rt_s(707), $rt_s(708), $rt_s(709), $rt_s(710), $rt_s(711),
-    $rt_s(712), $rt_s(713), $rt_s(714), $rt_s(715), $rt_s(716), $rt_s(717), $rt_s(718), $rt_s(719), $rt_s(720), $rt_s(721), $rt_s(722), $rt_s(723), $rt_s(724), $rt_s(725), $rt_s(726), $rt_s(727)]);
-    var$2[3] = $rt_wrapArray(jl_String, [$rt_s(728), $rt_s(729), $rt_s(730), $rt_s(731), $rt_s(732), $rt_s(733), $rt_s(734), $rt_s(735), $rt_s(736), $rt_s(737), $rt_s(738), $rt_s(739), $rt_s(740), $rt_s(741), $rt_s(742), $rt_s(743), $rt_s(744), $rt_s(745), $rt_s(746), $rt_s(747), $rt_s(748), $rt_s(749), $rt_s(750), $rt_s(751), $rt_s(752), $rt_s(753), $rt_s(754), $rt_s(755), $rt_s(756), $rt_s(757), $rt_s(758), $rt_s(759), $rt_s(760), $rt_s(761), $rt_s(762), $rt_s(763), $rt_s(764), $rt_s(765), $rt_s(766), $rt_s(767),
-    $rt_s(768), $rt_s(769), $rt_s(770), $rt_s(771), $rt_s(772), $rt_s(773), $rt_s(774), $rt_s(775), $rt_s(776), $rt_s(777), $rt_s(778), $rt_s(779), $rt_s(780), $rt_s(781), $rt_s(782), $rt_s(783), $rt_s(784), $rt_s(785), $rt_s(786), $rt_s(787), $rt_s(788), $rt_s(789), $rt_s(790), $rt_s(791), $rt_s(792), $rt_s(793), $rt_s(794), $rt_s(795), $rt_s(796), $rt_s(797), $rt_s(798), $rt_s(799), $rt_s(800), $rt_s(801), $rt_s(802), $rt_s(803), $rt_s(804), $rt_s(805), $rt_s(806), $rt_s(807), $rt_s(808), $rt_s(809), $rt_s(810),
-    $rt_s(811), $rt_s(812), $rt_s(813), $rt_s(814), $rt_s(815), $rt_s(816), $rt_s(817), $rt_s(818), $rt_s(819), $rt_s(820), $rt_s(821), $rt_s(822), $rt_s(823), $rt_s(824), $rt_s(825), $rt_s(826), $rt_s(827), $rt_s(828), $rt_s(829), $rt_s(830), $rt_s(831), $rt_s(832), $rt_s(833), $rt_s(834), $rt_s(835), $rt_s(836), $rt_s(837), $rt_s(838), $rt_s(839), $rt_s(840), $rt_s(841), $rt_s(842), $rt_s(843), $rt_s(844), $rt_s(845), $rt_s(846), $rt_s(847), $rt_s(848), $rt_s(849), $rt_s(850), $rt_s(851), $rt_s(852), $rt_s(853),
-    $rt_s(854), $rt_s(855), $rt_s(856), $rt_s(857), $rt_s(858), $rt_s(859), $rt_s(860), $rt_s(861), $rt_s(862), $rt_s(863), $rt_s(864), $rt_s(865), $rt_s(866), $rt_s(867), $rt_s(868), $rt_s(869), $rt_s(870), $rt_s(871), $rt_s(872), $rt_s(873), $rt_s(874), $rt_s(875), $rt_s(876), $rt_s(877), $rt_s(878), $rt_s(879), $rt_s(880), $rt_s(881), $rt_s(882), $rt_s(883), $rt_s(332), $rt_s(884), $rt_s(885), $rt_s(886), $rt_s(887), $rt_s(888), $rt_s(889), $rt_s(890), $rt_s(891), $rt_s(892), $rt_s(893), $rt_s(894), $rt_s(895),
-    $rt_s(896), $rt_s(897), $rt_s(898), $rt_s(899), $rt_s(900), $rt_s(901), $rt_s(351), $rt_s(902), $rt_s(903), $rt_s(904), $rt_s(905), $rt_s(906), $rt_s(907), $rt_s(908), $rt_s(909), $rt_s(910)]);
-    var$2[4] = $rt_wrapArray(jl_String, [$rt_s(911), $rt_s(912), $rt_s(913), $rt_s(914), $rt_s(915), $rt_s(916), $rt_s(917), $rt_s(918), $rt_s(919), $rt_s(737), $rt_s(920), $rt_s(921), $rt_s(922), $rt_s(741), $rt_s(923), $rt_s(924), $rt_s(925), $rt_s(926), $rt_s(927), $rt_s(928), $rt_s(565), $rt_s(929), $rt_s(930), $rt_s(751), $rt_s(752), $rt_s(931), $rt_s(932), $rt_s(933), $rt_s(934), $rt_s(935), $rt_s(936), $rt_s(937), $rt_s(938), $rt_s(939), $rt_s(940), $rt_s(941), $rt_s(942), $rt_s(943), $rt_s(944), $rt_s(945),
-    $rt_s(946), $rt_s(947), $rt_s(948), $rt_s(949), $rt_s(950), $rt_s(951), $rt_s(952), $rt_s(953), $rt_s(954), $rt_s(955), $rt_s(956), $rt_s(957), $rt_s(958), $rt_s(781), $rt_s(959), $rt_s(960), $rt_s(961), $rt_s(962), $rt_s(963), $rt_s(964), $rt_s(965), $rt_s(966), $rt_s(967), $rt_s(968), $rt_s(969), $rt_s(970), $rt_s(971), $rt_s(972), $rt_s(796), $rt_s(973), $rt_s(798), $rt_s(974), $rt_s(975), $rt_s(976), $rt_s(977), $rt_s(978), $rt_s(979), $rt_s(980), $rt_s(981), $rt_s(982), $rt_s(983), $rt_s(984), $rt_s(985),
-    $rt_s(986), $rt_s(812), $rt_s(987), $rt_s(988), $rt_s(989), $rt_s(990), $rt_s(991), $rt_s(992), $rt_s(993), $rt_s(994), $rt_s(995), $rt_s(996), $rt_s(997), $rt_s(998), $rt_s(999), $rt_s(1000), $rt_s(1001), $rt_s(1002), $rt_s(1003), $rt_s(1004), $rt_s(1005), $rt_s(1006), $rt_s(1007), $rt_s(1008), $rt_s(1009), $rt_s(1010), $rt_s(1011), $rt_s(1012), $rt_s(1013), $rt_s(1014), $rt_s(1015), $rt_s(1016), $rt_s(1017), $rt_s(1018), $rt_s(1019), $rt_s(1020), $rt_s(1021), $rt_s(1022), $rt_s(1023), $rt_s(1024), $rt_s(1025),
-    $rt_s(1026), $rt_s(1027), $rt_s(1028), $rt_s(1029), $rt_s(1030), $rt_s(1031), $rt_s(1032), $rt_s(1033), $rt_s(1034), $rt_s(1035), $rt_s(1036), $rt_s(1037), $rt_s(1038), $rt_s(1039), $rt_s(1040), $rt_s(1041), $rt_s(1042), $rt_s(1043), $rt_s(1044), $rt_s(1045), $rt_s(1046), $rt_s(1047), $rt_s(1048), $rt_s(1049), $rt_s(1050), $rt_s(1051), $rt_s(1052), $rt_s(1053), $rt_s(880), $rt_s(1054), $rt_s(1055), $rt_s(1056), $rt_s(1057), $rt_s(1058), $rt_s(1059), $rt_s(1060), $rt_s(1061), $rt_s(1062), $rt_s(1063), $rt_s(1064),
-    $rt_s(1065), $rt_s(1066), $rt_s(1067), $rt_s(1068), $rt_s(1069), $rt_s(1070), $rt_s(1071), $rt_s(1072), $rt_s(1073), $rt_s(1074), $rt_s(1075), $rt_s(351), $rt_s(902), $rt_s(1076), $rt_s(1077), $rt_s(1078), $rt_s(1079), $rt_s(1080), $rt_s(1081), $rt_s(1082), $rt_s(1083)]);
+    var$2[0] = $rt_wrapArray(jl_String, [$rt_s(180), $rt_s(181), $rt_s(182), $rt_s(183), $rt_s(184), $rt_s(185), $rt_s(186), $rt_s(187), $rt_s(188), $rt_s(189), $rt_s(190), $rt_s(191), $rt_s(192), $rt_s(193), $rt_s(194), $rt_s(195), $rt_s(196), $rt_s(197), $rt_s(198), $rt_s(199), $rt_s(200), $rt_s(201), $rt_s(202), $rt_s(203), $rt_s(204), $rt_s(205), $rt_s(206), $rt_s(207), $rt_s(208), $rt_s(209), $rt_s(210), $rt_s(211), $rt_s(212), $rt_s(213), $rt_s(214), $rt_s(215), $rt_s(216), $rt_s(217), $rt_s(218), $rt_s(219),
+    $rt_s(220), $rt_s(221), $rt_s(222), $rt_s(223), $rt_s(224), $rt_s(225), $rt_s(226), $rt_s(227), $rt_s(228), $rt_s(229), $rt_s(230), $rt_s(231), $rt_s(232), $rt_s(233), $rt_s(234), $rt_s(235), $rt_s(236), $rt_s(237), $rt_s(238), $rt_s(239), $rt_s(240), $rt_s(241), $rt_s(242), $rt_s(243), $rt_s(244), $rt_s(245), $rt_s(246), $rt_s(247), $rt_s(248), $rt_s(249), $rt_s(250), $rt_s(251), $rt_s(252), $rt_s(253), $rt_s(254), $rt_s(255), $rt_s(256), $rt_s(126), $rt_s(257), $rt_s(258), $rt_s(259), $rt_s(260), $rt_s(261),
+    $rt_s(262), $rt_s(263), $rt_s(264), $rt_s(265), $rt_s(266), $rt_s(267), $rt_s(268), $rt_s(269), $rt_s(270), $rt_s(271), $rt_s(272), $rt_s(273), $rt_s(274), $rt_s(275), $rt_s(276), $rt_s(277), $rt_s(278), $rt_s(279), $rt_s(280), $rt_s(281), $rt_s(282), $rt_s(283), $rt_s(284), $rt_s(285), $rt_s(286), $rt_s(287), $rt_s(288), $rt_s(289), $rt_s(290), $rt_s(291), $rt_s(292), $rt_s(293), $rt_s(294), $rt_s(295), $rt_s(296), $rt_s(297), $rt_s(298), $rt_s(299), $rt_s(300), $rt_s(301), $rt_s(302), $rt_s(303), $rt_s(304),
+    $rt_s(305), $rt_s(306), $rt_s(307), $rt_s(308), $rt_s(309), $rt_s(310), $rt_s(311), $rt_s(312), $rt_s(313), $rt_s(314), $rt_s(315), $rt_s(316), $rt_s(317), $rt_s(318), $rt_s(319), $rt_s(320), $rt_s(321), $rt_s(322), $rt_s(323), $rt_s(324), $rt_s(325), $rt_s(326), $rt_s(327), $rt_s(328), $rt_s(329), $rt_s(330), $rt_s(331), $rt_s(332), $rt_s(333), $rt_s(334), $rt_s(335), $rt_s(336), $rt_s(337), $rt_s(338), $rt_s(339), $rt_s(340), $rt_s(341), $rt_s(342), $rt_s(343), $rt_s(344), $rt_s(345), $rt_s(346), $rt_s(347),
+    $rt_s(348), $rt_s(349), $rt_s(350), $rt_s(351), $rt_s(352), $rt_s(353), $rt_s(354), $rt_s(355), $rt_s(356), $rt_s(357), $rt_s(358), $rt_s(359), $rt_s(360), $rt_s(361), $rt_s(362), $rt_s(363)]);
+    var$2[1] = $rt_wrapArray(jl_String, [$rt_s(364), $rt_s(365), $rt_s(366), $rt_s(367), $rt_s(368), $rt_s(369), $rt_s(370), $rt_s(371), $rt_s(372), $rt_s(373), $rt_s(374), $rt_s(375), $rt_s(376), $rt_s(377), $rt_s(378), $rt_s(379), $rt_s(380), $rt_s(381), $rt_s(382), $rt_s(383), $rt_s(384), $rt_s(385), $rt_s(386), $rt_s(387), $rt_s(388), $rt_s(389), $rt_s(390), $rt_s(391), $rt_s(392), $rt_s(393), $rt_s(394), $rt_s(395), $rt_s(396), $rt_s(397), $rt_s(398), $rt_s(399), $rt_s(400), $rt_s(401), $rt_s(402), $rt_s(403),
+    $rt_s(404), $rt_s(405), $rt_s(406), $rt_s(407), $rt_s(408), $rt_s(409), $rt_s(410), $rt_s(411), $rt_s(412), $rt_s(413), $rt_s(414), $rt_s(415), $rt_s(416), $rt_s(417), $rt_s(418), $rt_s(419), $rt_s(420), $rt_s(421), $rt_s(422), $rt_s(423), $rt_s(424), $rt_s(425), $rt_s(426), $rt_s(427), $rt_s(428), $rt_s(429), $rt_s(430), $rt_s(431), $rt_s(432), $rt_s(433), $rt_s(434), $rt_s(435), $rt_s(436), $rt_s(437), $rt_s(438), $rt_s(439), $rt_s(440), $rt_s(441), $rt_s(442), $rt_s(443), $rt_s(444), $rt_s(445), $rt_s(446),
+    $rt_s(447), $rt_s(448), $rt_s(449), $rt_s(450), $rt_s(451), $rt_s(452), $rt_s(453), $rt_s(454), $rt_s(455), $rt_s(456), $rt_s(457), $rt_s(458), $rt_s(459), $rt_s(460), $rt_s(461), $rt_s(462), $rt_s(463), $rt_s(464), $rt_s(465), $rt_s(466), $rt_s(467), $rt_s(468), $rt_s(469), $rt_s(470), $rt_s(471), $rt_s(472), $rt_s(473), $rt_s(474), $rt_s(475), $rt_s(476), $rt_s(477), $rt_s(478), $rt_s(479), $rt_s(480), $rt_s(481), $rt_s(482), $rt_s(483), $rt_s(484), $rt_s(485), $rt_s(486), $rt_s(487), $rt_s(488), $rt_s(489),
+    $rt_s(490), $rt_s(491), $rt_s(492), $rt_s(493), $rt_s(494), $rt_s(495), $rt_s(496), $rt_s(497), $rt_s(498), $rt_s(499), $rt_s(500), $rt_s(501), $rt_s(502), $rt_s(503), $rt_s(504), $rt_s(505), $rt_s(506), $rt_s(507), $rt_s(508), $rt_s(509), $rt_s(510), $rt_s(511), $rt_s(512), $rt_s(513), $rt_s(514), $rt_s(515), $rt_s(516), $rt_s(517), $rt_s(518), $rt_s(519), $rt_s(520), $rt_s(521), $rt_s(522), $rt_s(523), $rt_s(524), $rt_s(525), $rt_s(526), $rt_s(527), $rt_s(528), $rt_s(529), $rt_s(530), $rt_s(531), $rt_s(532),
+    $rt_s(533), $rt_s(534), $rt_s(535), $rt_s(536), $rt_s(537), $rt_s(389), $rt_s(538), $rt_s(539), $rt_s(540), $rt_s(541), $rt_s(542), $rt_s(543), $rt_s(544), $rt_s(545), $rt_s(546), $rt_s(547)]);
+    var$2[2] = $rt_wrapArray(jl_String, [$rt_s(548), $rt_s(549), $rt_s(550), $rt_s(551), $rt_s(552), $rt_s(553), $rt_s(554), $rt_s(555), $rt_s(556), $rt_s(557), $rt_s(558), $rt_s(559), $rt_s(560), $rt_s(561), $rt_s(562), $rt_s(563), $rt_s(564), $rt_s(565), $rt_s(566), $rt_s(567), $rt_s(568), $rt_s(569), $rt_s(570), $rt_s(571), $rt_s(572), $rt_s(573), $rt_s(574), $rt_s(575), $rt_s(576), $rt_s(577), $rt_s(578), $rt_s(579), $rt_s(580), $rt_s(581), $rt_s(582), $rt_s(583), $rt_s(584), $rt_s(585), $rt_s(586), $rt_s(587),
+    $rt_s(588), $rt_s(589), $rt_s(590), $rt_s(591), $rt_s(592), $rt_s(593), $rt_s(594), $rt_s(595), $rt_s(596), $rt_s(597), $rt_s(598), $rt_s(599), $rt_s(600), $rt_s(233), $rt_s(601), $rt_s(602), $rt_s(603), $rt_s(604), $rt_s(605), $rt_s(606), $rt_s(607), $rt_s(608), $rt_s(609), $rt_s(610), $rt_s(611), $rt_s(612), $rt_s(613), $rt_s(614), $rt_s(248), $rt_s(615), $rt_s(616), $rt_s(617), $rt_s(618), $rt_s(619), $rt_s(620), $rt_s(621), $rt_s(622), $rt_s(623), $rt_s(624), $rt_s(625), $rt_s(626), $rt_s(627), $rt_s(628),
+    $rt_s(629), $rt_s(630), $rt_s(631), $rt_s(632), $rt_s(633), $rt_s(634), $rt_s(635), $rt_s(636), $rt_s(637), $rt_s(638), $rt_s(639), $rt_s(640), $rt_s(641), $rt_s(642), $rt_s(643), $rt_s(644), $rt_s(645), $rt_s(646), $rt_s(647), $rt_s(648), $rt_s(649), $rt_s(650), $rt_s(651), $rt_s(652), $rt_s(653), $rt_s(654), $rt_s(655), $rt_s(656), $rt_s(657), $rt_s(658), $rt_s(659), $rt_s(660), $rt_s(661), $rt_s(662), $rt_s(663), $rt_s(664), $rt_s(665), $rt_s(666), $rt_s(667), $rt_s(668), $rt_s(669), $rt_s(670), $rt_s(671),
+    $rt_s(672), $rt_s(673), $rt_s(674), $rt_s(675), $rt_s(676), $rt_s(677), $rt_s(678), $rt_s(679), $rt_s(680), $rt_s(681), $rt_s(682), $rt_s(683), $rt_s(684), $rt_s(685), $rt_s(686), $rt_s(687), $rt_s(688), $rt_s(689), $rt_s(690), $rt_s(691), $rt_s(692), $rt_s(693), $rt_s(694), $rt_s(695), $rt_s(696), $rt_s(697), $rt_s(698), $rt_s(699), $rt_s(700), $rt_s(701), $rt_s(702), $rt_s(703), $rt_s(704), $rt_s(705), $rt_s(706), $rt_s(707), $rt_s(708), $rt_s(709), $rt_s(710), $rt_s(711), $rt_s(712), $rt_s(713), $rt_s(714),
+    $rt_s(715), $rt_s(716), $rt_s(717), $rt_s(718), $rt_s(719), $rt_s(720), $rt_s(721), $rt_s(722), $rt_s(723), $rt_s(724), $rt_s(725), $rt_s(726), $rt_s(727), $rt_s(728), $rt_s(729), $rt_s(730)]);
+    var$2[3] = $rt_wrapArray(jl_String, [$rt_s(731), $rt_s(732), $rt_s(733), $rt_s(734), $rt_s(735), $rt_s(736), $rt_s(737), $rt_s(738), $rt_s(739), $rt_s(740), $rt_s(741), $rt_s(742), $rt_s(743), $rt_s(744), $rt_s(745), $rt_s(746), $rt_s(747), $rt_s(748), $rt_s(749), $rt_s(750), $rt_s(751), $rt_s(752), $rt_s(753), $rt_s(754), $rt_s(755), $rt_s(756), $rt_s(757), $rt_s(758), $rt_s(759), $rt_s(760), $rt_s(761), $rt_s(762), $rt_s(763), $rt_s(764), $rt_s(765), $rt_s(766), $rt_s(767), $rt_s(768), $rt_s(769), $rt_s(770),
+    $rt_s(771), $rt_s(772), $rt_s(773), $rt_s(774), $rt_s(775), $rt_s(776), $rt_s(777), $rt_s(778), $rt_s(779), $rt_s(780), $rt_s(781), $rt_s(782), $rt_s(783), $rt_s(784), $rt_s(785), $rt_s(786), $rt_s(787), $rt_s(788), $rt_s(789), $rt_s(790), $rt_s(791), $rt_s(792), $rt_s(793), $rt_s(794), $rt_s(795), $rt_s(796), $rt_s(797), $rt_s(798), $rt_s(799), $rt_s(800), $rt_s(801), $rt_s(802), $rt_s(803), $rt_s(804), $rt_s(805), $rt_s(806), $rt_s(807), $rt_s(808), $rt_s(809), $rt_s(810), $rt_s(811), $rt_s(812), $rt_s(813),
+    $rt_s(814), $rt_s(815), $rt_s(816), $rt_s(817), $rt_s(818), $rt_s(819), $rt_s(820), $rt_s(821), $rt_s(822), $rt_s(823), $rt_s(824), $rt_s(825), $rt_s(826), $rt_s(827), $rt_s(828), $rt_s(829), $rt_s(830), $rt_s(831), $rt_s(832), $rt_s(833), $rt_s(834), $rt_s(835), $rt_s(836), $rt_s(837), $rt_s(838), $rt_s(839), $rt_s(840), $rt_s(841), $rt_s(842), $rt_s(843), $rt_s(844), $rt_s(845), $rt_s(846), $rt_s(847), $rt_s(848), $rt_s(849), $rt_s(850), $rt_s(851), $rt_s(852), $rt_s(853), $rt_s(854), $rt_s(855), $rt_s(856),
+    $rt_s(857), $rt_s(858), $rt_s(859), $rt_s(860), $rt_s(861), $rt_s(862), $rt_s(863), $rt_s(864), $rt_s(865), $rt_s(866), $rt_s(867), $rt_s(868), $rt_s(869), $rt_s(870), $rt_s(871), $rt_s(872), $rt_s(873), $rt_s(874), $rt_s(875), $rt_s(876), $rt_s(877), $rt_s(878), $rt_s(879), $rt_s(880), $rt_s(881), $rt_s(882), $rt_s(883), $rt_s(884), $rt_s(885), $rt_s(886), $rt_s(335), $rt_s(887), $rt_s(888), $rt_s(889), $rt_s(890), $rt_s(891), $rt_s(892), $rt_s(893), $rt_s(894), $rt_s(895), $rt_s(896), $rt_s(897), $rt_s(898),
+    $rt_s(899), $rt_s(900), $rt_s(901), $rt_s(902), $rt_s(903), $rt_s(904), $rt_s(354), $rt_s(905), $rt_s(906), $rt_s(907), $rt_s(908), $rt_s(909), $rt_s(910), $rt_s(911), $rt_s(912), $rt_s(913)]);
+    var$2[4] = $rt_wrapArray(jl_String, [$rt_s(914), $rt_s(915), $rt_s(916), $rt_s(917), $rt_s(918), $rt_s(919), $rt_s(920), $rt_s(921), $rt_s(922), $rt_s(740), $rt_s(923), $rt_s(924), $rt_s(925), $rt_s(744), $rt_s(926), $rt_s(927), $rt_s(928), $rt_s(929), $rt_s(930), $rt_s(931), $rt_s(568), $rt_s(932), $rt_s(933), $rt_s(754), $rt_s(755), $rt_s(934), $rt_s(935), $rt_s(936), $rt_s(937), $rt_s(938), $rt_s(939), $rt_s(940), $rt_s(941), $rt_s(942), $rt_s(943), $rt_s(944), $rt_s(945), $rt_s(946), $rt_s(947), $rt_s(948),
+    $rt_s(949), $rt_s(950), $rt_s(951), $rt_s(952), $rt_s(953), $rt_s(954), $rt_s(955), $rt_s(956), $rt_s(957), $rt_s(958), $rt_s(959), $rt_s(960), $rt_s(961), $rt_s(784), $rt_s(962), $rt_s(963), $rt_s(964), $rt_s(965), $rt_s(966), $rt_s(967), $rt_s(968), $rt_s(969), $rt_s(970), $rt_s(971), $rt_s(972), $rt_s(973), $rt_s(974), $rt_s(975), $rt_s(799), $rt_s(976), $rt_s(801), $rt_s(977), $rt_s(978), $rt_s(979), $rt_s(980), $rt_s(981), $rt_s(982), $rt_s(983), $rt_s(984), $rt_s(985), $rt_s(986), $rt_s(987), $rt_s(988),
+    $rt_s(989), $rt_s(815), $rt_s(990), $rt_s(991), $rt_s(992), $rt_s(993), $rt_s(994), $rt_s(995), $rt_s(996), $rt_s(997), $rt_s(998), $rt_s(999), $rt_s(1000), $rt_s(1001), $rt_s(1002), $rt_s(1003), $rt_s(1004), $rt_s(1005), $rt_s(1006), $rt_s(1007), $rt_s(1008), $rt_s(1009), $rt_s(1010), $rt_s(1011), $rt_s(1012), $rt_s(1013), $rt_s(1014), $rt_s(1015), $rt_s(1016), $rt_s(1017), $rt_s(1018), $rt_s(1019), $rt_s(1020), $rt_s(1021), $rt_s(1022), $rt_s(1023), $rt_s(1024), $rt_s(1025), $rt_s(1026), $rt_s(1027), $rt_s(1028),
+    $rt_s(1029), $rt_s(1030), $rt_s(1031), $rt_s(1032), $rt_s(1033), $rt_s(1034), $rt_s(1035), $rt_s(1036), $rt_s(1037), $rt_s(1038), $rt_s(1039), $rt_s(1040), $rt_s(1041), $rt_s(1042), $rt_s(1043), $rt_s(1044), $rt_s(1045), $rt_s(1046), $rt_s(1047), $rt_s(1048), $rt_s(1049), $rt_s(1050), $rt_s(1051), $rt_s(1052), $rt_s(1053), $rt_s(1054), $rt_s(1055), $rt_s(1056), $rt_s(883), $rt_s(1057), $rt_s(1058), $rt_s(1059), $rt_s(1060), $rt_s(1061), $rt_s(1062), $rt_s(1063), $rt_s(1064), $rt_s(1065), $rt_s(1066), $rt_s(1067),
+    $rt_s(1068), $rt_s(1069), $rt_s(1070), $rt_s(1071), $rt_s(1072), $rt_s(1073), $rt_s(1074), $rt_s(1075), $rt_s(1076), $rt_s(1077), $rt_s(1078), $rt_s(354), $rt_s(905), $rt_s(1079), $rt_s(1080), $rt_s(1081), $rt_s(1082), $rt_s(1083), $rt_s(1084), $rt_s(1085), $rt_s(1086)]);
     cfm_Strings_T = var$1;
 };
 function cfm_MiniGame() {
@@ -3233,6 +3268,9 @@ function cfm_MiniGame() {
     a.$flagAttempt = 0;
     a.$quizPick = 0;
     a.$quizStatus = null;
+    a.$quizRowTop = null;
+    a.$quizRowBottom = null;
+    a.$quizRows = 0;
     a.$headLane = 0;
     a.$headGrace = 0.0;
     a.$score = 0;
@@ -3324,15 +3362,15 @@ cfm_MiniGame_quizAnswer = ($this, $answer) => {
         $item = cfm_QuizShow_question($this.$quiz, $this.$encounter);
         var$3 = cfm_FlagQuiz_normalize($answer);
         var$4 = $rt_createArray(jl_String, 9).data;
-        var$4[0] = $rt_s(1084);
-        var$4[1] = $rt_s(1085);
-        var$4[2] = $rt_s(1086);
-        var$4[3] = $rt_s(1087);
-        var$4[4] = $rt_s(1088);
-        var$4[5] = $rt_s(1089);
-        var$4[6] = $rt_s(1090);
-        var$4[7] = $rt_s(1091);
-        var$4[8] = $rt_s(1092);
+        var$4[0] = $rt_s(1087);
+        var$4[1] = $rt_s(1088);
+        var$4[2] = $rt_s(1089);
+        var$4[3] = $rt_s(1090);
+        var$4[4] = $rt_s(1091);
+        var$4[5] = $rt_s(1092);
+        var$4[6] = $rt_s(1093);
+        var$4[7] = $rt_s(1094);
+        var$4[8] = $rt_s(1095);
         var$5 = var$4.length;
         var$6 = 0;
         a: {
@@ -3345,8 +3383,8 @@ cfm_MiniGame_quizAnswer = ($this, $answer) => {
                 var$6 = var$6 + 1 | 0;
             }
         }
-        var$5 = !jl_String_equals(var$3, $rt_s(1093)) && !jl_String_equals(var$3, $rt_s(1094)) && !jl_String_equals(var$3, $rt_s(1095)) && !jl_String_equals(var$3, $rt_s(1096)) && !jl_String_equals(var$3, $rt_s(1097)) ? (!jl_String_equals(var$3, $rt_s(1098)) && !jl_String_equals(var$3, $rt_s(1099)) && !jl_String_equals(var$3, $rt_s(1100)) && !jl_String_equals(var$3, $rt_s(1101)) && !jl_String_equals(var$3, $rt_s(1102)) ? (!jl_String_equals(var$3, $rt_s(1103)) && !jl_String_equals(var$3, $rt_s(1104)) && !jl_String_equals(var$3,
-        $rt_s(1105)) && !jl_String_equals(var$3, $rt_s(1106)) && !jl_String_equals(var$3, $rt_s(1107)) && !jl_String_equals(var$3, $rt_s(1108)) ? (-1) : 2) : 1) : 0;
+        var$5 = !jl_String_equals(var$3, $rt_s(1096)) && !jl_String_equals(var$3, $rt_s(1097)) && !jl_String_equals(var$3, $rt_s(1098)) && !jl_String_equals(var$3, $rt_s(1099)) && !jl_String_equals(var$3, $rt_s(1100)) ? (!jl_String_equals(var$3, $rt_s(1101)) && !jl_String_equals(var$3, $rt_s(1102)) && !jl_String_equals(var$3, $rt_s(1103)) && !jl_String_equals(var$3, $rt_s(1104)) && !jl_String_equals(var$3, $rt_s(1105)) ? (!jl_String_equals(var$3, $rt_s(1106)) && !jl_String_equals(var$3, $rt_s(1107)) && !jl_String_equals(var$3,
+        $rt_s(1108)) && !jl_String_equals(var$3, $rt_s(1109)) && !jl_String_equals(var$3, $rt_s(1110)) && !jl_String_equals(var$3, $rt_s(1111)) ? (-1) : 2) : 1) : 0;
         b: {
             if (var$5 < 0) {
                 var$5 = 0;
@@ -3379,14 +3417,14 @@ cfm_MiniGame_quizAnswer = ($this, $answer) => {
                 if (var$5 < 0) {
                     $item = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($item);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($item, $rt_s(1109)), $answer), $rt_s(1110));
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($item, $rt_s(1112)), $answer), $rt_s(1113));
                     $this.$quizStatus = jl_AbstractStringBuilder_toString($item);
                     break c;
                 }
                 $this.$earnedCoin = 0;
                 $this.$phase = 0.0;
-                cfm_MiniGame_miss($this, $rt_s(1111));
-                $this.$quizStatus = $rt_s(1112);
+                cfm_MiniGame_miss($this, $rt_s(1114));
+                $this.$quizStatus = $rt_s(1115);
                 break c;
             }
             $this.$score = $this.$score + 1 | 0;
@@ -3399,7 +3437,7 @@ cfm_MiniGame_quizAnswer = ($this, $answer) => {
             $item = $item.$o.data[$this.$quizPick];
             var$7 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$7);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$7, $answer), $rt_s(1113)), $item), $rt_s(138));
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$7, $answer), $rt_s(1116)), $item), $rt_s(138));
             $this.$feedback = jl_AbstractStringBuilder_toString(var$7);
             if ($this.$score >= cfm_MiniGame_goal($this))
                 cfm_MiniGame_finish($this, 1);
@@ -3517,7 +3555,7 @@ cfm_MiniGame_jump = ($this, $strength) => {
         $this.$jumpUsed = 1;
         $this.$jumpStartPhase = $this.$phase;
         $this.$jumpVelocity = Math.sqrt(2000.0 * (18.0 + 82.0 * jl_Math_max(0.0, jl_Math_min(1.0, $strength))));
-        $this.$feedback = $rt_s(1114);
+        $this.$feedback = $rt_s(1117);
         return;
     }
 },
@@ -3575,16 +3613,16 @@ cfm_MiniGame_jumpPrompt = $this => {
     let var$1, var$2, var$3;
     if ($this.$mode == 4 && $this.$microphoneMode) {
         var$1 = cfm_MelodyCourse_obstacle($this.$stage, $this.$encounter);
-        var$2 = cfm_MiniGame_highJump($this) ? $rt_s(1115) : $rt_s(1116);
+        var$2 = cfm_MiniGame_highJump($this) ? $rt_s(1118) : $rt_s(1119);
         var$3 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$3);
         jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$3, var$1), $rt_s(8)), var$2);
         return jl_AbstractStringBuilder_toString(var$3);
     }
-    return $this.$microphoneMode ? (cfm_MiniGame_highJump($this) ? $rt_s(1117) : $rt_s(1118)) : cfm_MiniGame_highJump($this) ? $rt_s(1119) : $rt_s(1120);
+    return $this.$microphoneMode ? (cfm_MiniGame_highJump($this) ? $rt_s(1120) : $rt_s(1121)) : cfm_MiniGame_highJump($this) ? $rt_s(1122) : $rt_s(1123);
 },
 cfm_MiniGame_jumpHint = $this => {
-    return !$this.$microphoneMode ? (cfm_MiniGame_highJump($this) ? ($this.$touchHolding ? $rt_s(1121) : $rt_s(1122)) : $rt_s(1123)) : $rt_s(1124);
+    return !$this.$microphoneMode ? (cfm_MiniGame_highJump($this) ? ($this.$touchHolding ? $rt_s(1124) : $rt_s(1125)) : $rt_s(1126)) : $rt_s(1127);
 },
 cfm_MiniGame_stackDropProgress = $this => {
     return jl_Math_max(0.0, jl_Math_min(1.0, $this.$flightTime / 0.3799999952316284));
@@ -3593,17 +3631,19 @@ cfm_MiniGame_stackAligned = $this => {
     return $this.$phase >= 0.5 && Math.abs(cfm_MiniGame_stackOffset($this)) <= cfm_MiniGame_stackTolerance($this) ? 1 : 0;
 },
 cfm_MiniGame__init_0 = ($this, $mode, $seed, $stage) => {
-    let var$4, var$5, var$6, var$7, var$8, var$9, var$10;
+    let var$4, var$5, var$6, var$7, var$8, var$9;
     $this.$quizPick = (-1);
-    $this.$quizStatus = $rt_s(1125);
+    $this.$quizStatus = $rt_s(1128);
+    $this.$quizRowTop = $rt_createFloatArray(3);
+    $this.$quizRowBottom = $rt_createFloatArray(3);
     $this.$hearts = 3;
-    $this.$faceStatus = $rt_s(1126);
+    $this.$faceStatus = $rt_s(1129);
     $this.$memoryFaces = $rt_createIntArray(6);
     $this.$glowLit = $rt_createBooleanArray(6);
     $this.$stackOffsets = $rt_createFloatArray(8);
     $this.$countdown = 2.0;
     $this.$height1 = 0.5;
-    $this.$feedback = $rt_s(1127);
+    $this.$feedback = $rt_s(1130);
     $this.$failureReason = $rt_s(2);
     $this.$mode = $mode;
     $this.$microphoneMode = cfm_MiniGame_requiresMicrophone($mode);
@@ -3640,10 +3680,10 @@ cfm_MiniGame__init_0 = ($this, $mode, $seed, $stage) => {
         }
         ju_Collections_shuffle(var$7, ju_Random__init_(var$6));
         var$5.$deck = $rt_createIntArray($seed);
-        var$8 = 0;
-        while (var$8 < $seed) {
-            var$5.$deck.data[var$8] = (ju_ArrayList_get(var$7, var$8)).$value;
-            var$8 = var$8 + 1 | 0;
+        var$4 = 0;
+        while (var$4 < $seed) {
+            var$5.$deck.data[var$4] = (ju_ArrayList_get(var$7, var$4)).$value;
+            var$4 = var$4 + 1 | 0;
         }
     } else
         var$5 = null;
@@ -3652,25 +3692,25 @@ cfm_MiniGame__init_0 = ($this, $mode, $seed, $stage) => {
         var$5 = new cfm_QuizShow;
         var$5.$mode2 = $mode;
         $seed = jl_Math_min0((cfm_QuizShow_bank($mode)).data.length, 8 + (($stage - 1 | 0) * 4 | 0) | 0);
-        var$9 = ju_ArrayList__init_();
+        var$7 = ju_ArrayList__init_();
         $mode = 0;
         while ($mode < $seed) {
-            var$10 = jl_Integer_valueOf($mode);
-            ju_ArrayList_add(var$9, var$10);
+            var$9 = jl_Integer_valueOf($mode);
+            ju_ArrayList_add(var$7, var$9);
             $mode = $mode + 1 | 0;
         }
-        ju_Collections_shuffle(var$9, ju_Random__init_(var$6));
+        ju_Collections_shuffle(var$7, ju_Random__init_(var$6));
         var$5.$deck0 = $rt_createIntArray($seed);
         $stage = 0;
         while ($stage < $seed) {
-            var$5.$deck0.data[$stage] = (ju_ArrayList_get(var$9, $stage)).$value;
+            var$5.$deck0.data[$stage] = (ju_ArrayList_get(var$7, $stage)).$value;
             $stage = $stage + 1 | 0;
         }
     } else
         var$5 = null;
     $this.$quiz = var$5;
     if (var$5 !== null)
-        $this.$quizStatus = $rt_s(1112);
+        $this.$quizStatus = $rt_s(1115);
 },
 cfm_MiniGame__init_ = (var_0, var_1, var_2) => {
     let var_3 = new cfm_MiniGame();
@@ -3723,118 +3763,118 @@ cfm_MiniGame_controls = $this => {
         a: {
             switch (var$1) {
                 case 0:
-                    return $rt_wrapArray(jl_String, [$rt_s(1128), $rt_s(157), $rt_s(156), $rt_s(154), $rt_s(152)]);
+                    return $rt_wrapArray(jl_String, [$rt_s(1131), $rt_s(160), $rt_s(159), $rt_s(157), $rt_s(155)]);
                 case 1:
-                    return $rt_wrapArray(jl_String, [$rt_s(1129), $rt_s(157), $rt_s(156)]);
+                    return $rt_wrapArray(jl_String, [$rt_s(1132), $rt_s(160), $rt_s(159)]);
                 case 2:
-                    return $rt_wrapArray(jl_String, [$rt_s(1130), $rt_s(1131)]);
+                    return $rt_wrapArray(jl_String, [$rt_s(1133), $rt_s(1134)]);
                 case 3:
                     break;
                 case 4:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(1129);
+                    var$2.data[0] = $rt_s(1132);
                     return var$2;
                 case 5:
                     break a;
                 case 6:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(158);
+                    var$2.data[0] = $rt_s(161);
                     return var$2;
                 case 7:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(157);
+                    var$2.data[0] = $rt_s(160);
                     return var$2;
                 case 8:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(1132);
+                    var$2.data[0] = $rt_s(1135);
                     return var$2;
                 case 9:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(311);
+                    var$2.data[0] = $rt_s(314);
                     return var$2;
                 case 10:
-                    return $rt_wrapArray(jl_String, [$rt_s(158), $rt_s(157), $rt_s(156)]);
+                    return $rt_wrapArray(jl_String, [$rt_s(161), $rt_s(160), $rt_s(159)]);
                 case 11:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(1133);
+                    var$2.data[0] = $rt_s(1136);
                     return var$2;
                 case 12:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(1134);
+                    var$2.data[0] = $rt_s(1137);
                     return var$2;
                 case 13:
-                    return $rt_wrapArray(jl_String, [$rt_s(1135), $rt_s(1136), $rt_s(1137)]);
+                    return $rt_wrapArray(jl_String, [$rt_s(1138), $rt_s(1139), $rt_s(1140)]);
                 case 14:
                     var$2 = $rt_createArray(jl_String, 1);
-                    var$2.data[0] = $rt_s(1138);
+                    var$2.data[0] = $rt_s(1141);
                     return var$2;
                 default:
                     break a;
             }
             var$2 = $rt_createArray(jl_String, 1);
-            var$2.data[0] = $rt_s(1139);
+            var$2.data[0] = $rt_s(1142);
             return var$2;
         }
-        return $rt_wrapArray(jl_String, [$rt_s(1140), $rt_s(1141)]);
+        return $rt_wrapArray(jl_String, [$rt_s(1143), $rt_s(1144)]);
     }
     var$2 = $rt_createArray(jl_String, 1);
-    var$2.data[0] = $rt_s(1142);
+    var$2.data[0] = $rt_s(1115);
     return var$2;
 },
 cfm_MiniGame_prompt = $this => {
     let var$1, var$2;
     var$1 = $this.$mode;
     if (!var$1 && !(!$this.$gateMatched && !$this.$gateState))
-        return $this.$gateState == 2 ? $rt_s(1143) : $rt_s(1144);
+        return $this.$gateState == 2 ? $rt_s(1145) : $rt_s(1146);
     if (var$1 < 15) {
         if (!(var$1 != 1 && var$1 != 4) && $this.$resolved)
-            return $rt_s(1145);
+            return $rt_s(1147);
         a: {
             switch (var$1) {
                 case 0:
                     var$2 = $rt_createArray(jl_String, 5).data;
-                    var$2[0] = $rt_s(289);
-                    var$2[1] = $rt_s(290);
-                    var$2[2] = $rt_s(291);
-                    var$2[3] = $rt_s(333);
-                    var$2[4] = $rt_s(334);
+                    var$2[0] = $rt_s(292);
+                    var$2[1] = $rt_s(293);
+                    var$2[2] = $rt_s(294);
+                    var$2[3] = $rt_s(336);
+                    var$2[4] = $rt_s(337);
                     return var$2[cfm_MiniGame_target($this)];
                 case 1:
-                    return cfm_MiniGame_target($this) ? (cfm_MiniGame_target($this) == 1 ? $rt_s(290) : $rt_s(291)) : cfm_MiniGame_jumpPrompt($this);
+                    return cfm_MiniGame_target($this) ? (cfm_MiniGame_target($this) == 1 ? $rt_s(293) : $rt_s(294)) : cfm_MiniGame_jumpPrompt($this);
                 case 2:
-                    return !cfm_MiniGame_target($this) ? $rt_s(1146) : $rt_s(292);
+                    return !cfm_MiniGame_target($this) ? $rt_s(1148) : $rt_s(295);
                 case 3:
-                    return !(Math.abs($this.$height1 - cfm_MiniGame_corridor($this)) < 0.10000000149011612) ? ($this.$height1 < cfm_MiniGame_corridor($this) ? $rt_s(298) : $rt_s(297)) : $rt_s(1147);
+                    return !(Math.abs($this.$height1 - cfm_MiniGame_corridor($this)) < 0.10000000149011612) ? ($this.$height1 < cfm_MiniGame_corridor($this) ? $rt_s(301) : $rt_s(300)) : $rt_s(1149);
                 case 4:
                     break;
                 case 5:
                     break a;
                 case 6:
-                    return cfm_MiniGame_snackIsTreat($this) ? $rt_s(1148) : $rt_s(1149);
+                    return cfm_MiniGame_snackIsTreat($this) ? $rt_s(1150) : $rt_s(1151);
                 case 7:
-                    return $rt_s(1150);
+                    return $rt_s(1152);
                 case 8:
-                    return $this.$charge >= cfm_MiniGame_powerTarget($this) - cfm_MiniGame_powerTolerance($this) && $this.$charge <= cfm_MiniGame_powerTarget($this) + cfm_MiniGame_powerTolerance($this) ? $rt_s(1151) : $rt_s(301);
+                    return $this.$charge >= cfm_MiniGame_powerTarget($this) - cfm_MiniGame_powerTolerance($this) && $this.$charge <= cfm_MiniGame_powerTarget($this) + cfm_MiniGame_powerTolerance($this) ? $rt_s(1153) : $rt_s(304);
                 case 9:
                     return cfm_MiniGame_animalRhythm($this);
                 case 10:
-                    return cfm_MiniGame_memoryShowing($this) ? $rt_s(303) : $rt_s(304);
+                    return cfm_MiniGame_memoryShowing($this) ? $rt_s(306) : $rt_s(307);
                 case 11:
-                    return $rt_s(305);
+                    return $rt_s(308);
                 case 12:
-                    return $this.$microphoneMode ? $rt_s(306) : $rt_s(1152);
+                    return $this.$microphoneMode ? $rt_s(309) : $rt_s(1154);
                 case 13:
-                    return $this.$faceMode ? $rt_s(1153) : $rt_s(1154);
+                    return $this.$faceMode ? $rt_s(1155) : $rt_s(1156);
                 case 14:
-                    return $rt_s(1155);
+                    return $rt_s(1157);
                 default:
                     break a;
             }
             return cfm_MiniGame_jumpPrompt($this);
         }
-        return !cfm_MiniGame_target($this) ? $rt_s(1156) : $rt_s(1157);
+        return !cfm_MiniGame_target($this) ? $rt_s(1158) : $rt_s(1159);
     }
-    return $rt_s(1142);
+    return $rt_s(1115);
 },
 cfm_MiniGame_nextHint = $this => {
     let $window, var$2, var$3, var$4;
@@ -3848,50 +3888,50 @@ cfm_MiniGame_nextHint = $this => {
                         if ($window != 3) {
                             if ($window == 5) {
                                 $window = jl_Math_min0(6, $this.$score + 1 | 0);
-                                var$3 = !cfm_MiniGame_target($this) ? $rt_s(1158) : $rt_s(1159);
+                                var$3 = !cfm_MiniGame_target($this) ? $rt_s(1160) : $rt_s(1161);
                                 var$4 = new jl_StringBuilder;
                                 jl_AbstractStringBuilder__init_(var$4);
-                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1160)), $window), $rt_s(1161)), var$3);
+                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1162)), $window), $rt_s(1163)), var$3);
                                 return jl_AbstractStringBuilder_toString(var$4);
                             }
                             $window = jl_Math_min0(6, $this.$score + 1 | 0);
                             var$3 = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_(var$3);
-                            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(1162)), $window), $rt_s(1163));
+                            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(1164)), $window), $rt_s(1165));
                             return jl_AbstractStringBuilder_toString(var$3);
                         }
                         var$3 = cfm_VoiceCourse_world($this.$stage);
                         $window = jl_Math_min0(8, $this.$encounter + 1 | 0);
                         var$4 = new jl_StringBuilder;
                         jl_AbstractStringBuilder__init_(var$4);
-                        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$4, var$3), $rt_s(1164)), $window), $rt_s(1165));
+                        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$4, var$3), $rt_s(1166)), $window), $rt_s(1167));
                         return jl_AbstractStringBuilder_toString(var$4);
                     }
                     $window = jl_Math_min0(6, ($this.$score / 2 | 0) + 1 | 0);
-                    var$3 = !cfm_MiniGame_target($this) ? $rt_s(1166) : $rt_s(1167);
+                    var$3 = !cfm_MiniGame_target($this) ? $rt_s(1168) : $rt_s(1169);
                     var$4 = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_(var$4);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1168)), $window), $rt_s(1161)), var$3);
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1170)), $window), $rt_s(1163)), var$3);
                     return jl_AbstractStringBuilder_toString(var$4);
                 }
                 if (!$this.$resolved) {
                     $window = !var$2 ? ($this.$phase >= cfm_MiniGame_windowOpens($this) && $this.$phase <= cfm_MiniGame_windowCloses($this) ? 1 : 0) : $this.$phase >= cfm_MiniGame_windowOpens($this) && $this.$phase <= cfm_MiniGame_windowCloses($this) ? 1 : 0;
                     var$2 = $this.$encounter + 1 | 0;
-                    var$3 = $window ? $rt_s(1169) : $rt_s(1170);
+                    var$3 = $window ? $rt_s(1171) : $rt_s(1172);
                     var$4 = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_(var$4);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1171)), var$2), $rt_s(1172)), var$3);
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1173)), var$2), $rt_s(1174)), var$3);
                     return jl_AbstractStringBuilder_toString(var$4);
                 }
                 $window = $this.$encounter + 1 | 0;
                 var$3 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$3);
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(1171)), $window), $rt_s(1173));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(1173)), $window), $rt_s(1175));
                 return jl_AbstractStringBuilder_toString(var$3);
             }
-            return $rt_s(1174);
+            return $rt_s(1176);
         }
-        return $rt_s(1175);
+        return $rt_s(1177);
     }
     return cfm_MiniGame_resultAction($this);
 },
@@ -3995,7 +4035,7 @@ cfm_MiniGame_input = ($this, $action) => {
                                             if (!$this.$resolved) {
                                                 if (!($this.$phase < cfm_MiniGame_windowOpens($this)) && !($this.$phase > cfm_MiniGame_windowCloses($this)))
                                                     break a;
-                                                $this.$feedback = $rt_s(1176);
+                                                $this.$feedback = $rt_s(1178);
                                                 return;
                                             }
                                             return;
@@ -4006,7 +4046,7 @@ cfm_MiniGame_input = ($this, $action) => {
                                             if (!$this.$resolved) {
                                                 if (!($this.$phase < cfm_MiniGame_windowOpens($this)) && !($this.$phase > cfm_MiniGame_windowCloses($this)))
                                                     break b;
-                                                $this.$feedback = $rt_s(1177);
+                                                $this.$feedback = $rt_s(1179);
                                                 return;
                                             }
                                             return;
@@ -4035,7 +4075,7 @@ cfm_MiniGame_input = ($this, $action) => {
                                         var$2 = $this.$score + 1 | 0;
                                         $this.$score = var$2;
                                         $this.$flash = 0.699999988079071;
-                                        var$5 = var$3 == 2 ? (!(var$2 % 2 | 0) ? $rt_s(1178) : $rt_s(1179)) : var$3 == 4 ? $rt_s(1180) : $rt_s(1181);
+                                        var$5 = var$3 == 2 ? (!(var$2 % 2 | 0) ? $rt_s(1180) : $rt_s(1181)) : var$3 == 4 ? $rt_s(1182) : $rt_s(1183);
                                         e: {
                                             f: {
                                                 $this.$feedback = var$5;
@@ -4046,11 +4086,11 @@ cfm_MiniGame_input = ($this, $action) => {
                                                     if ($action != 1)
                                                         break f;
                                                 }
-                                                $this.$feedback = $rt_s(254);
+                                                $this.$feedback = $rt_s(257);
                                                 break e;
                                             }
                                             if (!var$6)
-                                                $this.$feedback = $rt_s(1182);
+                                                $this.$feedback = $rt_s(1184);
                                         }
                                         if (var$4 && var$3 != 4)
                                             $this.$phase = 0.0;
@@ -4060,12 +4100,12 @@ cfm_MiniGame_input = ($this, $action) => {
                                             cfm_MiniGame_finish($this, 1);
                                         return;
                                     }
-                                    $this.$feedback = $rt_s(1183);
+                                    $this.$feedback = $rt_s(1185);
                                     return;
                                 }
                                 if (!$this.$resolved) {
                                     $this.$velocity = (-0.23999999463558197);
-                                    $this.$feedback = $rt_s(1184);
+                                    $this.$feedback = $rt_s(1186);
                                     $this.$flash = 0.4000000059604645;
                                     return;
                                 }
@@ -4088,10 +4128,10 @@ cfm_MiniGame_input = ($this, $action) => {
                                         var$7 = cfm_MiniGame_stackOffset($this);
                                         $this.$stackDropOffset = var$7;
                                         $this.$stackGood = Math.abs(var$7) <= cfm_MiniGame_stackTolerance($this) ? 1 : 0;
-                                        $this.$feedback = $rt_s(1185);
+                                        $this.$feedback = $rt_s(1187);
                                         return;
                                     }
-                                    $this.$feedback = $rt_s(1186);
+                                    $this.$feedback = $rt_s(1188);
                                     return;
                                 }
                                 return;
@@ -4104,11 +4144,11 @@ cfm_MiniGame_input = ($this, $action) => {
                                     cfm_MiniGame_awardCoin($this);
                                 } else {
                                     $this.$earnedCoin = 0;
-                                    cfm_MiniGame_crash($this, $rt_s(1187));
+                                    cfm_MiniGame_crash($this, $rt_s(1189));
                                 }
                                 return;
                             }
-                            $this.$feedback = $rt_s(1188);
+                            $this.$feedback = $rt_s(1190);
                             return;
                         }
                         return;
@@ -4122,7 +4162,7 @@ cfm_MiniGame_input = ($this, $action) => {
                                             $action = $this.$memoryIndex + 1 | 0;
                                             $this.$memoryIndex = $action;
                                             $this.$flash = 0.550000011920929;
-                                            $this.$feedback = $rt_s(1189);
+                                            $this.$feedback = $rt_s(1191);
                                             if ($action >= cfm_MiniGame_memoryLength($this)) {
                                                 $this.$score = $this.$score + 1 | 0;
                                                 cfm_MiniGame_awardCoin($this);
@@ -4134,10 +4174,10 @@ cfm_MiniGame_input = ($this, $action) => {
                                         }
                                         $this.$memoryIndex = 0;
                                         $this.$phase = 0.0;
-                                        cfm_MiniGame_miss($this, $rt_s(1190));
+                                        cfm_MiniGame_miss($this, $rt_s(1192));
                                         return;
                                     }
-                                    $this.$feedback = $rt_s(1191);
+                                    $this.$feedback = $rt_s(1193);
                                     return;
                                 }
                                 $this.$voiceActive = 1;
@@ -4154,10 +4194,10 @@ cfm_MiniGame_input = ($this, $action) => {
                     if ($action == cfm_MiniGame_target($this)) {
                         $this.$gateMatched = 1;
                         $this.$flash = 0.699999988079071;
-                        $this.$feedback = $rt_s(1192);
+                        $this.$feedback = $rt_s(1194);
                         return;
                     }
-                    $this.$feedback = $rt_s(1193);
+                    $this.$feedback = $rt_s(1195);
                     return;
                 }
                 return;
@@ -4218,7 +4258,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                         } else if ($this.$mode == 4 && $this.$jumpHeight > cfm_MiniGame_jumpRequired($this) + cfm_MelodyCourse_ceilingMargin($this.$stage, $this.$encounter)) {
                             $this.$earnedCoin = 0;
                             $this.$melodyImpact = 1;
-                            cfm_MiniGame_crash($this, $rt_s(1194));
+                            cfm_MiniGame_crash($this, $rt_s(1196));
                         } else if ($this.$mode == 4) {
                             $this.$earnedCoin = 0;
                             $this.$melodyFalling = 1;
@@ -4226,9 +4266,9 @@ cfm_MiniGame_step = ($this, $delta) => {
                             $this.$melodyOutcomeTime = 0.0;
                             $delta = $this.$jumpHeight;
                             $this.$melodyMissHeight = $delta;
-                            $this.$feedback = !($delta > cfm_MiniGame_jumpRequired($this)) ? ($this.$jumpUsed ? $rt_s(1195) : $rt_s(1196)) : $rt_s(1197);
+                            $this.$feedback = !($delta > cfm_MiniGame_jumpRequired($this)) ? ($this.$jumpUsed ? $rt_s(1197) : $rt_s(1198)) : $rt_s(1199);
                         } else
-                            cfm_MiniGame_crash($this, $this.$jumpUsed ? $rt_s(1198) : $rt_s(1199));
+                            cfm_MiniGame_crash($this, $this.$jumpUsed ? $rt_s(1200) : $rt_s(1201));
                     }
                 }
                 if (!$this.$finished) {
@@ -4267,14 +4307,14 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                             $this.$score = $this.$score + 1 | 0;
                                                             $this.$coins = $this.$coins + 1 | 0;
                                                             $this.$coinBalance = Long_asIntN(64, $this.$coinBalance + 1n);
-                                                            $this.$feedback = $rt_s(254);
+                                                            $this.$feedback = $rt_s(257);
                                                             $this.$flash = 0.8999999761581421;
                                                         } else {
                                                             var$5 = cfm_VoiceCourse_obstacleName($this.$stage, $this.$encounter);
                                                             ju_Locale_$callClinit();
                                                             var$5 = jl_String_toLowerCase(var$5, ju_Locale_ROOT);
                                                             var$6 = jl_StringBuilder__init_();
-                                                            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(1200)), var$5);
+                                                            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(1202)), var$5);
                                                             cfm_MiniGame_crash($this, jl_StringBuilder_toString(var$6));
                                                         }
                                                     }
@@ -4297,7 +4337,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                     if ($oldCrashes == 1) {
                                                         if ($this.$phase >= cfm_MiniGame_escapeContact($this) && !$this.$resolved) {
                                                             $this.$resolved = 1;
-                                                            cfm_MiniGame_crash($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1201) : $rt_s(1202));
+                                                            cfm_MiniGame_crash($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1203) : $rt_s(1204));
                                                         }
                                                         if (!$this.$finished) {
                                                             if (!($this.$phase >= 3.799999952316284))
@@ -4321,7 +4361,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                     }
                                                     if ($this.$phase >= cfm_MiniGame_cueTimeout($this)) {
                                                         $this.$phase = 0.0;
-                                                        cfm_MiniGame_miss($this, $rt_s(1203));
+                                                        cfm_MiniGame_miss($this, $rt_s(1205));
                                                     }
                                                 } else if ($this.$resolved) {
                                                     $delta = $this.$melodyOutcomeTime + $realDt;
@@ -4329,7 +4369,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                     if ($this.$melodyFalling && !$this.$melodyImpact && $delta >= 0.550000011920929) {
                                                         $this.$melodyImpact = 1;
                                                         $this.$flash = 0.8999999761581421;
-                                                        cfm_MiniGame_crash($this, $rt_s(1204));
+                                                        cfm_MiniGame_crash($this, $rt_s(1206));
                                                     }
                                                     if (!$this.$finished && $this.$melodyOutcomeTime >= 1.0499999523162842) {
                                                         $this.$phase = 0.0;
@@ -4354,9 +4394,9 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                 $oldCrashes = $this.$gateMatched;
                                                 $this.$gateState = $oldCrashes ? 1 : 2;
                                                 $this.$gateAnimation = 0.0;
-                                                $this.$feedback = $oldCrashes ? $rt_s(1205) : $rt_s(1206);
+                                                $this.$feedback = $oldCrashes ? $rt_s(1207) : $rt_s(1208);
                                                 if (!$oldCrashes)
-                                                    cfm_MiniGame_crash($this, $rt_s(1207));
+                                                    cfm_MiniGame_crash($this, $rt_s(1209));
                                             } else {
                                                 $oldCrashes = $this.$gateState;
                                                 if ($oldCrashes) {
@@ -4374,7 +4414,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                                                 $this.$gateAnimation = 0.0;
                                                                 $this.$gateMatched = 0;
                                                                 $this.$phase = 0.0;
-                                                                $this.$feedback = $rt_s(1208);
+                                                                $this.$feedback = $rt_s(1210);
                                                             } else
                                                                 cfm_MiniGame_finish($this, 1);
                                                         } else
@@ -4411,13 +4451,13 @@ cfm_MiniGame_step = ($this, $delta) => {
                                 $this.$earnedCoin = 1;
                                 $this.$flash = 0.699999988079071;
                                 var$5 = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1209)), $reward), $rt_s(1210));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1211)), $reward), $rt_s(1212));
                                 $this.$feedback = jl_StringBuilder_toString(var$5);
                             }
                             if ($this.$racing.$crashes > $oldCrashes) {
                                 $this.$earnedCoin = 0;
                                 $this.$flash = 0.800000011920929;
-                                cfm_MiniGame_crash($this, $rt_s(1211));
+                                cfm_MiniGame_crash($this, $rt_s(1213));
                             }
                             if (!$this.$finished) {
                                 $oldCrashes = $this.$racing.$result;
@@ -4438,7 +4478,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                     $this.$phase = 0.0;
                                     $this.$resolved = 0;
                                     $this.$earnedCoin = 0;
-                                    $this.$quizStatus = $rt_s(1112);
+                                    $this.$quizStatus = $rt_s(1115);
                                     $this.$quizPick = (-1);
                                 }
                             } else if ($this.$phase >= cfm_MiniGame_flagLimit($this)) {
@@ -4447,8 +4487,8 @@ cfm_MiniGame_step = ($this, $delta) => {
                                 $this.$quizListening = 0;
                                 $this.$quizProcessing = 0;
                                 $this.$earnedCoin = 0;
-                                cfm_MiniGame_miss($this, $rt_s(1212));
-                                $this.$quizStatus = $rt_s(1213);
+                                cfm_MiniGame_miss($this, $rt_s(1214));
+                                $this.$quizStatus = $rt_s(1215);
                             }
                             return;
                         }
@@ -4464,7 +4504,7 @@ cfm_MiniGame_step = ($this, $delta) => {
                                 $this.$phase = 0.0;
                                 $this.$resolved = 0;
                                 $this.$earnedCoin = 0;
-                                $this.$quizStatus = $rt_s(1125);
+                                $this.$quizStatus = $rt_s(1128);
                                 $this.$quizPick = (-1);
                             }
                         } else if ($this.$phase >= cfm_MiniGame_flagLimit($this)) {
@@ -4473,8 +4513,8 @@ cfm_MiniGame_step = ($this, $delta) => {
                             $this.$quizListening = 0;
                             $this.$quizProcessing = 0;
                             $this.$earnedCoin = 0;
-                            cfm_MiniGame_miss($this, $rt_s(1214));
-                            $this.$quizStatus = $rt_s(1215);
+                            cfm_MiniGame_miss($this, $rt_s(1216));
+                            $this.$quizStatus = $rt_s(1217);
                         }
                         return;
                     }
@@ -4486,7 +4526,7 @@ cfm_MiniGame_step = ($this, $delta) => {
             $delta = jl_Math_max(0.0, $delta - $realDt);
             $this.$countdown = $delta;
             if ($delta === 0.0) {
-                $this.$feedback = $rt_s(1216);
+                $this.$feedback = $rt_s(1218);
                 if ($this.$mode == 9 && !$this.$voiceActive && !($this.$microphoneMode && !$this.$micReady))
                     $this.$soundArmed = 1;
             }
@@ -4560,7 +4600,7 @@ cfm_MiniGame_resolveAnimal = ($this, $success) => {
         $this.$score = $this.$score + 1 | 0;
         cfm_MiniGame_awardCoin($this);
     } else
-        cfm_MiniGame_miss($this, $rt_s(1217));
+        cfm_MiniGame_miss($this, $rt_s(1219));
 },
 cfm_MiniGame_resetSoundPattern = $this => {
     $this.$soundPulses = 0;
@@ -4593,11 +4633,11 @@ cfm_MiniGame_stepExtras = ($this, $dt, $realDt) => {
                                             var$5 = $this.$soundPulses + 1 | 0;
                                             $this.$soundPulses = var$5;
                                             if (var$5 > cfm_MiniGame_animalPulsesRequired($this))
-                                                cfm_MiniGame_rejectAnimal($this, $rt_s(1218));
+                                                cfm_MiniGame_rejectAnimal($this, $rt_s(1220));
                                         } else
-                                            cfm_MiniGame_rejectAnimal($this, $rt_s(1219));
+                                            cfm_MiniGame_rejectAnimal($this, $rt_s(1221));
                                     } else
-                                        cfm_MiniGame_rejectAnimal($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1220) : $rt_s(1221));
+                                        cfm_MiniGame_rejectAnimal($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1222) : $rt_s(1223));
                                 }
                             }
                             if (!$this.$resolved && $this.$soundPulses == cfm_MiniGame_animalPulsesRequired($this) && $this.$soundQuiet >= 0.3499999940395355)
@@ -4607,7 +4647,7 @@ cfm_MiniGame_stepExtras = ($this, $dt, $realDt) => {
                             $this.$soundDuration = $dt;
                             $this.$soundQuiet = 0.0;
                             if ($dt > cfm_MiniGame_animalMaxDuration($this) + 0.10000000149011612)
-                                cfm_MiniGame_rejectAnimal($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1222) : $rt_s(1223));
+                                cfm_MiniGame_rejectAnimal($this, cfm_MiniGame_target($this) == 1 ? $rt_s(1224) : $rt_s(1225));
                         }
                     } else {
                         if (!$this.$voiceActive)
@@ -4621,7 +4661,7 @@ cfm_MiniGame_stepExtras = ($this, $dt, $realDt) => {
                     }
                 }
                 if ($this.$phase >= cfm_MiniGame_cueTimeout($this) && !$this.$resolved)
-                    cfm_MiniGame_rejectAnimal($this, $rt_s(1224));
+                    cfm_MiniGame_rejectAnimal($this, $rt_s(1226));
             } else {
                 $level = $this.$micLevel;
                 if ($this.$microphoneMode && $this.$micReady && $this.$voiceActive && $level >= cfm_MiniGame_glowLow($this) && $level <= cfm_MiniGame_glowHigh($this))
@@ -4641,7 +4681,7 @@ cfm_MiniGame_stepExtras = ($this, $dt, $realDt) => {
                     $this.$flightTime = 0.0;
                     $this.$earnedCoin = 0;
                     $this.$voiceActive = 0;
-                    cfm_MiniGame_miss($this, $rt_s(1225));
+                    cfm_MiniGame_miss($this, $rt_s(1227));
                 }
             }
         } else {
@@ -4676,7 +4716,7 @@ cfm_MiniGame_stepExtras = ($this, $dt, $realDt) => {
     } else if ($this.$phase > cfm_MiniGame_memoryShowDuration($this) + 10.0) {
         $this.$memoryIndex = 0;
         $this.$phase = 0.0;
-        cfm_MiniGame_miss($this, $rt_s(1226));
+        cfm_MiniGame_miss($this, $rt_s(1228));
     }
     if ($this.$mode != 9 && $this.$elapsed >= 80.0)
         cfm_MiniGame_finish($this, 0);
@@ -4703,7 +4743,7 @@ cfm_MiniGame_awardCoin = $this => {
     $this.$coins = $this.$coins + 1 | 0;
     $this.$coinBalance = Long_asIntN(64, $this.$coinBalance + 1n);
     $this.$earnedCoin = 1;
-    $this.$feedback = $rt_s(254);
+    $this.$feedback = $rt_s(257);
 },
 cfm_MiniGame_cometInGold = $this => {
     return Math.abs($this.$charge - cfm_MiniGame_powerTarget($this)) <= cfm_MiniGame_powerTolerance($this) ? 1 : 0;
@@ -4736,7 +4776,7 @@ cfm_MiniGame_launchComet = $this => {
             $this.$launchPower = var$1;
             $this.$launchQuietTime = 0.0;
             $this.$wasCharging = 0;
-            $this.$feedback = $rt_s(1227);
+            $this.$feedback = $rt_s(1229);
             return;
         }
     }
@@ -4752,7 +4792,7 @@ cfm_MiniGame_stepCollection = ($this, $dt, $realDt) => {
                 $this.$stackDropping = 0;
                 $this.$stackLanded = 1;
                 $this.$earnedCoin = 0;
-                cfm_MiniGame_crash($this, $rt_s(1228));
+                cfm_MiniGame_crash($this, $rt_s(1230));
             }
             if ($this.$resolved) {
                 $dt = $this.$flightTime + $realDt;
@@ -4767,7 +4807,7 @@ cfm_MiniGame_stepCollection = ($this, $dt, $realDt) => {
                         $this.$score = var$5 + 1 | 0;
                         cfm_MiniGame_awardCoin($this);
                     } else
-                        cfm_MiniGame_crash($this, $rt_s(1229));
+                        cfm_MiniGame_crash($this, $rt_s(1231));
                 }
                 if (!$this.$finished && $this.$flightTime >= 1.0499999523162842) {
                     var$5 = $this.$encounter + 1 | 0;
@@ -4789,7 +4829,7 @@ cfm_MiniGame_stepCollection = ($this, $dt, $realDt) => {
                 $this.$cometLanded = 1;
                 $this.$flash = 1.0;
                 if (!cfm_MiniGame_cometHitsTarget($this))
-                    cfm_MiniGame_crash($this, $this.$launchPower < cfm_MiniGame_powerTarget($this) ? $rt_s(1230) : $rt_s(1231));
+                    cfm_MiniGame_crash($this, $this.$launchPower < cfm_MiniGame_powerTarget($this) ? $rt_s(1232) : $rt_s(1233));
                 else {
                     $this.$score = $this.$score + 1 | 0;
                     cfm_MiniGame_awardCoin($this);
@@ -4828,7 +4868,7 @@ cfm_MiniGame_stepCollection = ($this, $dt, $realDt) => {
                 $this.$earnedCoin = 0;
                 $this.$flightTime = 1.100000023841858;
                 $this.$launchPower = $this.$charge;
-                cfm_MiniGame_crash($this, $rt_s(1232));
+                cfm_MiniGame_crash($this, $rt_s(1234));
             }
         }
     } else {
@@ -4837,9 +4877,9 @@ cfm_MiniGame_stepCollection = ($this, $dt, $realDt) => {
             $this.$flash = 0.699999988079071;
             $this.$earnedCoin = 0;
             if (cfm_MiniGame_snackIsTreat($this))
-                cfm_MiniGame_miss($this, $rt_s(1233));
+                cfm_MiniGame_miss($this, $rt_s(1235));
             else
-                $this.$feedback = $rt_s(1234);
+                $this.$feedback = $rt_s(1236);
         }
         if ($this.$finished)
             return;
@@ -4936,7 +4976,7 @@ cfm_MiniGame_paceLabel = $this => {
     var$1 = ju_Locale_US;
     var$2 = $rt_createArray(jl_Object, 1);
     var$2.data[0] = jl_Float_valueOf(cfm_MiniGame_pace($this));
-    return jl_String_format(var$1, $rt_s(1235), var$2);
+    return jl_String_format(var$1, $rt_s(1237), var$2);
 },
 cfm_MiniGame_nextPaceLabel = $this => {
     let var$1, var$2;
@@ -4944,7 +4984,7 @@ cfm_MiniGame_nextPaceLabel = $this => {
     var$1 = ju_Locale_US;
     var$2 = $rt_createArray(jl_Object, 1);
     var$2.data[0] = jl_Float_valueOf(cfm_MiniGame_paceAtStage(cfm_MiniGame_nextRunStage($this)));
-    return jl_String_format(var$1, $rt_s(1235), var$2);
+    return jl_String_format(var$1, $rt_s(1237), var$2);
 },
 cfm_MiniGame_stageName = $this => {
     let var$1, var$2;
@@ -4952,11 +4992,11 @@ cfm_MiniGame_stageName = $this => {
     if (var$1 != 3) {
         if (!cfm_GameSections_applies(var$1)) {
             var$2 = $rt_createArray(jl_String, 5).data;
-            var$2[0] = $rt_s(1236);
-            var$2[1] = $rt_s(1237);
-            var$2[2] = $rt_s(1238);
-            var$2[3] = $rt_s(1239);
-            var$2[4] = $rt_s(1240);
+            var$2[0] = $rt_s(1238);
+            var$2[1] = $rt_s(1239);
+            var$2[2] = $rt_s(1240);
+            var$2[3] = $rt_s(1241);
+            var$2[4] = $rt_s(1242);
             return var$2[$this.$stage - 1 | 0];
         }
         return (cfm_GameSections_at($this.$mode, $this.$stage)).$name0;
@@ -5012,18 +5052,18 @@ cfm_MiniGame_resultTitle = $this => {
             if (var$1 < 5) {
                 var$2 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$2);
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1241)), var$1), $rt_s(1242));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1243)), var$1), $rt_s(1244));
                 var$2 = jl_AbstractStringBuilder_toString(var$2);
             } else
-                var$2 = $rt_s(253);
+                var$2 = $rt_s(256);
         } else
-            var$2 = $rt_s(252);
+            var$2 = $rt_s(255);
     } else
         var$2 = $rt_s(126);
     return var$2;
 },
 cfm_MiniGame_resultAction = $this => {
-    return $this.$won ? ($this.$stage < 5 ? $rt_s(250) : $rt_s(251)) : $this.$stopped ? $rt_s(251) : $rt_s(249);
+    return $this.$won ? ($this.$stage < 5 ? $rt_s(253) : $rt_s(254)) : $this.$stopped ? $rt_s(254) : $rt_s(252);
 },
 cfm_MiniGame_miss = ($this, $message) => {
     let var$2, var$3;
@@ -5088,12 +5128,12 @@ cfm_MiniGame_finish = ($this, $success) => {
         $this.$voiceActive = 0;
         $this.$jumpSampling = 0;
         $this.$jumpArmed = 0;
-        $this.$feedback = $success ? $rt_s(1243) : $rt_s(252);
+        $this.$feedback = $success ? $rt_s(1245) : $rt_s(255);
         return;
     }
 },
 cfm_MiniGame__clinit_ = () => {
-    cfm_MiniGame_PRAISE = $rt_wrapArray(jl_String, [$rt_s(1244), $rt_s(1245), $rt_s(1246), $rt_s(1247), $rt_s(1248), $rt_s(1249), $rt_s(1250), $rt_s(1251)]);
+    cfm_MiniGame_PRAISE = $rt_wrapArray(jl_String, [$rt_s(1246), $rt_s(1247), $rt_s(1248), $rt_s(1249), $rt_s(1250), $rt_s(1251), $rt_s(1252), $rt_s(1253)]);
 },
 jl_Math = $rt_classWithoutFields(),
 jl_Math_sin = var$1 => {
@@ -5618,7 +5658,7 @@ cfm_ExtrasArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         ag_Paint_setColor($this.$p3, $g.$animalDemoPlaying ? (-467299) : (-399747747));
         ag_Canvas_drawRoundRect($c, 115.0, $ground - 190.0, 275.0, $ground - 156.0, 12.0, 12.0, $this.$p3);
         $i = $g.$animalDemoPlaying;
-        cfm_ExtrasArt_label($this, $c, $i ? $rt_s(1252) : $rt_s(1253), 195.0, $ground - 168.0, 12.0, $i ? (-14398381) : (-1));
+        cfm_ExtrasArt_label($this, $c, $i ? $rt_s(1254) : $rt_s(1255), 195.0, $ground - 168.0, 12.0, $i ? (-14398381) : (-1));
         $pattern = cfm_AnimalPatterns_get(cfm_MiniGame_target($g));
         var$9 = $pattern.$calls.data;
         $calls = var$9.length;
@@ -5663,7 +5703,7 @@ cfm_ExtrasArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         $i = jl_Math_min0(cfm_AnimalPatterns_cues($g.$stage), $g.$encounter + 1 | 0);
         $calls = cfm_AnimalPatterns_cues($g.$stage);
         var$21 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$21, $pattern), $rt_s(1254)), $i), $rt_s(1255)), $calls);
+        jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$21, $pattern), $rt_s(1256)), $i), $rt_s(1257)), $calls);
         cfm_ExtrasArt_label($this, $c, jl_StringBuilder_toString(var$21), 195.0, $ground + 34.0, 12.0, (-1));
     } else if ($i != 10) {
         $i = 0;
@@ -5677,7 +5717,7 @@ cfm_ExtrasArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         cfm_ExtrasArt_pet($this, $c, 4, cfm_MiniGame_glowFlightX($g), cfm_MiniGame_glowFlightY($g, $ground), 58.0);
         $i = jl_Math_min0(6, $g.$encounter + 1 | 0);
         $pattern = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($pattern, $rt_s(1256)), $i), $rt_s(1257));
+        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($pattern, $rt_s(1258)), $i), $rt_s(1259));
         cfm_ExtrasArt_label($this, $c, jl_StringBuilder_toString($pattern), 195.0, $ground + 37.0, 12.0, (-1));
     } else
         cfm_ExtrasArt_drawMemory($this, $c, $g, $ground);
@@ -5714,7 +5754,7 @@ cfm_ExtrasArt_drawMemory = ($this, $c, $g, $ground) => {
         var$15 = $x + 50.0;
         ag_Canvas_drawRoundRect($c, $x, var$8, var$15, var$9, 12.0, 12.0, var$14);
         if (!$shown)
-            cfm_ExtrasArt_label($this, $c, $rt_s(1258), $x + 25.0, var$11, 22.0, (-8746077));
+            cfm_ExtrasArt_label($this, $c, $rt_s(1260), $x + 25.0, var$11, 22.0, (-8746077));
         else
             cfm_ExtrasArt_face($this, $c, cfm_MiniGame_memoryAt($g, $i), $x + 25.0, var$10, 34.0);
         if ($watch && $i == $current) {
@@ -5727,7 +5767,7 @@ cfm_ExtrasArt_drawMemory = ($this, $c, $g, $ground) => {
         }
         $i = $i + 1 | 0;
     }
-    cfm_ExtrasArt_label($this, $c, !$watch ? (!$g.$resolved ? ($g.$faceMode ? $rt_s(1259) : $rt_s(1260)) : $rt_s(1261)) : $rt_s(1262), 195.0, $ground - 111.0, 11.0, (-1));
+    cfm_ExtrasArt_label($this, $c, !$watch ? (!$g.$resolved ? ($g.$faceMode ? $rt_s(1261) : $rt_s(1262)) : $rt_s(1263)) : $rt_s(1264), 195.0, $ground - 111.0, 11.0, (-1));
     $i = 0;
     $x = $ground - 102.0;
     var$8 = $ground + 17.0;
@@ -5764,9 +5804,9 @@ cfm_ExtrasArt_drawMemory = ($this, $c, $g, $ground) => {
         $x_0 = $x_0 + 53.0;
         cfm_ExtrasArt_draw($this, $c, var$14, var$19, $x_0, var$9, 66.0, $watch ? 120 : 255);
         var$18 = $rt_createArray(jl_String, 3).data;
-        var$18[0] = $rt_s(158);
-        var$18[1] = $rt_s(157);
-        var$18[2] = $rt_s(156);
+        var$18[0] = $rt_s(161);
+        var$18[1] = $rt_s(160);
+        var$18[2] = $rt_s(159);
         cfm_ExtrasArt_label($this, $c, var$18[$i], $x_0, var$11, 10.0, (-11775121));
         $i = $i + 1 | 0;
     }
@@ -5774,7 +5814,7 @@ cfm_ExtrasArt_drawMemory = ($this, $c, $g, $ground) => {
     $current = cfm_MiniGame_memoryLength($g);
     $g = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($g);
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1263)), $watch), $rt_s(1264)), $current), $rt_s(1265));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1265)), $watch), $rt_s(1266)), $current), $rt_s(1267));
     cfm_ExtrasArt_label($this, $c, jl_AbstractStringBuilder_toString($g), 195.0, $ground + 39.0, 12.0, (-1));
 },
 cfm_ExtrasArt_memoryPopup = ($this, $c, $g, $safeTop) => {
@@ -5793,7 +5833,7 @@ cfm_ExtrasArt_memoryPopup = ($this, $c, $g, $safeTop) => {
         $cue = $this.$p3;
         $cue.$color = (-2892048);
         ag_Canvas_drawRoundRect($c, 47.0, $y + 18.0, 103.0, $y + 72.0, 12.0, 12.0, $cue);
-        cfm_ExtrasArt_label($this, $c, !$success ? ($watch ? $rt_s(1266) : $rt_s(1258)) : $rt_s(1267), 75.0, $y + 54.0, 22.0, (-10389094));
+        cfm_ExtrasArt_label($this, $c, !$success ? ($watch ? $rt_s(1268) : $rt_s(1260)) : $rt_s(1269), 75.0, $y + 54.0, 22.0, (-10389094));
     }
     if (!$g.$paused) {
         $safeTop = $g.$countdown;
@@ -5802,57 +5842,57 @@ cfm_ExtrasArt_memoryPopup = ($this, $c, $g, $safeTop) => {
                 if (!$matched) {
                     if ($watch) {
                         if (!cfm_MiniGame_memoryFaceVisible($g))
-                            $cue = $g.$phase < 0.550000011920929 && $g.$hearts < 3 ? $rt_s(1268) : $rt_s(303);
+                            $cue = $g.$phase < 0.550000011920929 && $g.$hearts < 3 ? $rt_s(1270) : $rt_s(306);
                         else {
                             var$9 = $rt_createArray(jl_String, 3).data;
-                            var$9[0] = $rt_s(289);
-                            var$9[1] = $rt_s(290);
-                            var$9[2] = $rt_s(291);
+                            var$9[0] = $rt_s(292);
+                            var$9[1] = $rt_s(293);
+                            var$9[2] = $rt_s(294);
                             $cue = var$9[cfm_MiniGame_memoryAt($g, cfm_MiniGame_memoryWatchIndex($g))];
                         }
                     } else
-                        $cue = $rt_s(1269);
+                        $cue = $rt_s(1271);
                 } else
-                    $cue = $rt_s(1270);
+                    $cue = $rt_s(1272);
             } else
-                $cue = $rt_s(254);
+                $cue = $rt_s(257);
         } else {
             $matched = $rt_doubleToInt(Math.ceil($safeTop));
             $cue = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($cue);
-            jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), $matched);
+            jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), $matched);
             $cue = jl_AbstractStringBuilder_toString($cue);
         }
     } else
-        $cue = $rt_s(246);
+        $cue = $rt_s(249);
     if (!$g.$paused) {
         if (!$success) {
             if (!$watch) {
                 $watch = jl_Math_min0(cfm_MiniGame_memoryLength($g), $g.$memoryIndex + 1 | 0);
                 $matched = cfm_MiniGame_memoryLength($g);
-                $g = $g.$faceMode ? $rt_s(1272) : $rt_s(1273);
+                $g = $g.$faceMode ? $rt_s(1274) : $rt_s(1275);
                 $hint = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($hint);
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($hint, $rt_s(1274)), $watch), $rt_s(1275)), $matched), $g);
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($hint, $rt_s(1276)), $watch), $rt_s(1277)), $matched), $g);
                 $hint = jl_AbstractStringBuilder_toString($hint);
             } else if (cfm_MiniGame_memoryWatchIndex($g) >= 0) {
                 $watch = cfm_MiniGame_memoryWatchIndex($g) + 1 | 0;
                 $matched = cfm_MiniGame_memoryLength($g);
                 $g = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($g);
-                jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1276)), $watch), $rt_s(1275)), $matched);
+                jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1278)), $watch), $rt_s(1277)), $matched);
                 $hint = jl_AbstractStringBuilder_toString($g);
             } else {
                 $watch = cfm_MiniGame_memoryLength($g);
                 $g = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($g);
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1277)), $watch), $rt_s(1265));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1279)), $watch), $rt_s(1267));
                 $hint = jl_AbstractStringBuilder_toString($g);
             }
         } else
-            $hint = $rt_s(1278);
+            $hint = $rt_s(1280);
     } else
-        $hint = $rt_s(1175);
+        $hint = $rt_s(1177);
     cfm_ExtrasArt_label($this, $c, $cue, 225.0, $y + 33.0, 15.0, (-12034172));
     cfm_ExtrasArt_label($this, $c, $hint, 225.0, $y + 59.0, 10.0, (-9338211));
 },
@@ -5878,37 +5918,37 @@ cfm_ExtrasArt_popup = ($this, $c, $g, $safeTop) => {
                 if (!$reward) {
                     if (!$g.$resolved) {
                         var$8 = $g.$mode;
-                        $cue = var$8 != 9 ? (var$8 != 10 ? ($g.$microphoneMode && !$g.$micReady ? $rt_s(1279) : $g.$micLevel > cfm_MiniGame_glowHigh($g) ? $rt_s(1280) : $rt_s(1281)) : cfm_MiniGame_memoryShowing($g) ? $rt_s(303) : $rt_s(1282)) : $g.$microphoneMode && !$g.$micReady ? $rt_s(1279) : cfm_MiniGame_animalRhythm($g);
+                        $cue = var$8 != 9 ? (var$8 != 10 ? ($g.$microphoneMode && !$g.$micReady ? $rt_s(1281) : $g.$micLevel > cfm_MiniGame_glowHigh($g) ? $rt_s(1282) : $rt_s(1283)) : cfm_MiniGame_memoryShowing($g) ? $rt_s(306) : $rt_s(1284)) : $g.$microphoneMode && !$g.$micReady ? $rt_s(1281) : cfm_MiniGame_animalRhythm($g);
                     } else
-                        $cue = $rt_s(1283);
+                        $cue = $rt_s(1285);
                 } else
-                    $cue = $rt_s(254);
+                    $cue = $rt_s(257);
             } else {
                 var$8 = $rt_doubleToInt(Math.ceil($safeTop));
                 $cue = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_($cue);
-                jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), var$8);
+                jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), var$8);
                 $cue = jl_AbstractStringBuilder_toString($cue);
             }
         } else
-            $cue = $rt_s(246);
+            $cue = $rt_s(249);
         cfm_ExtrasArt_label($this, $c, $cue, 225.0, $y + 31.0, 15.0, (-10140315));
         if (!$g.$paused) {
             var$8 = $g.$mode;
             if (var$8 != 9) {
                 if (var$8 == 10)
-                    $hint = !cfm_MiniGame_memoryShowing($g) ? ($g.$faceMode ? $rt_s(1284) : $rt_s(1285)) : $rt_s(1286);
+                    $hint = !cfm_MiniGame_memoryShowing($g) ? ($g.$faceMode ? $rt_s(1286) : $rt_s(1287)) : $rt_s(1288);
                 else {
                     var$8 = jl_Math_round(cfm_MiniGame_glowFlightProgress($g) * 100.0);
                     $cue = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($cue);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1287)), var$8), $rt_s(1288));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1289)), var$8), $rt_s(1290));
                     $hint = jl_AbstractStringBuilder_toString($cue);
                 }
             } else
-                $hint = $g.$microphoneMode ? $rt_s(1289) : $rt_s(1290);
+                $hint = $g.$microphoneMode ? $rt_s(1291) : $rt_s(1292);
         } else
-            $hint = $rt_s(1175);
+            $hint = $rt_s(1177);
         cfm_ExtrasArt_label($this, $c, $hint, 225.0, $y + 53.0, 10.0, (-7638389));
         var$8 = $g.$mode;
         if (var$8 != 10) {
@@ -5935,7 +5975,7 @@ cfm_ExtrasArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7 = $this.$p3;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$p3;
     var$7.$align = ag_Paint$Align_CENTER;
     ag_Canvas_drawText($c, $text, $x, $y, var$7);
@@ -5999,31 +6039,31 @@ cfm_GameCatalog__clinit_ = () => {
     let var$1, var$2;
     var$1 = $rt_createArray(cfm_GameCatalog$Entry, 25);
     var$2 = var$1.data;
-    var$2[0] = cfm_GameCatalog$Entry__init_(0, $rt_s(1292), $rt_s(1293), $rt_s(1294), $rt_s(1295), (-536747));
-    var$2[1] = cfm_GameCatalog$Entry__init_(1, $rt_s(1296), $rt_s(1297), $rt_s(1298), $rt_s(1299), (-19828));
-    var$2[2] = cfm_GameCatalog$Entry__init_(2, $rt_s(1300), $rt_s(1293), $rt_s(1301), $rt_s(1302), (-5642309));
-    var$2[3] = cfm_GameCatalog$Entry__init_(3, $rt_s(1303), $rt_s(1304), $rt_s(1305), $rt_s(1306), (-7217672));
-    var$2[4] = cfm_GameCatalog$Entry__init_(4, $rt_s(1307), $rt_s(1304), $rt_s(1308), $rt_s(1309), (-2772225));
-    var$2[5] = cfm_GameCatalog$Entry__init_(5, $rt_s(1310), $rt_s(1311), $rt_s(1312), $rt_s(1313), (-16930));
-    var$2[6] = cfm_GameCatalog$Entry__init_(6, $rt_s(1314), $rt_s(1315), $rt_s(1316), $rt_s(1317), (-16979));
-    var$2[7] = cfm_GameCatalog$Entry__init_(7, $rt_s(1318), $rt_s(1315), $rt_s(1319), $rt_s(1320), (-5317672));
-    var$2[8] = cfm_GameCatalog$Entry__init_(8, $rt_s(1321), $rt_s(1304), $rt_s(1322), $rt_s(1323), (-2703105));
-    var$2[9] = cfm_GameCatalog$Entry__init_(9, $rt_s(1324), $rt_s(1325), $rt_s(1326), $rt_s(1327), (-10575));
-    var$2[10] = cfm_GameCatalog$Entry__init_(10, $rt_s(1328), $rt_s(1329), $rt_s(1330), $rt_s(1331), (-3876609));
-    var$2[11] = cfm_GameCatalog$Entry__init_(11, $rt_s(1332), $rt_s(1304), $rt_s(1333), $rt_s(1334), (-2108939));
-    var$2[12] = cfm_GameCatalog$Entry__init_(12, $rt_s(1335), $rt_s(1336), $rt_s(1337), $rt_s(1338), (-7479312));
-    var$2[13] = cfm_GameCatalog$Entry__init_(13, $rt_s(1339), $rt_s(208), $rt_s(1340), $rt_s(1341), (-5587720));
-    var$2[14] = cfm_GameCatalog$Entry__init_(14, $rt_s(1342), $rt_s(1343), $rt_s(1344), $rt_s(1345), (-7544646));
-    var$2[15] = cfm_GameCatalog$Entry__init_(15, $rt_s(1346), $rt_s(1347), $rt_s(1348), $rt_s(1349), (-6502155));
-    var$2[16] = cfm_GameCatalog$Entry__init_(16, $rt_s(1350), $rt_s(1347), $rt_s(1351), $rt_s(1352), (-670043));
-    var$2[17] = cfm_GameCatalog$Entry__init_(17, $rt_s(1353), $rt_s(1347), $rt_s(1354), $rt_s(1355), (-5905496));
-    var$2[18] = cfm_GameCatalog$Entry__init_(18, $rt_s(1356), $rt_s(1347), $rt_s(1357), $rt_s(1358), (-5710375));
-    var$2[19] = cfm_GameCatalog$Entry__init_(19, $rt_s(1359), $rt_s(1347), $rt_s(1360), $rt_s(1361), (-4666881));
-    var$2[20] = cfm_GameCatalog$Entry__init_(20, $rt_s(1362), $rt_s(1347), $rt_s(1363), $rt_s(1364), (-542766));
-    var$2[21] = cfm_GameCatalog$Entry__init_(21, $rt_s(1365), $rt_s(1347), $rt_s(1366), $rt_s(1367), (-15146));
-    var$2[22] = cfm_GameCatalog$Entry__init_(22, $rt_s(1368), $rt_s(1347), $rt_s(1369), $rt_s(1370), (-3942416));
-    var$2[23] = cfm_GameCatalog$Entry__init_(23, $rt_s(1371), $rt_s(1347), $rt_s(1372), $rt_s(1373), (-1849099));
-    var$2[24] = cfm_GameCatalog$Entry__init_(24, $rt_s(1374), $rt_s(1347), $rt_s(1375), $rt_s(1376), (-4202284));
+    var$2[0] = cfm_GameCatalog$Entry__init_(0, $rt_s(1294), $rt_s(1295), $rt_s(1296), $rt_s(1297), (-536747));
+    var$2[1] = cfm_GameCatalog$Entry__init_(1, $rt_s(1298), $rt_s(1299), $rt_s(1300), $rt_s(1301), (-19828));
+    var$2[2] = cfm_GameCatalog$Entry__init_(2, $rt_s(1302), $rt_s(1295), $rt_s(1303), $rt_s(1304), (-5642309));
+    var$2[3] = cfm_GameCatalog$Entry__init_(3, $rt_s(1305), $rt_s(1306), $rt_s(1307), $rt_s(1308), (-7217672));
+    var$2[4] = cfm_GameCatalog$Entry__init_(4, $rt_s(1309), $rt_s(1306), $rt_s(1310), $rt_s(1311), (-2772225));
+    var$2[5] = cfm_GameCatalog$Entry__init_(5, $rt_s(1312), $rt_s(1313), $rt_s(1314), $rt_s(1315), (-16930));
+    var$2[6] = cfm_GameCatalog$Entry__init_(6, $rt_s(1316), $rt_s(1317), $rt_s(1318), $rt_s(1319), (-16979));
+    var$2[7] = cfm_GameCatalog$Entry__init_(7, $rt_s(1320), $rt_s(1317), $rt_s(1321), $rt_s(1322), (-5317672));
+    var$2[8] = cfm_GameCatalog$Entry__init_(8, $rt_s(1323), $rt_s(1306), $rt_s(1324), $rt_s(1325), (-2703105));
+    var$2[9] = cfm_GameCatalog$Entry__init_(9, $rt_s(1326), $rt_s(1327), $rt_s(1328), $rt_s(1329), (-10575));
+    var$2[10] = cfm_GameCatalog$Entry__init_(10, $rt_s(1330), $rt_s(1331), $rt_s(1332), $rt_s(1333), (-3876609));
+    var$2[11] = cfm_GameCatalog$Entry__init_(11, $rt_s(1334), $rt_s(1306), $rt_s(1335), $rt_s(1336), (-2108939));
+    var$2[12] = cfm_GameCatalog$Entry__init_(12, $rt_s(1337), $rt_s(1338), $rt_s(1339), $rt_s(1340), (-7479312));
+    var$2[13] = cfm_GameCatalog$Entry__init_(13, $rt_s(1341), $rt_s(211), $rt_s(1342), $rt_s(1343), (-5587720));
+    var$2[14] = cfm_GameCatalog$Entry__init_(14, $rt_s(1344), $rt_s(1345), $rt_s(1346), $rt_s(1347), (-7544646));
+    var$2[15] = cfm_GameCatalog$Entry__init_(15, $rt_s(1348), $rt_s(1349), $rt_s(1350), $rt_s(1351), (-6502155));
+    var$2[16] = cfm_GameCatalog$Entry__init_(16, $rt_s(1352), $rt_s(1349), $rt_s(1353), $rt_s(1354), (-670043));
+    var$2[17] = cfm_GameCatalog$Entry__init_(17, $rt_s(1355), $rt_s(1349), $rt_s(1356), $rt_s(1357), (-5905496));
+    var$2[18] = cfm_GameCatalog$Entry__init_(18, $rt_s(1358), $rt_s(1349), $rt_s(1359), $rt_s(1360), (-5710375));
+    var$2[19] = cfm_GameCatalog$Entry__init_(19, $rt_s(1361), $rt_s(1349), $rt_s(1362), $rt_s(1363), (-4666881));
+    var$2[20] = cfm_GameCatalog$Entry__init_(20, $rt_s(1364), $rt_s(1349), $rt_s(1365), $rt_s(1366), (-542766));
+    var$2[21] = cfm_GameCatalog$Entry__init_(21, $rt_s(1367), $rt_s(1349), $rt_s(1368), $rt_s(1369), (-15146));
+    var$2[22] = cfm_GameCatalog$Entry__init_(22, $rt_s(1370), $rt_s(1349), $rt_s(1371), $rt_s(1372), (-3942416));
+    var$2[23] = cfm_GameCatalog$Entry__init_(23, $rt_s(1373), $rt_s(1349), $rt_s(1374), $rt_s(1375), (-1849099));
+    var$2[24] = cfm_GameCatalog$Entry__init_(24, $rt_s(1376), $rt_s(1349), $rt_s(1377), $rt_s(1378), (-4202284));
     cfm_GameCatalog_ALL = var$1;
 };
 function cfm_GameCatalog$Entry() {
@@ -6059,41 +6099,41 @@ cfm_GameCatalog$Entry_controlBrief = $this => {
                 case 0:
                     break;
                 case 1:
-                    return $rt_s(1377);
-                case 2:
-                    return $rt_s(1378);
-                case 3:
                     return $rt_s(1379);
-                case 4:
+                case 2:
                     return $rt_s(1380);
+                case 3:
+                    return $rt_s(1381);
+                case 4:
+                    return $rt_s(1382);
                 case 5:
                     break a;
                 case 6:
-                    return $rt_s(1381);
-                case 7:
-                    return $rt_s(1382);
-                case 8:
                     return $rt_s(1383);
-                case 9:
+                case 7:
                     return $rt_s(1384);
-                case 10:
+                case 8:
                     return $rt_s(1385);
-                case 11:
+                case 9:
                     return $rt_s(1386);
-                case 12:
+                case 10:
                     return $rt_s(1387);
-                case 13:
+                case 11:
                     return $rt_s(1388);
-                case 14:
+                case 12:
                     return $rt_s(1389);
+                case 13:
+                    return $rt_s(1390);
+                case 14:
+                    return $rt_s(1391);
                 default:
                     break a;
             }
-            return $rt_s(1390);
+            return $rt_s(1392);
         }
-        return $rt_s(1391);
+        return $rt_s(1393);
     }
-    return $rt_s(1392);
+    return $rt_s(1394);
 },
 ac_Context = $rt_classWithoutFields(),
 ac_Context_getString = ($this, $key, $args) => {
@@ -6160,7 +6200,7 @@ let cfm_TutorialArt__init_ = ($this, $context, $mode, $action, $stage) => {
             $context = cfm_VoiceCourse_world($stage);
             var$9 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$9);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(1393)), $context), $rt_s(1394));
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$9, $rt_s(1395)), $context), $rt_s(1396));
             jl_AbstractStringBuilder_toString(var$9);
         } else
             var$7 && $mode != 2 && $mode == 4;
@@ -6367,13 +6407,13 @@ cfm_TutorialArt_onDraw = ($this, $c) => {
     $hero = cfm_FlagArt__init_();
     ag_Canvas_drawColor($c, (-1641753));
     cfm_FlagArt_panel($hero, $c, $w * 0.05999999865889549, $h * 0.10000000149011612, $w * 0.8799999952316284, $h * 0.800000011920929, (-1303));
-    cfm_FlagArt_flag($hero, $c, $rt_s(1395), $w * 0.30000001192092896, $h * 0.4399999976158142, $w * 0.3199999928474426, $h * 0.5);
+    cfm_FlagArt_flag($hero, $c, $rt_s(1397), $w * 0.30000001192092896, $h * 0.4399999976158142, $w * 0.3199999928474426, $h * 0.5);
     $y = $w * 0.550000011920929;
     $w = $h * 0.3499999940395355;
     var$9 = $h * 0.09000000357627869;
-    cfm_FlagArt_text($hero, $c, $rt_s(1396), $y, $w, var$9, (-15253950));
-    cfm_FlagArt_text($hero, $c, $rt_s(1397), $y, $h * 0.550000011920929, var$9, (-15253950));
-    cfm_FlagArt_text($hero, $c, $rt_s(254), $y, $h * 0.7300000190734863, $h * 0.07500000298023224, (-14385581));
+    cfm_FlagArt_text($hero, $c, $rt_s(1398), $y, $w, var$9, (-15253950));
+    cfm_FlagArt_text($hero, $c, $rt_s(1399), $y, $h * 0.550000011920929, var$9, (-15253950));
+    cfm_FlagArt_text($hero, $c, $rt_s(257), $y, $h * 0.7300000190734863, $h * 0.07500000298023224, (-14385581));
 };
 function ag_Canvas() {
     let a = this; jl_Object.call(a);
@@ -6409,12 +6449,12 @@ ag_Canvas_json = $this => {
         return jl_AbstractStringBuilder_toString(var$2);
     }
     var$2 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$2, $rt_s(1398));
+    jl_RuntimeException__init_(var$2, $rt_s(1400));
     $rt_throw(var$2);
 },
 ag_Canvas_save = $this => {
     let var$1;
-    ag_Canvas_add($this, $rt_s(1399));
+    ag_Canvas_add($this, $rt_s(1401));
     var$1 = $this.$depth + 1 | 0;
     $this.$depth = var$1;
     return var$1;
@@ -6422,19 +6462,19 @@ ag_Canvas_save = $this => {
 ag_Canvas_restore = $this => {
     let var$1;
     if ($this.$depth > 0) {
-        ag_Canvas_add($this, $rt_s(1400));
+        ag_Canvas_add($this, $rt_s(1402));
         $this.$depth = $this.$depth - 1 | 0;
         return;
     }
     var$1 = new jl_IllegalStateException;
-    jl_RuntimeException__init_(var$1, $rt_s(1401));
+    jl_RuntimeException__init_(var$1, $rt_s(1403));
     $rt_throw(var$1);
 },
 ag_Canvas_translate = ($this, $x, $y) => {
     let var$3, var$4;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1402)), $x);
+    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1404)), $x);
     jl_AbstractStringBuilder_append(var$4, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append1(var$4, $y), 93);
     ag_Canvas_add($this, jl_AbstractStringBuilder_toString(var$3));
@@ -6443,7 +6483,7 @@ ag_Canvas_scale = ($this, $x, $y) => {
     let var$3, var$4;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1403)), $x);
+    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1405)), $x);
     jl_AbstractStringBuilder_append(var$4, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append1(var$4, $y), 93);
     ag_Canvas_add($this, jl_AbstractStringBuilder_toString(var$3));
@@ -6452,7 +6492,7 @@ ag_Canvas_rotate = ($this, $angle, $x, $y) => {
     let var$4, var$5;
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    var$5 = jl_StringBuilder_append1(jl_StringBuilder_append(var$4, $rt_s(1404)), $angle);
+    var$5 = jl_StringBuilder_append1(jl_StringBuilder_append(var$4, $rt_s(1406)), $angle);
     jl_AbstractStringBuilder_append(var$5, 44);
     var$5 = jl_StringBuilder_append1(var$5, $x);
     jl_AbstractStringBuilder_append(var$5, 44);
@@ -6466,7 +6506,7 @@ ag_Canvas_clipRect = ($this, $l, $t, $r, $b) => {
     let var$5, var$6;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    var$6 = jl_StringBuilder_append1(jl_StringBuilder_append(var$5, $rt_s(1405)), $l);
+    var$6 = jl_StringBuilder_append1(jl_StringBuilder_append(var$5, $rt_s(1407)), $l);
     jl_AbstractStringBuilder_append(var$6, 44);
     var$6 = jl_StringBuilder_append1(var$6, $t);
     jl_AbstractStringBuilder_append(var$6, 44);
@@ -6480,7 +6520,7 @@ ag_Canvas_drawColor = ($this, $color) => {
     let var$2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_AbstractStringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1406)), $color), 93);
+    jl_AbstractStringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1408)), $color), 93);
     ag_Canvas_add($this, jl_AbstractStringBuilder_toString(var$2));
 },
 ag_Canvas_drawRect = ($this, $l, $t, $r, $b, $p) => {
@@ -6532,14 +6572,14 @@ ag_Canvas_drawPath = ($this, $path, $p) => {
     $path = ag_Paint_json($p);
     $p = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($p);
-    var$3 = jl_StringBuilder_append(jl_StringBuilder_append($p, $rt_s(1407)), var$4);
+    var$3 = jl_StringBuilder_append(jl_StringBuilder_append($p, $rt_s(1409)), var$4);
     jl_AbstractStringBuilder_append(var$3, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append(var$3, $path), 93);
     ag_Canvas_add($this, jl_AbstractStringBuilder_toString($p));
 },
 ag_Canvas_drawText = ($this, $text, $x, $y, $p) => {
     let var$5;
-    $text = jl_String_replace(jl_String_replace(jl_String_replace(jl_String_replace(jl_String_replace($text, $rt_s(110), $rt_s(111)), $rt_s(95), $rt_s(96)), $rt_s(112), $rt_s(113)), $rt_s(114), $rt_s(115)), $rt_s(1408), $rt_s(1409));
+    $text = jl_String_replace(jl_String_replace(jl_String_replace(jl_String_replace(jl_String_replace($text, $rt_s(110), $rt_s(111)), $rt_s(95), $rt_s(96)), $rt_s(112), $rt_s(113)), $rt_s(114), $rt_s(115)), $rt_s(1410), $rt_s(1411));
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
     jl_AbstractStringBuilder_append(var$5, 34);
@@ -6548,7 +6588,7 @@ ag_Canvas_drawText = ($this, $text, $x, $y, $p) => {
     $p = ag_Paint_json($p);
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    $text = jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(1410)), $text);
+    $text = jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(1412)), $text);
     jl_AbstractStringBuilder_append($text, 44);
     $text = jl_StringBuilder_append1($text, $x);
     jl_AbstractStringBuilder_append($text, 44);
@@ -6571,7 +6611,7 @@ ag_Canvas_drawBitmap = ($this, $image, $src, $dst, $p) => {
     $src = ag_Paint_json($p);
     $dst = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($dst);
-    $image = jl_StringBuilder_append0(jl_StringBuilder_append($dst, $rt_s(1411)), var$5);
+    $image = jl_StringBuilder_append0(jl_StringBuilder_append($dst, $rt_s(1413)), var$5);
     jl_AbstractStringBuilder_append($image, 44);
     $image = jl_StringBuilder_append0($image, var$6);
     jl_AbstractStringBuilder_append($image, 44);
@@ -6680,7 +6720,7 @@ let cfm_EmojiGatesRenderer__init_ = ($this, $context) => {
     if ($this.$atlas0 !== null && $context !== null)
         return;
     $context = new jl_IllegalStateException;
-    jl_RuntimeException__init_($context, $rt_s(1412));
+    jl_RuntimeException__init_($context, $rt_s(1414));
     $rt_throw($context);
 },
 cfm_EmojiGatesRenderer__init_0 = var_0 => {
@@ -7023,7 +7063,7 @@ cfm_EmojiGatesRenderer_drawHud = ($this, $c, $game, $safeTop) => {
     cfm_EmojiGatesRenderer_label($this, $c, ac_Context_getString(var$5, 52, var$6), 193.0, $cy + 4.0, 11.0, (-5972), 1);
     if ($game.$mode == 12) {
         var$5 = $game.$racing;
-        cfm_EmojiGatesRenderer_label($this, $c, var$5.$playerDistance >= var$5.$rivalDistance ? $rt_s(1413) : $rt_s(1414), 18.0, $cy + 10.0, 20.0, (-1), 0);
+        cfm_EmojiGatesRenderer_label($this, $c, var$5.$playerDistance >= var$5.$rivalDistance ? $rt_s(1415) : $rt_s(1416), 18.0, $cy + 10.0, 20.0, (-1), 0);
     }
     $i = 0;
     var$8 = $cy + 9.0;
@@ -7058,7 +7098,7 @@ cfm_EmojiGatesRenderer_drawHud = ($this, $c, $game, $safeTop) => {
     $i = jl_Math_min0($game.$mode == 2 ? $game.$score / 2 | 0 : $game.$score, $target);
     $game = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($game);
-    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0($game, $i), $rt_s(1255)), $target);
+    jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0($game, $i), $rt_s(1257)), $target);
     cfm_EmojiGatesRenderer_label($this, $c, jl_AbstractStringBuilder_toString($game), 18.0, $cy + 36.0, 17.0, (-1), 0);
 },
 cfm_EmojiGatesRenderer_sprite = ($this, $c, $bitmap, $source, $center, $bottom, $width) => {
@@ -7298,7 +7338,7 @@ cfm_EmojiGatesRenderer_drawMelody = ($this, $c, $game) => {
     ag_Paint_setStrokeWidth($this.$paint, 2.0);
     $mark = 114.0 + 230.0 * cfm_MelodyCourse_targetStrength($game.$stage, $game.$encounter);
     ag_Canvas_drawLine($c, $mark, $meterY - 3.0, $mark, $meterY + 11.0, $this.$paint);
-    cfm_EmojiGatesRenderer_label($this, $c, $game.$microphoneMode ? $rt_s(227) : $rt_s(228), 36.0, $underside, 9.0, (-1), 0);
+    cfm_EmojiGatesRenderer_label($this, $c, $game.$microphoneMode ? $rt_s(230) : $rt_s(231), 36.0, $underside, 9.0, (-1), 0);
     var$18 = $this.$context;
     var$19 = $rt_createArray(jl_Object, 1);
     var$19.data[0] = jl_Integer_valueOf(jl_Math_min0(8, $game.$encounter + 1 | 0));
@@ -7311,7 +7351,7 @@ cfm_EmojiGatesRenderer_label = ($this, $c, $text, $x, $y, $size, $color, $center
     var$8.$shader = null;
     var$8.$style = ag_Paint$Style_FILL;
     var$8.$color = $color;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     $this.$paint.$textSize = $size;
     while (ag_Paint_measureText($this.$paint, $text) > 348.0 && $size > 12.0) {
         var$8 = $this.$paint;
@@ -7340,10 +7380,10 @@ cfm_EmojiGatesRenderer_drawResults = ($this, $c, $game) => {
     cfm_EmojiGatesRenderer_label($this, $c, ac_Context_getString(var$4, 107, var$7), 195.0, $cy + 45.0, 13.0, (-8566), 1);
     if (cfm_AppText_english($this.$context)) {
         var$4 = cfm_MiniGame_resultAction($game);
-        $game = cfm_MiniGame_nextRunStage($game) == 1 ? $rt_s(1415) : $rt_s(2);
+        $game = cfm_MiniGame_nextRunStage($game) == 1 ? $rt_s(1417) : $rt_s(2);
         var$8 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$8);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$8, var$4), $game), $rt_s(1416));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$8, var$4), $game), $rt_s(1418));
         $game = jl_AbstractStringBuilder_toString(var$8);
     } else
         $game = cfm_AppText_t($this.$context, cfm_MiniGame_resultAction($game));
@@ -7392,7 +7432,7 @@ let cfm_InstructionPanel_draw = ($this, $c, $g, $layout, $faceBottom) => {
                     if ($now == 9) {
                         $layout = (cfm_AnimalPatterns_get(cfm_MiniGame_target($g))).$name1;
                         $section = jl_StringBuilder__init_();
-                        jl_StringBuilder_append(jl_StringBuilder_append($section, $rt_s(1417)), $layout);
+                        jl_StringBuilder_append(jl_StringBuilder_append($section, $rt_s(1419)), $layout);
                         $section = jl_StringBuilder_toString($section);
                     } else
                         $section = cfm_GameCatalog_ALL.data[$now].$name2;
@@ -7430,13 +7470,13 @@ let cfm_InstructionPanel_draw = ($this, $c, $g, $layout, $faceBottom) => {
     if ($faceBottom <= $layout.$captionBottom) {
         ag_Paint_setColor($this.$p2, (-601865912));
         ag_Canvas_drawRoundRect($c, 14.0, $y, 376.0, $faceBottom, 10.0, 10.0, $this.$p2);
-        cfm_InstructionPanel_text($this, $c, !cfm_AppText_english($this.$context0) ? ac_Context_getString($this.$context0, $g.$mode == 13 ? 110 : 109, $rt_createArray(jl_Object, 0)) : $g.$mode == 13 ? $rt_s(1418) : $g.$faceStatus, 195.0, $y + 19.0, 12.0, (-1));
+        cfm_InstructionPanel_text($this, $c, !cfm_AppText_english($this.$context0) ? ac_Context_getString($this.$context0, $g.$mode == 13 ? 110 : 109, $rt_createArray(jl_Object, 0)) : $g.$mode == 13 ? $rt_s(1420) : $g.$faceStatus, 195.0, $y + 19.0, 12.0, (-1));
     }
 },
 cfm_InstructionPanel_hint = ($this, $g) => {
     let var$2, var$3, var$4, var$5, var$6;
     if ($g.$mode == 9 && $g.$animalDemoPlaying)
-        return $rt_s(1419);
+        return $rt_s(1421);
     if (!$g.$finished) {
         if (!$g.$paused) {
             if (!($g.$countdown > 0.0)) {
@@ -7446,7 +7486,7 @@ cfm_InstructionPanel_hint = ($this, $g) => {
                         var$3 = cfm_MelodyCourse_obstacle($g.$stage, $g.$encounter);
                         var$4 = jl_Math_round(cfm_MelodyCourse_targetStrength($g.$stage, $g.$encounter) * 100.0);
                         $g = jl_StringBuilder__init_();
-                        jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($g, var$2), $rt_s(1420)), var$3), $rt_s(1421)), var$4), 37);
+                        jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append($g, var$2), $rt_s(1422)), var$3), $rt_s(1423)), var$4), 37);
                         return jl_StringBuilder_toString($g);
                     }
                     if (!cfm_MiniGame_soundJump($g)) {
@@ -7455,34 +7495,34 @@ cfm_InstructionPanel_hint = ($this, $g) => {
                                 var$4 = jl_Math_min0(cfm_MiniGame_goal($g), $g.$score + 1 | 0);
                                 var$5 = cfm_MiniGame_goal($g);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1162)), var$4), $rt_s(1255)), var$5), $rt_s(144));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1164)), var$4), $rt_s(1257)), var$5), $rt_s(147));
                                 return jl_StringBuilder_toString($g);
                             case 1:
-                                return $g.$faceMode ? $rt_s(1422) : $rt_s(1423);
+                                return $g.$faceMode ? $rt_s(1424) : $rt_s(1425);
                             case 2:
                                 var$4 = jl_Math_min0(6, ($g.$score / 2 | 0) + 1 | 0);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1168)), var$4), $rt_s(1424));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1170)), var$4), $rt_s(1426));
                                 return jl_StringBuilder_toString($g);
                             case 3:
-                                return $g.$microphoneMode ? $rt_s(1425) : $rt_s(1426);
+                                return $g.$microphoneMode ? $rt_s(1427) : $rt_s(1428);
                             case 4:
                                 break;
                             case 5:
                                 var$4 = jl_Math_min0(3, ($g.$score / 2 | 0) + 1 | 0);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1427)), var$4), $rt_s(1428));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1429)), var$4), $rt_s(1430));
                                 return jl_StringBuilder_toString($g);
                             case 6:
                                 var$4 = jl_Math_min0(9, $g.$encounter + 1 | 0);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1429)), var$4), $rt_s(1430));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1431)), var$4), $rt_s(1432));
                                 return jl_StringBuilder_toString($g);
                             case 7:
                                 var$4 = jl_Math_min0(8, $g.$encounter + 1 | 0);
-                                $g = $g.$resolved ? $rt_s(1431) : $rt_s(1432);
+                                $g = $g.$resolved ? $rt_s(1433) : $rt_s(1434);
                                 var$2 = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1433)), var$4), $rt_s(1434)), $g);
+                                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1435)), var$4), $rt_s(1436)), $g);
                                 return jl_StringBuilder_toString(var$2);
                             case 8:
                                 if (!$g.$resolved) {
@@ -7490,71 +7530,71 @@ cfm_InstructionPanel_hint = ($this, $g) => {
                                     var$5 = jl_Math_round((cfm_MiniGame_powerTarget($g) - cfm_MiniGame_powerTolerance($g)) * 100.0);
                                     var$6 = jl_Math_round((cfm_MiniGame_powerTarget($g) + cfm_MiniGame_powerTolerance($g)) * 100.0);
                                     $g = jl_StringBuilder__init_();
-                                    jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1435)), var$4), $rt_s(1436)), var$5), 45), var$6), 37);
+                                    jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1437)), var$4), $rt_s(1438)), var$5), 45), var$6), 37);
                                     $g = jl_StringBuilder_toString($g);
                                 } else
-                                    $g = $g.$cometLanded ? ($g.$earnedCoin ? $rt_s(1437) : $g.$feedback) : $rt_s(1438);
+                                    $g = $g.$cometLanded ? ($g.$earnedCoin ? $rt_s(1439) : $g.$feedback) : $rt_s(1440);
                                 return $g;
                             case 9:
                                 if (!$g.$animalDemoPlaying) {
-                                    var$2 = $g.$microphoneMode ? $rt_s(1439) : $rt_s(1440);
+                                    var$2 = $g.$microphoneMode ? $rt_s(1441) : $rt_s(1442);
                                     var$4 = $g.$soundPulses;
                                     var$5 = cfm_MiniGame_animalPulsesRequired($g);
-                                    $g = $g.$soundArmed ? $rt_s(1441) : $rt_s(1442);
+                                    $g = $g.$soundArmed ? $rt_s(1443) : $rt_s(1444);
                                     var$3 = jl_StringBuilder__init_();
-                                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$3, var$2), $rt_s(1420)), var$4), $rt_s(1255)), var$5), $rt_s(1443)), $g);
+                                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$3, var$2), $rt_s(1422)), var$4), $rt_s(1257)), var$5), $rt_s(1445)), $g);
                                     $g = jl_StringBuilder_toString(var$3);
                                 } else
-                                    $g = $rt_s(1444);
+                                    $g = $rt_s(1446);
                                 return $g;
                             case 10:
-                                return !cfm_MiniGame_memoryShowing($g) ? ($g.$faceMode ? $rt_s(1284) : $rt_s(1445)) : $rt_s(1446);
+                                return !cfm_MiniGame_memoryShowing($g) ? ($g.$faceMode ? $rt_s(1286) : $rt_s(1447)) : $rt_s(1448);
                             case 11:
                                 var$4 = jl_Math_round(cfm_MiniGame_glowFlightProgress($g) * 100.0);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1287)), var$4), $rt_s(1447));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1289)), var$4), $rt_s(1449));
                                 return jl_StringBuilder_toString($g);
                             case 12:
                                 if ($g.$microphoneMode) {
                                     var$4 = jl_Math_round(cfm_MiniGame_raceThrottle($g) * 100.0);
                                     var$5 = jl_Math_round($g.$racing.$playerSpeed);
                                     $g = jl_StringBuilder__init_();
-                                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1448)), var$4), $rt_s(1449)), var$5), $rt_s(1450));
+                                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1450)), var$4), $rt_s(1451)), var$5), $rt_s(1452));
                                     $g = jl_StringBuilder_toString($g);
                                 } else
-                                    $g = $rt_s(1451);
+                                    $g = $rt_s(1453);
                                 return $g;
                             case 13:
-                                return $g.$faceMode ? $rt_s(1452) : $rt_s(1453);
+                                return $g.$faceMode ? $rt_s(1454) : $rt_s(1455);
                             case 14:
                                 return $g.$quizStatus;
                             default:
                         }
                         return cfm_MiniGame_nextHint($g);
                     }
-                    return $g.$microphoneMode && !$g.$micReady ? $rt_s(1454) : !$g.$resolved ? (!($g.$phase < cfm_MiniGame_windowOpens($g)) ? ($g.$phase <= cfm_MiniGame_windowCloses($g) ? $rt_s(1455) : $rt_s(1456)) : $rt_s(293)) : $g.$feedback;
+                    return $g.$microphoneMode && !$g.$micReady ? $rt_s(1456) : !$g.$resolved ? (!($g.$phase < cfm_MiniGame_windowOpens($g)) ? ($g.$phase <= cfm_MiniGame_windowCloses($g) ? $rt_s(1457) : $rt_s(1458)) : $rt_s(296)) : $g.$feedback;
                 }
                 return $g.$faceStatus;
             }
             var$4 = $g.$stage;
             $g = cfm_MiniGame_paceLabel($g);
             var$2 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1241)), var$4), $rt_s(1457)), $g), $rt_s(1458));
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1243)), var$4), $rt_s(1459)), $g), $rt_s(1460));
             return jl_StringBuilder_toString(var$2);
         }
-        return $rt_s(1459);
+        return $rt_s(1461);
     }
     var$4 = cfm_MiniGame_runCoins($g);
     var$5 = $g.$bestRunCoins;
     if (cfm_MiniGame_nextRunStage($g) != 1) {
         $g = cfm_MiniGame_nextPaceLabel($g);
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1460)), $g);
+        jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1462)), $g);
         $g = jl_StringBuilder_toString(var$2);
     } else
-        $g = $rt_s(1461);
+        $g = $rt_s(1463);
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1462)), var$4), $rt_s(1463)), var$5), $rt_s(1420)), $g);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(1464)), var$4), $rt_s(1465)), var$5), $rt_s(1422)), $g);
     return jl_StringBuilder_toString(var$2);
 },
 cfm_InstructionPanel_action = ($this, $g) => {
@@ -7563,18 +7603,18 @@ cfm_InstructionPanel_action = ($this, $g) => {
         if ($g.$mode == 9 && $g.$animalDemoPlaying) {
             $g = cfm_MiniGame_animalRhythm($g);
             var$2 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1464)), $g);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1466)), $g);
             return jl_StringBuilder_toString(var$2);
         }
         if (!$g.$paused) {
             if (!cfm_MiniGame_faceBlocked($g)) {
                 if ($g.$microphoneMode && !$g.$micReady && cfm_MiniGame_supportsMicrophone($g.$mode))
-                    return $rt_s(284);
+                    return $rt_s(287);
                 var$3 = $g.$countdown;
                 if (!(var$3 > 0.0)) {
                     if (!($g.$missNotice > 0.0)) {
                         if ($g.$earnedCoin && $g.$flash > 0.0)
-                            return $rt_s(254);
+                            return $rt_s(257);
                         if ($g.$resolved) {
                             $lane = $g.$mode;
                             if (!($lane != 1 && $lane != 3 && $lane != 4 && $lane != 6 && $lane != 7 && $lane != 8 && $lane != 9 && $lane != 11))
@@ -7587,38 +7627,38 @@ cfm_InstructionPanel_action = ($this, $g) => {
                                     if ($lane != 6) {
                                         if ($lane != 4) {
                                             if ($lane == 2 && !$g.$faceMode)
-                                                return !cfm_MiniGame_target($g) ? $rt_s(1465) : $rt_s(1466);
+                                                return !cfm_MiniGame_target($g) ? $rt_s(1467) : $rt_s(1468);
                                             if ($lane != 9) {
                                                 if ($lane != 7) {
                                                     if ($lane != 8) {
                                                         if ($lane != 11) {
                                                             if ($lane == 5 && !$g.$faceMode && !cfm_MiniGame_target($g))
-                                                                return $rt_s(1467);
+                                                                return $rt_s(1469);
                                                             if ($g.$mode == 5 && !$g.$microphoneMode && cfm_MiniGame_target($g) == 1)
-                                                                return $rt_s(1468);
+                                                                return $rt_s(1470);
                                                             return cfm_MiniGame_prompt($g);
                                                         }
-                                                        return !($g.$micLevel > cfm_MiniGame_glowHigh($g)) ? (!$g.$voiceActive ? $rt_s(1469) : $rt_s(1470)) : $rt_s(1280);
+                                                        return !($g.$micLevel > cfm_MiniGame_glowHigh($g)) ? (!$g.$voiceActive ? $rt_s(1471) : $rt_s(1472)) : $rt_s(1282);
                                                     }
-                                                    return !cfm_MiniGame_cometInGold($g) ? ($g.$charge > cfm_MiniGame_powerTarget($g) + cfm_MiniGame_powerTolerance($g) ? $rt_s(1471) : $rt_s(301)) : $rt_s(302);
+                                                    return !cfm_MiniGame_cometInGold($g) ? ($g.$charge > cfm_MiniGame_powerTarget($g) + cfm_MiniGame_powerTolerance($g) ? $rt_s(1473) : $rt_s(304)) : $rt_s(305);
                                                 }
-                                                return cfm_MiniGame_stackAligned($g) ? ($g.$faceMode ? $rt_s(300) : $rt_s(1472)) : $rt_s(1473);
+                                                return cfm_MiniGame_stackAligned($g) ? ($g.$faceMode ? $rt_s(303) : $rt_s(1474)) : $rt_s(1475);
                                             }
-                                            return !$g.$microphoneMode ? $rt_s(1290) : cfm_MiniGame_animalRhythm($g);
+                                            return !$g.$microphoneMode ? $rt_s(1292) : cfm_MiniGame_animalRhythm($g);
                                         }
-                                        return !($g.$phase < cfm_MiniGame_windowOpens($g)) ? ($g.$phase <= cfm_MiniGame_windowCloses($g) ? (!(isFinite(cfm_MelodyCourse_ceilingMargin($g.$stage, $g.$encounter)) ? 1 : 0) ? (cfm_MiniGame_highJump($g) ? $rt_s(295) : $rt_s(294)) : $rt_s(296)) : $rt_s(1474)) : $rt_s(293);
+                                        return !($g.$phase < cfm_MiniGame_windowOpens($g)) ? ($g.$phase <= cfm_MiniGame_windowCloses($g) ? (!(isFinite(cfm_MelodyCourse_ceilingMargin($g.$stage, $g.$encounter)) ? 1 : 0) ? (cfm_MiniGame_highJump($g) ? $rt_s(298) : $rt_s(297)) : $rt_s(299)) : $rt_s(1476)) : $rt_s(296);
                                     }
-                                    return cfm_MiniGame_snackIsTreat($g) ? (!($g.$phase < cfm_MiniGame_snackWindowOpens($g)) ? ($g.$faceMode ? $rt_s(1475) : $rt_s(1476)) : $rt_s(1477)) : $rt_s(299);
+                                    return cfm_MiniGame_snackIsTreat($g) ? (!($g.$phase < cfm_MiniGame_snackWindowOpens($g)) ? ($g.$faceMode ? $rt_s(1477) : $rt_s(1478)) : $rt_s(1479)) : $rt_s(302);
                                 }
-                                return $g.$microphoneMode ? $rt_s(1478) : $rt_s(1479);
+                                return $g.$microphoneMode ? $rt_s(1480) : $rt_s(1481);
                             }
                             $lane = cfm_RacingGame_safeLane($g.$racing);
-                            $g = $lane >= 0 ? ($lane > 0 ? $rt_s(1480) : $rt_s(1481)) : $rt_s(1482);
+                            $g = $lane >= 0 ? ($lane > 0 ? $rt_s(1482) : $rt_s(1483)) : $rt_s(1484);
                             var$2 = jl_StringBuilder__init_();
-                            jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1483)), $g);
+                            jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(1485)), $g);
                             return jl_StringBuilder_toString(var$2);
                         }
-                        return $g.$quizListening ? $rt_s(1484) : $rt_s(1485);
+                        return $g.$quizListening ? $rt_s(1486) : $rt_s(1487);
                     }
                     var$2 = $this.$context0;
                     var$5 = $rt_createArray(jl_Object, 1);
@@ -7627,12 +7667,12 @@ cfm_InstructionPanel_action = ($this, $g) => {
                 }
                 $lane = $rt_doubleToInt(Math.ceil(var$3));
                 $g = jl_StringBuilder__init_();
-                jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1271)), $lane);
+                jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1273)), $lane);
                 return jl_StringBuilder_toString($g);
             }
-            return $g.$mode == 13 ? $rt_s(286) : $rt_s(285);
+            return $g.$mode == 13 ? $rt_s(289) : $rt_s(288);
         }
-        return $rt_s(246);
+        return $rt_s(249);
     }
     return cfm_MiniGame_resultTitle($g);
 },
@@ -7640,7 +7680,7 @@ cfm_InstructionPanel_text = ($this, $c, $text, $x, $y, $size, $color) => {
     let var$7, var$8;
     $text = cfm_AppText_t($this.$context0, $text);
     $this.$p2.$color = $color;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$p2;
     var$7.$align = ag_Paint$Align_CENTER;
     var$7.$textSize = $size;
@@ -7654,14 +7694,14 @@ cfm_InstructionPanel_text = ($this, $c, $text, $x, $y, $size, $color) => {
             var$7 = $this.$p2;
             var$8 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$8);
-            jl_StringBuilder_append(jl_StringBuilder_append(var$8, $text), $rt_s(1266));
+            jl_StringBuilder_append(jl_StringBuilder_append(var$8, $text), $rt_s(1268));
             if (!(ag_Paint_measureText(var$7, jl_AbstractStringBuilder_toString(var$8)) > 338.0))
                 break;
             $text = jl_String_substring($text, 0, $text.$nativeString.length - 1 | 0);
         }
         var$7 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$7);
-        jl_StringBuilder_append(jl_StringBuilder_append(var$7, $text), $rt_s(1266));
+        jl_StringBuilder_append(jl_StringBuilder_append(var$7, $text), $rt_s(1268));
         $text = jl_AbstractStringBuilder_toString(var$7);
     }
     var$7 = $this.$p2;
@@ -7688,15 +7728,15 @@ cfm_StageRules_details = $game => {
                     var$3 = ju_Locale_US;
                     var$4 = $rt_createArray(jl_Object, 1);
                     var$4.data[0] = jl_Float_valueOf(cfm_MiniGame_gateApproach($game) / cfm_MiniGame_pace($game));
-                    $game = jl_String_format(var$3, $rt_s(1486), var$4);
+                    $game = jl_String_format(var$3, $rt_s(1488), var$4);
                     var$5 = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_(var$5);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1487)), var$2), $rt_s(1488)), $game), $rt_s(1489));
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1489)), var$2), $rt_s(1490)), $game), $rt_s(1491));
                     return jl_AbstractStringBuilder_toString(var$5);
                 case 1:
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1490)), 8), $rt_s(1491));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1492)), 8), $rt_s(1493));
                     return jl_AbstractStringBuilder_toString($game);
                 case 2:
                     break;
@@ -7709,42 +7749,42 @@ cfm_StageRules_details = $game => {
                     var$7 = ju_Locale_US;
                     var$4 = $rt_createArray(jl_Object, 1);
                     var$4.data[0] = jl_Float_valueOf(cfm_MiniGame_voiceApproach($game) / cfm_MiniGame_pace($game));
-                    $game = jl_String_format(var$7, $rt_s(1486), var$4);
+                    $game = jl_String_format(var$7, $rt_s(1488), var$4);
                     var$7 = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_(var$7);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$7, var$5), $rt_s(1492)), 8), $rt_s(1493)), var$3), $rt_s(1494)), var$6), $rt_s(1495)), $game), $rt_s(1496));
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(var$7, var$5), $rt_s(1494)), 8), $rt_s(1495)), var$3), $rt_s(1496)), var$6), $rt_s(1497)), $game), $rt_s(1498));
                     return jl_AbstractStringBuilder_toString(var$7);
                 case 4:
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1490)), 8), $rt_s(1497));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1492)), 8), $rt_s(1499));
                     return jl_AbstractStringBuilder_toString($game);
                 case 5:
-                    return $rt_s(1498);
+                    return $rt_s(1500);
                 case 6:
-                    $start = cfm_MiniGame_goal($game);
-                    $game = new jl_StringBuilder;
-                    jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1499)), $start), $rt_s(1500));
-                    return jl_AbstractStringBuilder_toString($game);
-                case 7:
                     $start = cfm_MiniGame_goal($game);
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
                     jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1501)), $start), $rt_s(1502));
                     return jl_AbstractStringBuilder_toString($game);
-                case 8:
+                case 7:
                     $start = cfm_MiniGame_goal($game);
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
                     jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1503)), $start), $rt_s(1504));
+                    return jl_AbstractStringBuilder_toString($game);
+                case 8:
+                    $start = cfm_MiniGame_goal($game);
+                    $game = new jl_StringBuilder;
+                    jl_AbstractStringBuilder__init_($game);
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1505)), $start), $rt_s(1506));
                     return jl_AbstractStringBuilder_toString($game);
                 case 9:
                     $start = cfm_MiniGame_goal($game);
                     var$2 = cfm_AnimalPatterns_cues($game.$stage);
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1505)), $start), $rt_s(1275)), var$2), $rt_s(1506));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1507)), $start), $rt_s(1277)), var$2), $rt_s(1508));
                     return jl_AbstractStringBuilder_toString($game);
                 case 10:
                     $start = cfm_MiniGame_memoryLength($game);
@@ -7752,17 +7792,17 @@ cfm_StageRules_details = $game => {
                     var$9 = $start + 2 | 0;
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1507)), $start), $rt_s(1508)), var$2), $rt_s(1494)), var$9), $rt_s(1509));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1509)), $start), $rt_s(1510)), var$2), $rt_s(1496)), var$9), $rt_s(1511));
                     return jl_AbstractStringBuilder_toString($game);
                 case 11:
                     break a;
                 case 12:
-                    return $rt_s(1510);
+                    return $rt_s(1512);
                 case 13:
                     $start = cfm_MiniGame_goal($game);
                     $game = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($game);
-                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1490)), $start), $rt_s(1511));
+                    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($game, $rt_s(1492)), $start), $rt_s(1513));
                     return jl_AbstractStringBuilder_toString($game);
                 case 14:
                     $start = cfm_MiniGame_goal($game);
@@ -7770,25 +7810,25 @@ cfm_StageRules_details = $game => {
                     var$5 = ju_Locale_US;
                     var$4 = $rt_createArray(jl_Object, 1);
                     var$4.data[0] = jl_Float_valueOf(18.0 / cfm_MiniGame_pace($game));
-                    $game = jl_String_format(var$5, $rt_s(1486), var$4);
+                    $game = jl_String_format(var$5, $rt_s(1488), var$4);
                     var$5 = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_(var$5);
-                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1512)), $start), $rt_s(1513)), $game), $rt_s(1514));
+                    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1514)), $start), $rt_s(1515)), $game), $rt_s(1516));
                     return jl_AbstractStringBuilder_toString(var$5);
                 default:
                     break a;
             }
-            return $rt_s(1515);
+            return $rt_s(1517);
         }
         $start = cfm_MiniGame_goal($game);
         ju_Locale_$callClinit();
         var$5 = ju_Locale_US;
         var$4 = $rt_createArray(jl_Object, 1);
         var$4.data[0] = jl_Float_valueOf(cfm_MiniGame_glowRequired($game));
-        $game = jl_String_format(var$5, $rt_s(1486), var$4);
+        $game = jl_String_format(var$5, $rt_s(1488), var$4);
         var$5 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$5);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1516)), $start), $rt_s(1517)), $game), $rt_s(1518));
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1518)), $start), $rt_s(1519)), $game), $rt_s(1520));
         return jl_AbstractStringBuilder_toString(var$5);
     }
     $start = cfm_MiniGame_goal($game);
@@ -7796,10 +7836,10 @@ cfm_StageRules_details = $game => {
     var$5 = ju_Locale_US;
     var$4 = $rt_createArray(jl_Object, 1);
     var$4.data[0] = jl_Float_valueOf(18.0 / cfm_MiniGame_pace($game));
-    $game = jl_String_format(var$5, $rt_s(1486), var$4);
+    $game = jl_String_format(var$5, $rt_s(1488), var$4);
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1519)), $start), $rt_s(1520)), $game), $rt_s(1521));
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(1521)), $start), $rt_s(1522)), $game), $rt_s(1523));
     return jl_AbstractStringBuilder_toString(var$5);
 },
 jl_IndexOutOfBoundsException = $rt_classWithoutFields(jl_RuntimeException),
@@ -7822,22 +7862,22 @@ cfm_AnimalPatterns__clinit_ = () => {
     let var$1, var$2, var$3, var$4;
     var$1 = $rt_createArray(cfm_AnimalPatterns$Entry, 12);
     var$2 = var$1.data;
-    var$2[0] = cfm_AnimalPatterns$Entry__init_($rt_s(1522), $rt_s(1523), 180.0, $rt_createFloatArrayFromData([0.18000000715255737, 0.18000000715255737]));
+    var$2[0] = cfm_AnimalPatterns$Entry__init_($rt_s(1524), $rt_s(1525), 180.0, $rt_createFloatArrayFromData([0.18000000715255737, 0.18000000715255737]));
     var$3 = new cfm_AnimalPatterns$Entry;
     var$4 = $rt_createFloatArray(1);
     var$4.data[0] = 0.800000011920929;
-    cfm_AnimalPatterns$Entry__init_0(var$3, $rt_s(1524), $rt_s(1525), 460.0, var$4);
+    cfm_AnimalPatterns$Entry__init_0(var$3, $rt_s(1526), $rt_s(1527), 460.0, var$4);
     var$2[1] = var$3;
-    var$2[2] = cfm_AnimalPatterns$Entry__init_($rt_s(1526), $rt_s(1527), 2400.0, $rt_createFloatArrayFromData([0.11999999731779099, 0.11999999731779099, 0.11999999731779099]));
-    var$2[3] = cfm_AnimalPatterns$Entry__init_($rt_s(1528), $rt_s(1529), 115.0, $rt_createFloatArrayFromData([0.6499999761581421, 0.6499999761581421]));
-    var$2[4] = cfm_AnimalPatterns$Entry__init_($rt_s(1530), $rt_s(1531), 310.0, $rt_createFloatArrayFromData([0.6499999761581421, 0.18000000715255737]));
-    var$2[5] = cfm_AnimalPatterns$Entry__init_($rt_s(1532), $rt_s(1533), 780.0, $rt_createFloatArrayFromData([0.3199999928474426, 0.3199999928474426, 0.3199999928474426]));
-    var$2[6] = cfm_AnimalPatterns$Entry__init_($rt_s(1534), $rt_s(1535), 350.0, $rt_createFloatArrayFromData([0.36000001430511475, 0.36000001430511475]));
-    var$2[7] = cfm_AnimalPatterns$Entry__init_($rt_s(1536), $rt_s(1537), 160.0, $rt_createFloatArrayFromData([0.1599999964237213, 0.6000000238418579, 0.1599999964237213]));
-    var$2[8] = cfm_AnimalPatterns$Entry__init_($rt_s(1538), $rt_s(1539), 960.0, $rt_createFloatArrayFromData([0.14000000059604645, 0.14000000059604645, 0.18000000715255737, 0.6000000238418579]));
-    var$2[9] = cfm_AnimalPatterns$Entry__init_($rt_s(1540), $rt_s(1541), 95.0, $rt_createFloatArrayFromData([0.699999988079071, 0.1599999964237213, 0.1599999964237213]));
-    var$2[10] = cfm_AnimalPatterns$Entry__init_($rt_s(1542), $rt_s(1543), 620.0, $rt_createFloatArrayFromData([0.1599999964237213, 0.1599999964237213, 0.1599999964237213, 0.1599999964237213]));
-    var$2[11] = cfm_AnimalPatterns$Entry__init_($rt_s(1544), $rt_s(1545), 230.0, $rt_createFloatArrayFromData([0.6000000238418579, 0.1599999964237213, 0.6000000238418579]));
+    var$2[2] = cfm_AnimalPatterns$Entry__init_($rt_s(1528), $rt_s(1529), 2400.0, $rt_createFloatArrayFromData([0.11999999731779099, 0.11999999731779099, 0.11999999731779099]));
+    var$2[3] = cfm_AnimalPatterns$Entry__init_($rt_s(1530), $rt_s(1531), 115.0, $rt_createFloatArrayFromData([0.6499999761581421, 0.6499999761581421]));
+    var$2[4] = cfm_AnimalPatterns$Entry__init_($rt_s(1532), $rt_s(1533), 310.0, $rt_createFloatArrayFromData([0.6499999761581421, 0.18000000715255737]));
+    var$2[5] = cfm_AnimalPatterns$Entry__init_($rt_s(1534), $rt_s(1535), 780.0, $rt_createFloatArrayFromData([0.3199999928474426, 0.3199999928474426, 0.3199999928474426]));
+    var$2[6] = cfm_AnimalPatterns$Entry__init_($rt_s(1536), $rt_s(1537), 350.0, $rt_createFloatArrayFromData([0.36000001430511475, 0.36000001430511475]));
+    var$2[7] = cfm_AnimalPatterns$Entry__init_($rt_s(1538), $rt_s(1539), 160.0, $rt_createFloatArrayFromData([0.1599999964237213, 0.6000000238418579, 0.1599999964237213]));
+    var$2[8] = cfm_AnimalPatterns$Entry__init_($rt_s(1540), $rt_s(1541), 960.0, $rt_createFloatArrayFromData([0.14000000059604645, 0.14000000059604645, 0.18000000715255737, 0.6000000238418579]));
+    var$2[9] = cfm_AnimalPatterns$Entry__init_($rt_s(1542), $rt_s(1543), 95.0, $rt_createFloatArrayFromData([0.699999988079071, 0.1599999964237213, 0.1599999964237213]));
+    var$2[10] = cfm_AnimalPatterns$Entry__init_($rt_s(1544), $rt_s(1545), 620.0, $rt_createFloatArrayFromData([0.1599999964237213, 0.1599999964237213, 0.1599999964237213, 0.1599999964237213]));
+    var$2[11] = cfm_AnimalPatterns$Entry__init_($rt_s(1546), $rt_s(1547), 230.0, $rt_createFloatArrayFromData([0.6000000238418579, 0.1599999964237213, 0.6000000238418579]));
     cfm_AnimalPatterns_ALL = var$1;
 },
 cfm_GameSections = $rt_classWithoutFields(),
@@ -7873,7 +7913,7 @@ cfm_GameSections_at = ($mode, $stage) => {
         var$3 = new jl_IllegalArgumentException;
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
-        jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1546)), $mode);
+        jl_StringBuilder_append0(jl_StringBuilder_append(var$4, $rt_s(1548)), $mode);
         jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(var$4));
         $rt_throw(var$3);
     }
@@ -7892,101 +7932,101 @@ cfm_GameSections__clinit_ = () => {
     cfm_GameSections_ALL = var$1;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1547), 0, $rt_s(1548));
-    var$3[1] = cfm_GameSections_s($rt_s(1549), 2, $rt_s(1550));
-    var$3[2] = cfm_GameSections_s($rt_s(1551), 3, $rt_s(1552));
-    var$3[3] = cfm_GameSections_s($rt_s(1553), 7, $rt_s(1554));
-    var$3[4] = cfm_GameSections_s($rt_s(1555), 5, $rt_s(1556));
+    var$3[0] = cfm_GameSections_s($rt_s(1549), 0, $rt_s(1550));
+    var$3[1] = cfm_GameSections_s($rt_s(1551), 2, $rt_s(1552));
+    var$3[2] = cfm_GameSections_s($rt_s(1553), 3, $rt_s(1554));
+    var$3[3] = cfm_GameSections_s($rt_s(1555), 7, $rt_s(1556));
+    var$3[4] = cfm_GameSections_s($rt_s(1557), 5, $rt_s(1558));
     var$2[0] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1557), 10, $rt_s(1558));
-    var$3[1] = cfm_GameSections_s($rt_s(1559), 1, $rt_s(1560));
-    var$3[2] = cfm_GameSections_s($rt_s(1561), 3, $rt_s(1562));
-    var$3[3] = cfm_GameSections_s($rt_s(1563), 4, $rt_s(1564));
-    var$3[4] = cfm_GameSections_s($rt_s(1565), 5, $rt_s(1566));
+    var$3[0] = cfm_GameSections_s($rt_s(1559), 10, $rt_s(1560));
+    var$3[1] = cfm_GameSections_s($rt_s(1561), 1, $rt_s(1562));
+    var$3[2] = cfm_GameSections_s($rt_s(1563), 3, $rt_s(1564));
+    var$3[3] = cfm_GameSections_s($rt_s(1565), 4, $rt_s(1566));
+    var$3[4] = cfm_GameSections_s($rt_s(1567), 5, $rt_s(1568));
     var$2[1] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1567), 0, $rt_s(1568));
-    var$3[1] = cfm_GameSections_s($rt_s(1569), 1, $rt_s(1570));
-    var$3[2] = cfm_GameSections_s($rt_s(1571), 2, $rt_s(1572));
-    var$3[3] = cfm_GameSections_s($rt_s(1573), 3, $rt_s(1574));
-    var$3[4] = cfm_GameSections_s($rt_s(1575), 6, $rt_s(1576));
+    var$3[0] = cfm_GameSections_s($rt_s(1569), 0, $rt_s(1570));
+    var$3[1] = cfm_GameSections_s($rt_s(1571), 1, $rt_s(1572));
+    var$3[2] = cfm_GameSections_s($rt_s(1573), 2, $rt_s(1574));
+    var$3[3] = cfm_GameSections_s($rt_s(1575), 3, $rt_s(1576));
+    var$3[4] = cfm_GameSections_s($rt_s(1577), 6, $rt_s(1578));
     var$2[2] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1577), 0, $rt_s(1578));
-    var$3[1] = cfm_GameSections_s($rt_s(1579), 8, $rt_s(1580));
-    var$3[2] = cfm_GameSections_s($rt_s(1581), 2, $rt_s(1582));
-    var$3[3] = cfm_GameSections_s($rt_s(1583), 5, $rt_s(1584));
-    var$3[4] = cfm_GameSections_s($rt_s(1585), 7, $rt_s(1586));
+    var$3[0] = cfm_GameSections_s($rt_s(1579), 0, $rt_s(1580));
+    var$3[1] = cfm_GameSections_s($rt_s(1581), 8, $rt_s(1582));
+    var$3[2] = cfm_GameSections_s($rt_s(1583), 2, $rt_s(1584));
+    var$3[3] = cfm_GameSections_s($rt_s(1585), 5, $rt_s(1586));
+    var$3[4] = cfm_GameSections_s($rt_s(1587), 7, $rt_s(1588));
     var$2[4] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1587), 6, $rt_s(1588));
-    var$3[1] = cfm_GameSections_s($rt_s(1589), 3, $rt_s(1590));
-    var$3[2] = cfm_GameSections_s($rt_s(1591), 8, $rt_s(1592));
-    var$3[3] = cfm_GameSections_s($rt_s(1593), 7, $rt_s(1594));
-    var$3[4] = cfm_GameSections_s($rt_s(1595), 6, $rt_s(1596));
+    var$3[0] = cfm_GameSections_s($rt_s(1589), 6, $rt_s(1590));
+    var$3[1] = cfm_GameSections_s($rt_s(1591), 3, $rt_s(1592));
+    var$3[2] = cfm_GameSections_s($rt_s(1593), 8, $rt_s(1594));
+    var$3[3] = cfm_GameSections_s($rt_s(1595), 7, $rt_s(1596));
+    var$3[4] = cfm_GameSections_s($rt_s(1597), 6, $rt_s(1598));
     var$2[5] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1597), 0, $rt_s(1598));
-    var$3[1] = cfm_GameSections_s($rt_s(1599), 1, $rt_s(1600));
-    var$3[2] = cfm_GameSections_s($rt_s(1601), 8, $rt_s(1602));
-    var$3[3] = cfm_GameSections_s($rt_s(1603), 3, $rt_s(1604));
-    var$3[4] = cfm_GameSections_s($rt_s(1605), 7, $rt_s(1606));
+    var$3[0] = cfm_GameSections_s($rt_s(1599), 0, $rt_s(1600));
+    var$3[1] = cfm_GameSections_s($rt_s(1601), 1, $rt_s(1602));
+    var$3[2] = cfm_GameSections_s($rt_s(1603), 8, $rt_s(1604));
+    var$3[3] = cfm_GameSections_s($rt_s(1605), 3, $rt_s(1606));
+    var$3[4] = cfm_GameSections_s($rt_s(1607), 7, $rt_s(1608));
     var$2[6] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1607), 0, $rt_s(1608));
-    var$3[1] = cfm_GameSections_s($rt_s(1609), 8, $rt_s(1610));
-    var$3[2] = cfm_GameSections_s($rt_s(1611), 2, $rt_s(1612));
-    var$3[3] = cfm_GameSections_s($rt_s(1613), 3, $rt_s(1614));
-    var$3[4] = cfm_GameSections_s($rt_s(1615), 9, $rt_s(1616));
+    var$3[0] = cfm_GameSections_s($rt_s(1609), 0, $rt_s(1610));
+    var$3[1] = cfm_GameSections_s($rt_s(1611), 8, $rt_s(1612));
+    var$3[2] = cfm_GameSections_s($rt_s(1613), 2, $rt_s(1614));
+    var$3[3] = cfm_GameSections_s($rt_s(1615), 3, $rt_s(1616));
+    var$3[4] = cfm_GameSections_s($rt_s(1617), 9, $rt_s(1618));
     var$2[7] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1617), 6, $rt_s(1618));
-    var$3[1] = cfm_GameSections_s($rt_s(1619), 8, $rt_s(1620));
-    var$3[2] = cfm_GameSections_s($rt_s(1621), 2, $rt_s(1622));
-    var$3[3] = cfm_GameSections_s($rt_s(1623), 3, $rt_s(1624));
-    var$3[4] = cfm_GameSections_s($rt_s(1625), 5, $rt_s(1626));
+    var$3[0] = cfm_GameSections_s($rt_s(1619), 6, $rt_s(1620));
+    var$3[1] = cfm_GameSections_s($rt_s(1621), 8, $rt_s(1622));
+    var$3[2] = cfm_GameSections_s($rt_s(1623), 2, $rt_s(1624));
+    var$3[3] = cfm_GameSections_s($rt_s(1625), 3, $rt_s(1626));
+    var$3[4] = cfm_GameSections_s($rt_s(1627), 5, $rt_s(1628));
     var$2[8] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1627), 8, $rt_s(1628));
-    var$3[1] = cfm_GameSections_s($rt_s(1629), 1, $rt_s(1630));
-    var$3[2] = cfm_GameSections_s($rt_s(1631), 2, $rt_s(1632));
-    var$3[3] = cfm_GameSections_s($rt_s(1633), 3, $rt_s(1634));
-    var$3[4] = cfm_GameSections_s($rt_s(1635), 6, $rt_s(1636));
+    var$3[0] = cfm_GameSections_s($rt_s(1629), 8, $rt_s(1630));
+    var$3[1] = cfm_GameSections_s($rt_s(1631), 1, $rt_s(1632));
+    var$3[2] = cfm_GameSections_s($rt_s(1633), 2, $rt_s(1634));
+    var$3[3] = cfm_GameSections_s($rt_s(1635), 3, $rt_s(1636));
+    var$3[4] = cfm_GameSections_s($rt_s(1637), 6, $rt_s(1638));
     var$2[11] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1637), 8, $rt_s(1638));
-    var$3[1] = cfm_GameSections_s($rt_s(1639), 2, $rt_s(1640));
-    var$3[2] = cfm_GameSections_s($rt_s(1641), 3, $rt_s(1642));
-    var$3[3] = cfm_GameSections_s($rt_s(1643), 7, $rt_s(1644));
-    var$3[4] = cfm_GameSections_s($rt_s(1645), 5, $rt_s(1646));
+    var$3[0] = cfm_GameSections_s($rt_s(1639), 8, $rt_s(1640));
+    var$3[1] = cfm_GameSections_s($rt_s(1641), 2, $rt_s(1642));
+    var$3[2] = cfm_GameSections_s($rt_s(1643), 3, $rt_s(1644));
+    var$3[3] = cfm_GameSections_s($rt_s(1645), 7, $rt_s(1646));
+    var$3[4] = cfm_GameSections_s($rt_s(1647), 5, $rt_s(1648));
     var$2[12] = var$1;
     var$2 = cfm_GameSections_ALL.data;
     var$1 = $rt_createArray(cfm_GameSections$Section, 5);
     var$3 = var$1.data;
-    var$3[0] = cfm_GameSections_s($rt_s(1647), 8, $rt_s(1648));
-    var$3[1] = cfm_GameSections_s($rt_s(1649), 2, $rt_s(1650));
-    var$3[2] = cfm_GameSections_s($rt_s(1651), 3, $rt_s(1652));
-    var$3[3] = cfm_GameSections_s($rt_s(1653), 9, $rt_s(1654));
-    var$3[4] = cfm_GameSections_s($rt_s(1655), 5, $rt_s(1656));
+    var$3[0] = cfm_GameSections_s($rt_s(1649), 8, $rt_s(1650));
+    var$3[1] = cfm_GameSections_s($rt_s(1651), 2, $rt_s(1652));
+    var$3[2] = cfm_GameSections_s($rt_s(1653), 3, $rt_s(1654));
+    var$3[3] = cfm_GameSections_s($rt_s(1655), 9, $rt_s(1656));
+    var$3[4] = cfm_GameSections_s($rt_s(1657), 5, $rt_s(1658));
     var$2[13] = var$1;
     var$1 = $rt_createArray($rt_arraycls($rt_intcls), 5);
     var$4 = var$1.data;
@@ -8167,7 +8207,7 @@ cfm_GateExtraArt__init_0 = ($this, var$1) => {
         cfm_GateExtraArt_atlas = var$1;
         if (var$1 === null) {
             var$1 = new jl_IllegalStateException;
-            jl_RuntimeException__init_(var$1, $rt_s(1657));
+            jl_RuntimeException__init_(var$1, $rt_s(1659));
             $rt_throw(var$1);
         }
     }
@@ -8225,18 +8265,18 @@ cfm_RacingArt_tutorial = ($this, $c, $w, $h, $mode) => {
     ag_Canvas_drawCircle($c, 338.0, 30.0, 110.0, var$5);
     cfm_RacingArt_road($this, $c, 25.0, 210.0, 0.0, !$mode ? 2 : 3);
     if (!$mode) {
-        cfm_RacingArt_car($this, $c, 145.0, 203.0, 55.0, (-14369328), 0, $rt_s(1658));
-        cfm_RacingArt_car($this, $c, 254.0, 130.0, 41.0, (-558728), 0, $rt_s(1659));
-        cfm_RacingArt_label($this, $c, $rt_s(1660), 50.0, 49.0, 10.0, (-12423557));
-        cfm_RacingArt_label($this, $c, $rt_s(1661), 333.0, 49.0, 10.0, (-12423557));
+        cfm_RacingArt_car($this, $c, 145.0, 203.0, 55.0, (-14369328), 0, $rt_s(1660));
+        cfm_RacingArt_car($this, $c, 254.0, 130.0, 41.0, (-558728), 0, $rt_s(1661));
+        cfm_RacingArt_label($this, $c, $rt_s(1662), 50.0, 49.0, 10.0, (-12423557));
+        cfm_RacingArt_label($this, $c, $rt_s(1663), 333.0, 49.0, 10.0, (-12423557));
         cfm_RacingArt_meter($this, $c, 28.0, 59.0, 72.0, 0.2800000011920929, (-10303542));
         cfm_RacingArt_meter($this, $c, 290.0, 59.0, 72.0, 0.8600000143051147, (-674981));
     } else {
-        cfm_RacingArt_car($this, $c, 93.0, 203.0, 51.0, (-14237753), 0, $rt_s(1658));
+        cfm_RacingArt_car($this, $c, 93.0, 203.0, 51.0, (-14237753), 0, $rt_s(1660));
         cfm_RacingArt_car($this, $c, 195.0, 145.0, 43.0, (-615068), 1, $rt_s(2));
         cfm_RacingArt_car($this, $c, 278.0, 115.0, 35.0, (-1541734), 1, $rt_s(2));
         cfm_RacingArt_arrow($this, $c, 98.0, 67.0, (-1), (-13517912));
-        cfm_RacingArt_label($this, $c, $rt_s(1662), 195.0, 25.0, 12.0, (-12033656));
+        cfm_RacingArt_label($this, $c, $rt_s(1664), 195.0, 25.0, 12.0, (-12033656));
     }
     ag_Canvas_restore($c);
 },
@@ -8465,7 +8505,7 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
                 }
             }
         }
-        cfm_RacingArt_car($this, $c, 195.0 + $r.$steerPosition * 118.0, $bottom - 12.0, 57.0, (-13907512), 0, $rt_s(1658));
+        cfm_RacingArt_car($this, $c, 195.0 + $r.$steerPosition * 118.0, $bottom - 12.0, 57.0, (-13907512), 0, $rt_s(1660));
         if ($g.$flash > 0.0 && !$g.$earnedCoin && $r.$crashes > 0) {
             ag_Paint_setColor($this.$p, 2013244821);
             ag_Canvas_drawCircle($c, 195.0 + $r.$steerPosition * 118.0, $bottom - 60.0, 43.0, $this.$p);
@@ -8475,7 +8515,7 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         $i = jl_Math_min0(cfm_RacingGame_trafficGoal($r), $r.$rows + (!$r.$result ? 1 : 0) | 0);
         $row = cfm_RacingGame_trafficGoal($r);
         $title = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append($title, $rt_s(1663)), $tone), 47), $lane), $rt_s(1664)), $i), 47), $row);
+        jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append($title, $rt_s(1665)), $tone), 47), $lane), $rt_s(1666)), $i), 47), $row);
         cfm_RacingArt_label($this, $c, jl_StringBuilder_toString($title), 195.0, $bottom + 34.0, 12.0, (-1));
     } else {
         b: {
@@ -8484,8 +8524,8 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
             $height = $rivalBottom - $top;
             $controls = $bottom - $top;
             $depth = $height / $controls;
-            cfm_RacingArt_car($this, $c, 195.0 + 61.0 * $depth, $rivalBottom, 30.0 + 26.0 * $depth, (-1083012), 0, $rt_s(1659));
-            cfm_RacingArt_car($this, $c, 139.0, $bottom - 15.0, 58.0, (-14170930), 0, $rt_s(1658));
+            cfm_RacingArt_car($this, $c, 195.0 + 61.0 * $depth, $rivalBottom, 30.0 + 26.0 * $depth, (-1083012), 0, $rt_s(1661));
+            cfm_RacingArt_car($this, $c, 139.0, $bottom - 15.0, 58.0, (-14170930), 0, $rt_s(1660));
             if (jl_Math_max($r.$playerDistance, $r.$rivalDistance) > 360.0) {
                 $y = $top + 10.0 + jl_Math_min(1.0, (jl_Math_max($r.$playerDistance, $r.$rivalDistance) / 450.0 - 0.800000011920929) / 0.20000000298023224) * ($controls - 15.0);
                 $i = 0;
@@ -8508,7 +8548,7 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         }
         $tone = $rt_doubleToInt($r.$playerSpeed);
         $title = jl_StringBuilder__init_();
-        jl_StringBuilder_append(jl_StringBuilder_append0($title, $tone), $rt_s(1450));
+        jl_StringBuilder_append(jl_StringBuilder_append0($title, $tone), $rt_s(1452));
         cfm_RacingArt_label($this, $c, jl_StringBuilder_toString($title), 195.0, $bottom + 35.0, 16.0, (-1));
     }
     if (!$g.$finished) {
@@ -8520,36 +8560,36 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
             cfm_RacingArt_car($this, $c, 62.0, $y + 65.0, 27.0, (-14107192), 0, $rt_s(2));
             if (!$g.$paused) {
                 if ($g.$microphoneMode && !$g.$micReady)
-                    $title = $rt_s(1665);
+                    $title = $rt_s(1667);
                 else {
                     $height = $g.$countdown;
                     if (!($height > 0.0))
-                        $title = $leading ? $rt_s(1666) : $rt_s(1667);
+                        $title = $leading ? $rt_s(1668) : $rt_s(1669);
                     else {
                         $tone = $rt_doubleToInt(Math.ceil($height));
                         $title = jl_StringBuilder__init_();
-                        jl_StringBuilder_append0(jl_StringBuilder_append($title, $rt_s(1271)), $tone);
+                        jl_StringBuilder_append0(jl_StringBuilder_append($title, $rt_s(1273)), $tone);
                         $title = jl_StringBuilder_toString($title);
                     }
                 }
             } else
-                $title = $rt_s(246);
+                $title = $rt_s(249);
             if ($g.$earnedCoin && $g.$flash > 0.0 && $g.$countdown <= 0.0 && !$g.$paused)
-                $title = $rt_s(1668);
+                $title = $rt_s(1670);
             else if (!$g.$microphoneMode && $g.$countdown <= 0.0 && !$g.$paused)
-                $title = $leading ? $rt_s(1669) : $rt_s(1670);
+                $title = $leading ? $rt_s(1671) : $rt_s(1672);
             cfm_RacingArt_label($this, $c, $title, 223.0, $y + 24.0, 13.0, (-13543052));
-            cfm_RacingArt_label($this, $c, $rt_s(1658), 99.0, $y + 41.0, 8.0, (-11503734));
-            cfm_RacingArt_label($this, $c, $rt_s(1659), 99.0, $y + 54.0, 8.0, (-11503734));
+            cfm_RacingArt_label($this, $c, $rt_s(1660), 99.0, $y + 41.0, 8.0, (-11503734));
+            cfm_RacingArt_label($this, $c, $rt_s(1661), 99.0, $y + 54.0, 8.0, (-11503734));
             cfm_RacingArt_meter($this, $c, 116.0, $y + 35.0, 211.0, $r.$playerDistance / 450.0, (-12992585));
             cfm_RacingArt_meter($this, $c, 116.0, $y + 48.0, 211.0, $r.$rivalDistance / 450.0, (-1275254));
             if ($g.$microphoneMode) {
                 $tone = $rt_doubleToInt($g.$soundStrength * 100.0);
                 $g = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1671)), $tone), $rt_s(1672));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1673)), $tone), $rt_s(1674));
                 $g = jl_StringBuilder_toString($g);
             } else
-                $g = $rt_s(1673);
+                $g = $rt_s(1675);
             cfm_RacingArt_label($this, $c, $g, 223.0, $y + 75.0, 10.0, (-10453364));
         } else {
             $clear = cfm_RacingGame_safeLane($r);
@@ -8560,21 +8600,21 @@ cfm_RacingArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
                     if (!cfm_MiniGame_faceBlocked($g)) {
                         if (!($g.$headGrace > 0.0)) {
                             $tone = $rt_compare_less($g.$flash, 0.0);
-                            $title = $tone > 0 && !$g.$earnedCoin && $r.$crashes > 0 ? $rt_s(1674) : $g.$earnedCoin && $tone > 0 ? $rt_s(1675) : $clear >= 0 ? ($clear > 0 ? $rt_s(308) : $rt_s(309)) : $rt_s(307);
+                            $title = $tone > 0 && !$g.$earnedCoin && $r.$crashes > 0 ? $rt_s(1676) : $g.$earnedCoin && $tone > 0 ? $rt_s(1677) : $clear >= 0 ? ($clear > 0 ? $rt_s(311) : $rt_s(312)) : $rt_s(310);
                         } else
-                            $title = $rt_s(1676);
+                            $title = $rt_s(1678);
                     } else
-                        $title = $rt_s(286);
+                        $title = $rt_s(289);
                 } else {
                     $tone = $rt_doubleToInt(Math.ceil($height));
                     $r = jl_StringBuilder__init_();
-                    jl_StringBuilder_append0(jl_StringBuilder_append($r, $rt_s(1271)), $tone);
+                    jl_StringBuilder_append0(jl_StringBuilder_append($r, $rt_s(1273)), $tone);
                     $title = jl_StringBuilder_toString($r);
                 }
             } else
-                $title = $rt_s(246);
+                $title = $rt_s(249);
             cfm_RacingArt_label($this, $c, $title, 224.0, $y + 34.0, 17.0, (-12626306));
-            cfm_RacingArt_label($this, $c, $g.$faceMode ? $rt_s(1452) : $rt_s(1677), 224.0, $y + 59.0, 10.0, (-9863269));
+            cfm_RacingArt_label($this, $c, $g.$faceMode ? $rt_s(1454) : $rt_s(1679), 224.0, $y + 59.0, 10.0, (-9863269));
         }
     }
 },
@@ -8611,7 +8651,7 @@ cfm_RacingArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7.$shader = null;
     var$7.$color = $color;
     var$7.$align = ag_Paint$Align_CENTER;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     $this.$p.$textSize = $size;
     while (ag_Paint_measureText($this.$p, $text) > 260.0 && $size > 8.0) {
         var$8 = $this.$p;
@@ -8645,7 +8685,7 @@ cfm_CollectionArt__init_0 = ($this, $context) => {
     $this.$atlas3 = $context;
     if ($context === null) {
         $context = new jl_IllegalStateException;
-        jl_RuntimeException__init_($context, $rt_s(1678));
+        jl_RuntimeException__init_($context, $rt_s(1680));
         $rt_throw($context);
     }
 },
@@ -8708,7 +8748,7 @@ cfm_CollectionArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
         var$10 = jl_Math_min0(9, $g.$encounter + 1 | 0);
         var$8 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$8);
-        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(1679)), var$7), $rt_s(1255)), var$9), $rt_s(1680)), var$10), $rt_s(1681));
+        jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$8, $rt_s(1681)), var$7), $rt_s(1257)), var$9), $rt_s(1682)), var$10), $rt_s(1683));
         cfm_CollectionArt_label($this, $c, jl_AbstractStringBuilder_toString(var$8), 195.0, $ground + 36.0, 12.0, (-1));
     } else if (var$7 == 7)
         cfm_CollectionArt_stack($this, $c, $g, $ground);
@@ -8784,14 +8824,14 @@ cfm_CollectionArt_stack = ($this, $c, $g, $ground) => {
     if ($g.$stackLanded && $g.$earnedCoin) {
         $tolerance = $g.$flash;
         if ($tolerance > 0.0)
-            cfm_CollectionArt_label($this, $c, $rt_s(1267), 195.0, $top - 18.0 - (1.0 - $tolerance) * 14.0, 18.0, (-7528));
+            cfm_CollectionArt_label($this, $c, $rt_s(1269), 195.0, $top - 18.0 - (1.0 - $tolerance) * 14.0, 18.0, (-7528));
     }
     var$13 = $g.$score;
     $i = cfm_MiniGame_goal($g);
     var$14 = jl_Math_min0(8, $g.$encounter + 1 | 0);
     $g = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($g);
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1682)), var$13), $rt_s(1255)), $i), $rt_s(1683)), var$14), $rt_s(1684));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1684)), var$13), $rt_s(1257)), $i), $rt_s(1685)), var$14), $rt_s(1686));
     cfm_CollectionArt_label($this, $c, jl_AbstractStringBuilder_toString($g), 195.0, $ground + 4.0, 11.0, (-1));
 },
 cfm_CollectionArt_comet = ($this, $c, $g, $ground) => {
@@ -8868,7 +8908,7 @@ cfm_CollectionArt_comet = ($this, $c, $g, $ground) => {
     $i = jl_Math_round($g.$charge * 100.0);
     var$14 = jl_Math_min0(6, $g.$encounter + 1 | 0);
     $g = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1685)), $i), $rt_s(1686)), var$14), $rt_s(1257));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1687)), $i), $rt_s(1688)), var$14), $rt_s(1259));
     cfm_CollectionArt_label($this, $c, jl_StringBuilder_toString($g), 195.0, $ground + 1.0, 11.0, (-1));
 },
 cfm_CollectionArt_popup = ($this, $c, $g, $safeTop) => {
@@ -8889,29 +8929,29 @@ cfm_CollectionArt_popup = ($this, $c, $g, $safeTop) => {
             if (!$reward) {
                 if (!$g.$resolved) {
                     $icon = $g.$mode;
-                    $cue = $icon != 6 ? ($icon != 7 ? ($g.$microphoneMode && !$g.$micReady ? $rt_s(1279) : $active ? $rt_s(1151) : $rt_s(301)) : $active ? $rt_s(1687) : $rt_s(1688)) : cfm_MiniGame_snackIsTreat($g) ? ($active ? $rt_s(1475) : $rt_s(1689)) : $rt_s(1149);
+                    $cue = $icon != 6 ? ($icon != 7 ? ($g.$microphoneMode && !$g.$micReady ? $rt_s(1281) : $active ? $rt_s(1153) : $rt_s(304)) : $active ? $rt_s(1689) : $rt_s(1690)) : cfm_MiniGame_snackIsTreat($g) ? ($active ? $rt_s(1477) : $rt_s(1691)) : $rt_s(1151);
                 } else
                     $cue = $g.$feedback;
             } else
-                $cue = $rt_s(254);
+                $cue = $rt_s(257);
         } else {
             $icon = $rt_doubleToInt(Math.ceil($safeTop));
             $cue = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_($cue);
-            jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), $icon);
+            jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), $icon);
             $cue = jl_AbstractStringBuilder_toString($cue);
         }
     } else
-        $cue = $rt_s(246);
+        $cue = $rt_s(249);
     cfm_CollectionArt_label($this, $c, $cue, 225.0, $y + 33.0, 15.0, (-11189926));
     if (!$g.$paused) {
         if (!$reward) {
             $reward = $g.$mode;
-            $hint = $reward != 6 ? ($reward == 7 ? (!$g.$resolved ? ($active ? ($g.$faceMode ? $rt_s(1690) : $rt_s(1691)) : $rt_s(1692)) : $rt_s(1693)) : $rt_s(1694)) : cfm_MiniGame_snackIsTreat($g) ? ($g.$faceMode ? $rt_s(1695) : $rt_s(1696)) : $rt_s(1697);
+            $hint = $reward != 6 ? ($reward == 7 ? (!$g.$resolved ? ($active ? ($g.$faceMode ? $rt_s(1692) : $rt_s(1693)) : $rt_s(1694)) : $rt_s(1695)) : $rt_s(1696)) : cfm_MiniGame_snackIsTreat($g) ? ($g.$faceMode ? $rt_s(1697) : $rt_s(1698)) : $rt_s(1699);
         } else
-            $hint = $rt_s(1698);
+            $hint = $rt_s(1700);
     } else
-        $hint = $rt_s(1175);
+        $hint = $rt_s(1177);
     cfm_CollectionArt_label($this, $c, $hint, 225.0, $y + 59.0, 10.0, (-8032886));
 },
 cfm_CollectionArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
@@ -8919,7 +8959,7 @@ cfm_CollectionArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7 = $this.$p1;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$p1;
     var$7.$align = ag_Paint$Align_CENTER;
     ag_Canvas_drawText($c, $text, $x, $y, var$7);
@@ -9049,21 +9089,21 @@ cfm_DuetArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
                 if (!$reward) {
                     if (cfm_MiniGame_target($g)) {
                         $i = $g.$microphoneMode;
-                        $cue = $i ? ($i && !$g.$micReady ? $rt_s(1279) : $i && !$g.$duetSoundArmed ? $rt_s(1699) : $rt_s(1700)) : $rt_s(1701);
+                        $cue = $i ? ($i && !$g.$micReady ? $rt_s(1281) : $i && !$g.$duetSoundArmed ? $rt_s(1701) : $rt_s(1702)) : $rt_s(1703);
                     } else
-                        $cue = $rt_s(290);
+                        $cue = $rt_s(293);
                 } else
-                    $cue = $rt_s(254);
+                    $cue = $rt_s(257);
             } else {
                 $i = $rt_doubleToInt(Math.ceil($height));
                 $cue = jl_StringBuilder__init_();
-                jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), $i);
+                jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), $i);
                 $cue = jl_StringBuilder_toString($cue);
             }
         } else
-            $cue = $rt_s(246);
+            $cue = $rt_s(249);
         cfm_DuetArt_label($this, $c, $cue, 226.0, $y + 32.0, 15.0, (-10602119));
-        cfm_DuetArt_label($this, $c, !$g.$paused ? (!cfm_MiniGame_target($g) ? ($g.$faceMode ? $rt_s(1702) : $rt_s(1703)) : $g.$microphoneMode ? $rt_s(1704) : $rt_s(1705)) : $rt_s(1175), 225.0, $y + 53.0, 10.0, (-8230507));
+        cfm_DuetArt_label($this, $c, !$g.$paused ? (!cfm_MiniGame_target($g) ? ($g.$faceMode ? $rt_s(1704) : $rt_s(1705)) : $g.$microphoneMode ? $rt_s(1706) : $rt_s(1707)) : $rt_s(1177), 225.0, $y + 53.0, 10.0, (-8230507));
         if (cfm_MiniGame_target($g) == 1) {
             ag_Paint_setColor($this.$p5, (-2241048));
             $safeTop = $y + 64.0;
@@ -9075,7 +9115,7 @@ cfm_DuetArt_scene = ($this, $c, $g, $height, $safeTop, $controls) => {
     }
     $i = jl_Math_min0(3, ($g.$score / 2 | 0) + 1 | 0);
     $g = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1427)), $i), $rt_s(1706));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1429)), $i), $rt_s(1708));
     cfm_DuetArt_label($this, $c, jl_StringBuilder_toString($g), 195.0, $bottom + 29.0, 12.0, (-1));
 },
 cfm_DuetArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
@@ -9084,7 +9124,7 @@ cfm_DuetArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7.$shader = null;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$p5;
     var$7.$align = ag_Paint$Align_CENTER;
     ag_Canvas_drawText($c, $text, $x, $y, var$7);
@@ -9136,7 +9176,7 @@ cfm_VoiceArt__init_0 = ($this, $context) => {
     $this.$atlas1 = $context;
     if ($context === null) {
         $context = new jl_IllegalStateException;
-        jl_RuntimeException__init_($context, $rt_s(1707));
+        jl_RuntimeException__init_($context, $rt_s(1709));
         $rt_throw($context);
     }
 },
@@ -9255,32 +9295,32 @@ cfm_VoiceArt_scene = ($this, $c, $game, $height, $safeTop, $controls) => {
         if (!$game.$paused) {
             $i = $game.$microphoneMode;
             if ($i && !$game.$micReady)
-                $cue = $rt_s(284);
+                $cue = $rt_s(287);
             else {
                 $height = $game.$countdown;
                 if (!($height > 0.0))
-                    $cue = !$game.$resolved ? ($i ? (!(Math.abs($game.$height1 - cfm_MiniGame_corridor($game)) < 0.10000000149011612) ? ($game.$height1 < cfm_MiniGame_corridor($game) ? $rt_s(298) : $rt_s(297)) : $rt_s(1708)) : $game.$height1 < cfm_MiniGame_corridor($game) ? $rt_s(1709) : $rt_s(1710)) : $game.$earnedCoin ? $rt_s(254) : $rt_s(1711);
+                    $cue = !$game.$resolved ? ($i ? (!(Math.abs($game.$height1 - cfm_MiniGame_corridor($game)) < 0.10000000149011612) ? ($game.$height1 < cfm_MiniGame_corridor($game) ? $rt_s(301) : $rt_s(300)) : $rt_s(1710)) : $game.$height1 < cfm_MiniGame_corridor($game) ? $rt_s(1711) : $rt_s(1712)) : $game.$earnedCoin ? $rt_s(257) : $rt_s(1713);
                 else {
                     $i = $rt_doubleToInt(Math.ceil($height));
                     $cue = jl_StringBuilder__init_();
-                    jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), $i);
+                    jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), $i);
                     $cue = jl_StringBuilder_toString($cue);
                 }
             }
         } else
-            $cue = $rt_s(246);
+            $cue = $rt_s(249);
         cfm_VoiceArt_label($this, $c, $cue, 225.0, $y + 32.0, 16.0, (-14594201));
         if (!$game.$paused) {
             if (!$game.$resolved)
-                $hint = $game.$microphoneMode ? $rt_s(1712) : $rt_s(1426);
+                $hint = $game.$microphoneMode ? $rt_s(1714) : $rt_s(1428);
             else {
                 $i = jl_Math_min0(8, $game.$encounter + 1 | 0);
                 $cue = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1713)), $i), $rt_s(1165));
+                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1715)), $i), $rt_s(1167));
                 $hint = jl_StringBuilder_toString($cue);
             }
         } else
-            $hint = $rt_s(1175);
+            $hint = $rt_s(1177);
         cfm_VoiceArt_label($this, $c, $hint, 225.0, $y + 53.0, 10.0, (-11569787));
         ag_Paint_setColor($this.$p6, (-3350808));
         $safeTop = $y + 64.0;
@@ -9292,7 +9332,7 @@ cfm_VoiceArt_scene = ($this, $c, $game, $height, $safeTop, $controls) => {
     $cue = cfm_VoiceCourse_world($game.$stage);
     $i = jl_Math_min0(8, $game.$encounter + 1 | 0);
     $hint = jl_StringBuilder__init_();
-    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append($hint, $cue), $rt_s(1714)), $i), $rt_s(1684));
+    jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append($hint, $cue), $rt_s(1716)), $i), $rt_s(1686));
     cfm_VoiceArt_label($this, $c, jl_StringBuilder_toString($hint), 195.0, $bottom + 36.0, 12.0, (-1));
     if (!$game.$finished)
         cfm_VoiceArt_label($this, $c, cfm_VoiceCourse_hint($game.$stage, $game.$encounter), 195.0, $flightTop - 22.0, 12.0, (-1));
@@ -9302,7 +9342,7 @@ cfm_VoiceArt_label = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7 = $this.$p6;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$p6;
     var$7.$align = ag_Paint$Align_CENTER;
     ag_Canvas_drawText($c, $text, $x, $y, var$7);
@@ -9333,7 +9373,7 @@ cfm_EscapeArt__init_0 = ($this, $context) => {
     $this.$atlas2 = $context;
     if ($context === null) {
         $context = new jl_IllegalStateException;
-        jl_RuntimeException__init_($context, $rt_s(1715));
+        jl_RuntimeException__init_($context, $rt_s(1717));
         $rt_throw($context);
     }
 },
@@ -9377,9 +9417,9 @@ cfm_EscapeArt_tutorial = ($this, $c, $w, $h, $action) => {
             cfm_EscapeArt_sprite($this, $c, $i, $center - var$7, var$8, var$9);
             cfm_EscapeArt_sprite($this, $c, $i + 3 | 0, $center + var$10, var$11, var$12);
             var$16 = $rt_createArray(jl_String, 3).data;
-            var$16[0] = $rt_s(1716);
-            var$16[1] = $rt_s(1717);
-            var$16[2] = $rt_s(1718);
+            var$16[0] = $rt_s(1718);
+            var$16[1] = $rt_s(1719);
+            var$16[2] = $rt_s(1720);
             cfm_EscapeArt_label($this, $c, var$16[$i], $center, var$13, jl_Math_min(var$14, $h), (-9355733));
             $i = $i + 1 | 0;
         }
@@ -9453,7 +9493,7 @@ cfm_EscapeArt_scene = ($this, $c, $game, $ground, $safeTop) => {
         ag_Canvas_drawRoundRect($c, 145.0, $ground, 345.0, $cueY, 4.0, 4.0, $this.$paint0);
         ag_Paint_setColor($this.$paint0, (-11413));
         ag_Canvas_drawRoundRect($c, 145.0, $ground, 145.0 + 200.0 * (!$game.$microphoneMode ? ($game.$touchHolding ? cfm_MiniGame_touchStrength($game.$touchHoldTime) : 0.0) : $game.$soundStrength), $cueY, 4.0, 4.0, $this.$paint0);
-        cfm_EscapeArt_label($this, $c, $game.$microphoneMode ? $rt_s(1719) : $rt_s(1720), 101.0, $cueY, 9.0, (-1));
+        cfm_EscapeArt_label($this, $c, $game.$microphoneMode ? $rt_s(1721) : $rt_s(1722), 101.0, $cueY, 9.0, (-1));
     }
     $cueY = $safeTop + 82.0;
     $window = $game.$phase >= cfm_MiniGame_windowOpens($game) && $game.$phase <= cfm_MiniGame_windowCloses($game) && !$game.$resolved && $game.$countdown <= 0.0 && !$game.$paused ? 1 : 0;
@@ -9472,21 +9512,21 @@ cfm_EscapeArt_scene = ($this, $c, $game, $ground, $safeTop) => {
             if (!$game.$paused) {
                 $ground = $game.$countdown;
                 if (!($ground > 0.0))
-                    $cue = !$game.$resolved ? ($game.$microphoneMode && !$game.$micReady ? $rt_s(1279) : cfm_MiniGame_prompt($game)) : $rt_s(1721);
+                    $cue = !$game.$resolved ? ($game.$microphoneMode && !$game.$micReady ? $rt_s(1281) : cfm_MiniGame_prompt($game)) : $rt_s(1723);
                 else {
                     $i = $rt_doubleToInt(Math.ceil($ground));
                     $cue = jl_StringBuilder__init_();
-                    jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1271)), $i);
+                    jl_StringBuilder_append0(jl_StringBuilder_append($cue, $rt_s(1273)), $i);
                     $cue = jl_StringBuilder_toString($cue);
                 }
             } else
-                $cue = $rt_s(246);
+                $cue = $rt_s(249);
             cfm_EscapeArt_label($this, $c, $cue, 225.0, $cueY + 34.0, 17.0, $window ? (-9355733) : (-1));
-            cfm_EscapeArt_label($this, $c, !$game.$paused ? (!($game.$countdown > 0.0) ? (!$game.$resolved ? (!cfm_MiniGame_soundJump($game) ? ($window ? $rt_s(1722) : $rt_s(1723)) : cfm_MiniGame_jumpHint($game)) : $rt_s(1724)) : $rt_s(1725)) : $rt_s(1175), 225.0, $cueY + 60.0, 11.0, $window ? (-7249384) : (-4657));
+            cfm_EscapeArt_label($this, $c, !$game.$paused ? (!($game.$countdown > 0.0) ? (!$game.$resolved ? (!cfm_MiniGame_soundJump($game) ? ($window ? $rt_s(1724) : $rt_s(1725)) : cfm_MiniGame_jumpHint($game)) : $rt_s(1726)) : $rt_s(1727)) : $rt_s(1177), 225.0, $cueY + 60.0, 11.0, $window ? (-7249384) : (-4657));
         } else {
             cfm_EscapeArt_coin($this, $c, 81.0, $cueY + 43.0, 23.0);
-            cfm_EscapeArt_label($this, $c, $rt_s(1726), 225.0, $cueY + 36.0, 23.0, (-9355733));
-            cfm_EscapeArt_label($this, $c, $rt_s(1727), 225.0, $cueY + 62.0, 16.0, (-7249384));
+            cfm_EscapeArt_label($this, $c, $rt_s(1728), 225.0, $cueY + 36.0, 23.0, (-9355733));
+            cfm_EscapeArt_label($this, $c, $rt_s(1729), 225.0, $cueY + 62.0, 16.0, (-7249384));
         }
     }
 },
@@ -9514,7 +9554,7 @@ cfm_EscapeArt_coin = ($this, $c, $x, $y, $radius) => {
     var$5.$stroke = 2.0;
     ag_Canvas_drawCircle($c, $x, $y, $radius * 0.7400000095367432, var$5);
     $this.$paint0.$style = ag_Paint$Style_FILL;
-    cfm_EscapeArt_label($this, $c, $rt_s(1728), $x, $y + $radius * 0.3499999940395355, $radius * 1.149999976158142, (-6330346));
+    cfm_EscapeArt_label($this, $c, $rt_s(1730), $x, $y + $radius * 0.3499999940395355, $radius * 1.149999976158142, (-6330346));
 },
 cfm_EscapeArt_label = ($this, $c, $value, $x, $y, $size, $color) => {
     let var$7;
@@ -9522,7 +9562,7 @@ cfm_EscapeArt_label = ($this, $c, $value, $x, $y, $size, $color) => {
     var$7 = $this.$paint0;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$7 = $this.$paint0;
     var$7.$align = ag_Paint$Align_CENTER;
     ag_Paint_setShadowLayer(var$7, 2.0, 0.0, 1.0, (-2013265920));
@@ -9543,16 +9583,16 @@ cfm_VoiceCourse_obstacle = ($stage, $encounter) => {
 cfm_VoiceCourse_obstacleName = ($stage, $encounter) => {
     let var$3;
     var$3 = $rt_createArray(jl_String, 10).data;
-    var$3[0] = $rt_s(1729);
-    var$3[1] = $rt_s(1729);
-    var$3[2] = $rt_s(1730);
-    var$3[3] = $rt_s(1731);
-    var$3[4] = $rt_s(1732);
-    var$3[5] = $rt_s(1733);
-    var$3[6] = $rt_s(1734);
-    var$3[7] = $rt_s(1735);
-    var$3[8] = $rt_s(1736);
-    var$3[9] = $rt_s(1737);
+    var$3[0] = $rt_s(1731);
+    var$3[1] = $rt_s(1731);
+    var$3[2] = $rt_s(1732);
+    var$3[3] = $rt_s(1733);
+    var$3[4] = $rt_s(1734);
+    var$3[5] = $rt_s(1735);
+    var$3[6] = $rt_s(1736);
+    var$3[7] = $rt_s(1737);
+    var$3[8] = $rt_s(1738);
+    var$3[9] = $rt_s(1739);
     return var$3[cfm_VoiceCourse_obstacle($stage, $encounter)];
 },
 cfm_VoiceCourse_wind = ($stage, $encounter, $phase) => {
@@ -9563,26 +9603,26 @@ cfm_VoiceCourse_hint = ($stage, $encounter) => {
         case 2:
             break;
         case 3:
-            return $rt_s(1738);
-        case 4:
-            return $rt_s(1739);
-        case 5:
             return $rt_s(1740);
-        case 6:
+        case 4:
             return $rt_s(1741);
-        case 7:
+        case 5:
             return $rt_s(1742);
-        case 8:
+        case 6:
             return $rt_s(1743);
-        case 9:
+        case 7:
             return $rt_s(1744);
-        default:
+        case 8:
             return $rt_s(1745);
+        case 9:
+            return $rt_s(1746);
+        default:
+            return $rt_s(1747);
     }
-    return $rt_s(1746);
+    return $rt_s(1748);
 },
 cfm_VoiceCourse__clinit_ = () => {
-    cfm_VoiceCourse_WORLDS = $rt_wrapArray(jl_String, [$rt_s(1747), $rt_s(1748), $rt_s(1749), $rt_s(1750), $rt_s(1751)]);
+    cfm_VoiceCourse_WORLDS = $rt_wrapArray(jl_String, [$rt_s(1749), $rt_s(1750), $rt_s(1751), $rt_s(1752), $rt_s(1753)]);
 },
 ag_BitmapFactory = $rt_classWithoutFields(),
 ag_BitmapFactory_decodeResource0 = ($resources, $id) => {
@@ -9614,7 +9654,7 @@ cfm_FlagArt_text = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7 = $this.$p7;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     ag_Canvas_drawText($c, $text, $x, $y, $this.$p7);
 },
 cfm_FlagArt_panel = ($this, $c, $x, $y, $w, $h, $color) => {
@@ -9626,19 +9666,19 @@ cfm_FlagArt_panel = ($this, $c, $x, $y, $w, $h, $color) => {
 cfm_FlagArt_scene = ($this, $c, $g, $height, $safe, $reserved) => {
     let $bottom, $top, $enter, var$9, $line, $flagHeight, var$12;
     cfm_FlagArt_panel($this, $c, 18.0, $safe + 82.0, 354.0, 53.0, (-317243838));
-    cfm_FlagArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? $rt_s(1752) : $rt_s(1155)) : $rt_s(246), 32.0, $safe + 106.0, 18.0, (-1));
-    cfm_FlagArt_text($this, $c, $rt_s(1753), 32.0, $safe + 125.0, 12.0, (-8321));
+    cfm_FlagArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? $rt_s(1754) : $rt_s(1157)) : $rt_s(249), 32.0, $safe + 106.0, 18.0, (-1));
+    cfm_FlagArt_text($this, $c, $rt_s(1755), 32.0, $safe + 125.0, 12.0, (-8321));
     $bottom = $height - jl_Math_max(110.0, $reserved) + 2.0;
     $top = jl_Math_max($height * 0.5699999928474426, $bottom - 235.0);
     $enter = !$g.$resolved ? jl_Math_max(0.0, 1.0 - $g.$phase / 0.550000011920929) * 40.0 : 0.0;
     $height = $bottom - $top;
     cfm_FlagArt_panel($this, $c, 18.0, $top, 354.0, $height, (-167773719));
     $safe = $top + 25.0;
-    cfm_FlagArt_text($this, $c, $rt_s(1754), 34.0, $safe, 12.0, (-12093586));
+    cfm_FlagArt_text($this, $c, $rt_s(1756), 34.0, $safe, 12.0, (-12093586));
     var$9 = $g.$encounter + 1 | 0;
     $line = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($line);
-    jl_StringBuilder_append0(jl_StringBuilder_append($line, $rt_s(1755)), var$9);
+    jl_StringBuilder_append0(jl_StringBuilder_append($line, $rt_s(1757)), var$9);
     cfm_FlagArt_text($this, $c, jl_AbstractStringBuilder_toString($line), 280.0, $safe, 12.0, (-12093586));
     $flagHeight = jl_Math_min(100.0, jl_Math_max(60.0, $height - 109.0));
     cfm_FlagArt_flag($this, $c, (cfm_FlagQuiz_country($g.$flags0, $g.$encounter)).$code, 195.0 + $enter, $top + 36.0 + $flagHeight / 2.0, 172.0, $flagHeight);
@@ -9653,7 +9693,7 @@ cfm_FlagArt_scene = ($this, $c, $g, $height, $safe, $reserved) => {
     }
     cfm_FlagArt_text($this, $c, $line, 34.0, $bottom - 52.0, 14.0, $g.$earnedCoin ? (-14385581) : (-15253950));
     cfm_FlagArt_panel($this, $c, 30.0, $bottom - 37.0, 330.0, 29.0, (-15253950));
-    cfm_FlagArt_text($this, $c, $g.$quizListening ? $rt_s(1756) : $rt_s(1757), 43.0, $bottom - 17.0, 12.0, (-1));
+    cfm_FlagArt_text($this, $c, $g.$quizListening ? $rt_s(1758) : $rt_s(1759), 43.0, $bottom - 17.0, 12.0, (-1));
     $safe = $top + 33.0;
     cfm_FlagArt_rect($this, $c, 34.0, $safe, 322.0, 3.0, (-2234662));
     cfm_FlagArt_rect($this, $c, 34.0, $safe, 322.0 * jl_Math_max(0.0, 1.0 - $g.$phase / 18.0), 3.0, (-2183363));
@@ -9664,97 +9704,97 @@ cfm_FlagArt_flag = ($this, $c, $code, $cx, $cy, $maxW, $maxH) => {
         var$7 = (-1);
         switch (jl_String_hashCode($code)) {
             case 2114:
-                if (jl_String_equals($code, $rt_s(1758))) {
+                if (jl_String_equals($code, $rt_s(1760))) {
                     var$7 = 4;
                     break a;
                 }
                 break a;
             case 2115:
-                if (jl_String_equals($code, $rt_s(1759))) {
+                if (jl_String_equals($code, $rt_s(1761))) {
                     var$7 = 9;
                     break a;
                 }
                 break a;
             case 2117:
-                if (jl_String_equals($code, $rt_s(1760))) {
+                if (jl_String_equals($code, $rt_s(1762))) {
                     var$7 = 5;
                     break a;
                 }
                 break a;
             case 2149:
-                if (jl_String_equals($code, $rt_s(1761))) {
+                if (jl_String_equals($code, $rt_s(1763))) {
                     var$7 = 10;
                     break a;
                 }
                 break a;
             case 2177:
-                if (jl_String_equals($code, $rt_s(1762))) {
+                if (jl_String_equals($code, $rt_s(1764))) {
                     var$7 = 3;
                     break a;
                 }
                 break a;
             case 2183:
-                if (jl_String_equals($code, $rt_s(1763))) {
+                if (jl_String_equals($code, $rt_s(1765))) {
                     var$7 = 12;
                     break a;
                 }
                 break a;
             case 2208:
-                if (jl_String_equals($code, $rt_s(1764))) {
+                if (jl_String_equals($code, $rt_s(1766))) {
                     var$7 = 13;
                     break a;
                 }
                 break a;
             case 2243:
-                if (jl_String_equals($code, $rt_s(1765))) {
+                if (jl_String_equals($code, $rt_s(1767))) {
                     var$7 = 11;
                     break a;
                 }
                 break a;
             case 2317:
-                if (jl_String_equals($code, $rt_s(1766))) {
+                if (jl_String_equals($code, $rt_s(1768))) {
                     var$7 = 2;
                     break a;
                 }
                 break a;
             case 2332:
-                if (jl_String_equals($code, $rt_s(1767))) {
+                if (jl_String_equals($code, $rt_s(1769))) {
                     var$7 = 1;
                     break a;
                 }
                 break a;
             case 2346:
-                if (jl_String_equals($code, $rt_s(1768))) {
+                if (jl_String_equals($code, $rt_s(1770))) {
                     var$7 = 15;
                     break a;
                 }
                 break a;
             case 2489:
-                if (jl_String_equals($code, $rt_s(1769))) {
+                if (jl_String_equals($code, $rt_s(1771))) {
                     var$7 = 0;
                     break a;
                 }
                 break a;
             case 2497:
-                if (jl_String_equals($code, $rt_s(1770))) {
+                if (jl_String_equals($code, $rt_s(1772))) {
                     var$7 = 14;
                     break a;
                 }
                 break a;
             case 2556:
-                if (jl_String_equals($code, $rt_s(1771))) {
+                if (jl_String_equals($code, $rt_s(1773))) {
                     var$7 = 6;
                     break a;
                 }
                 break a;
             case 2567:
-                if (jl_String_equals($code, $rt_s(1772))) {
+                if (jl_String_equals($code, $rt_s(1774))) {
                     var$7 = 8;
                     break a;
                 }
                 break a;
             case 2642:
-                if (jl_String_equals($code, $rt_s(1773))) {
+                if (jl_String_equals($code, $rt_s(1775))) {
                     var$7 = 7;
                     break a;
                 }
@@ -9816,145 +9856,145 @@ cfm_FlagArt_flag = ($this, $c, $code, $cx, $cy, $maxW, $maxH) => {
         var$7 = (-1);
         switch (jl_String_hashCode($code)) {
             case 2099:
-                if (jl_String_equals($code, $rt_s(1774))) {
+                if (jl_String_equals($code, $rt_s(1776))) {
                     var$7 = 8;
                     break c;
                 }
                 break c;
             case 2114:
-                if (jl_String_equals($code, $rt_s(1758))) {
+                if (jl_String_equals($code, $rt_s(1760))) {
                     var$7 = 16;
                     break c;
                 }
                 break c;
             case 2115:
-                if (jl_String_equals($code, $rt_s(1759))) {
+                if (jl_String_equals($code, $rt_s(1761))) {
                     var$7 = 4;
                     break c;
                 }
                 break c;
             case 2117:
-                if (jl_String_equals($code, $rt_s(1760))) {
+                if (jl_String_equals($code, $rt_s(1762))) {
                     var$7 = 10;
                     break c;
                 }
                 break c;
             case 2149:
-                if (jl_String_equals($code, $rt_s(1761))) {
+                if (jl_String_equals($code, $rt_s(1763))) {
                     var$7 = 18;
                     break c;
                 }
                 break c;
             case 2177:
-                if (jl_String_equals($code, $rt_s(1762))) {
+                if (jl_String_equals($code, $rt_s(1764))) {
                     var$7 = 6;
                     break c;
                 }
                 break c;
             case 2183:
-                if (jl_String_equals($code, $rt_s(1763))) {
+                if (jl_String_equals($code, $rt_s(1765))) {
                     var$7 = 21;
                     break c;
                 }
                 break c;
             case 2208:
-                if (jl_String_equals($code, $rt_s(1764))) {
+                if (jl_String_equals($code, $rt_s(1766))) {
                     var$7 = 11;
                     break c;
                 }
                 break c;
             case 2243:
-                if (jl_String_equals($code, $rt_s(1765))) {
+                if (jl_String_equals($code, $rt_s(1767))) {
                     var$7 = 20;
                     break c;
                 }
                 break c;
             case 2252:
-                if (jl_String_equals($code, $rt_s(1775))) {
+                if (jl_String_equals($code, $rt_s(1777))) {
                     var$7 = 0;
                     break c;
                 }
                 break c;
             case 2317:
-                if (jl_String_equals($code, $rt_s(1766))) {
+                if (jl_String_equals($code, $rt_s(1768))) {
                     var$7 = 9;
                     break c;
                 }
                 break c;
             case 2331:
-                if (jl_String_equals($code, $rt_s(1776))) {
+                if (jl_String_equals($code, $rt_s(1778))) {
                     var$7 = 14;
                     break c;
                 }
                 break c;
             case 2332:
-                if (jl_String_equals($code, $rt_s(1767))) {
+                if (jl_String_equals($code, $rt_s(1769))) {
                     var$7 = 3;
                     break c;
                 }
                 break c;
             case 2346:
-                if (jl_String_equals($code, $rt_s(1768))) {
+                if (jl_String_equals($code, $rt_s(1770))) {
                     var$7 = 23;
                     break c;
                 }
                 break c;
             case 2347:
-                if (jl_String_equals($code, $rt_s(1777))) {
+                if (jl_String_equals($code, $rt_s(1779))) {
                     var$7 = 1;
                     break c;
                 }
                 break c;
             case 2374:
-                if (jl_String_equals($code, $rt_s(1395))) {
+                if (jl_String_equals($code, $rt_s(1397))) {
                     var$7 = 15;
                     break c;
                 }
                 break c;
             case 2489:
-                if (jl_String_equals($code, $rt_s(1769))) {
+                if (jl_String_equals($code, $rt_s(1771))) {
                     var$7 = 2;
                     break c;
                 }
                 break c;
             case 2494:
-                if (jl_String_equals($code, $rt_s(1778))) {
+                if (jl_String_equals($code, $rt_s(1780))) {
                     var$7 = 7;
                     break c;
                 }
                 break c;
             case 2497:
-                if (jl_String_equals($code, $rt_s(1770))) {
+                if (jl_String_equals($code, $rt_s(1772))) {
                     var$7 = 22;
                     break c;
                 }
                 break c;
             case 2556:
-                if (jl_String_equals($code, $rt_s(1771))) {
+                if (jl_String_equals($code, $rt_s(1773))) {
                     var$7 = 13;
                     break c;
                 }
                 break c;
             case 2567:
-                if (jl_String_equals($code, $rt_s(1772))) {
+                if (jl_String_equals($code, $rt_s(1774))) {
                     var$7 = 17;
                     break c;
                 }
                 break c;
             case 2621:
-                if (jl_String_equals($code, $rt_s(1779))) {
+                if (jl_String_equals($code, $rt_s(1781))) {
                     var$7 = 5;
                     break c;
                 }
                 break c;
             case 2642:
-                if (jl_String_equals($code, $rt_s(1773))) {
+                if (jl_String_equals($code, $rt_s(1775))) {
                     var$7 = 19;
                     break c;
                 }
                 break c;
             case 2700:
-                if (jl_String_equals($code, $rt_s(1780))) {
+                if (jl_String_equals($code, $rt_s(1782))) {
                     var$7 = 12;
                     break c;
                 }
@@ -10097,7 +10137,7 @@ cfm_QuizArt_text = ($this, $c, $text, $x, $y, $size, $color) => {
     var$7 = $this.$p8;
     var$7.$color = $color;
     var$7.$textSize = $size;
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     ag_Canvas_drawText($c, $text, $x, $y, $this.$p8);
 },
 cfm_QuizArt_panel = ($this, $c, $x, $y, $w, $h, $color) => {
@@ -10186,78 +10226,69 @@ cfm_QuizArt_wrap = ($this, $s, $max, $size) => {
     return $lines;
 },
 cfm_QuizArt_scene = ($this, $c, $g, $height, $safe, $reserved) => {
-    let $item, $bottom, $top, $enter, $i, $letters, $line, $y, var$14, $wrongPick, $correct;
+    let $item, $bottom, $top, $enter, $line, $wrongPick, $y, var$13, $letters, $i, $correct;
     $item = cfm_QuizShow_question($g.$quiz, $g.$encounter);
     cfm_QuizArt_panel($this, $c, 18.0, $safe + 82.0, 354.0, 53.0, (-317243838));
-    cfm_QuizArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? $rt_s(1781) : $rt_s(1782)) : $rt_s(246), 32.0, $safe + 106.0, 17.0, (-1));
-    cfm_QuizArt_text($this, $c, $rt_s(1783), 32.0, $safe + 125.0, 12.0, (-8321));
+    cfm_QuizArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? $rt_s(1783) : $rt_s(1115)) : $rt_s(249), 32.0, $safe + 106.0, 17.0, (-1));
+    cfm_QuizArt_text($this, $c, $rt_s(1784), 32.0, $safe + 125.0, 12.0, (-8321));
     $bottom = $height - jl_Math_max(110.0, $reserved) + 2.0;
     $top = jl_Math_max($height * 0.47999998927116394, $bottom - 330.0);
     $enter = !$g.$resolved ? jl_Math_max(0.0, 1.0 - $g.$phase / 0.550000011920929) * 40.0 : 0.0;
     cfm_QuizArt_panel($this, $c, 18.0, $top, 354.0, $bottom - $top, (-167773719));
-    $i = $g.$mode;
-    $letters = $rt_createArray(jl_String, 10).data;
-    $letters[0] = $rt_s(1784);
-    $letters[1] = $rt_s(1785);
-    $letters[2] = $rt_s(1786);
-    $letters[3] = $rt_s(1787);
-    $letters[4] = $rt_s(1788);
-    $letters[5] = $rt_s(1789);
-    $letters[6] = $rt_s(1790);
-    $letters[7] = $rt_s(1791);
-    $letters[8] = $rt_s(1792);
-    $letters[9] = $rt_s(1793);
-    $line = $letters[$i - 15 | 0];
+    $line = cfm_QuizShow_label($g.$mode);
     $safe = $top + 25.0;
     cfm_QuizArt_text($this, $c, $line, 34.0, $safe, 12.0, (-12093586));
-    $i = $g.$encounter + 1 | 0;
+    $wrongPick = $g.$encounter + 1 | 0;
     $line = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($line);
-    jl_StringBuilder_append0(jl_StringBuilder_append($line, $rt_s(1794)), $i);
+    jl_StringBuilder_append0(jl_StringBuilder_append($line, $rt_s(1785)), $wrongPick);
     cfm_QuizArt_text($this, $c, jl_AbstractStringBuilder_toString($line), 270.0, $safe, 12.0, (-12093586));
     $safe = $top + 33.0;
     cfm_QuizArt_rect($this, $c, 34.0, $safe, 322.0, 3.0, (-2234662));
     cfm_QuizArt_rect($this, $c, 34.0, $safe, 322.0 * jl_Math_max(0.0, 1.0 - $g.$phase / 18.0), 3.0, (-2183363));
     $y = $top + 58.0;
-    var$14 = ju_AbstractList_iterator(cfm_QuizArt_wrap($this, $item.$q0, 320.0 + $enter, 16.0));
-    while (ju_AbstractList$1_hasNext(var$14)) {
-        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$14), 34.0 + $enter, $y, 16.0, (-15253950));
+    var$13 = ju_AbstractList_iterator(cfm_QuizArt_wrap($this, $item.$q0, 320.0 + $enter, 16.0));
+    while (ju_AbstractList$1_hasNext(var$13)) {
+        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$13), 34.0 + $enter, $y, 16.0, (-15253950));
         $y = $y + 21.0;
     }
     $letters = $rt_createArray(jl_String, 3).data;
-    $letters[0] = $rt_s(1795);
-    $letters[1] = $rt_s(1796);
-    $letters[2] = $rt_s(1797);
-    $height = $y + 6.0;
+    $letters[0] = $rt_s(143);
+    $letters[1] = $rt_s(141);
+    $letters[2] = $rt_s(142);
+    $safe = $y + 6.0;
     $i = 0;
-    $safe = $bottom - 70.0;
-    while ($i < $item.$o.data.length && $height < $safe) {
+    $reserved = $bottom - 70.0;
+    while ($i < $item.$o.data.length && $safe < $reserved) {
         $wrongPick = $item.$a;
         $correct = $wrongPick >= 0 ? ($g.$resolved && $i == $wrongPick ? 1 : 0) : $g.$resolved;
         $wrongPick = $g.$resolved && $i == $g.$quizPick && $i != $wrongPick ? 1 : 0;
-        cfm_QuizArt_panel($this, $c, 30.0, $height, 330.0, 30.0, !$correct ? ($wrongPick ? (-1005400) : (-15253950)) : (-8533084));
+        cfm_QuizArt_panel($this, $c, 30.0, $safe, 330.0, 30.0, !$correct ? ($wrongPick ? (-1005400) : (-15253950)) : (-8533084));
         $line = $letters[$i];
-        $top = $height + 20.0;
+        $top = $safe + 20.0;
         cfm_QuizArt_text($this, $c, $line, 44.0, $top, 15.0, !$correct && !$wrongPick ? (-8321) : (-15253950));
         cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $item.$o.data[$i], 278.0, 13.0), 66.0, $top, 13.0, !$correct && !$wrongPick ? (-1) : (-15253950));
-        $height = $height + 36.0;
+        $g.$quizRowTop.data[$i] = $safe;
+        $g.$quizRowBottom.data[$i] = $safe + 30.0;
         $i = $i + 1 | 0;
+        $g.$quizRows = $i;
+        $safe = $safe + 36.0;
     }
     cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $g.$resolved ? $g.$feedback : $g.$quizStatus, 320.0, 13.0), 34.0, $bottom - 52.0, 13.0, $g.$earnedCoin ? (-14385581) : (-15253950));
     cfm_QuizArt_panel($this, $c, 30.0, $bottom - 37.0, 330.0, 29.0, (-15253950));
-    cfm_QuizArt_text($this, $c, $g.$quizListening ? $rt_s(1756) : $rt_s(1757), 43.0, $bottom - 17.0, 12.0, (-1));
+    cfm_QuizArt_text($this, $c, $g.$quizListening ? $rt_s(1758) : $rt_s(1759), 43.0, $bottom - 17.0, 12.0, (-1));
 },
 cfm_QuizArt_tutorial = ($this, $c, $w, $h) => {
     let var$4, var$5;
     ag_Canvas_drawColor($c, (-1641753));
     cfm_QuizArt_panel($this, $c, $w * 0.05999999865889549, $h * 0.10000000149011612, $w * 0.8799999952316284, $h * 0.800000011920929, (-1303));
     $w = $w * 0.11999999731779099;
-    cfm_QuizArt_text($this, $c, $rt_s(1798), $w, $h * 0.23999999463558197, $h * 0.09000000357627869, (-15253950));
+    cfm_QuizArt_text($this, $c, $rt_s(1786), $w, $h * 0.23999999463558197, $h * 0.09000000357627869, (-15253950));
     var$4 = $h * 0.41999998688697815;
     var$5 = $h * 0.07999999821186066;
-    cfm_QuizArt_text($this, $c, $rt_s(1799), $w, var$4, var$5, (-15253950));
-    cfm_QuizArt_text($this, $c, $rt_s(1800), $w, $h * 0.5799999833106995, var$5, (-15253950));
-    cfm_QuizArt_text($this, $c, $rt_s(254), $w, $h * 0.7599999904632568, $h * 0.07000000029802322, (-14385581));
+    cfm_QuizArt_text($this, $c, $rt_s(1787), $w, var$4, var$5, (-15253950));
+    cfm_QuizArt_text($this, $c, $rt_s(1788), $w, $h * 0.5799999833106995, var$5, (-15253950));
+    cfm_QuizArt_text($this, $c, $rt_s(257), $w, $h * 0.7599999904632568, $h * 0.07000000029802322, (-14385581));
 };
 function ag_Rect() {
     let a = this; jl_Object.call(a);
@@ -10355,7 +10386,7 @@ cfm_SectionArt_title = ($this, $c, $g, $y) => {
     let var$4;
     cfm_SectionArt_box($this, $c, 55.0, $y, 280.0, 22.0, (-533969845), 11.0);
     $this.$p0.$color = (-7776);
-    ag_Typeface_create($rt_s(1291), 0);
+    ag_Typeface_create($rt_s(1293), 0);
     var$4 = $this.$p0;
     var$4.$align = ag_Paint$Align_CENTER;
     var$4.$textSize = 12.0;
@@ -10733,805 +10764,805 @@ cfm_AppText_t = ($c, $source) => {
         var$3 = (-1);
         switch (jl_String_hashCode($source)) {
             case -2059988930:
-                if (jl_String_equals($source, $rt_s(291))) {
+                if (jl_String_equals($source, $rt_s(294))) {
                     var$3 = 115;
                     break a;
                 }
                 break a;
             case -2047248342:
-                if (jl_String_equals($source, $rt_s(302))) {
+                if (jl_String_equals($source, $rt_s(305))) {
                     var$3 = 126;
                     break a;
                 }
                 break a;
             case -2013765682:
-                if (jl_String_equals($source, $rt_s(276))) {
+                if (jl_String_equals($source, $rt_s(279))) {
                     var$3 = 100;
                     break a;
                 }
                 break a;
             case -1981304463:
-                if (jl_String_equals($source, $rt_s(252))) {
+                if (jl_String_equals($source, $rt_s(255))) {
                     var$3 = 75;
                     break a;
                 }
                 break a;
             case -1911454386:
-                if (jl_String_equals($source, $rt_s(246))) {
+                if (jl_String_equals($source, $rt_s(249))) {
                     var$3 = 69;
                     break a;
                 }
                 break a;
             case -1908881024:
-                if (jl_String_equals($source, $rt_s(264))) {
+                if (jl_String_equals($source, $rt_s(267))) {
                     var$3 = 88;
                     break a;
                 }
                 break a;
             case -1880331088:
-                if (jl_String_equals($source, $rt_s(232))) {
+                if (jl_String_equals($source, $rt_s(235))) {
                     var$3 = 55;
                     break a;
                 }
                 break a;
             case -1851041679:
-                if (jl_String_equals($source, $rt_s(248))) {
+                if (jl_String_equals($source, $rt_s(251))) {
                     var$3 = 71;
                     break a;
                 }
                 break a;
             case -1850559411:
-                if (jl_String_equals($source, $rt_s(247))) {
+                if (jl_String_equals($source, $rt_s(250))) {
                     var$3 = 70;
                     break a;
                 }
                 break a;
             case -1821952900:
-                if (jl_String_equals($source, $rt_s(313))) {
+                if (jl_String_equals($source, $rt_s(316))) {
                     var$3 = 137;
                     break a;
                 }
                 break a;
             case -1814666802:
-                if (jl_String_equals($source, $rt_s(352))) {
+                if (jl_String_equals($source, $rt_s(355))) {
                     var$3 = 176;
                     break a;
                 }
                 break a;
             case -1812642460:
-                if (jl_String_equals($source, $rt_s(197))) {
+                if (jl_String_equals($source, $rt_s(200))) {
                     var$3 = 20;
                     break a;
                 }
                 break a;
             case -1808627371:
-                if (jl_String_equals($source, $rt_s(196))) {
+                if (jl_String_equals($source, $rt_s(199))) {
                     var$3 = 19;
                     break a;
                 }
                 break a;
             case -1792729988:
-                if (jl_String_equals($source, $rt_s(284))) {
+                if (jl_String_equals($source, $rt_s(287))) {
                     var$3 = 108;
                     break a;
                 }
                 break a;
             case -1791674349:
-                if (jl_String_equals($source, $rt_s(353))) {
+                if (jl_String_equals($source, $rt_s(356))) {
                     var$3 = 177;
                     break a;
                 }
                 break a;
             case -1778596336:
-                if (jl_String_equals($source, $rt_s(289))) {
+                if (jl_String_equals($source, $rt_s(292))) {
                     var$3 = 113;
                     break a;
                 }
                 break a;
             case -1766347289:
-                if (jl_String_equals($source, $rt_s(325))) {
+                if (jl_String_equals($source, $rt_s(328))) {
                     var$3 = 149;
                     break a;
                 }
                 break a;
             case -1754390984:
-                if (jl_String_equals($source, $rt_s(198))) {
+                if (jl_String_equals($source, $rt_s(201))) {
                     var$3 = 21;
                     break a;
                 }
                 break a;
             case -1732369217:
-                if (jl_String_equals($source, $rt_s(299))) {
+                if (jl_String_equals($source, $rt_s(302))) {
                     var$3 = 123;
                     break a;
                 }
                 break a;
             case -1711144999:
-                if (jl_String_equals($source, $rt_s(354))) {
+                if (jl_String_equals($source, $rt_s(357))) {
                     var$3 = 178;
                     break a;
                 }
                 break a;
             case -1699643825:
-                if (jl_String_equals($source, $rt_s(201))) {
+                if (jl_String_equals($source, $rt_s(204))) {
                     var$3 = 24;
                     break a;
                 }
                 break a;
             case -1695158036:
-                if (jl_String_equals($source, $rt_s(307))) {
+                if (jl_String_equals($source, $rt_s(310))) {
                     var$3 = 131;
                     break a;
                 }
                 break a;
             case -1680048912:
-                if (jl_String_equals($source, $rt_s(267))) {
+                if (jl_String_equals($source, $rt_s(270))) {
                     var$3 = 91;
                     break a;
                 }
                 break a;
             case -1593556000:
-                if (jl_String_equals($source, $rt_s(223))) {
+                if (jl_String_equals($source, $rt_s(226))) {
                     var$3 = 46;
                     break a;
                 }
                 break a;
             case -1592869241:
-                if (jl_String_equals($source, $rt_s(303))) {
+                if (jl_String_equals($source, $rt_s(306))) {
                     var$3 = 127;
                     break a;
                 }
                 break a;
             case -1565739718:
-                if (jl_String_equals($source, $rt_s(180))) {
+                if (jl_String_equals($source, $rt_s(183))) {
                     var$3 = 3;
                     break a;
                 }
                 break a;
             case -1551366093:
-                if (jl_String_equals($source, $rt_s(192))) {
+                if (jl_String_equals($source, $rt_s(195))) {
                     var$3 = 15;
                     break a;
                 }
                 break a;
             case -1548945544:
-                if (jl_String_equals($source, $rt_s(190))) {
+                if (jl_String_equals($source, $rt_s(193))) {
                     var$3 = 13;
                     break a;
                 }
                 break a;
             case -1492055959:
-                if (jl_String_equals($source, $rt_s(263))) {
+                if (jl_String_equals($source, $rt_s(266))) {
                     var$3 = 87;
                     break a;
                 }
                 break a;
             case -1489499848:
-                if (jl_String_equals($source, $rt_s(335))) {
+                if (jl_String_equals($source, $rt_s(338))) {
                     var$3 = 159;
                     break a;
                 }
                 break a;
             case -1481476170:
-                if (jl_String_equals($source, $rt_s(239))) {
+                if (jl_String_equals($source, $rt_s(242))) {
                     var$3 = 62;
                     break a;
                 }
                 break a;
             case -1400372852:
-                if (jl_String_equals($source, $rt_s(225))) {
+                if (jl_String_equals($source, $rt_s(228))) {
                     var$3 = 48;
                     break a;
                 }
                 break a;
             case -1398272192:
-                if (jl_String_equals($source, $rt_s(285))) {
+                if (jl_String_equals($source, $rt_s(288))) {
                     var$3 = 109;
                     break a;
                 }
                 break a;
             case -1378890739:
-                if (jl_String_equals($source, $rt_s(179))) {
+                if (jl_String_equals($source, $rt_s(182))) {
                     var$3 = 2;
                     break a;
                 }
                 break a;
             case -1372419362:
-                if (jl_String_equals($source, $rt_s(329))) {
+                if (jl_String_equals($source, $rt_s(332))) {
                     var$3 = 153;
                     break a;
                 }
                 break a;
             case -1322245866:
-                if (jl_String_equals($source, $rt_s(255))) {
+                if (jl_String_equals($source, $rt_s(258))) {
                     var$3 = 79;
                     break a;
                 }
                 break a;
             case -1317932804:
-                if (jl_String_equals($source, $rt_s(310))) {
+                if (jl_String_equals($source, $rt_s(313))) {
                     var$3 = 134;
                     break a;
                 }
                 break a;
             case -1239165727:
-                if (jl_String_equals($source, $rt_s(322))) {
+                if (jl_String_equals($source, $rt_s(325))) {
                     var$3 = 146;
                     break a;
                 }
                 break a;
             case -1226253477:
-                if (jl_String_equals($source, $rt_s(188))) {
+                if (jl_String_equals($source, $rt_s(191))) {
                     var$3 = 11;
                     break a;
                 }
                 break a;
             case -1226155820:
-                if (jl_String_equals($source, $rt_s(281))) {
+                if (jl_String_equals($source, $rt_s(284))) {
                     var$3 = 105;
                     break a;
                 }
                 break a;
             case -1222016710:
-                if (jl_String_equals($source, $rt_s(309))) {
+                if (jl_String_equals($source, $rt_s(312))) {
                     var$3 = 133;
                     break a;
                 }
                 break a;
             case -1189549278:
-                if (jl_String_equals($source, $rt_s(342))) {
+                if (jl_String_equals($source, $rt_s(345))) {
                     var$3 = 166;
                     break a;
                 }
                 break a;
             case -1134357937:
-                if (jl_String_equals($source, $rt_s(294))) {
+                if (jl_String_equals($source, $rt_s(297))) {
                     var$3 = 118;
                     break a;
                 }
                 break a;
             case -1072066379:
-                if (jl_String_equals($source, $rt_s(339))) {
+                if (jl_String_equals($source, $rt_s(342))) {
                     var$3 = 163;
                     break a;
                 }
                 break a;
             case -1062299896:
-                if (jl_String_equals($source, $rt_s(231))) {
+                if (jl_String_equals($source, $rt_s(234))) {
                     var$3 = 54;
                     break a;
                 }
                 break a;
             case -1061841496:
-                if (jl_String_equals($source, $rt_s(234))) {
+                if (jl_String_equals($source, $rt_s(237))) {
                     var$3 = 57;
                     break a;
                 }
                 break a;
             case -1061748292:
-                if (jl_String_equals($source, $rt_s(273))) {
+                if (jl_String_equals($source, $rt_s(276))) {
                     var$3 = 97;
                     break a;
                 }
                 break a;
             case -1059213168:
-                if (jl_String_equals($source, $rt_s(233))) {
+                if (jl_String_equals($source, $rt_s(236))) {
                     var$3 = 56;
                     break a;
                 }
                 break a;
             case -1058409771:
-                if (jl_String_equals($source, $rt_s(220))) {
+                if (jl_String_equals($source, $rt_s(223))) {
                     var$3 = 43;
                     break a;
                 }
                 break a;
             case -1039075027:
-                if (jl_String_equals($source, $rt_s(217))) {
+                if (jl_String_equals($source, $rt_s(220))) {
                     var$3 = 40;
                     break a;
                 }
                 break a;
             case -1031100590:
-                if (jl_String_equals($source, $rt_s(254))) {
+                if (jl_String_equals($source, $rt_s(257))) {
                     var$3 = 78;
                     break a;
                 }
                 break a;
             case -1004630601:
-                if (jl_String_equals($source, $rt_s(308))) {
+                if (jl_String_equals($source, $rt_s(311))) {
                     var$3 = 132;
                     break a;
                 }
                 break a;
             case -996309833:
-                if (jl_String_equals($source, $rt_s(320))) {
+                if (jl_String_equals($source, $rt_s(323))) {
                     var$3 = 144;
                     break a;
                 }
                 break a;
             case -958647574:
-                if (jl_String_equals($source, $rt_s(279))) {
+                if (jl_String_equals($source, $rt_s(282))) {
                     var$3 = 103;
                     break a;
                 }
                 break a;
             case -943666333:
-                if (jl_String_equals($source, $rt_s(212))) {
+                if (jl_String_equals($source, $rt_s(215))) {
                     var$3 = 35;
                     break a;
                 }
                 break a;
             case -942391081:
-                if (jl_String_equals($source, $rt_s(293))) {
+                if (jl_String_equals($source, $rt_s(296))) {
                     var$3 = 117;
                     break a;
                 }
                 break a;
             case -901402615:
-                if (jl_String_equals($source, $rt_s(351))) {
+                if (jl_String_equals($source, $rt_s(354))) {
                     var$3 = 175;
                     break a;
                 }
                 break a;
             case -896689045:
-                if (jl_String_equals($source, $rt_s(298))) {
+                if (jl_String_equals($source, $rt_s(301))) {
                     var$3 = 122;
                     break a;
                 }
                 break a;
             case -854265963:
-                if (jl_String_equals($source, $rt_s(317))) {
+                if (jl_String_equals($source, $rt_s(320))) {
                     var$3 = 141;
                     break a;
                 }
                 break a;
             case -842573945:
-                if (jl_String_equals($source, $rt_s(359))) {
+                if (jl_String_equals($source, $rt_s(362))) {
                     var$3 = 183;
                     break a;
                 }
                 break a;
             case -825331919:
-                if (jl_String_equals($source, $rt_s(334))) {
+                if (jl_String_equals($source, $rt_s(337))) {
                     var$3 = 158;
                     break a;
                 }
                 break a;
             case -823236161:
-                if (jl_String_equals($source, $rt_s(343))) {
+                if (jl_String_equals($source, $rt_s(346))) {
                     var$3 = 167;
                     break a;
                 }
                 break a;
             case -764541295:
-                if (jl_String_equals($source, $rt_s(208))) {
+                if (jl_String_equals($source, $rt_s(211))) {
                     var$3 = 31;
                     break a;
                 }
                 break a;
             case -760901120:
-                if (jl_String_equals($source, $rt_s(311))) {
+                if (jl_String_equals($source, $rt_s(314))) {
                     var$3 = 135;
                     break a;
                 }
                 break a;
             case -752272201:
-                if (jl_String_equals($source, $rt_s(347))) {
+                if (jl_String_equals($source, $rt_s(350))) {
                     var$3 = 171;
                     break a;
                 }
                 break a;
             case -742249314:
-                if (jl_String_equals($source, $rt_s(288))) {
+                if (jl_String_equals($source, $rt_s(291))) {
                     var$3 = 112;
                     break a;
                 }
                 break a;
             case -731513935:
-                if (jl_String_equals($source, $rt_s(250))) {
+                if (jl_String_equals($source, $rt_s(253))) {
                     var$3 = 73;
                     break a;
                 }
                 break a;
             case -633355454:
-                if (jl_String_equals($source, $rt_s(355))) {
+                if (jl_String_equals($source, $rt_s(358))) {
                     var$3 = 179;
                     break a;
                 }
                 break a;
             case -626341222:
-                if (jl_String_equals($source, $rt_s(348))) {
+                if (jl_String_equals($source, $rt_s(351))) {
                     var$3 = 172;
                     break a;
                 }
                 break a;
             case -622890693:
-                if (jl_String_equals($source, $rt_s(228))) {
+                if (jl_String_equals($source, $rt_s(231))) {
                     var$3 = 51;
                     break a;
                 }
                 break a;
             case -622544917:
-                if (jl_String_equals($source, $rt_s(315))) {
+                if (jl_String_equals($source, $rt_s(318))) {
                     var$3 = 139;
                     break a;
                 }
                 break a;
             case -600211245:
-                if (jl_String_equals($source, $rt_s(213))) {
+                if (jl_String_equals($source, $rt_s(216))) {
                     var$3 = 36;
                     break a;
                 }
                 break a;
             case -592473933:
-                if (jl_String_equals($source, $rt_s(318))) {
+                if (jl_String_equals($source, $rt_s(321))) {
                     var$3 = 142;
                     break a;
                 }
                 break a;
             case -568792107:
-                if (jl_String_equals($source, $rt_s(256))) {
+                if (jl_String_equals($source, $rt_s(259))) {
                     var$3 = 80;
                     break a;
                 }
                 break a;
             case -567202671:
-                if (jl_String_equals($source, $rt_s(241))) {
+                if (jl_String_equals($source, $rt_s(244))) {
                     var$3 = 64;
                     break a;
                 }
                 break a;
             case -538572698:
-                if (jl_String_equals($source, $rt_s(295))) {
+                if (jl_String_equals($source, $rt_s(298))) {
                     var$3 = 119;
                     break a;
                 }
                 break a;
             case -503130135:
-                if (jl_String_equals($source, $rt_s(262))) {
+                if (jl_String_equals($source, $rt_s(265))) {
                     var$3 = 86;
                     break a;
                 }
                 break a;
             case -484509353:
-                if (jl_String_equals($source, $rt_s(346))) {
+                if (jl_String_equals($source, $rt_s(349))) {
                     var$3 = 170;
                     break a;
                 }
                 break a;
             case -452622857:
-                if (jl_String_equals($source, $rt_s(229))) {
+                if (jl_String_equals($source, $rt_s(232))) {
                     var$3 = 52;
                     break a;
                 }
                 break a;
             case -438667613:
-                if (jl_String_equals($source, $rt_s(277))) {
+                if (jl_String_equals($source, $rt_s(280))) {
                     var$3 = 101;
                     break a;
                 }
                 break a;
             case -402900408:
-                if (jl_String_equals($source, $rt_s(275))) {
+                if (jl_String_equals($source, $rt_s(278))) {
                     var$3 = 99;
                     break a;
                 }
                 break a;
             case -377003876:
-                if (jl_String_equals($source, $rt_s(300))) {
+                if (jl_String_equals($source, $rt_s(303))) {
                     var$3 = 124;
                     break a;
                 }
                 break a;
             case -318009735:
-                if (jl_String_equals($source, $rt_s(269))) {
+                if (jl_String_equals($source, $rt_s(272))) {
                     var$3 = 93;
                     break a;
                 }
                 break a;
             case -282823286:
-                if (jl_String_equals($source, $rt_s(301))) {
+                if (jl_String_equals($source, $rt_s(304))) {
                     var$3 = 125;
                     break a;
                 }
                 break a;
             case -249350565:
-                if (jl_String_equals($source, $rt_s(312))) {
+                if (jl_String_equals($source, $rt_s(315))) {
                     var$3 = 136;
                     break a;
                 }
                 break a;
             case -236316381:
-                if (jl_String_equals($source, $rt_s(274))) {
+                if (jl_String_equals($source, $rt_s(277))) {
                     var$3 = 98;
                     break a;
                 }
                 break a;
             case -225651860:
-                if (jl_String_equals($source, $rt_s(187))) {
+                if (jl_String_equals($source, $rt_s(190))) {
                     var$3 = 10;
                     break a;
                 }
                 break a;
             case -176349749:
-                if (jl_String_equals($source, $rt_s(282))) {
+                if (jl_String_equals($source, $rt_s(285))) {
                     var$3 = 106;
                     break a;
                 }
                 break a;
             case -153277206:
-                if (jl_String_equals($source, $rt_s(191))) {
+                if (jl_String_equals($source, $rt_s(194))) {
                     var$3 = 14;
                     break a;
                 }
                 break a;
             case -115295856:
-                if (jl_String_equals($source, $rt_s(304))) {
+                if (jl_String_equals($source, $rt_s(307))) {
                     var$3 = 128;
                     break a;
                 }
                 break a;
             case -15094444:
-                if (jl_String_equals($source, $rt_s(326))) {
+                if (jl_String_equals($source, $rt_s(329))) {
                     var$3 = 150;
                     break a;
                 }
                 break a;
             case 2529:
-                if (jl_String_equals($source, $rt_s(332))) {
+                if (jl_String_equals($source, $rt_s(335))) {
                     var$3 = 156;
                     break a;
                 }
                 break a;
             case 79183:
-                if (jl_String_equals($source, $rt_s(350))) {
+                if (jl_String_equals($source, $rt_s(353))) {
                     var$3 = 174;
                     break a;
                 }
                 break a;
             case 88775:
-                if (jl_String_equals($source, $rt_s(331))) {
+                if (jl_String_equals($source, $rt_s(334))) {
                     var$3 = 155;
                     break a;
                 }
                 break a;
             case 2062599:
-                if (jl_String_equals($source, $rt_s(258))) {
+                if (jl_String_equals($source, $rt_s(261))) {
                     var$3 = 82;
                     break a;
                 }
                 break a;
             case 2103152:
-                if (jl_String_equals($source, $rt_s(328))) {
+                if (jl_String_equals($source, $rt_s(331))) {
                     var$3 = 152;
                     break a;
                 }
                 break a;
             case 2135970:
-                if (jl_String_equals($source, $rt_s(261))) {
+                if (jl_String_equals($source, $rt_s(264))) {
                     var$3 = 85;
                     break a;
                 }
                 break a;
             case 2334629:
-                if (jl_String_equals($source, $rt_s(219))) {
+                if (jl_String_equals($source, $rt_s(222))) {
                     var$3 = 42;
                     break a;
                 }
                 break a;
             case 2490196:
-                if (jl_String_equals($source, $rt_s(244))) {
+                if (jl_String_equals($source, $rt_s(247))) {
                     var$3 = 67;
                     break a;
                 }
                 break a;
             case 2587682:
-                if (jl_String_equals($source, $rt_s(202))) {
+                if (jl_String_equals($source, $rt_s(205))) {
                     var$3 = 25;
                     break a;
                 }
                 break a;
             case 61420911:
-                if (jl_String_equals($source, $rt_s(340))) {
+                if (jl_String_equals($source, $rt_s(343))) {
                     var$3 = 164;
                     break a;
                 }
                 break a;
             case 65203672:
-                if (jl_String_equals($source, $rt_s(259))) {
+                if (jl_String_equals($source, $rt_s(262))) {
                     var$3 = 83;
                     break a;
                 }
                 break a;
             case 68567713:
-                if (jl_String_equals($source, $rt_s(327))) {
+                if (jl_String_equals($source, $rt_s(330))) {
                     var$3 = 151;
                     break a;
                 }
                 break a;
             case 71662367:
-                if (jl_String_equals($source, $rt_s(297))) {
+                if (jl_String_equals($source, $rt_s(300))) {
                     var$3 = 121;
                     break a;
                 }
                 break a;
             case 76320997:
-                if (jl_String_equals($source, $rt_s(227))) {
+                if (jl_String_equals($source, $rt_s(230))) {
                     var$3 = 50;
                     break a;
                 }
                 break a;
             case 76887510:
-                if (jl_String_equals($source, $rt_s(245))) {
+                if (jl_String_equals($source, $rt_s(248))) {
                     var$3 = 68;
                     break a;
                 }
                 break a;
             case 79847359:
-                if (jl_String_equals($source, $rt_s(268))) {
+                if (jl_String_equals($source, $rt_s(271))) {
                     var$3 = 92;
                     break a;
                 }
                 break a;
             case 80204866:
-                if (jl_String_equals($source, $rt_s(243))) {
+                if (jl_String_equals($source, $rt_s(246))) {
                     var$3 = 66;
                     break a;
                 }
                 break a;
             case 105529345:
-                if (jl_String_equals($source, $rt_s(283))) {
+                if (jl_String_equals($source, $rt_s(286))) {
                     var$3 = 107;
                     break a;
                 }
                 break a;
             case 131126098:
-                if (jl_String_equals($source, $rt_s(337))) {
+                if (jl_String_equals($source, $rt_s(340))) {
                     var$3 = 161;
                     break a;
                 }
                 break a;
             case 139377346:
-                if (jl_String_equals($source, $rt_s(257))) {
+                if (jl_String_equals($source, $rt_s(260))) {
                     var$3 = 81;
                     break a;
                 }
                 break a;
             case 173262859:
-                if (jl_String_equals($source, $rt_s(357))) {
+                if (jl_String_equals($source, $rt_s(360))) {
                     var$3 = 181;
                     break a;
                 }
                 break a;
             case 219393824:
-                if (jl_String_equals($source, $rt_s(206))) {
+                if (jl_String_equals($source, $rt_s(209))) {
                     var$3 = 29;
                     break a;
                 }
                 break a;
             case 315741667:
-                if (jl_String_equals($source, $rt_s(321))) {
+                if (jl_String_equals($source, $rt_s(324))) {
                     var$3 = 145;
                     break a;
                 }
                 break a;
             case 340676200:
-                if (jl_String_equals($source, $rt_s(333))) {
+                if (jl_String_equals($source, $rt_s(336))) {
                     var$3 = 157;
                     break a;
                 }
                 break a;
             case 342411538:
-                if (jl_String_equals($source, $rt_s(278))) {
+                if (jl_String_equals($source, $rt_s(281))) {
                     var$3 = 102;
                     break a;
                 }
                 break a;
             case 374233967:
-                if (jl_String_equals($source, $rt_s(193))) {
+                if (jl_String_equals($source, $rt_s(196))) {
                     var$3 = 16;
                     break a;
                 }
                 break a;
             case 383387322:
-                if (jl_String_equals($source, $rt_s(286))) {
+                if (jl_String_equals($source, $rt_s(289))) {
                     var$3 = 110;
                     break a;
                 }
                 break a;
             case 410470153:
-                if (jl_String_equals($source, $rt_s(272))) {
+                if (jl_String_equals($source, $rt_s(275))) {
                     var$3 = 96;
                     break a;
                 }
                 break a;
             case 469118417:
-                if (jl_String_equals($source, $rt_s(358))) {
+                if (jl_String_equals($source, $rt_s(361))) {
                     var$3 = 182;
                     break a;
                 }
                 break a;
             case 507955160:
-                if (jl_String_equals($source, $rt_s(183))) {
+                if (jl_String_equals($source, $rt_s(186))) {
                     var$3 = 6;
                     break a;
                 }
                 break a;
             case 537386549:
-                if (jl_String_equals($source, $rt_s(178))) {
+                if (jl_String_equals($source, $rt_s(181))) {
                     var$3 = 1;
                     break a;
                 }
                 break a;
             case 549746933:
-                if (jl_String_equals($source, $rt_s(296))) {
+                if (jl_String_equals($source, $rt_s(299))) {
                     var$3 = 120;
                     break a;
                 }
                 break a;
             case 553700293:
-                if (jl_String_equals($source, $rt_s(271))) {
+                if (jl_String_equals($source, $rt_s(274))) {
                     var$3 = 95;
                     break a;
                 }
                 break a;
             case 566448586:
-                if (jl_String_equals($source, $rt_s(319))) {
+                if (jl_String_equals($source, $rt_s(322))) {
                     var$3 = 143;
                     break a;
                 }
                 break a;
             case 584277802:
-                if (jl_String_equals($source, $rt_s(290))) {
+                if (jl_String_equals($source, $rt_s(293))) {
                     var$3 = 114;
                     break a;
                 }
                 break a;
             case 632205467:
-                if (jl_String_equals($source, $rt_s(249))) {
+                if (jl_String_equals($source, $rt_s(252))) {
                     var$3 = 72;
                     break a;
                 }
                 break a;
             case 656634957:
-                if (jl_String_equals($source, $rt_s(240))) {
+                if (jl_String_equals($source, $rt_s(243))) {
                     var$3 = 63;
                     break a;
                 }
                 break a;
             case 672118870:
-                if (jl_String_equals($source, $rt_s(242))) {
+                if (jl_String_equals($source, $rt_s(245))) {
                     var$3 = 65;
                     break a;
                 }
                 break a;
             case 684570486:
-                if (jl_String_equals($source, $rt_s(235))) {
+                if (jl_String_equals($source, $rt_s(238))) {
                     var$3 = 58;
                     break a;
                 }
                 break a;
             case 793376650:
-                if (jl_String_equals($source, $rt_s(194))) {
+                if (jl_String_equals($source, $rt_s(197))) {
                     var$3 = 17;
                     break a;
                 }
                 break a;
             case 877145814:
-                if (jl_String_equals($source, $rt_s(280))) {
+                if (jl_String_equals($source, $rt_s(283))) {
                     var$3 = 104;
                     break a;
                 }
                 break a;
             case 879017319:
-                if (jl_String_equals($source, $rt_s(345))) {
+                if (jl_String_equals($source, $rt_s(348))) {
                     var$3 = 169;
                     break a;
                 }
                 break a;
             case 896335097:
-                if (jl_String_equals($source, $rt_s(292))) {
+                if (jl_String_equals($source, $rt_s(295))) {
                     var$3 = 116;
                     break a;
                 }
@@ -11543,301 +11574,301 @@ cfm_AppText_t = ($c, $source) => {
                 }
                 break a;
             case 933975153:
-                if (jl_String_equals($source, $rt_s(185))) {
+                if (jl_String_equals($source, $rt_s(188))) {
                     var$3 = 8;
                     break a;
                 }
                 break a;
             case 941100165:
-                if (jl_String_equals($source, $rt_s(222))) {
+                if (jl_String_equals($source, $rt_s(225))) {
                     var$3 = 45;
                     break a;
                 }
                 break a;
             case 956091420:
-                if (jl_String_equals($source, $rt_s(199))) {
+                if (jl_String_equals($source, $rt_s(202))) {
                     var$3 = 22;
                     break a;
                 }
                 break a;
             case 960835735:
-                if (jl_String_equals($source, $rt_s(184))) {
+                if (jl_String_equals($source, $rt_s(187))) {
                     var$3 = 7;
                     break a;
                 }
                 break a;
             case 992551908:
-                if (jl_String_equals($source, $rt_s(200))) {
+                if (jl_String_equals($source, $rt_s(203))) {
                     var$3 = 23;
                     break a;
                 }
                 break a;
             case 1038794263:
-                if (jl_String_equals($source, $rt_s(195))) {
+                if (jl_String_equals($source, $rt_s(198))) {
                     var$3 = 18;
                     break a;
                 }
                 break a;
             case 1062120199:
-                if (jl_String_equals($source, $rt_s(226))) {
+                if (jl_String_equals($source, $rt_s(229))) {
                     var$3 = 49;
                     break a;
                 }
                 break a;
             case 1068991994:
-                if (jl_String_equals($source, $rt_s(314))) {
+                if (jl_String_equals($source, $rt_s(317))) {
                     var$3 = 138;
                     break a;
                 }
                 break a;
             case 1085633507:
-                if (jl_String_equals($source, $rt_s(287))) {
+                if (jl_String_equals($source, $rt_s(290))) {
                     var$3 = 111;
                     break a;
                 }
                 break a;
             case 1114628582:
-                if (jl_String_equals($source, $rt_s(341))) {
+                if (jl_String_equals($source, $rt_s(344))) {
                     var$3 = 165;
                     break a;
                 }
                 break a;
             case 1120192907:
-                if (jl_String_equals($source, $rt_s(316))) {
+                if (jl_String_equals($source, $rt_s(319))) {
                     var$3 = 140;
                     break a;
                 }
                 break a;
             case 1130661925:
-                if (jl_String_equals($source, $rt_s(189))) {
+                if (jl_String_equals($source, $rt_s(192))) {
                     var$3 = 12;
                     break a;
                 }
                 break a;
             case 1216364637:
-                if (jl_String_equals($source, $rt_s(338))) {
+                if (jl_String_equals($source, $rt_s(341))) {
                     var$3 = 162;
                     break a;
                 }
                 break a;
             case 1252069795:
-                if (jl_String_equals($source, $rt_s(224))) {
+                if (jl_String_equals($source, $rt_s(227))) {
                     var$3 = 47;
                     break a;
                 }
                 break a;
             case 1285436952:
-                if (jl_String_equals($source, $rt_s(207))) {
+                if (jl_String_equals($source, $rt_s(210))) {
                     var$3 = 30;
                     break a;
                 }
                 break a;
             case 1315682688:
-                if (jl_String_equals($source, $rt_s(336))) {
+                if (jl_String_equals($source, $rt_s(339))) {
                     var$3 = 160;
                     break a;
                 }
                 break a;
             case 1330350783:
-                if (jl_String_equals($source, $rt_s(266))) {
+                if (jl_String_equals($source, $rt_s(269))) {
                     var$3 = 90;
                     break a;
                 }
                 break a;
             case 1339378076:
-                if (jl_String_equals($source, $rt_s(253))) {
+                if (jl_String_equals($source, $rt_s(256))) {
                     var$3 = 76;
                     break a;
                 }
                 break a;
             case 1341226720:
-                if (jl_String_equals($source, $rt_s(204))) {
+                if (jl_String_equals($source, $rt_s(207))) {
                     var$3 = 27;
                     break a;
                 }
                 break a;
             case 1347109029:
-                if (jl_String_equals($source, $rt_s(205))) {
+                if (jl_String_equals($source, $rt_s(208))) {
                     var$3 = 28;
                     break a;
                 }
                 break a;
             case 1370928241:
-                if (jl_String_equals($source, $rt_s(238))) {
+                if (jl_String_equals($source, $rt_s(241))) {
                     var$3 = 61;
                     break a;
                 }
                 break a;
             case 1393817938:
-                if (jl_String_equals($source, $rt_s(236))) {
+                if (jl_String_equals($source, $rt_s(239))) {
                     var$3 = 59;
                     break a;
                 }
                 break a;
             case 1439017757:
-                if (jl_String_equals($source, $rt_s(237))) {
+                if (jl_String_equals($source, $rt_s(240))) {
                     var$3 = 60;
                     break a;
                 }
                 break a;
             case 1451667214:
-                if (jl_String_equals($source, $rt_s(209))) {
+                if (jl_String_equals($source, $rt_s(212))) {
                     var$3 = 32;
                     break a;
                 }
                 break a;
             case 1479801299:
-                if (jl_String_equals($source, $rt_s(211))) {
+                if (jl_String_equals($source, $rt_s(214))) {
                     var$3 = 34;
                     break a;
                 }
                 break a;
             case 1610809889:
-                if (jl_String_equals($source, $rt_s(181))) {
+                if (jl_String_equals($source, $rt_s(184))) {
                     var$3 = 4;
                     break a;
                 }
                 break a;
             case 1620298621:
-                if (jl_String_equals($source, $rt_s(216))) {
+                if (jl_String_equals($source, $rt_s(219))) {
                     var$3 = 39;
                     break a;
                 }
                 break a;
             case 1651174553:
-                if (jl_String_equals($source, $rt_s(356))) {
+                if (jl_String_equals($source, $rt_s(359))) {
                     var$3 = 180;
                     break a;
                 }
                 break a;
             case 1663775660:
-                if (jl_String_equals($source, $rt_s(324))) {
+                if (jl_String_equals($source, $rt_s(327))) {
                     var$3 = 148;
                     break a;
                 }
                 break a;
             case 1664838842:
-                if (jl_String_equals($source, $rt_s(214))) {
+                if (jl_String_equals($source, $rt_s(217))) {
                     var$3 = 37;
                     break a;
                 }
                 break a;
             case 1671949056:
-                if (jl_String_equals($source, $rt_s(360))) {
+                if (jl_String_equals($source, $rt_s(363))) {
                     var$3 = 184;
                     break a;
                 }
                 break a;
             case 1749793167:
-                if (jl_String_equals($source, $rt_s(306))) {
+                if (jl_String_equals($source, $rt_s(309))) {
                     var$3 = 130;
                     break a;
                 }
                 break a;
             case 1752498594:
-                if (jl_String_equals($source, $rt_s(270))) {
+                if (jl_String_equals($source, $rt_s(273))) {
                     var$3 = 94;
                     break a;
                 }
                 break a;
             case 1842762410:
-                if (jl_String_equals($source, $rt_s(305))) {
+                if (jl_String_equals($source, $rt_s(308))) {
                     var$3 = 129;
                     break a;
                 }
                 break a;
             case 1850316580:
-                if (jl_String_equals($source, $rt_s(230))) {
+                if (jl_String_equals($source, $rt_s(233))) {
                     var$3 = 53;
                     break a;
                 }
                 break a;
             case 1864355047:
-                if (jl_String_equals($source, $rt_s(210))) {
+                if (jl_String_equals($source, $rt_s(213))) {
                     var$3 = 33;
                     break a;
                 }
                 break a;
             case 1915065403:
-                if (jl_String_equals($source, $rt_s(221))) {
+                if (jl_String_equals($source, $rt_s(224))) {
                     var$3 = 44;
                     break a;
                 }
                 break a;
             case 1928866420:
-                if (jl_String_equals($source, $rt_s(265))) {
+                if (jl_String_equals($source, $rt_s(268))) {
                     var$3 = 89;
                     break a;
                 }
                 break a;
             case 1959126864:
-                if (jl_String_equals($source, $rt_s(323))) {
+                if (jl_String_equals($source, $rt_s(326))) {
                     var$3 = 147;
                     break a;
                 }
                 break a;
             case 1977292835:
-                if (jl_String_equals($source, $rt_s(330))) {
+                if (jl_String_equals($source, $rt_s(333))) {
                     var$3 = 154;
                     break a;
                 }
                 break a;
             case 1993092839:
-                if (jl_String_equals($source, $rt_s(344))) {
+                if (jl_String_equals($source, $rt_s(347))) {
                     var$3 = 168;
                     break a;
                 }
                 break a;
             case 2011110042:
-                if (jl_String_equals($source, $rt_s(260))) {
+                if (jl_String_equals($source, $rt_s(263))) {
                     var$3 = 84;
                     break a;
                 }
                 break a;
             case 2043376075:
-                if (jl_String_equals($source, $rt_s(218))) {
+                if (jl_String_equals($source, $rt_s(221))) {
                     var$3 = 41;
                     break a;
                 }
                 break a;
             case 2098755476:
-                if (jl_String_equals($source, $rt_s(251))) {
+                if (jl_String_equals($source, $rt_s(254))) {
                     var$3 = 74;
                     break a;
                 }
                 break a;
             case 2101679883:
-                if (jl_String_equals($source, $rt_s(349))) {
+                if (jl_String_equals($source, $rt_s(352))) {
                     var$3 = 173;
                     break a;
                 }
                 break a;
             case 2105810037:
-                if (jl_String_equals($source, $rt_s(215))) {
+                if (jl_String_equals($source, $rt_s(218))) {
                     var$3 = 38;
                     break a;
                 }
                 break a;
             case 2138670431:
-                if (jl_String_equals($source, $rt_s(203))) {
+                if (jl_String_equals($source, $rt_s(206))) {
                     var$3 = 26;
                     break a;
                 }
                 break a;
             case 2143185656:
-                if (jl_String_equals($source, $rt_s(177))) {
+                if (jl_String_equals($source, $rt_s(180))) {
                     var$3 = 0;
                     break a;
                 }
                 break a;
             case 2146285546:
-                if (jl_String_equals($source, $rt_s(186))) {
+                if (jl_String_equals($source, $rt_s(189))) {
                     var$3 = 9;
                     break a;
                 }
                 break a;
             case 2146858586:
-                if (jl_String_equals($source, $rt_s(182))) {
+                if (jl_String_equals($source, $rt_s(185))) {
                     var$3 = 5;
                     break a;
                 }
@@ -12237,13 +12268,13 @@ ag_Paint$Style_$VALUES = null,
 ag_Paint$Style__clinit_ = () => {
     let var$1, var$2, var$3;
     var$1 = new ag_Paint$Style;
-    jl_Enum__init_(var$1, $rt_s(1801), 0);
+    jl_Enum__init_(var$1, $rt_s(1789), 0);
     ag_Paint$Style_FILL = var$1;
     var$1 = new ag_Paint$Style;
-    jl_Enum__init_(var$1, $rt_s(1802), 1);
+    jl_Enum__init_(var$1, $rt_s(1790), 1);
     ag_Paint$Style_STROKE = var$1;
     var$1 = new ag_Paint$Style;
-    jl_Enum__init_(var$1, $rt_s(1803), 2);
+    jl_Enum__init_(var$1, $rt_s(1791), 2);
     ag_Paint$Style_FILL_AND_STROKE = var$1;
     var$2 = $rt_createArray(ag_Paint$Style, 3);
     var$3 = var$2.data;
@@ -12421,7 +12452,7 @@ ag_Path_moveTo = ($this, $x, $y) => {
     let var$3, var$4;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1804)), $x);
+    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1792)), $x);
     jl_AbstractStringBuilder_append(var$4, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append1(var$4, $y), 93);
     ag_Path_add($this, jl_AbstractStringBuilder_toString(var$3));
@@ -12430,7 +12461,7 @@ ag_Path_lineTo = ($this, $x, $y) => {
     let var$3, var$4;
     var$3 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$3);
-    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1805)), $x);
+    var$4 = jl_StringBuilder_append1(jl_StringBuilder_append(var$3, $rt_s(1793)), $x);
     jl_AbstractStringBuilder_append(var$4, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append1(var$4, $y), 93);
     ag_Path_add($this, jl_AbstractStringBuilder_toString(var$3));
@@ -12439,7 +12470,7 @@ ag_Path_quadTo = ($this, $x, $y, $x2, $y2) => {
     let var$5, var$6;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    var$6 = jl_StringBuilder_append1(jl_StringBuilder_append(var$5, $rt_s(1402)), $x);
+    var$6 = jl_StringBuilder_append1(jl_StringBuilder_append(var$5, $rt_s(1404)), $x);
     jl_AbstractStringBuilder_append(var$6, 44);
     var$6 = jl_StringBuilder_append1(var$6, $y);
     jl_AbstractStringBuilder_append(var$6, 44);
@@ -12452,7 +12483,7 @@ ag_Path_cubicTo = ($this, $x, $y, $x2, $y2, $x3, $y3) => {
     let var$7, var$8;
     var$7 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$7);
-    var$8 = jl_StringBuilder_append1(jl_StringBuilder_append(var$7, $rt_s(1403)), $x);
+    var$8 = jl_StringBuilder_append1(jl_StringBuilder_append(var$7, $rt_s(1405)), $x);
     jl_AbstractStringBuilder_append(var$8, 44);
     var$8 = jl_StringBuilder_append1(var$8, $y);
     jl_AbstractStringBuilder_append(var$8, 44);
@@ -12466,7 +12497,7 @@ ag_Path_cubicTo = ($this, $x, $y, $x2, $y2, $x3, $y3) => {
     ag_Path_add($this, jl_AbstractStringBuilder_toString(var$7));
 },
 ag_Path_close = $this => {
-    ag_Path_add($this, $rt_s(1806));
+    ag_Path_add($this, $rt_s(1794));
 };
 function ag_BitmapFactory$Options() {
     jl_Object.call(this);
@@ -12670,7 +12701,7 @@ cfm_FlagQuiz_normalize = $input => {
             $text.$mayContainSupplCodepoints = 1;
             var$4 = jur_PatternFactory_supplRangeSet($text);
             var$5 = jur_PatternFactory_finalSet();
-            $text = jur_PatternFactory_pattern($rt_s(1807), 0, jur_PatternFactory_singleSet(var$4, var$5), 0, (-1), (-1));
+            $text = jur_PatternFactory_pattern($rt_s(1795), 0, jur_PatternFactory_singleSet(var$4, var$5), 0, (-1), (-1));
             var$4.$next1 = var$5;
             cfm_FlagQuiz_patternLiteralCache$0 = $text;
         }
@@ -12715,18 +12746,18 @@ cfm_FlagQuiz_normalize = $input => {
             var$6.$withoutSurrogates = $prefix;
             var$6.$withSurrogates = var$4;
             var$4 = jur_PatternFactory_finalSet();
-            $prefix = jur_PatternFactory_pattern($rt_s(1808), 0, jur_PatternFactory_singleSet(var$6, var$4), 0, (-1), (-1));
+            $prefix = jur_PatternFactory_pattern($rt_s(1796), 0, jur_PatternFactory_singleSet(var$6, var$4), 0, (-1), (-1));
             var$6.$next1 = var$4;
             cfm_FlagQuiz_patternLiteralCache$1 = $prefix;
         }
-        $input = jl_String_trim(jur_Matcher_replaceAll(jur_Pattern_matcher($prefix, $input), $rt_s(1809)));
+        $input = jl_String_trim(jur_Matcher_replaceAll(jur_Pattern_matcher($prefix, $input), $rt_s(1797)));
         $prefix = cfm_FlagQuiz_patternLiteralCache$2;
         if ($prefix === null) {
             var$7 = new jur_CharSet;
             jur_LeafSet__init_(var$7);
             var$7.$ch = 32;
             var$4 = jur_PatternFactory_finalSet();
-            $prefix = jur_PatternFactory_pattern($rt_s(1810), 0, jur_PatternFactory_singleSet(var$7, var$4), 0, (-1), (-1));
+            $prefix = jur_PatternFactory_pattern($rt_s(1798), 0, jur_PatternFactory_singleSet(var$7, var$4), 0, (-1), (-1));
             var$5 = new jur_LeafQuantifierSet;
             var$6 = null;
             var$8 = jur_AbstractSet_counter;
@@ -12740,12 +12771,12 @@ cfm_FlagQuiz_normalize = $input => {
             var$5.$next1 = var$4;
             cfm_FlagQuiz_patternLiteralCache$2 = $prefix;
         }
-        $text = jur_Matcher_replaceAll(jur_Pattern_matcher($prefix, $input), $rt_s(1809));
+        $text = jur_Matcher_replaceAll(jur_Pattern_matcher($prefix, $input), $rt_s(1797));
         var$9 = $rt_createArray(jl_String, 4).data;
-        var$9[0] = $rt_s(1811);
-        var$9[1] = $rt_s(1812);
-        var$9[2] = $rt_s(1813);
-        var$9[3] = $rt_s(1814);
+        var$9[0] = $rt_s(1799);
+        var$9[1] = $rt_s(1800);
+        var$9[2] = $rt_s(1801);
+        var$9[3] = $rt_s(1802);
         var$10 = var$9.length;
         var$8 = 0;
         a: {
@@ -12766,34 +12797,34 @@ cfm_FlagQuiz__clinit_ = () => {
     let var$1, var$2, var$3, var$4;
     var$1 = $rt_createArray(cfm_FlagQuiz$Country, 24);
     var$2 = var$1.data;
-    var$2[0] = cfm_FlagQuiz$Country__init_($rt_s(1395), $rt_s(1815), $rt_createArray(jl_String, 0));
-    var$2[1] = cfm_FlagQuiz$Country__init_($rt_s(1775), $rt_s(1816), $rt_createArray(jl_String, 0));
-    var$2[2] = cfm_FlagQuiz$Country__init_($rt_s(1762), $rt_s(1817), $rt_createArray(jl_String, 0));
-    var$2[3] = cfm_FlagQuiz$Country__init_($rt_s(1777), $rt_s(1818), $rt_createArray(jl_String, 0));
-    var$2[4] = cfm_FlagQuiz$Country__init_($rt_s(1769), $rt_s(1819), $rt_createArray(jl_String, 0));
-    var$2[5] = cfm_FlagQuiz$Country__init_($rt_s(1780), $rt_s(1820), $rt_createArray(jl_String, 0));
-    var$2[6] = cfm_FlagQuiz$Country__init_($rt_s(1771), $rt_s(1821), $rt_createArray(jl_String, 0));
+    var$2[0] = cfm_FlagQuiz$Country__init_($rt_s(1397), $rt_s(1803), $rt_createArray(jl_String, 0));
+    var$2[1] = cfm_FlagQuiz$Country__init_($rt_s(1777), $rt_s(1804), $rt_createArray(jl_String, 0));
+    var$2[2] = cfm_FlagQuiz$Country__init_($rt_s(1764), $rt_s(1805), $rt_createArray(jl_String, 0));
+    var$2[3] = cfm_FlagQuiz$Country__init_($rt_s(1779), $rt_s(1806), $rt_createArray(jl_String, 0));
+    var$2[4] = cfm_FlagQuiz$Country__init_($rt_s(1771), $rt_s(1807), $rt_createArray(jl_String, 0));
+    var$2[5] = cfm_FlagQuiz$Country__init_($rt_s(1782), $rt_s(1808), $rt_createArray(jl_String, 0));
+    var$2[6] = cfm_FlagQuiz$Country__init_($rt_s(1773), $rt_s(1809), $rt_createArray(jl_String, 0));
     var$3 = new cfm_FlagQuiz$Country;
     var$4 = $rt_createArray(jl_String, 1);
-    var$4.data[0] = $rt_s(1822);
-    cfm_FlagQuiz$Country__init_0(var$3, $rt_s(1767), $rt_s(1823), var$4);
+    var$4.data[0] = $rt_s(1810);
+    cfm_FlagQuiz$Country__init_0(var$3, $rt_s(1769), $rt_s(1811), var$4);
     var$2[7] = var$3;
-    var$2[8] = cfm_FlagQuiz$Country__init_($rt_s(1759), $rt_s(1824), $rt_createArray(jl_String, 0));
-    var$2[9] = cfm_FlagQuiz$Country__init_($rt_s(1778), $rt_s(1825), $rt_wrapArray(jl_String, [$rt_s(1826), $rt_s(1827)]));
-    var$2[10] = cfm_FlagQuiz$Country__init_($rt_s(1774), $rt_s(1828), $rt_createArray(jl_String, 0));
-    var$2[11] = cfm_FlagQuiz$Country__init_($rt_s(1773), $rt_s(1829), $rt_createArray(jl_String, 0));
-    var$2[12] = cfm_FlagQuiz$Country__init_($rt_s(1765), $rt_s(1830), $rt_createArray(jl_String, 0));
-    var$2[13] = cfm_FlagQuiz$Country__init_($rt_s(1763), $rt_s(1831), $rt_createArray(jl_String, 0));
-    var$2[14] = cfm_FlagQuiz$Country__init_($rt_s(1761), $rt_s(1832), $rt_createArray(jl_String, 0));
-    var$2[15] = cfm_FlagQuiz$Country__init_($rt_s(1758), $rt_s(1833), $rt_createArray(jl_String, 0));
-    var$2[16] = cfm_FlagQuiz$Country__init_($rt_s(1779), $rt_s(1834), $rt_createArray(jl_String, 0));
-    var$2[17] = cfm_FlagQuiz$Country__init_($rt_s(1766), $rt_s(1835), $rt_createArray(jl_String, 0));
-    var$2[18] = cfm_FlagQuiz$Country__init_($rt_s(1760), $rt_s(1836), $rt_createArray(jl_String, 0));
-    var$2[19] = cfm_FlagQuiz$Country__init_($rt_s(1764), $rt_s(1837), $rt_createArray(jl_String, 0));
-    var$2[20] = cfm_FlagQuiz$Country__init_($rt_s(1776), $rt_s(1838), $rt_createArray(jl_String, 0));
-    var$2[21] = cfm_FlagQuiz$Country__init_($rt_s(1770), $rt_s(1839), $rt_createArray(jl_String, 0));
-    var$2[22] = cfm_FlagQuiz$Country__init_($rt_s(1768), $rt_s(1840), $rt_createArray(jl_String, 0));
-    var$2[23] = cfm_FlagQuiz$Country__init_($rt_s(1772), $rt_s(1841), $rt_createArray(jl_String, 0));
+    var$2[8] = cfm_FlagQuiz$Country__init_($rt_s(1761), $rt_s(1812), $rt_createArray(jl_String, 0));
+    var$2[9] = cfm_FlagQuiz$Country__init_($rt_s(1780), $rt_s(1813), $rt_wrapArray(jl_String, [$rt_s(1814), $rt_s(1815)]));
+    var$2[10] = cfm_FlagQuiz$Country__init_($rt_s(1776), $rt_s(1816), $rt_createArray(jl_String, 0));
+    var$2[11] = cfm_FlagQuiz$Country__init_($rt_s(1775), $rt_s(1817), $rt_createArray(jl_String, 0));
+    var$2[12] = cfm_FlagQuiz$Country__init_($rt_s(1767), $rt_s(1818), $rt_createArray(jl_String, 0));
+    var$2[13] = cfm_FlagQuiz$Country__init_($rt_s(1765), $rt_s(1819), $rt_createArray(jl_String, 0));
+    var$2[14] = cfm_FlagQuiz$Country__init_($rt_s(1763), $rt_s(1820), $rt_createArray(jl_String, 0));
+    var$2[15] = cfm_FlagQuiz$Country__init_($rt_s(1760), $rt_s(1821), $rt_createArray(jl_String, 0));
+    var$2[16] = cfm_FlagQuiz$Country__init_($rt_s(1781), $rt_s(1822), $rt_createArray(jl_String, 0));
+    var$2[17] = cfm_FlagQuiz$Country__init_($rt_s(1768), $rt_s(1823), $rt_createArray(jl_String, 0));
+    var$2[18] = cfm_FlagQuiz$Country__init_($rt_s(1762), $rt_s(1824), $rt_createArray(jl_String, 0));
+    var$2[19] = cfm_FlagQuiz$Country__init_($rt_s(1766), $rt_s(1825), $rt_createArray(jl_String, 0));
+    var$2[20] = cfm_FlagQuiz$Country__init_($rt_s(1778), $rt_s(1826), $rt_createArray(jl_String, 0));
+    var$2[21] = cfm_FlagQuiz$Country__init_($rt_s(1772), $rt_s(1827), $rt_createArray(jl_String, 0));
+    var$2[22] = cfm_FlagQuiz$Country__init_($rt_s(1770), $rt_s(1828), $rt_createArray(jl_String, 0));
+    var$2[23] = cfm_FlagQuiz$Country__init_($rt_s(1774), $rt_s(1829), $rt_createArray(jl_String, 0));
     cfm_FlagQuiz_COUNTRIES = var$1;
 };
 function cfm_QuizShow() {
@@ -12820,6 +12851,21 @@ cfm_QuizShow_q = ($question, $a, $b, $c, $answer) => {
     var$6.$a = $answer;
     return var$6;
 },
+cfm_QuizShow_label = $mode => {
+    let var$2;
+    var$2 = $rt_createArray(jl_String, 10).data;
+    var$2[0] = $rt_s(1830);
+    var$2[1] = $rt_s(1831);
+    var$2[2] = $rt_s(1832);
+    var$2[3] = $rt_s(1833);
+    var$2[4] = $rt_s(1834);
+    var$2[5] = $rt_s(1835);
+    var$2[6] = $rt_s(1836);
+    var$2[7] = $rt_s(1837);
+    var$2[8] = $rt_s(1838);
+    var$2[9] = $rt_s(1839);
+    return var$2[$mode - 15 | 0];
+},
 cfm_QuizShow_bank = $mode => {
     let var$2;
     var$2 = cfm_QuizShow_BANKS.data;
@@ -12835,232 +12881,232 @@ cfm_QuizShow__clinit_ = () => {
     let var$1, var$2, var$3;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(1842), $rt_s(1843), $rt_s(1844), $rt_s(1845), 0);
-    var$2[1] = cfm_QuizShow_q($rt_s(1846), $rt_s(1847), $rt_s(1848), $rt_s(1849), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(1850), $rt_s(1851), $rt_s(1852), $rt_s(1853), 1);
-    var$2[3] = cfm_QuizShow_q($rt_s(1854), $rt_s(1855), $rt_s(1856), $rt_s(1857), 2);
-    var$2[4] = cfm_QuizShow_q($rt_s(1858), $rt_s(1859), $rt_s(1860), $rt_s(1861), 0);
-    var$2[5] = cfm_QuizShow_q($rt_s(1862), $rt_s(1863), $rt_s(1818), $rt_s(1816), 1);
-    var$2[6] = cfm_QuizShow_q($rt_s(1864), $rt_s(1865), $rt_s(1866), $rt_s(1867), 2);
-    var$2[7] = cfm_QuizShow_q($rt_s(1868), $rt_s(1857), $rt_s(1855), $rt_s(1869), 1);
-    var$2[8] = cfm_QuizShow_q($rt_s(1870), $rt_s(1871), $rt_s(1872), $rt_s(1873), 0);
-    var$2[9] = cfm_QuizShow_q($rt_s(1874), $rt_s(1875), $rt_s(1876), $rt_s(1877), 1);
-    var$2[10] = cfm_QuizShow_q($rt_s(1878), $rt_s(1879), $rt_s(1880), $rt_s(1881), 2);
-    var$2[11] = cfm_QuizShow_q($rt_s(1882), $rt_s(1883), $rt_s(1884), $rt_s(1885), 0);
-    var$2[12] = cfm_QuizShow_q($rt_s(1886), $rt_s(1887), $rt_s(1819), $rt_s(1888), 2);
-    var$2[13] = cfm_QuizShow_q($rt_s(1889), $rt_s(1890), $rt_s(1891), $rt_s(1892), 1);
-    var$2[14] = cfm_QuizShow_q($rt_s(1893), $rt_s(1894), $rt_s(1895), $rt_s(1896), 2);
-    var$2[15] = cfm_QuizShow_q($rt_s(1897), $rt_s(1898), $rt_s(1899), $rt_s(1900), 0);
-    var$2[16] = cfm_QuizShow_q($rt_s(1901), $rt_s(1902), $rt_s(1903), $rt_s(1904), 1);
-    var$2[17] = cfm_QuizShow_q($rt_s(1905), $rt_s(1906), $rt_s(1907), $rt_s(1908), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(1909), $rt_s(1910), $rt_s(1863), $rt_s(1816), 2);
-    var$2[19] = cfm_QuizShow_q($rt_s(1911), $rt_s(1912), $rt_s(1913), $rt_s(1914), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(1840), $rt_s(1841), $rt_s(1842), $rt_s(1843), 0);
+    var$2[1] = cfm_QuizShow_q($rt_s(1844), $rt_s(1845), $rt_s(1846), $rt_s(1847), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(1848), $rt_s(1849), $rt_s(1850), $rt_s(1851), 1);
+    var$2[3] = cfm_QuizShow_q($rt_s(1852), $rt_s(1853), $rt_s(1854), $rt_s(1855), 2);
+    var$2[4] = cfm_QuizShow_q($rt_s(1856), $rt_s(1857), $rt_s(1858), $rt_s(1859), 0);
+    var$2[5] = cfm_QuizShow_q($rt_s(1860), $rt_s(1861), $rt_s(1806), $rt_s(1804), 1);
+    var$2[6] = cfm_QuizShow_q($rt_s(1862), $rt_s(1863), $rt_s(1864), $rt_s(1865), 2);
+    var$2[7] = cfm_QuizShow_q($rt_s(1866), $rt_s(1855), $rt_s(1853), $rt_s(1867), 1);
+    var$2[8] = cfm_QuizShow_q($rt_s(1868), $rt_s(1869), $rt_s(1870), $rt_s(1871), 0);
+    var$2[9] = cfm_QuizShow_q($rt_s(1872), $rt_s(1873), $rt_s(1874), $rt_s(1875), 1);
+    var$2[10] = cfm_QuizShow_q($rt_s(1876), $rt_s(1877), $rt_s(1878), $rt_s(1879), 2);
+    var$2[11] = cfm_QuizShow_q($rt_s(1880), $rt_s(1881), $rt_s(1882), $rt_s(1883), 0);
+    var$2[12] = cfm_QuizShow_q($rt_s(1884), $rt_s(1885), $rt_s(1807), $rt_s(1886), 2);
+    var$2[13] = cfm_QuizShow_q($rt_s(1887), $rt_s(1888), $rt_s(1889), $rt_s(1890), 1);
+    var$2[14] = cfm_QuizShow_q($rt_s(1891), $rt_s(1892), $rt_s(1893), $rt_s(1894), 2);
+    var$2[15] = cfm_QuizShow_q($rt_s(1895), $rt_s(1896), $rt_s(1897), $rt_s(1898), 0);
+    var$2[16] = cfm_QuizShow_q($rt_s(1899), $rt_s(1900), $rt_s(1901), $rt_s(1902), 1);
+    var$2[17] = cfm_QuizShow_q($rt_s(1903), $rt_s(1904), $rt_s(1905), $rt_s(1906), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(1907), $rt_s(1908), $rt_s(1861), $rt_s(1804), 2);
+    var$2[19] = cfm_QuizShow_q($rt_s(1909), $rt_s(1910), $rt_s(1911), $rt_s(1912), 0);
     cfm_QuizShow_HISTORY = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(1915), $rt_s(1916), $rt_s(1917), $rt_s(1918), 0);
-    var$2[1] = cfm_QuizShow_q($rt_s(1919), $rt_s(1920), $rt_s(1921), $rt_s(1922), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(1923), $rt_s(1924), $rt_s(1925), $rt_s(1926), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(1927), $rt_s(1928), $rt_s(1929), $rt_s(1930), 0);
-    var$2[4] = cfm_QuizShow_q($rt_s(1931), $rt_s(1932), $rt_s(1933), $rt_s(1934), 2);
-    var$2[5] = cfm_QuizShow_q($rt_s(1935), $rt_s(1916), $rt_s(1936), $rt_s(1937), 0);
-    var$2[6] = cfm_QuizShow_q($rt_s(1938), $rt_s(1939), $rt_s(1940), $rt_s(1941), 1);
-    var$2[7] = cfm_QuizShow_q($rt_s(1942), $rt_s(1943), $rt_s(1944), $rt_s(1945), 0);
-    var$2[8] = cfm_QuizShow_q($rt_s(1946), $rt_s(1947), $rt_s(1948), $rt_s(1949), 1);
-    var$2[9] = cfm_QuizShow_q($rt_s(1950), $rt_s(1951), $rt_s(1952), $rt_s(1953), 0);
-    var$2[10] = cfm_QuizShow_q($rt_s(1954), $rt_s(1955), $rt_s(1956), $rt_s(1957), 0);
-    var$2[11] = cfm_QuizShow_q($rt_s(1958), $rt_s(1959), $rt_s(1960), $rt_s(1961), 2);
-    var$2[12] = cfm_QuizShow_q($rt_s(1962), $rt_s(1963), $rt_s(1964), $rt_s(1965), 0);
-    var$2[13] = cfm_QuizShow_q($rt_s(1966), $rt_s(1967), $rt_s(1968), $rt_s(1969), 1);
-    var$2[14] = cfm_QuizShow_q($rt_s(1970), $rt_s(1971), $rt_s(1972), $rt_s(1973), 2);
-    var$2[15] = cfm_QuizShow_q($rt_s(1974), $rt_s(1975), $rt_s(1976), $rt_s(1977), 1);
-    var$2[16] = cfm_QuizShow_q($rt_s(1978), $rt_s(1979), $rt_s(1980), $rt_s(1981), 2);
-    var$2[17] = cfm_QuizShow_q($rt_s(1982), $rt_s(1983), $rt_s(153), $rt_s(1984), 0);
-    var$2[18] = cfm_QuizShow_q($rt_s(1985), $rt_s(1986), $rt_s(1930), $rt_s(1987), 1);
-    var$2[19] = cfm_QuizShow_q($rt_s(1988), $rt_s(258), $rt_s(1989), $rt_s(1990), 1);
+    var$2[0] = cfm_QuizShow_q($rt_s(1913), $rt_s(1914), $rt_s(1915), $rt_s(1916), 0);
+    var$2[1] = cfm_QuizShow_q($rt_s(1917), $rt_s(1918), $rt_s(1919), $rt_s(1920), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(1921), $rt_s(1922), $rt_s(1923), $rt_s(1924), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(1925), $rt_s(1926), $rt_s(1927), $rt_s(1928), 0);
+    var$2[4] = cfm_QuizShow_q($rt_s(1929), $rt_s(1930), $rt_s(1931), $rt_s(1932), 2);
+    var$2[5] = cfm_QuizShow_q($rt_s(1933), $rt_s(1914), $rt_s(1934), $rt_s(1935), 0);
+    var$2[6] = cfm_QuizShow_q($rt_s(1936), $rt_s(1937), $rt_s(1938), $rt_s(1939), 1);
+    var$2[7] = cfm_QuizShow_q($rt_s(1940), $rt_s(1941), $rt_s(1942), $rt_s(1943), 0);
+    var$2[8] = cfm_QuizShow_q($rt_s(1944), $rt_s(1945), $rt_s(1946), $rt_s(1947), 1);
+    var$2[9] = cfm_QuizShow_q($rt_s(1948), $rt_s(1949), $rt_s(1950), $rt_s(1951), 0);
+    var$2[10] = cfm_QuizShow_q($rt_s(1952), $rt_s(1953), $rt_s(1954), $rt_s(1955), 0);
+    var$2[11] = cfm_QuizShow_q($rt_s(1956), $rt_s(1957), $rt_s(1958), $rt_s(1959), 2);
+    var$2[12] = cfm_QuizShow_q($rt_s(1960), $rt_s(1961), $rt_s(1962), $rt_s(1963), 0);
+    var$2[13] = cfm_QuizShow_q($rt_s(1964), $rt_s(1965), $rt_s(1966), $rt_s(1967), 1);
+    var$2[14] = cfm_QuizShow_q($rt_s(1968), $rt_s(1969), $rt_s(1970), $rt_s(1971), 2);
+    var$2[15] = cfm_QuizShow_q($rt_s(1972), $rt_s(1973), $rt_s(1974), $rt_s(1975), 1);
+    var$2[16] = cfm_QuizShow_q($rt_s(1976), $rt_s(1977), $rt_s(1978), $rt_s(1979), 2);
+    var$2[17] = cfm_QuizShow_q($rt_s(1980), $rt_s(1981), $rt_s(156), $rt_s(1982), 0);
+    var$2[18] = cfm_QuizShow_q($rt_s(1983), $rt_s(1984), $rt_s(1928), $rt_s(1985), 1);
+    var$2[19] = cfm_QuizShow_q($rt_s(1986), $rt_s(261), $rt_s(1987), $rt_s(1988), 1);
     cfm_QuizShow_PROVERBS = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(1991), $rt_s(1992), $rt_s(1993), $rt_s(1994), 2);
-    var$2[1] = cfm_QuizShow_q($rt_s(1995), $rt_s(1996), $rt_s(1997), $rt_s(1998), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(1999), $rt_s(1817), $rt_s(2000), $rt_s(2001), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(2002), $rt_s(2003), $rt_s(2004), $rt_s(2005), 0);
-    var$2[4] = cfm_QuizShow_q($rt_s(2006), $rt_s(2007), $rt_s(2008), $rt_s(2009), 1);
-    var$2[5] = cfm_QuizShow_q($rt_s(2010), $rt_s(2011), $rt_s(2012), $rt_s(1984), 2);
-    var$2[6] = cfm_QuizShow_q($rt_s(2013), $rt_s(2014), $rt_s(2015), $rt_s(2016), 0);
-    var$2[7] = cfm_QuizShow_q($rt_s(2017), $rt_s(1983), $rt_s(2011), $rt_s(2012), 0);
-    var$2[8] = cfm_QuizShow_q($rt_s(2018), $rt_s(1984), $rt_s(2019), $rt_s(2020), 1);
-    var$2[9] = cfm_QuizShow_q($rt_s(2021), $rt_s(2022), $rt_s(2023), $rt_s(2024), 2);
-    var$2[10] = cfm_QuizShow_q($rt_s(2025), $rt_s(2026), $rt_s(2027), $rt_s(2028), 1);
-    var$2[11] = cfm_QuizShow_q($rt_s(2029), $rt_s(1984), $rt_s(2019), $rt_s(2020), 1);
-    var$2[12] = cfm_QuizShow_q($rt_s(2030), $rt_s(2031), $rt_s(2032), $rt_s(2033), 0);
-    var$2[13] = cfm_QuizShow_q($rt_s(2034), $rt_s(1818), $rt_s(1816), $rt_s(1880), 2);
-    var$2[14] = cfm_QuizShow_q($rt_s(2035), $rt_s(2036), $rt_s(2037), $rt_s(2038), 0);
-    var$2[15] = cfm_QuizShow_q($rt_s(2039), $rt_s(2040), $rt_s(2041), $rt_s(2042), 1);
-    var$2[16] = cfm_QuizShow_q($rt_s(2043), $rt_s(2044), $rt_s(2045), $rt_s(2046), 1);
-    var$2[17] = cfm_QuizShow_q($rt_s(2047), $rt_s(2048), $rt_s(2049), $rt_s(2050), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(2051), $rt_s(2052), $rt_s(2053), $rt_s(2054), 2);
-    var$2[19] = cfm_QuizShow_q($rt_s(2055), $rt_s(2056), $rt_s(2057), $rt_s(2058), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(1989), $rt_s(1990), $rt_s(1991), $rt_s(1992), 2);
+    var$2[1] = cfm_QuizShow_q($rt_s(1993), $rt_s(1994), $rt_s(1995), $rt_s(1996), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(1997), $rt_s(1805), $rt_s(1998), $rt_s(1999), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(2000), $rt_s(2001), $rt_s(2002), $rt_s(2003), 0);
+    var$2[4] = cfm_QuizShow_q($rt_s(2004), $rt_s(2005), $rt_s(2006), $rt_s(2007), 1);
+    var$2[5] = cfm_QuizShow_q($rt_s(2008), $rt_s(2009), $rt_s(2010), $rt_s(1982), 2);
+    var$2[6] = cfm_QuizShow_q($rt_s(2011), $rt_s(2012), $rt_s(2013), $rt_s(2014), 0);
+    var$2[7] = cfm_QuizShow_q($rt_s(2015), $rt_s(1981), $rt_s(2009), $rt_s(2010), 0);
+    var$2[8] = cfm_QuizShow_q($rt_s(2016), $rt_s(1982), $rt_s(2017), $rt_s(2018), 1);
+    var$2[9] = cfm_QuizShow_q($rt_s(2019), $rt_s(2020), $rt_s(2021), $rt_s(2022), 2);
+    var$2[10] = cfm_QuizShow_q($rt_s(2023), $rt_s(2024), $rt_s(2025), $rt_s(2026), 1);
+    var$2[11] = cfm_QuizShow_q($rt_s(2027), $rt_s(1982), $rt_s(2017), $rt_s(2018), 1);
+    var$2[12] = cfm_QuizShow_q($rt_s(2028), $rt_s(2029), $rt_s(2030), $rt_s(2031), 0);
+    var$2[13] = cfm_QuizShow_q($rt_s(2032), $rt_s(1806), $rt_s(1804), $rt_s(1878), 2);
+    var$2[14] = cfm_QuizShow_q($rt_s(2033), $rt_s(2034), $rt_s(2035), $rt_s(2036), 0);
+    var$2[15] = cfm_QuizShow_q($rt_s(2037), $rt_s(2038), $rt_s(2039), $rt_s(2040), 1);
+    var$2[16] = cfm_QuizShow_q($rt_s(2041), $rt_s(2042), $rt_s(2043), $rt_s(2044), 1);
+    var$2[17] = cfm_QuizShow_q($rt_s(2045), $rt_s(2046), $rt_s(2047), $rt_s(2048), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(2049), $rt_s(2050), $rt_s(2051), $rt_s(2052), 2);
+    var$2[19] = cfm_QuizShow_q($rt_s(2053), $rt_s(2054), $rt_s(2055), $rt_s(2056), 0);
     cfm_QuizShow_SPORT = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2059), $rt_s(2060), $rt_s(2061), $rt_s(2062), 2);
-    var$2[1] = cfm_QuizShow_q($rt_s(2063), $rt_s(2064), $rt_s(2065), $rt_s(2066), 0);
-    var$2[2] = cfm_QuizShow_q($rt_s(2067), $rt_s(1984), $rt_s(2068), $rt_s(2069), 1);
-    var$2[3] = cfm_QuizShow_q($rt_s(2070), $rt_s(2071), $rt_s(2072), $rt_s(2073), 0);
-    var$2[4] = cfm_QuizShow_q($rt_s(2074), $rt_s(2075), $rt_s(2076), $rt_s(2077), 1);
-    var$2[5] = cfm_QuizShow_q($rt_s(2078), $rt_s(2079), $rt_s(2080), $rt_s(2081), 2);
-    var$2[6] = cfm_QuizShow_q($rt_s(2082), $rt_s(2083), $rt_s(2084), $rt_s(2085), 1);
-    var$2[7] = cfm_QuizShow_q($rt_s(2086), $rt_s(2087), $rt_s(2088), $rt_s(2089), 0);
-    var$2[8] = cfm_QuizShow_q($rt_s(2090), $rt_s(2091), $rt_s(2092), $rt_s(2093), 0);
-    var$2[9] = cfm_QuizShow_q($rt_s(2094), $rt_s(2095), $rt_s(2096), $rt_s(2097), 2);
-    var$2[10] = cfm_QuizShow_q($rt_s(2098), $rt_s(2099), $rt_s(2100), $rt_s(2101), 1);
-    var$2[11] = cfm_QuizShow_q($rt_s(2102), $rt_s(2103), $rt_s(2104), $rt_s(2105), 0);
-    var$2[12] = cfm_QuizShow_q($rt_s(2106), $rt_s(2107), $rt_s(2077), $rt_s(2108), 1);
-    var$2[13] = cfm_QuizShow_q($rt_s(2109), $rt_s(2110), $rt_s(2111), $rt_s(2112), 0);
-    var$2[14] = cfm_QuizShow_q($rt_s(2113), $rt_s(1956), $rt_s(2114), $rt_s(2115), 1);
-    var$2[15] = cfm_QuizShow_q($rt_s(2116), $rt_s(2117), $rt_s(2118), $rt_s(2119), 1);
-    var$2[16] = cfm_QuizShow_q($rt_s(2120), $rt_s(2121), $rt_s(2122), $rt_s(2123), 0);
-    var$2[17] = cfm_QuizShow_q($rt_s(2124), $rt_s(2125), $rt_s(2126), $rt_s(2127), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(2128), $rt_s(2129), $rt_s(2130), $rt_s(2131), 1);
-    var$2[19] = cfm_QuizShow_q($rt_s(2132), $rt_s(2133), $rt_s(2134), $rt_s(2135), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(2057), $rt_s(2058), $rt_s(2059), $rt_s(2060), 2);
+    var$2[1] = cfm_QuizShow_q($rt_s(2061), $rt_s(2062), $rt_s(2063), $rt_s(2064), 0);
+    var$2[2] = cfm_QuizShow_q($rt_s(2065), $rt_s(1982), $rt_s(2066), $rt_s(2067), 1);
+    var$2[3] = cfm_QuizShow_q($rt_s(2068), $rt_s(2069), $rt_s(2070), $rt_s(2071), 0);
+    var$2[4] = cfm_QuizShow_q($rt_s(2072), $rt_s(2073), $rt_s(2074), $rt_s(2075), 1);
+    var$2[5] = cfm_QuizShow_q($rt_s(2076), $rt_s(2077), $rt_s(2078), $rt_s(2079), 2);
+    var$2[6] = cfm_QuizShow_q($rt_s(2080), $rt_s(2081), $rt_s(2082), $rt_s(2083), 1);
+    var$2[7] = cfm_QuizShow_q($rt_s(2084), $rt_s(2085), $rt_s(2086), $rt_s(2087), 0);
+    var$2[8] = cfm_QuizShow_q($rt_s(2088), $rt_s(2089), $rt_s(2090), $rt_s(2091), 0);
+    var$2[9] = cfm_QuizShow_q($rt_s(2092), $rt_s(2093), $rt_s(2094), $rt_s(2095), 2);
+    var$2[10] = cfm_QuizShow_q($rt_s(2096), $rt_s(2097), $rt_s(2098), $rt_s(2099), 1);
+    var$2[11] = cfm_QuizShow_q($rt_s(2100), $rt_s(2101), $rt_s(2102), $rt_s(2103), 0);
+    var$2[12] = cfm_QuizShow_q($rt_s(2104), $rt_s(2105), $rt_s(2075), $rt_s(2106), 1);
+    var$2[13] = cfm_QuizShow_q($rt_s(2107), $rt_s(2108), $rt_s(2109), $rt_s(2110), 0);
+    var$2[14] = cfm_QuizShow_q($rt_s(2111), $rt_s(1954), $rt_s(2112), $rt_s(2113), 1);
+    var$2[15] = cfm_QuizShow_q($rt_s(2114), $rt_s(2115), $rt_s(2116), $rt_s(2117), 1);
+    var$2[16] = cfm_QuizShow_q($rt_s(2118), $rt_s(2119), $rt_s(2120), $rt_s(2121), 0);
+    var$2[17] = cfm_QuizShow_q($rt_s(2122), $rt_s(2123), $rt_s(2124), $rt_s(2125), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(2126), $rt_s(2127), $rt_s(2128), $rt_s(2129), 1);
+    var$2[19] = cfm_QuizShow_q($rt_s(2130), $rt_s(2131), $rt_s(2132), $rt_s(2133), 0);
     cfm_QuizShow_HEALTH = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2136), $rt_s(2137), $rt_s(2138), $rt_s(2139), 1);
-    var$2[1] = cfm_QuizShow_q($rt_s(2140), $rt_s(2141), $rt_s(2142), $rt_s(2143), 0);
-    var$2[2] = cfm_QuizShow_q($rt_s(2144), $rt_s(2145), $rt_s(2146), $rt_s(2147), 1);
-    var$2[3] = cfm_QuizShow_q($rt_s(2148), $rt_s(2149), $rt_s(2150), $rt_s(2151), 1);
-    var$2[4] = cfm_QuizShow_q($rt_s(2152), $rt_s(2153), $rt_s(2154), $rt_s(2155), 0);
-    var$2[5] = cfm_QuizShow_q($rt_s(2156), $rt_s(2157), $rt_s(2158), $rt_s(2159), 2);
-    var$2[6] = cfm_QuizShow_q($rt_s(2160), $rt_s(2161), $rt_s(2162), $rt_s(2163), 1);
-    var$2[7] = cfm_QuizShow_q($rt_s(2164), $rt_s(2165), $rt_s(2166), $rt_s(2167), 0);
-    var$2[8] = cfm_QuizShow_q($rt_s(2168), $rt_s(2169), $rt_s(2170), $rt_s(2171), 1);
-    var$2[9] = cfm_QuizShow_q($rt_s(2172), $rt_s(2173), $rt_s(2174), $rt_s(2175), 0);
-    var$2[10] = cfm_QuizShow_q($rt_s(2176), $rt_s(2177), $rt_s(2178), $rt_s(2179), 0);
-    var$2[11] = cfm_QuizShow_q($rt_s(2180), $rt_s(2181), $rt_s(2182), $rt_s(2183), 1);
-    var$2[12] = cfm_QuizShow_q($rt_s(2184), $rt_s(2185), $rt_s(2186), $rt_s(2187), 1);
-    var$2[13] = cfm_QuizShow_q($rt_s(2188), $rt_s(2189), $rt_s(2190), $rt_s(2191), 0);
-    var$2[14] = cfm_QuizShow_q($rt_s(2192), $rt_s(2193), $rt_s(2194), $rt_s(2195), 1);
-    var$2[15] = cfm_QuizShow_q($rt_s(2196), $rt_s(2197), $rt_s(2198), $rt_s(2199), 2);
-    var$2[16] = cfm_QuizShow_q($rt_s(2200), $rt_s(2201), $rt_s(2202), $rt_s(2203), 1);
-    var$2[17] = cfm_QuizShow_q($rt_s(2204), $rt_s(2205), $rt_s(2206), $rt_s(2207), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(2208), $rt_s(2209), $rt_s(2210), $rt_s(2211), 1);
-    var$2[19] = cfm_QuizShow_q($rt_s(2212), $rt_s(2213), $rt_s(2214), $rt_s(2215), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(2134), $rt_s(2135), $rt_s(2136), $rt_s(2137), 1);
+    var$2[1] = cfm_QuizShow_q($rt_s(2138), $rt_s(2139), $rt_s(2140), $rt_s(2141), 0);
+    var$2[2] = cfm_QuizShow_q($rt_s(2142), $rt_s(2143), $rt_s(2144), $rt_s(2145), 1);
+    var$2[3] = cfm_QuizShow_q($rt_s(2146), $rt_s(2147), $rt_s(2148), $rt_s(2149), 1);
+    var$2[4] = cfm_QuizShow_q($rt_s(2150), $rt_s(2151), $rt_s(2152), $rt_s(2153), 0);
+    var$2[5] = cfm_QuizShow_q($rt_s(2154), $rt_s(2155), $rt_s(2156), $rt_s(2157), 2);
+    var$2[6] = cfm_QuizShow_q($rt_s(2158), $rt_s(2159), $rt_s(2160), $rt_s(2161), 1);
+    var$2[7] = cfm_QuizShow_q($rt_s(2162), $rt_s(2163), $rt_s(2164), $rt_s(2165), 0);
+    var$2[8] = cfm_QuizShow_q($rt_s(2166), $rt_s(2167), $rt_s(2168), $rt_s(2169), 1);
+    var$2[9] = cfm_QuizShow_q($rt_s(2170), $rt_s(2171), $rt_s(2172), $rt_s(2173), 0);
+    var$2[10] = cfm_QuizShow_q($rt_s(2174), $rt_s(2175), $rt_s(2176), $rt_s(2177), 0);
+    var$2[11] = cfm_QuizShow_q($rt_s(2178), $rt_s(2179), $rt_s(2180), $rt_s(2181), 1);
+    var$2[12] = cfm_QuizShow_q($rt_s(2182), $rt_s(2183), $rt_s(2184), $rt_s(2185), 1);
+    var$2[13] = cfm_QuizShow_q($rt_s(2186), $rt_s(2187), $rt_s(2188), $rt_s(2189), 0);
+    var$2[14] = cfm_QuizShow_q($rt_s(2190), $rt_s(2191), $rt_s(2192), $rt_s(2193), 1);
+    var$2[15] = cfm_QuizShow_q($rt_s(2194), $rt_s(2195), $rt_s(2196), $rt_s(2197), 2);
+    var$2[16] = cfm_QuizShow_q($rt_s(2198), $rt_s(2199), $rt_s(2200), $rt_s(2201), 1);
+    var$2[17] = cfm_QuizShow_q($rt_s(2202), $rt_s(2203), $rt_s(2204), $rt_s(2205), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(2206), $rt_s(2207), $rt_s(2208), $rt_s(2209), 1);
+    var$2[19] = cfm_QuizShow_q($rt_s(2210), $rt_s(2211), $rt_s(2212), $rt_s(2213), 0);
     cfm_QuizShow_TECH = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2216), $rt_s(2217), $rt_s(2218), $rt_s(2219), 1);
-    var$2[1] = cfm_QuizShow_q($rt_s(2220), $rt_s(1863), $rt_s(2221), $rt_s(2001), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(2222), $rt_s(2223), $rt_s(2224), $rt_s(1815), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(2225), $rt_s(2001), $rt_s(2226), $rt_s(2000), 0);
-    var$2[4] = cfm_QuizShow_q($rt_s(2227), $rt_s(2228), $rt_s(2229), $rt_s(2230), 0);
-    var$2[5] = cfm_QuizShow_q($rt_s(2231), $rt_s(1818), $rt_s(1910), $rt_s(2232), 1);
-    var$2[6] = cfm_QuizShow_q($rt_s(2233), $rt_s(2234), $rt_s(1815), $rt_s(1881), 0);
-    var$2[7] = cfm_QuizShow_q($rt_s(2235), $rt_s(2236), $rt_s(2237), $rt_s(2238), 1);
-    var$2[8] = cfm_QuizShow_q($rt_s(2239), $rt_s(2240), $rt_s(2241), $rt_s(2242), 0);
-    var$2[9] = cfm_QuizShow_q($rt_s(2243), $rt_s(2244), $rt_s(2245), $rt_s(2246), 1);
-    var$2[10] = cfm_QuizShow_q($rt_s(2247), $rt_s(1816), $rt_s(1880), $rt_s(1818), 2);
-    var$2[11] = cfm_QuizShow_q($rt_s(2248), $rt_s(1863), $rt_s(1815), $rt_s(1839), 0);
-    var$2[12] = cfm_QuizShow_q($rt_s(2249), $rt_s(2250), $rt_s(2251), $rt_s(2234), 0);
-    var$2[13] = cfm_QuizShow_q($rt_s(2252), $rt_s(2253), $rt_s(2254), $rt_s(2255), 1);
-    var$2[14] = cfm_QuizShow_q($rt_s(2256), $rt_s(2257), $rt_s(2001), $rt_s(2258), 0);
-    var$2[15] = cfm_QuizShow_q($rt_s(2259), $rt_s(1863), $rt_s(2000), $rt_s(1881), 1);
-    var$2[16] = cfm_QuizShow_q($rt_s(2260), $rt_s(2261), $rt_s(2262), $rt_s(2263), 1);
-    var$2[17] = cfm_QuizShow_q($rt_s(2264), $rt_s(2265), $rt_s(2266), $rt_s(2267), 2);
-    var$2[18] = cfm_QuizShow_q($rt_s(2268), $rt_s(2269), $rt_s(2270), $rt_s(2271), 0);
-    var$2[19] = cfm_QuizShow_q($rt_s(2272), $rt_s(2273), $rt_s(2274), $rt_s(2275), 1);
+    var$2[0] = cfm_QuizShow_q($rt_s(2214), $rt_s(2215), $rt_s(2216), $rt_s(2217), 1);
+    var$2[1] = cfm_QuizShow_q($rt_s(2218), $rt_s(1861), $rt_s(2219), $rt_s(1999), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(2220), $rt_s(2221), $rt_s(2222), $rt_s(1803), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(2223), $rt_s(1999), $rt_s(2224), $rt_s(1998), 0);
+    var$2[4] = cfm_QuizShow_q($rt_s(2225), $rt_s(2226), $rt_s(2227), $rt_s(2228), 0);
+    var$2[5] = cfm_QuizShow_q($rt_s(2229), $rt_s(1806), $rt_s(1908), $rt_s(2230), 1);
+    var$2[6] = cfm_QuizShow_q($rt_s(2231), $rt_s(2232), $rt_s(1803), $rt_s(1879), 0);
+    var$2[7] = cfm_QuizShow_q($rt_s(2233), $rt_s(2234), $rt_s(2235), $rt_s(2236), 1);
+    var$2[8] = cfm_QuizShow_q($rt_s(2237), $rt_s(2238), $rt_s(2239), $rt_s(2240), 0);
+    var$2[9] = cfm_QuizShow_q($rt_s(2241), $rt_s(2242), $rt_s(2243), $rt_s(2244), 1);
+    var$2[10] = cfm_QuizShow_q($rt_s(2245), $rt_s(1804), $rt_s(1878), $rt_s(1806), 2);
+    var$2[11] = cfm_QuizShow_q($rt_s(2246), $rt_s(1861), $rt_s(1803), $rt_s(1827), 0);
+    var$2[12] = cfm_QuizShow_q($rt_s(2247), $rt_s(2248), $rt_s(2249), $rt_s(2232), 0);
+    var$2[13] = cfm_QuizShow_q($rt_s(2250), $rt_s(2251), $rt_s(2252), $rt_s(2253), 1);
+    var$2[14] = cfm_QuizShow_q($rt_s(2254), $rt_s(2255), $rt_s(1999), $rt_s(2256), 0);
+    var$2[15] = cfm_QuizShow_q($rt_s(2257), $rt_s(1861), $rt_s(1998), $rt_s(1879), 1);
+    var$2[16] = cfm_QuizShow_q($rt_s(2258), $rt_s(2259), $rt_s(2260), $rt_s(2261), 1);
+    var$2[17] = cfm_QuizShow_q($rt_s(2262), $rt_s(2263), $rt_s(2264), $rt_s(2265), 2);
+    var$2[18] = cfm_QuizShow_q($rt_s(2266), $rt_s(2267), $rt_s(2268), $rt_s(2269), 0);
+    var$2[19] = cfm_QuizShow_q($rt_s(2270), $rt_s(2271), $rt_s(2272), $rt_s(2273), 1);
     cfm_QuizShow_CULTURE = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 16);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2276), $rt_s(2277), $rt_s(2278), $rt_s(2279), (-1));
-    var$2[1] = cfm_QuizShow_q($rt_s(2280), $rt_s(2281), $rt_s(2282), $rt_s(2283), (-1));
-    var$2[2] = cfm_QuizShow_q($rt_s(2284), $rt_s(2285), $rt_s(2286), $rt_s(2287), (-1));
-    var$2[3] = cfm_QuizShow_q($rt_s(2288), $rt_s(2289), $rt_s(2290), $rt_s(2291), (-1));
-    var$2[4] = cfm_QuizShow_q($rt_s(2292), $rt_s(2293), $rt_s(2294), $rt_s(2295), (-1));
-    var$2[5] = cfm_QuizShow_q($rt_s(2296), $rt_s(2297), $rt_s(2298), $rt_s(2299), (-1));
-    var$2[6] = cfm_QuizShow_q($rt_s(2300), $rt_s(2301), $rt_s(2302), $rt_s(2303), (-1));
-    var$2[7] = cfm_QuizShow_q($rt_s(2304), $rt_s(2305), $rt_s(2306), $rt_s(2307), (-1));
-    var$2[8] = cfm_QuizShow_q($rt_s(2308), $rt_s(2309), $rt_s(2310), $rt_s(2311), (-1));
-    var$2[9] = cfm_QuizShow_q($rt_s(2312), $rt_s(2313), $rt_s(2314), $rt_s(2315), (-1));
-    var$2[10] = cfm_QuizShow_q($rt_s(2316), $rt_s(2317), $rt_s(2318), $rt_s(2319), (-1));
-    var$2[11] = cfm_QuizShow_q($rt_s(2320), $rt_s(2321), $rt_s(2322), $rt_s(2323), (-1));
-    var$2[12] = cfm_QuizShow_q($rt_s(2324), $rt_s(2325), $rt_s(2326), $rt_s(2327), (-1));
-    var$2[13] = cfm_QuizShow_q($rt_s(2328), $rt_s(2329), $rt_s(2330), $rt_s(2331), (-1));
-    var$2[14] = cfm_QuizShow_q($rt_s(2332), $rt_s(2297), $rt_s(2333), $rt_s(2334), (-1));
-    var$2[15] = cfm_QuizShow_q($rt_s(2335), $rt_s(2336), $rt_s(2337), $rt_s(2338), (-1));
+    var$2[0] = cfm_QuizShow_q($rt_s(2274), $rt_s(2275), $rt_s(2276), $rt_s(2277), (-1));
+    var$2[1] = cfm_QuizShow_q($rt_s(2278), $rt_s(2279), $rt_s(2280), $rt_s(2281), (-1));
+    var$2[2] = cfm_QuizShow_q($rt_s(2282), $rt_s(2283), $rt_s(2284), $rt_s(2285), (-1));
+    var$2[3] = cfm_QuizShow_q($rt_s(2286), $rt_s(2287), $rt_s(2288), $rt_s(2289), (-1));
+    var$2[4] = cfm_QuizShow_q($rt_s(2290), $rt_s(2291), $rt_s(2292), $rt_s(2293), (-1));
+    var$2[5] = cfm_QuizShow_q($rt_s(2294), $rt_s(2295), $rt_s(2296), $rt_s(2297), (-1));
+    var$2[6] = cfm_QuizShow_q($rt_s(2298), $rt_s(2299), $rt_s(2300), $rt_s(2301), (-1));
+    var$2[7] = cfm_QuizShow_q($rt_s(2302), $rt_s(2303), $rt_s(2304), $rt_s(2305), (-1));
+    var$2[8] = cfm_QuizShow_q($rt_s(2306), $rt_s(2307), $rt_s(2308), $rt_s(2309), (-1));
+    var$2[9] = cfm_QuizShow_q($rt_s(2310), $rt_s(2311), $rt_s(2312), $rt_s(2313), (-1));
+    var$2[10] = cfm_QuizShow_q($rt_s(2314), $rt_s(2315), $rt_s(2316), $rt_s(2317), (-1));
+    var$2[11] = cfm_QuizShow_q($rt_s(2318), $rt_s(2319), $rt_s(2320), $rt_s(2321), (-1));
+    var$2[12] = cfm_QuizShow_q($rt_s(2322), $rt_s(2323), $rt_s(2324), $rt_s(2325), (-1));
+    var$2[13] = cfm_QuizShow_q($rt_s(2326), $rt_s(2327), $rt_s(2328), $rt_s(2329), (-1));
+    var$2[14] = cfm_QuizShow_q($rt_s(2330), $rt_s(2295), $rt_s(2331), $rt_s(2332), (-1));
+    var$2[15] = cfm_QuizShow_q($rt_s(2333), $rt_s(2334), $rt_s(2335), $rt_s(2336), (-1));
     cfm_QuizShow_POLL = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 18);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2339), $rt_s(2340), $rt_s(2341), $rt_s(2342), 1);
-    var$2[1] = cfm_QuizShow_q($rt_s(2343), $rt_s(2344), $rt_s(2345), $rt_s(2346), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(2347), $rt_s(2348), $rt_s(2349), $rt_s(2350), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(2351), $rt_s(2352), $rt_s(2353), $rt_s(2354), 1);
-    var$2[4] = cfm_QuizShow_q($rt_s(2355), $rt_s(2356), $rt_s(2357), $rt_s(2358), 0);
-    var$2[5] = cfm_QuizShow_q($rt_s(2359), $rt_s(2360), $rt_s(2361), $rt_s(2362), 0);
-    var$2[6] = cfm_QuizShow_q($rt_s(2363), $rt_s(2364), $rt_s(2365), $rt_s(2366), 1);
-    var$2[7] = cfm_QuizShow_q($rt_s(2367), $rt_s(2368), $rt_s(2369), $rt_s(2370), 1);
-    var$2[8] = cfm_QuizShow_q($rt_s(2371), $rt_s(2372), $rt_s(2373), $rt_s(2374), 1);
-    var$2[9] = cfm_QuizShow_q($rt_s(2375), $rt_s(2376), $rt_s(2377), $rt_s(2378), 1);
-    var$2[10] = cfm_QuizShow_q($rt_s(2379), $rt_s(2380), $rt_s(2381), $rt_s(2382), 2);
-    var$2[11] = cfm_QuizShow_q($rt_s(2383), $rt_s(2384), $rt_s(2385), $rt_s(2386), 1);
-    var$2[12] = cfm_QuizShow_q($rt_s(2387), $rt_s(2388), $rt_s(2389), $rt_s(2390), 1);
-    var$2[13] = cfm_QuizShow_q($rt_s(2391), $rt_s(2392), $rt_s(2393), $rt_s(2394), 1);
-    var$2[14] = cfm_QuizShow_q($rt_s(2395), $rt_s(2396), $rt_s(2397), $rt_s(2398), 2);
-    var$2[15] = cfm_QuizShow_q($rt_s(2399), $rt_s(2400), $rt_s(2401), $rt_s(2402), 1);
-    var$2[16] = cfm_QuizShow_q($rt_s(2403), $rt_s(2404), $rt_s(2405), $rt_s(2406), 0);
-    var$2[17] = cfm_QuizShow_q($rt_s(2407), $rt_s(2408), $rt_s(2409), $rt_s(2410), 1);
+    var$2[0] = cfm_QuizShow_q($rt_s(2337), $rt_s(2338), $rt_s(2339), $rt_s(2340), 1);
+    var$2[1] = cfm_QuizShow_q($rt_s(2341), $rt_s(2342), $rt_s(2343), $rt_s(2344), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(2345), $rt_s(2346), $rt_s(2347), $rt_s(2348), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(2349), $rt_s(2350), $rt_s(2351), $rt_s(2352), 1);
+    var$2[4] = cfm_QuizShow_q($rt_s(2353), $rt_s(2354), $rt_s(2355), $rt_s(2356), 0);
+    var$2[5] = cfm_QuizShow_q($rt_s(2357), $rt_s(2358), $rt_s(2359), $rt_s(2360), 0);
+    var$2[6] = cfm_QuizShow_q($rt_s(2361), $rt_s(2362), $rt_s(2363), $rt_s(2364), 1);
+    var$2[7] = cfm_QuizShow_q($rt_s(2365), $rt_s(2366), $rt_s(2367), $rt_s(2368), 1);
+    var$2[8] = cfm_QuizShow_q($rt_s(2369), $rt_s(2370), $rt_s(2371), $rt_s(2372), 1);
+    var$2[9] = cfm_QuizShow_q($rt_s(2373), $rt_s(2374), $rt_s(2375), $rt_s(2376), 1);
+    var$2[10] = cfm_QuizShow_q($rt_s(2377), $rt_s(2378), $rt_s(2379), $rt_s(2380), 2);
+    var$2[11] = cfm_QuizShow_q($rt_s(2381), $rt_s(2382), $rt_s(2383), $rt_s(2384), 1);
+    var$2[12] = cfm_QuizShow_q($rt_s(2385), $rt_s(2386), $rt_s(2387), $rt_s(2388), 1);
+    var$2[13] = cfm_QuizShow_q($rt_s(2389), $rt_s(2390), $rt_s(2391), $rt_s(2392), 1);
+    var$2[14] = cfm_QuizShow_q($rt_s(2393), $rt_s(2394), $rt_s(2395), $rt_s(2396), 2);
+    var$2[15] = cfm_QuizShow_q($rt_s(2397), $rt_s(2398), $rt_s(2399), $rt_s(2400), 1);
+    var$2[16] = cfm_QuizShow_q($rt_s(2401), $rt_s(2402), $rt_s(2403), $rt_s(2404), 0);
+    var$2[17] = cfm_QuizShow_q($rt_s(2405), $rt_s(2406), $rt_s(2407), $rt_s(2408), 1);
     cfm_QuizShow_INTERVIEW = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 20);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2411), $rt_s(2412), $rt_s(2413), $rt_s(2414), 1);
-    var$2[1] = cfm_QuizShow_q($rt_s(2415), $rt_s(2416), $rt_s(2417), $rt_s(2418), 1);
-    var$2[2] = cfm_QuizShow_q($rt_s(2419), $rt_s(2420), $rt_s(2421), $rt_s(2422), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(2423), $rt_s(2020), $rt_s(2068), $rt_s(2424), 1);
-    var$2[4] = cfm_QuizShow_q($rt_s(2425), $rt_s(2426), $rt_s(2427), $rt_s(2428), 1);
-    var$2[5] = cfm_QuizShow_q($rt_s(2429), $rt_s(2430), $rt_s(2431), $rt_s(2432), 1);
-    var$2[6] = cfm_QuizShow_q($rt_s(2433), $rt_s(2434), $rt_s(2435), $rt_s(2436), 0);
-    var$2[7] = cfm_QuizShow_q($rt_s(2437), $rt_s(2019), $rt_s(2020), $rt_s(2438), 2);
-    var$2[8] = cfm_QuizShow_q($rt_s(2439), $rt_s(2427), $rt_s(2440), $rt_s(2441), 2);
-    var$2[9] = cfm_QuizShow_q($rt_s(2442), $rt_s(2443), $rt_s(2444), $rt_s(2445), 1);
-    var$2[10] = cfm_QuizShow_q($rt_s(2446), $rt_s(2019), $rt_s(2020), $rt_s(2438), 2);
-    var$2[11] = cfm_QuizShow_q($rt_s(2447), $rt_s(2448), $rt_s(2449), $rt_s(2450), 1);
-    var$2[12] = cfm_QuizShow_q($rt_s(2451), $rt_s(2428), $rt_s(2452), $rt_s(2453), 1);
-    var$2[13] = cfm_QuizShow_q($rt_s(2454), $rt_s(2455), $rt_s(2456), $rt_s(2457), 1);
-    var$2[14] = cfm_QuizShow_q($rt_s(2458), $rt_s(2459), $rt_s(2460), $rt_s(2461), 2);
-    var$2[15] = cfm_QuizShow_q($rt_s(2462), $rt_s(2463), $rt_s(2464), $rt_s(2146), 0);
-    var$2[16] = cfm_QuizShow_q($rt_s(2465), $rt_s(2466), $rt_s(2467), $rt_s(2468), 1);
-    var$2[17] = cfm_QuizShow_q($rt_s(2469), $rt_s(2470), $rt_s(2471), $rt_s(2453), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(2472), $rt_s(2473), $rt_s(2474), $rt_s(2065), 1);
-    var$2[19] = cfm_QuizShow_q($rt_s(2475), $rt_s(2476), $rt_s(2477), $rt_s(2478), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(2409), $rt_s(2410), $rt_s(2411), $rt_s(2412), 1);
+    var$2[1] = cfm_QuizShow_q($rt_s(2413), $rt_s(2414), $rt_s(2415), $rt_s(2416), 1);
+    var$2[2] = cfm_QuizShow_q($rt_s(2417), $rt_s(2418), $rt_s(2419), $rt_s(2420), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(2421), $rt_s(2018), $rt_s(2066), $rt_s(2422), 1);
+    var$2[4] = cfm_QuizShow_q($rt_s(2423), $rt_s(2424), $rt_s(2425), $rt_s(2426), 1);
+    var$2[5] = cfm_QuizShow_q($rt_s(2427), $rt_s(2428), $rt_s(2429), $rt_s(2430), 1);
+    var$2[6] = cfm_QuizShow_q($rt_s(2431), $rt_s(2432), $rt_s(2433), $rt_s(2434), 0);
+    var$2[7] = cfm_QuizShow_q($rt_s(2435), $rt_s(2017), $rt_s(2018), $rt_s(2436), 2);
+    var$2[8] = cfm_QuizShow_q($rt_s(2437), $rt_s(2425), $rt_s(2438), $rt_s(2439), 2);
+    var$2[9] = cfm_QuizShow_q($rt_s(2440), $rt_s(2441), $rt_s(2442), $rt_s(2443), 1);
+    var$2[10] = cfm_QuizShow_q($rt_s(2444), $rt_s(2017), $rt_s(2018), $rt_s(2436), 2);
+    var$2[11] = cfm_QuizShow_q($rt_s(2445), $rt_s(2446), $rt_s(2447), $rt_s(2448), 1);
+    var$2[12] = cfm_QuizShow_q($rt_s(2449), $rt_s(2426), $rt_s(2450), $rt_s(2451), 1);
+    var$2[13] = cfm_QuizShow_q($rt_s(2452), $rt_s(2453), $rt_s(2454), $rt_s(2455), 1);
+    var$2[14] = cfm_QuizShow_q($rt_s(2456), $rt_s(2457), $rt_s(2458), $rt_s(2459), 2);
+    var$2[15] = cfm_QuizShow_q($rt_s(2460), $rt_s(2461), $rt_s(2462), $rt_s(2144), 0);
+    var$2[16] = cfm_QuizShow_q($rt_s(2463), $rt_s(2464), $rt_s(2465), $rt_s(2466), 1);
+    var$2[17] = cfm_QuizShow_q($rt_s(2467), $rt_s(2468), $rt_s(2469), $rt_s(2451), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(2470), $rt_s(2471), $rt_s(2472), $rt_s(2063), 1);
+    var$2[19] = cfm_QuizShow_q($rt_s(2473), $rt_s(2474), $rt_s(2475), $rt_s(2476), 0);
     cfm_QuizShow_SURPRISE = var$1;
     var$1 = $rt_createArray(cfm_QuizShow$Quiz, 25);
     var$2 = var$1.data;
-    var$2[0] = cfm_QuizShow_q($rt_s(2479), $rt_s(2480), $rt_s(2481), $rt_s(2482), 0);
-    var$2[1] = cfm_QuizShow_q($rt_s(2483), $rt_s(2484), $rt_s(2485), $rt_s(2486), 0);
-    var$2[2] = cfm_QuizShow_q($rt_s(2487), $rt_s(2488), $rt_s(2489), $rt_s(2490), 2);
-    var$2[3] = cfm_QuizShow_q($rt_s(2491), $rt_s(2492), $rt_s(2493), $rt_s(2494), 0);
-    var$2[4] = cfm_QuizShow_q($rt_s(2495), $rt_s(2496), $rt_s(2497), $rt_s(2498), 1);
-    var$2[5] = cfm_QuizShow_q($rt_s(2499), $rt_s(2500), $rt_s(2501), $rt_s(2502), 2);
-    var$2[6] = cfm_QuizShow_q($rt_s(2503), $rt_s(2504), $rt_s(2505), $rt_s(2481), 0);
-    var$2[7] = cfm_QuizShow_q($rt_s(2506), $rt_s(2507), $rt_s(2508), $rt_s(2509), 1);
-    var$2[8] = cfm_QuizShow_q($rt_s(2510), $rt_s(1920), $rt_s(2511), $rt_s(2512), 2);
-    var$2[9] = cfm_QuizShow_q($rt_s(2513), $rt_s(2514), $rt_s(2515), $rt_s(2516), 0);
-    var$2[10] = cfm_QuizShow_q($rt_s(2517), $rt_s(2518), $rt_s(2048), $rt_s(2519), 1);
-    var$2[11] = cfm_QuizShow_q($rt_s(2520), $rt_s(2521), $rt_s(1992), $rt_s(2522), 1);
-    var$2[12] = cfm_QuizShow_q($rt_s(2523), $rt_s(2524), $rt_s(2525), $rt_s(2526), 2);
-    var$2[13] = cfm_QuizShow_q($rt_s(2527), $rt_s(1983), $rt_s(2011), $rt_s(2528), 2);
-    var$2[14] = cfm_QuizShow_q($rt_s(2529), $rt_s(2530), $rt_s(2531), $rt_s(2532), 0);
-    var$2[15] = cfm_QuizShow_q($rt_s(2533), $rt_s(2534), $rt_s(2535), $rt_s(2536), 0);
-    var$2[16] = cfm_QuizShow_q($rt_s(2537), $rt_s(2494), $rt_s(2538), $rt_s(2539), 0);
-    var$2[17] = cfm_QuizShow_q($rt_s(2540), $rt_s(2541), $rt_s(2542), $rt_s(2543), 1);
-    var$2[18] = cfm_QuizShow_q($rt_s(2544), $rt_s(2545), $rt_s(2546), $rt_s(2547), 2);
-    var$2[19] = cfm_QuizShow_q($rt_s(2548), $rt_s(2549), $rt_s(2550), $rt_s(2512), 1);
-    var$2[20] = cfm_QuizShow_q($rt_s(2551), $rt_s(2552), $rt_s(2553), $rt_s(2485), 0);
-    var$2[21] = cfm_QuizShow_q($rt_s(2554), $rt_s(2489), $rt_s(2555), $rt_s(2556), 0);
-    var$2[22] = cfm_QuizShow_q($rt_s(2557), $rt_s(2558), $rt_s(2559), $rt_s(1304), 1);
-    var$2[23] = cfm_QuizShow_q($rt_s(2560), $rt_s(2561), $rt_s(2562), $rt_s(2563), 1);
-    var$2[24] = cfm_QuizShow_q($rt_s(2564), $rt_s(2565), $rt_s(2566), $rt_s(2567), 0);
+    var$2[0] = cfm_QuizShow_q($rt_s(2477), $rt_s(2478), $rt_s(2479), $rt_s(2480), 0);
+    var$2[1] = cfm_QuizShow_q($rt_s(2481), $rt_s(2482), $rt_s(2483), $rt_s(2484), 0);
+    var$2[2] = cfm_QuizShow_q($rt_s(2485), $rt_s(2486), $rt_s(2487), $rt_s(2488), 2);
+    var$2[3] = cfm_QuizShow_q($rt_s(2489), $rt_s(2490), $rt_s(2491), $rt_s(2492), 0);
+    var$2[4] = cfm_QuizShow_q($rt_s(2493), $rt_s(2494), $rt_s(2495), $rt_s(2496), 1);
+    var$2[5] = cfm_QuizShow_q($rt_s(2497), $rt_s(2498), $rt_s(2499), $rt_s(2500), 2);
+    var$2[6] = cfm_QuizShow_q($rt_s(2501), $rt_s(2502), $rt_s(2503), $rt_s(2479), 0);
+    var$2[7] = cfm_QuizShow_q($rt_s(2504), $rt_s(2505), $rt_s(2506), $rt_s(2507), 1);
+    var$2[8] = cfm_QuizShow_q($rt_s(2508), $rt_s(1918), $rt_s(2509), $rt_s(2510), 2);
+    var$2[9] = cfm_QuizShow_q($rt_s(2511), $rt_s(2512), $rt_s(2513), $rt_s(2514), 0);
+    var$2[10] = cfm_QuizShow_q($rt_s(2515), $rt_s(2516), $rt_s(2046), $rt_s(2517), 1);
+    var$2[11] = cfm_QuizShow_q($rt_s(2518), $rt_s(2519), $rt_s(1990), $rt_s(2520), 1);
+    var$2[12] = cfm_QuizShow_q($rt_s(2521), $rt_s(2522), $rt_s(2523), $rt_s(2524), 2);
+    var$2[13] = cfm_QuizShow_q($rt_s(2525), $rt_s(1981), $rt_s(2009), $rt_s(2526), 2);
+    var$2[14] = cfm_QuizShow_q($rt_s(2527), $rt_s(2528), $rt_s(2529), $rt_s(2530), 0);
+    var$2[15] = cfm_QuizShow_q($rt_s(2531), $rt_s(2532), $rt_s(2533), $rt_s(2534), 0);
+    var$2[16] = cfm_QuizShow_q($rt_s(2535), $rt_s(2492), $rt_s(2536), $rt_s(2537), 0);
+    var$2[17] = cfm_QuizShow_q($rt_s(2538), $rt_s(2539), $rt_s(2540), $rt_s(2541), 1);
+    var$2[18] = cfm_QuizShow_q($rt_s(2542), $rt_s(2543), $rt_s(2544), $rt_s(2545), 2);
+    var$2[19] = cfm_QuizShow_q($rt_s(2546), $rt_s(2547), $rt_s(2548), $rt_s(2510), 1);
+    var$2[20] = cfm_QuizShow_q($rt_s(2549), $rt_s(2550), $rt_s(2551), $rt_s(2483), 0);
+    var$2[21] = cfm_QuizShow_q($rt_s(2552), $rt_s(2487), $rt_s(2553), $rt_s(2554), 0);
+    var$2[22] = cfm_QuizShow_q($rt_s(2555), $rt_s(2556), $rt_s(2557), $rt_s(1306), 1);
+    var$2[23] = cfm_QuizShow_q($rt_s(2558), $rt_s(2559), $rt_s(2560), $rt_s(2561), 1);
+    var$2[24] = cfm_QuizShow_q($rt_s(2562), $rt_s(2563), $rt_s(2564), $rt_s(2565), 0);
     cfm_QuizShow_BRAIN = var$1;
     var$2 = $rt_createArray($rt_arraycls(cfm_QuizShow$Quiz), 10);
     var$3 = var$2.data;
@@ -13081,11 +13127,11 @@ cfm_MelodyCourse_HEIGHTS = null,
 cfm_MelodyCourse_difficulty = $stage => {
     let var$2;
     var$2 = $rt_createArray(jl_String, 5).data;
-    var$2[0] = $rt_s(2568);
-    var$2[1] = $rt_s(2569);
-    var$2[2] = $rt_s(2570);
-    var$2[3] = $rt_s(2571);
-    var$2[4] = $rt_s(2572);
+    var$2[0] = $rt_s(2566);
+    var$2[1] = $rt_s(2567);
+    var$2[2] = $rt_s(2568);
+    var$2[3] = $rt_s(2569);
+    var$2[4] = $rt_s(2570);
     return var$2[$stage - 1 | 0];
 },
 cfm_MelodyCourse_height = ($stage, $encounter) => {
@@ -13097,11 +13143,11 @@ cfm_MelodyCourse_kind = ($stage, $encounter) => {
 cfm_MelodyCourse_obstacle = ($stage, $encounter) => {
     let var$3;
     var$3 = $rt_createArray(jl_String, 5).data;
-    var$3[0] = $rt_s(2573);
-    var$3[1] = $rt_s(2574);
-    var$3[2] = $rt_s(2575);
-    var$3[3] = $rt_s(2576);
-    var$3[4] = $rt_s(2577);
+    var$3[0] = $rt_s(2571);
+    var$3[1] = $rt_s(2572);
+    var$3[2] = $rt_s(2573);
+    var$3[3] = $rt_s(2574);
+    var$3[4] = $rt_s(2575);
     return var$3[cfm_MelodyCourse_kind($stage, $encounter)];
 },
 cfm_MelodyCourse_speed = $stage => {
@@ -13198,27 +13244,27 @@ ju_Locale_getDefault = () => {
 },
 ju_Locale__clinit_ = () => {
     let $localeName, $countryIndex;
-    ju_Locale_CANADA = ju_Locale__init_($rt_s(2578), $rt_s(2579));
-    ju_Locale_CANADA_FRENCH = ju_Locale__init_($rt_s(119), $rt_s(2579));
-    ju_Locale_CHINA = ju_Locale__init_($rt_s(2580), $rt_s(2581));
-    ju_Locale_CHINESE = ju_Locale__init_($rt_s(2580), $rt_s(2));
-    ju_Locale_ENGLISH = ju_Locale__init_($rt_s(2578), $rt_s(2));
-    ju_Locale_FRANCE = ju_Locale__init_($rt_s(119), $rt_s(1775));
+    ju_Locale_CANADA = ju_Locale__init_($rt_s(2576), $rt_s(2577));
+    ju_Locale_CANADA_FRENCH = ju_Locale__init_($rt_s(119), $rt_s(2577));
+    ju_Locale_CHINA = ju_Locale__init_($rt_s(2578), $rt_s(2579));
+    ju_Locale_CHINESE = ju_Locale__init_($rt_s(2578), $rt_s(2));
+    ju_Locale_ENGLISH = ju_Locale__init_($rt_s(2576), $rt_s(2));
+    ju_Locale_FRANCE = ju_Locale__init_($rt_s(119), $rt_s(1777));
     ju_Locale_FRENCH = ju_Locale__init_($rt_s(119), $rt_s(2));
-    ju_Locale_GERMAN = ju_Locale__init_($rt_s(2582), $rt_s(2));
-    ju_Locale_GERMANY = ju_Locale__init_($rt_s(2582), $rt_s(1762));
-    ju_Locale_ITALIAN = ju_Locale__init_($rt_s(2583), $rt_s(2));
-    ju_Locale_ITALY = ju_Locale__init_($rt_s(2583), $rt_s(1777));
-    ju_Locale_JAPAN = ju_Locale__init_($rt_s(2584), $rt_s(1395));
-    ju_Locale_JAPANESE = ju_Locale__init_($rt_s(2584), $rt_s(2));
-    ju_Locale_KOREA = ju_Locale__init_($rt_s(2585), $rt_s(2586));
-    ju_Locale_KOREAN = ju_Locale__init_($rt_s(2585), $rt_s(2));
-    ju_Locale_PRC = ju_Locale__init_($rt_s(2580), $rt_s(2581));
-    ju_Locale_SIMPLIFIED_CHINESE = ju_Locale__init_($rt_s(2580), $rt_s(2581));
-    ju_Locale_TAIWAN = ju_Locale__init_($rt_s(2580), $rt_s(2587));
-    ju_Locale_TRADITIONAL_CHINESE = ju_Locale__init_($rt_s(2580), $rt_s(2587));
-    ju_Locale_UK = ju_Locale__init_($rt_s(2578), $rt_s(2588));
-    ju_Locale_US = ju_Locale__init_($rt_s(2578), $rt_s(2589));
+    ju_Locale_GERMAN = ju_Locale__init_($rt_s(2580), $rt_s(2));
+    ju_Locale_GERMANY = ju_Locale__init_($rt_s(2580), $rt_s(1764));
+    ju_Locale_ITALIAN = ju_Locale__init_($rt_s(2581), $rt_s(2));
+    ju_Locale_ITALY = ju_Locale__init_($rt_s(2581), $rt_s(1779));
+    ju_Locale_JAPAN = ju_Locale__init_($rt_s(2582), $rt_s(1397));
+    ju_Locale_JAPANESE = ju_Locale__init_($rt_s(2582), $rt_s(2));
+    ju_Locale_KOREA = ju_Locale__init_($rt_s(2583), $rt_s(2584));
+    ju_Locale_KOREAN = ju_Locale__init_($rt_s(2583), $rt_s(2));
+    ju_Locale_PRC = ju_Locale__init_($rt_s(2578), $rt_s(2579));
+    ju_Locale_SIMPLIFIED_CHINESE = ju_Locale__init_($rt_s(2578), $rt_s(2579));
+    ju_Locale_TAIWAN = ju_Locale__init_($rt_s(2578), $rt_s(2585));
+    ju_Locale_TRADITIONAL_CHINESE = ju_Locale__init_($rt_s(2578), $rt_s(2585));
+    ju_Locale_UK = ju_Locale__init_($rt_s(2576), $rt_s(2586));
+    ju_Locale_US = ju_Locale__init_($rt_s(2576), $rt_s(2587));
     ju_Locale_ROOT = ju_Locale__init_($rt_s(2), $rt_s(2));
     if (otciu_CLDRHelper_$$metadata$$10 === null)
         otciu_CLDRHelper_$$metadata$$10 = otciu_CLDRHelper_getDefaultLocale$$create();
@@ -13256,13 +13302,13 @@ ag_Paint$Align_$VALUES = null,
 ag_Paint$Align__clinit_ = () => {
     let var$1, var$2, var$3;
     var$1 = new ag_Paint$Align;
-    jl_Enum__init_(var$1, $rt_s(1482), 0);
+    jl_Enum__init_(var$1, $rt_s(1484), 0);
     ag_Paint$Align_LEFT = var$1;
     var$1 = new ag_Paint$Align;
-    jl_Enum__init_(var$1, $rt_s(2590), 1);
+    jl_Enum__init_(var$1, $rt_s(2588), 1);
     ag_Paint$Align_CENTER = var$1;
     var$1 = new ag_Paint$Align;
-    jl_Enum__init_(var$1, $rt_s(1480), 2);
+    jl_Enum__init_(var$1, $rt_s(1482), 2);
     ag_Paint$Align_RIGHT = var$1;
     var$2 = $rt_createArray(ag_Paint$Align, 3);
     var$3 = var$2.data;
@@ -13279,13 +13325,13 @@ ag_Paint$Cap_$VALUES = null,
 ag_Paint$Cap__clinit_ = () => {
     let var$1, var$2, var$3;
     var$1 = new ag_Paint$Cap;
-    jl_Enum__init_(var$1, $rt_s(2591), 0);
+    jl_Enum__init_(var$1, $rt_s(2589), 0);
     ag_Paint$Cap_BUTT = var$1;
     var$1 = new ag_Paint$Cap;
-    jl_Enum__init_(var$1, $rt_s(2592), 1);
+    jl_Enum__init_(var$1, $rt_s(2590), 1);
     ag_Paint$Cap_ROUND = var$1;
     var$1 = new ag_Paint$Cap;
-    jl_Enum__init_(var$1, $rt_s(2593), 2);
+    jl_Enum__init_(var$1, $rt_s(2591), 2);
     ag_Paint$Cap_SQUARE = var$1;
     var$2 = $rt_createArray(ag_Paint$Cap, 3);
     var$3 = var$2.data;
@@ -13567,7 +13613,7 @@ ag_LinearGradient__init_0 = ($this, $x, $y, $x2, $y2, $a, $b, $mode) => {
     var$10 = ag_Canvas_positions($mode);
     var$11 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$11);
-    $mode = jl_StringBuilder_append1(jl_StringBuilder_append(var$11, $rt_s(1804)), $x);
+    $mode = jl_StringBuilder_append1(jl_StringBuilder_append(var$11, $rt_s(1792)), $x);
     jl_AbstractStringBuilder_append($mode, 44);
     $mode = jl_StringBuilder_append1($mode, $y);
     jl_AbstractStringBuilder_append($mode, 44);
@@ -13591,7 +13637,7 @@ ag_Shader$TileMode_$VALUES = null,
 ag_Shader$TileMode__clinit_ = () => {
     let var$1, var$2;
     var$1 = new ag_Shader$TileMode;
-    jl_Enum__init_(var$1, $rt_s(2594), 0);
+    jl_Enum__init_(var$1, $rt_s(2592), 0);
     ag_Shader$TileMode_CLAMP = var$1;
     var$2 = $rt_createArray(ag_Shader$TileMode, 1);
     var$2.data[0] = var$1;
@@ -13618,11 +13664,11 @@ ag_RadialGradient__init_ = ($this, $x, $y, $r, $colors, $positions, $mode) => {
     var$8 = ag_Canvas_positions($positions);
     $mode = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($mode);
-    var$9 = jl_StringBuilder_append1(jl_StringBuilder_append($mode, $rt_s(1805)), $x);
+    var$9 = jl_StringBuilder_append1(jl_StringBuilder_append($mode, $rt_s(1793)), $x);
     jl_AbstractStringBuilder_append(var$9, 44);
     var$9 = jl_StringBuilder_append1(var$9, $y);
     jl_AbstractStringBuilder_append(var$9, 44);
-    var$9 = jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(var$9, $r), $rt_s(2595)), var$7);
+    var$9 = jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append1(var$9, $r), $rt_s(2593)), var$7);
     jl_AbstractStringBuilder_append(var$9, 44);
     jl_AbstractStringBuilder_append(jl_StringBuilder_append(var$9, var$8), 93);
     $this.$json0 = jl_AbstractStringBuilder_toString($mode);
@@ -14473,8 +14519,8 @@ ju_Formatter$FormatWriter_write = $this => {
                 if ($next != (-1))
                     $rt_throw(ju_IllegalFormatPrecisionException__init_($next));
                 if ($specifier & 1 && $this.$width0 == (-1))
-                    $rt_throw(ju_MissingFormatWidthException__init_($rt_s(2596)));
-                ju_Formatter$FormatWriter_formatGivenString($this, 0, $rt_s(2597));
+                    $rt_throw(ju_MissingFormatWidthException__init_($rt_s(2594)));
+                ju_Formatter$FormatWriter_formatGivenString($this, 0, $rt_s(2595));
                 continue;
             }
             if ($this.$flags)
@@ -14484,7 +14530,7 @@ ju_Formatter$FormatWriter_write = $this => {
                 var$2 = new ju_IllegalFormatWidthException;
                 var$3 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$3);
-                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(2598)), $specifier);
+                jl_StringBuilder_append0(jl_StringBuilder_append(var$3, $rt_s(2596)), $specifier);
                 jl_RuntimeException__init_(var$2, jl_AbstractStringBuilder_toString(var$3));
                 var$2.$width3 = $specifier;
                 $rt_throw(var$2);
@@ -14503,9 +14549,9 @@ ju_Formatter$FormatWriter_allFlagsToString = $this => {
     $result = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($result);
     $i = 0;
-    while ($i < $rt_s(2599).$nativeString.length) {
+    while ($i < $rt_s(2597).$nativeString.length) {
         if ($this.$flags & 1 << $i)
-            jl_AbstractStringBuilder_append($result, jl_String_charAt($rt_s(2599), $i));
+            jl_AbstractStringBuilder_append($result, jl_String_charAt($rt_s(2597), $i));
         $i = $i + 1 | 0;
     }
     return jl_AbstractStringBuilder_toString($result);
@@ -14515,9 +14561,9 @@ ju_Formatter$FormatWriter_formatFloat = ($this, $specifier, $upperCase) => {
     ju_Formatter$FormatWriter_verifyFlags($this, $specifier, 507);
     $decimalSize = $this.$flags;
     if ($decimalSize & 8 && $decimalSize & 16)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2600)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2598)));
     if ($decimalSize & 32 && $decimalSize & 1)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2601)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2599)));
     if ($decimalSize & 1 && $this.$width0 < 0)
         $rt_throw(ju_MissingFormatWidthException__init_(jl_String_substring($this.$format2, $this.$formatSpecifierStart, $this.$index0)));
     if ($this.$precision0 == (-1))
@@ -14561,14 +14607,14 @@ ju_Formatter$FormatWriter_formatFloat = ($this, $specifier, $upperCase) => {
     $specifier = $this.$flags;
     var$7.$groupingUsed = $specifier & 64 ? 1 : 0;
     if ($specifier & 128) {
-        $format.$negativePrefix = jt_DecimalFormat_textToFields($format, $rt_s(2602));
-        $format.$negativeSuffix = jt_DecimalFormat_textToFields($format, $rt_s(2603));
+        $format.$negativePrefix = jt_DecimalFormat_textToFields($format, $rt_s(2600));
+        $format.$negativeSuffix = jt_DecimalFormat_textToFields($format, $rt_s(2601));
     }
     $specifier = $this.$flags;
     if ($specifier & 8)
-        jt_DecimalFormat_setPositivePrefix($format, $rt_s(1728));
+        jt_DecimalFormat_setPositivePrefix($format, $rt_s(1730));
     else if ($specifier & 16)
-        jt_DecimalFormat_setPositivePrefix($format, $rt_s(1809));
+        jt_DecimalFormat_setPositivePrefix($format, $rt_s(1797));
     b: {
         var$7 = new jl_StringBuffer;
         jl_AbstractStringBuilder__init_(var$7);
@@ -14651,7 +14697,7 @@ ju_Formatter$FormatWriter_formatChar = ($this, $specifier, $upperCase) => {
                             var$5 = new ju_IllegalFormatCodePointException;
                             $arg = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_($arg);
-                            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($arg, $rt_s(2604)), $c), $rt_s(2605));
+                            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($arg, $rt_s(2602)), $c), $rt_s(2603));
                             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString($arg));
                             var$5.$codePoint = $c;
                             $rt_throw(var$5);
@@ -14851,13 +14897,13 @@ ju_Formatter$FormatWriter_formatRadixInt = ($this, $specifier, $radixLog2, $uppe
                 }
                 $str = jl_String__init_0(var$9);
             } else
-                $str = $rt_s(141);
+                $str = $rt_s(144);
         }
     }
     $sb = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($sb);
     if ($this.$flags & 4) {
-        $prefix = $radixLog2 == 4 ? $rt_s(2606) : $rt_s(141);
+        $prefix = $radixLog2 == 4 ? $rt_s(2604) : $rt_s(144);
         $arg = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($arg);
         jl_StringBuilder_append(jl_StringBuilder_append($arg, $prefix), $str);
@@ -14881,9 +14927,9 @@ ju_Formatter$FormatWriter_verifyIntFlags = $this => {
     let var$1, var$2;
     var$1 = $this.$flags;
     if (var$1 & 8 && var$1 & 16)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2600)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2598)));
     if (var$1 & 32 && var$1 & 1)
-        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2601)));
+        $rt_throw(ju_IllegalFormatFlagsException__init_($rt_s(2599)));
     var$2 = $this.$precision0;
     if (var$2 < 0) {
         if (var$1 & 1 && $this.$width0 < 0)
@@ -14946,10 +14992,10 @@ ju_Formatter$FormatWriter_verifyFlags = ($this, $conversion, $mask) => {
             $mask = (32 - var$5 | 0) - 1 | 0;
         } else
             $mask = 32;
-        var$6 = jl_String_valueOf0(jl_String_charAt($rt_s(2599), $mask));
+        var$6 = jl_String_valueOf0(jl_String_charAt($rt_s(2597), $mask));
         var$7 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$7);
-        jl_AbstractStringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(2607)), var$6), $rt_s(2608)), $conversion);
+        jl_AbstractStringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$7, $rt_s(2605)), var$6), $rt_s(2606)), $conversion);
         jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(var$7));
         var$4.$flags3 = var$6;
         var$4.$conversion0 = $conversion;
@@ -15053,7 +15099,7 @@ ju_Formatter$FormatWriter_parseFormatSpecifier = $this => {
             var$5 = jl_String_valueOf0($c);
             var$6 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$6);
-            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(2609)), var$5);
+            jl_StringBuilder_append(jl_StringBuilder_append(var$6, $rt_s(2607)), var$5);
             jl_RuntimeException__init_(var$4, jl_AbstractStringBuilder_toString(var$6));
             var$4.$flags2 = var$5;
             $rt_throw(var$4);
@@ -15716,972 +15762,972 @@ jur_AbstractCharClass$PredefinedCharacterClasses__clinit_ = () => {
     var$2 = var$1.data;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2610);
+    var$4[0] = $rt_s(2608);
     var$4[1] = jur_AbstractCharClass$LazyLower__init_0();
     var$2[0] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2611);
+    var$4[0] = $rt_s(2609);
     var$4[1] = jur_AbstractCharClass$LazyUpper__init_();
     var$2[1] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2612);
+    var$4[0] = $rt_s(2610);
     var$4[1] = jur_AbstractCharClass$LazyASCII__init_0();
     var$2[2] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2613);
+    var$4[0] = $rt_s(2611);
     var$4[1] = jur_AbstractCharClass$LazyAlpha__init_0();
     var$2[3] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2614);
+    var$4[0] = $rt_s(2612);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[4] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2615);
+    var$4[0] = $rt_s(2613);
     var$4[1] = jur_AbstractCharClass$LazyAlnum__init_();
     var$2[5] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2616);
+    var$4[0] = $rt_s(2614);
     var$4[1] = jur_AbstractCharClass$LazyPunct__init_0();
     var$2[6] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2617);
+    var$4[0] = $rt_s(2615);
     var$4[1] = jur_AbstractCharClass$LazyGraph__init_();
     var$2[7] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2618);
+    var$4[0] = $rt_s(2616);
     var$4[1] = jur_AbstractCharClass$LazyPrint__init_();
     var$2[8] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2619);
+    var$4[0] = $rt_s(2617);
     var$4[1] = jur_AbstractCharClass$LazyBlank__init_();
     var$2[9] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2620);
+    var$4[0] = $rt_s(2618);
     var$4[1] = jur_AbstractCharClass$LazyCntrl__init_();
     var$2[10] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2621);
+    var$4[0] = $rt_s(2619);
     var$4[1] = jur_AbstractCharClass$LazyXDigit__init_();
     var$2[11] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2622);
+    var$4[0] = $rt_s(2620);
     var$4[1] = jur_AbstractCharClass$LazyJavaLowerCase__init_0();
     var$2[12] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2623);
+    var$4[0] = $rt_s(2621);
     var$4[1] = jur_AbstractCharClass$LazyJavaUpperCase__init_();
     var$2[13] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2624);
+    var$4[0] = $rt_s(2622);
     var$4[1] = jur_AbstractCharClass$LazyJavaWhitespace__init_0();
     var$2[14] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2625);
+    var$4[0] = $rt_s(2623);
     var$4[1] = jur_AbstractCharClass$LazyJavaMirrored__init_0();
     var$2[15] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2626);
+    var$4[0] = $rt_s(2624);
     var$4[1] = jur_AbstractCharClass$LazyJavaDefined__init_();
     var$2[16] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2627);
+    var$4[0] = $rt_s(2625);
     var$4[1] = jur_AbstractCharClass$LazyJavaDigit__init_0();
     var$2[17] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2628);
+    var$4[0] = $rt_s(2626);
     var$4[1] = jur_AbstractCharClass$LazyJavaIdentifierIgnorable__init_0();
     var$2[18] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2629);
+    var$4[0] = $rt_s(2627);
     var$4[1] = jur_AbstractCharClass$LazyJavaISOControl__init_0();
     var$2[19] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2630);
+    var$4[0] = $rt_s(2628);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierPart__init_0();
     var$2[20] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2631);
+    var$4[0] = $rt_s(2629);
     var$4[1] = jur_AbstractCharClass$LazyJavaJavaIdentifierStart__init_0();
     var$2[21] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2632);
+    var$4[0] = $rt_s(2630);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetter__init_();
     var$2[22] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2633);
+    var$4[0] = $rt_s(2631);
     var$4[1] = jur_AbstractCharClass$LazyJavaLetterOrDigit__init_();
     var$2[23] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2634);
+    var$4[0] = $rt_s(2632);
     var$4[1] = jur_AbstractCharClass$LazyJavaSpaceChar__init_0();
     var$2[24] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2635);
+    var$4[0] = $rt_s(2633);
     var$4[1] = jur_AbstractCharClass$LazyJavaTitleCase__init_0();
     var$2[25] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2636);
+    var$4[0] = $rt_s(2634);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierPart__init_();
     var$2[26] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2637);
+    var$4[0] = $rt_s(2635);
     var$4[1] = jur_AbstractCharClass$LazyJavaUnicodeIdentifierStart__init_();
     var$2[27] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2638);
+    var$4[0] = $rt_s(2636);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[28] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2639);
+    var$4[0] = $rt_s(2637);
     var$4[1] = jur_AbstractCharClass$LazyWord__init_();
     var$2[29] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2640);
+    var$4[0] = $rt_s(2638);
     var$4[1] = jur_AbstractCharClass$LazyNonWord__init_();
     var$2[30] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2641);
+    var$4[0] = $rt_s(2639);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_space;
     var$2[31] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2642);
+    var$4[0] = $rt_s(2640);
     var$4[1] = jur_AbstractCharClass$LazyNonSpace__init_();
     var$2[32] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2643);
+    var$4[0] = $rt_s(2641);
     var$4[1] = jur_AbstractCharClass$PredefinedCharacterClasses_digit;
     var$2[33] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2644);
+    var$4[0] = $rt_s(2642);
     var$4[1] = jur_AbstractCharClass$LazyNonDigit__init_();
     var$2[34] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2645);
+    var$4[0] = $rt_s(2643);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(0, 127);
     var$2[35] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2646);
+    var$4[0] = $rt_s(2644);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(128, 255);
     var$2[36] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2647);
+    var$4[0] = $rt_s(2645);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(256, 383);
     var$2[37] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2648);
+    var$4[0] = $rt_s(2646);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(384, 591);
     var$2[38] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2649);
+    var$4[0] = $rt_s(2647);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(592, 687);
     var$2[39] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2650);
+    var$4[0] = $rt_s(2648);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(688, 767);
     var$2[40] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2651);
+    var$4[0] = $rt_s(2649);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(768, 879);
     var$2[41] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2652);
+    var$4[0] = $rt_s(2650);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(880, 1023);
     var$2[42] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2653);
+    var$4[0] = $rt_s(2651);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1024, 1279);
     var$2[43] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2654);
+    var$4[0] = $rt_s(2652);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1280, 1327);
     var$2[44] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2655);
+    var$4[0] = $rt_s(2653);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1328, 1423);
     var$2[45] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2656);
+    var$4[0] = $rt_s(2654);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1424, 1535);
     var$2[46] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2657);
+    var$4[0] = $rt_s(2655);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1536, 1791);
     var$2[47] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2658);
+    var$4[0] = $rt_s(2656);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1792, 1871);
     var$2[48] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2659);
+    var$4[0] = $rt_s(2657);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1872, 1919);
     var$2[49] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2660);
+    var$4[0] = $rt_s(2658);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(1920, 1983);
     var$2[50] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2661);
+    var$4[0] = $rt_s(2659);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2304, 2431);
     var$2[51] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2662);
+    var$4[0] = $rt_s(2660);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2432, 2559);
     var$2[52] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2663);
+    var$4[0] = $rt_s(2661);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2560, 2687);
     var$2[53] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2664);
+    var$4[0] = $rt_s(2662);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2688, 2815);
     var$2[54] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2665);
+    var$4[0] = $rt_s(2663);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2816, 2943);
     var$2[55] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2666);
+    var$4[0] = $rt_s(2664);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(2944, 3071);
     var$2[56] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2667);
+    var$4[0] = $rt_s(2665);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3072, 3199);
     var$2[57] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2668);
+    var$4[0] = $rt_s(2666);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3200, 3327);
     var$2[58] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2669);
+    var$4[0] = $rt_s(2667);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3328, 3455);
     var$2[59] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2670);
+    var$4[0] = $rt_s(2668);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3456, 3583);
     var$2[60] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2671);
+    var$4[0] = $rt_s(2669);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3584, 3711);
     var$2[61] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2672);
+    var$4[0] = $rt_s(2670);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3712, 3839);
     var$2[62] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2673);
+    var$4[0] = $rt_s(2671);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(3840, 4095);
     var$2[63] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2674);
+    var$4[0] = $rt_s(2672);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4096, 4255);
     var$2[64] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2675);
+    var$4[0] = $rt_s(2673);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4256, 4351);
     var$2[65] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2676);
+    var$4[0] = $rt_s(2674);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4352, 4607);
     var$2[66] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2677);
+    var$4[0] = $rt_s(2675);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4608, 4991);
     var$2[67] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2678);
+    var$4[0] = $rt_s(2676);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(4992, 5023);
     var$2[68] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2679);
+    var$4[0] = $rt_s(2677);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5024, 5119);
     var$2[69] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2680);
+    var$4[0] = $rt_s(2678);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5120, 5759);
     var$2[70] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2681);
+    var$4[0] = $rt_s(2679);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5760, 5791);
     var$2[71] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2682);
+    var$4[0] = $rt_s(2680);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5792, 5887);
     var$2[72] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2683);
+    var$4[0] = $rt_s(2681);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5888, 5919);
     var$2[73] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2684);
+    var$4[0] = $rt_s(2682);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5920, 5951);
     var$2[74] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2685);
+    var$4[0] = $rt_s(2683);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5952, 5983);
     var$2[75] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2686);
+    var$4[0] = $rt_s(2684);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(5984, 6015);
     var$2[76] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2687);
+    var$4[0] = $rt_s(2685);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6016, 6143);
     var$2[77] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2688);
+    var$4[0] = $rt_s(2686);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6144, 6319);
     var$2[78] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2689);
+    var$4[0] = $rt_s(2687);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6400, 6479);
     var$2[79] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2690);
+    var$4[0] = $rt_s(2688);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6480, 6527);
     var$2[80] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2691);
+    var$4[0] = $rt_s(2689);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6528, 6623);
     var$2[81] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2692);
+    var$4[0] = $rt_s(2690);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6624, 6655);
     var$2[82] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2693);
+    var$4[0] = $rt_s(2691);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(6656, 6687);
     var$2[83] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2694);
+    var$4[0] = $rt_s(2692);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7424, 7551);
     var$2[84] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2695);
+    var$4[0] = $rt_s(2693);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7552, 7615);
     var$2[85] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2696);
+    var$4[0] = $rt_s(2694);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7616, 7679);
     var$2[86] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2697);
+    var$4[0] = $rt_s(2695);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7680, 7935);
     var$2[87] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2698);
+    var$4[0] = $rt_s(2696);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(7936, 8191);
     var$2[88] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2699);
+    var$4[0] = $rt_s(2697);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8192, 8303);
     var$2[89] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2700);
+    var$4[0] = $rt_s(2698);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8304, 8351);
     var$2[90] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2701);
+    var$4[0] = $rt_s(2699);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8352, 8399);
     var$2[91] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2702);
+    var$4[0] = $rt_s(2700);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8400, 8447);
     var$2[92] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2703);
+    var$4[0] = $rt_s(2701);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8448, 8527);
     var$2[93] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2704);
+    var$4[0] = $rt_s(2702);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8528, 8591);
     var$2[94] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2705);
+    var$4[0] = $rt_s(2703);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8592, 8703);
     var$2[95] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2706);
+    var$4[0] = $rt_s(2704);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8704, 8959);
     var$2[96] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2707);
+    var$4[0] = $rt_s(2705);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(8960, 9215);
     var$2[97] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2708);
+    var$4[0] = $rt_s(2706);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9216, 9279);
     var$2[98] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2709);
+    var$4[0] = $rt_s(2707);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9280, 9311);
     var$2[99] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2710);
+    var$4[0] = $rt_s(2708);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9312, 9471);
     var$2[100] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2711);
+    var$4[0] = $rt_s(2709);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9472, 9599);
     var$2[101] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2712);
+    var$4[0] = $rt_s(2710);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9600, 9631);
     var$2[102] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2713);
+    var$4[0] = $rt_s(2711);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9632, 9727);
     var$2[103] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2714);
+    var$4[0] = $rt_s(2712);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9728, 9983);
     var$2[104] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2715);
+    var$4[0] = $rt_s(2713);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(9984, 10175);
     var$2[105] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2716);
+    var$4[0] = $rt_s(2714);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10176, 10223);
     var$2[106] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2717);
+    var$4[0] = $rt_s(2715);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10224, 10239);
     var$2[107] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2718);
+    var$4[0] = $rt_s(2716);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10240, 10495);
     var$2[108] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2719);
+    var$4[0] = $rt_s(2717);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10496, 10623);
     var$2[109] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2720);
+    var$4[0] = $rt_s(2718);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10624, 10751);
     var$2[110] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2721);
+    var$4[0] = $rt_s(2719);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(10752, 11007);
     var$2[111] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2722);
+    var$4[0] = $rt_s(2720);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11008, 11263);
     var$2[112] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2723);
+    var$4[0] = $rt_s(2721);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11264, 11359);
     var$2[113] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2724);
+    var$4[0] = $rt_s(2722);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11392, 11519);
     var$2[114] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2725);
+    var$4[0] = $rt_s(2723);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11520, 11567);
     var$2[115] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2726);
+    var$4[0] = $rt_s(2724);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11568, 11647);
     var$2[116] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2727);
+    var$4[0] = $rt_s(2725);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11648, 11743);
     var$2[117] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2728);
+    var$4[0] = $rt_s(2726);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11776, 11903);
     var$2[118] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2729);
+    var$4[0] = $rt_s(2727);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(11904, 12031);
     var$2[119] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2730);
+    var$4[0] = $rt_s(2728);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12032, 12255);
     var$2[120] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2731);
+    var$4[0] = $rt_s(2729);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12272, 12287);
     var$2[121] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2732);
+    var$4[0] = $rt_s(2730);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12288, 12351);
     var$2[122] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2733);
+    var$4[0] = $rt_s(2731);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12352, 12447);
     var$2[123] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2734);
+    var$4[0] = $rt_s(2732);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12448, 12543);
     var$2[124] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2735);
+    var$4[0] = $rt_s(2733);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12544, 12591);
     var$2[125] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2736);
+    var$4[0] = $rt_s(2734);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12592, 12687);
     var$2[126] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2737);
+    var$4[0] = $rt_s(2735);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12688, 12703);
     var$2[127] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2738);
+    var$4[0] = $rt_s(2736);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12704, 12735);
     var$2[128] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2739);
+    var$4[0] = $rt_s(2737);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12736, 12783);
     var$2[129] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2740);
+    var$4[0] = $rt_s(2738);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12784, 12799);
     var$2[130] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2741);
+    var$4[0] = $rt_s(2739);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(12800, 13055);
     var$2[131] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2742);
+    var$4[0] = $rt_s(2740);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13056, 13311);
     var$2[132] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2743);
+    var$4[0] = $rt_s(2741);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(13312, 19893);
     var$2[133] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2744);
+    var$4[0] = $rt_s(2742);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19904, 19967);
     var$2[134] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2745);
+    var$4[0] = $rt_s(2743);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(19968, 40959);
     var$2[135] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2746);
+    var$4[0] = $rt_s(2744);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(40960, 42127);
     var$2[136] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2747);
+    var$4[0] = $rt_s(2745);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42128, 42191);
     var$2[137] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2748);
+    var$4[0] = $rt_s(2746);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(42752, 42783);
     var$2[138] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2749);
+    var$4[0] = $rt_s(2747);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(43008, 43055);
     var$2[139] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2750);
+    var$4[0] = $rt_s(2748);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(44032, 55203);
     var$2[140] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2751);
+    var$4[0] = $rt_s(2749);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(55296, 56191);
     var$2[141] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2752);
+    var$4[0] = $rt_s(2750);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56192, 56319);
     var$2[142] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2753);
+    var$4[0] = $rt_s(2751);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(56320, 57343);
     var$2[143] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2754);
+    var$4[0] = $rt_s(2752);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(57344, 63743);
     var$2[144] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2755);
+    var$4[0] = $rt_s(2753);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(63744, 64255);
     var$2[145] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2756);
+    var$4[0] = $rt_s(2754);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64256, 64335);
     var$2[146] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2757);
+    var$4[0] = $rt_s(2755);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(64336, 65023);
     var$2[147] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2758);
+    var$4[0] = $rt_s(2756);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65024, 65039);
     var$2[148] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2759);
+    var$4[0] = $rt_s(2757);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65040, 65055);
     var$2[149] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2760);
+    var$4[0] = $rt_s(2758);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65056, 65071);
     var$2[150] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2761);
+    var$4[0] = $rt_s(2759);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65072, 65103);
     var$2[151] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2762);
+    var$4[0] = $rt_s(2760);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65104, 65135);
     var$2[152] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2763);
+    var$4[0] = $rt_s(2761);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65136, 65279);
     var$2[153] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2764);
+    var$4[0] = $rt_s(2762);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(65280, 65519);
     var$2[154] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2765);
+    var$4[0] = $rt_s(2763);
     var$4[1] = jur_AbstractCharClass$LazyRange__init_(0, 1114111);
     var$2[155] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2766);
+    var$4[0] = $rt_s(2764);
     var$4[1] = jur_AbstractCharClass$LazySpecialsBlock__init_();
     var$2[156] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2767);
+    var$4[0] = $rt_s(2765);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(0, 1);
     var$2[157] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2768);
+    var$4[0] = $rt_s(2766);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(62, 1);
     var$2[158] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2769);
+    var$4[0] = $rt_s(2767);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(1, 1);
     var$2[159] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2770);
+    var$4[0] = $rt_s(2768);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(2, 1);
     var$2[160] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2771);
+    var$4[0] = $rt_s(2769);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(3, 0);
     var$2[161] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2772);
+    var$4[0] = $rt_s(2770);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(4, 0);
     var$2[162] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2773);
+    var$4[0] = $rt_s(2771);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(5, 1);
     var$2[163] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2774);
+    var$4[0] = $rt_s(2772);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(448, 1);
     var$2[164] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2775);
+    var$4[0] = $rt_s(2773);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(6, 1);
     var$2[165] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2776);
+    var$4[0] = $rt_s(2774);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(7, 0);
     var$2[166] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2777);
+    var$4[0] = $rt_s(2775);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(8, 1);
     var$2[167] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2778);
+    var$4[0] = $rt_s(2776);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(3584, 1);
     var$2[168] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2779);
+    var$4[0] = $rt_s(2777);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(9, 1);
     var$2[169] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2780);
+    var$4[0] = $rt_s(2778);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(10, 1);
     var$2[170] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(332);
+    var$4[0] = $rt_s(335);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(11, 1);
     var$2[171] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2781);
+    var$4[0] = $rt_s(2779);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(28672, 0);
     var$2[172] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2782);
+    var$4[0] = $rt_s(2780);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(12, 0);
     var$2[173] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2783);
+    var$4[0] = $rt_s(2781);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(13, 0);
     var$2[174] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2784);
+    var$4[0] = $rt_s(2782);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(14, 0);
     var$2[175] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2785);
+    var$4[0] = $rt_s(2783);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_2(983040, 1, 1);
     var$2[176] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2786);
+    var$4[0] = $rt_s(2784);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(15, 0);
     var$2[177] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2787);
+    var$4[0] = $rt_s(2785);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(16, 1);
     var$2[178] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2788);
+    var$4[0] = $rt_s(2786);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(18, 1);
     var$2[179] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2789);
+    var$4[0] = $rt_s(2787);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_2(19, 0, 1);
     var$2[180] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2790);
+    var$4[0] = $rt_s(2788);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(1643118592, 1);
     var$2[181] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2791);
+    var$4[0] = $rt_s(2789);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(20, 0);
     var$2[182] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2792);
+    var$4[0] = $rt_s(2790);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(21, 0);
     var$2[183] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2793);
+    var$4[0] = $rt_s(2791);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(22, 0);
     var$2[184] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2794);
+    var$4[0] = $rt_s(2792);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(23, 0);
     var$2[185] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2795);
+    var$4[0] = $rt_s(2793);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(24, 1);
     var$2[186] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2796);
+    var$4[0] = $rt_s(2794);
     var$4[1] = jur_AbstractCharClass$LazyCategoryScope__init_(2113929216, 1);
     var$2[187] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2797);
+    var$4[0] = $rt_s(2795);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(25, 1);
     var$2[188] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2798);
+    var$4[0] = $rt_s(2796);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(26, 0);
     var$2[189] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2799);
+    var$4[0] = $rt_s(2797);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(27, 0);
     var$2[190] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2800);
+    var$4[0] = $rt_s(2798);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(28, 1);
     var$2[191] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2801);
+    var$4[0] = $rt_s(2799);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(29, 0);
     var$2[192] = var$3;
     var$3 = $rt_createArray(jl_Object, 2);
     var$4 = var$3.data;
-    var$4[0] = $rt_s(2802);
+    var$4[0] = $rt_s(2800);
     var$4[1] = jur_AbstractCharClass$LazyCategory__init_(30, 0);
     var$2[193] = var$3;
     jur_AbstractCharClass$PredefinedCharacterClasses_contents = var$1;
@@ -17092,7 +17138,7 @@ let ju_UnknownFormatConversionException__init_ = ($this, $conversion) => {
     let var$2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2803)), $conversion);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2801)), $conversion);
     jl_RuntimeException__init_($this, jl_AbstractStringBuilder_toString(var$2));
     $this.$conversion1 = $conversion;
 },
@@ -17109,7 +17155,7 @@ let ju_IllegalFormatFlagsException__init_0 = ($this, $flags) => {
     let var$2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2804)), $flags);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2802)), $flags);
     jl_RuntimeException__init_($this, jl_AbstractStringBuilder_toString(var$2));
     $this.$flags4 = $flags;
 },
@@ -17189,7 +17235,7 @@ jl_System_arraycopy = ($src, $srcPos, $dest, $destPos, $length) => {
         $rt_throw($src);
     }
     $dest = new jl_NullPointerException;
-    jl_RuntimeException__init_($dest, $rt_s(2805));
+    jl_RuntimeException__init_($dest, $rt_s(2803));
     $rt_throw($dest);
 },
 jl_System_fastArraycopy = ($src, $srcPos, $dest, $destPos, $length) => {
@@ -17229,7 +17275,7 @@ let ju_IllegalFormatPrecisionException__init_0 = ($this, var$1) => {
     let var$2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(2806)), var$1);
+    jl_StringBuilder_append0(jl_StringBuilder_append(var$2, $rt_s(2804)), var$1);
     jl_RuntimeException__init_($this, jl_AbstractStringBuilder_toString(var$2));
     $this.$precision2 = var$1;
 },
@@ -17246,7 +17292,7 @@ let ju_MissingFormatWidthException__init_0 = ($this, $formatSpecifier) => {
     let var$2;
     var$2 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$2);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2807)), $formatSpecifier);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$2, $rt_s(2805)), $formatSpecifier);
     jl_RuntimeException__init_($this, jl_AbstractStringBuilder_toString(var$2));
     $this.$formatSpecifier = $formatSpecifier;
 },
@@ -17319,9 +17365,9 @@ let ju_IllegalFormatConversionException__init_0 = ($this, $conversion, $argument
     var$3 = jl_String_valueOf($argumentClass);
     var$4 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$4);
-    var$3 = jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(2808)), var$3), $rt_s(2809));
+    var$3 = jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(var$4, $rt_s(2806)), var$3), $rt_s(2807));
     jl_AbstractStringBuilder_append(var$3, $conversion);
-    jl_StringBuilder_append(var$3, $rt_s(2810));
+    jl_StringBuilder_append(var$3, $rt_s(2808));
     jl_RuntimeException__init_($this, jl_AbstractStringBuilder_toString(var$4));
     $this.$conversion = $conversion;
     $this.$argumentClass = $argumentClass;
@@ -17437,7 +17483,7 @@ jt_DecimalFormatSymbols_clone = $this => {
             jl_Throwable_initNativeException(var$2);
             var$2.$suppressionEnabled = 1;
             var$2.$writableStackTrace = 1;
-            var$2.$message = $rt_s(2811);
+            var$2.$message = $rt_s(2809);
             var$2.$cause = $e;
             $rt_throw(var$2);
         } else {
@@ -17594,7 +17640,7 @@ jt_DecimalFormat__init_0 = ($this, $pattern, $value) => {
                     $pattern = new jl_IllegalArgumentException;
                     $value = new jl_StringBuilder;
                     jl_AbstractStringBuilder__init_($value);
-                    jl_StringBuilder_append(jl_StringBuilder_append($value, $rt_s(2812)), var$4);
+                    jl_StringBuilder_append(jl_StringBuilder_append($value, $rt_s(2810)), var$4);
                     jl_RuntimeException__init_($pattern, jl_AbstractStringBuilder_toString($value));
                     $rt_throw($pattern);
                 }
@@ -17607,7 +17653,7 @@ jt_DecimalFormat__init_0 = ($this, $pattern, $value) => {
         $this.$currency = var$3;
         $this.$positivePrefix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
         var$12 = $rt_createArray(jt_DecimalFormat$FormatField, 1);
-        var$12.data[0] = jt_DecimalFormat$TextField__init_($rt_s(2813));
+        var$12.data[0] = jt_DecimalFormat$TextField__init_($rt_s(2811));
         $this.$negativePrefix = var$12;
         $this.$positiveSuffix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
         $this.$negativeSuffix = $rt_createArray(jt_DecimalFormat$FormatField, 0);
@@ -18179,7 +18225,7 @@ jt_DecimalFormat_applyRounding0 = ($this, $mantissa, $mantissaLength, $exponent,
             case 5:
                 if (Long_asIntN(64, $mantissa % $rounding) !== 0n) {
                     var$6 = new jl_ArithmeticException;
-                    jl_RuntimeException__init_(var$6, $rt_s(2814));
+                    jl_RuntimeException__init_(var$6, $rt_s(2812));
                     $rt_throw(var$6);
                 }
                 break a;
@@ -18249,7 +18295,7 @@ jt_DecimalFormat_applyRounding = ($this, $mantissa, $mantissaLength, $exponent) 
             case 5:
                 if (jm_BigInteger_equals(jm_BigInteger_remainder($mantissa, $rounding), jm_BigInteger_ZERO)) {
                     $mantissa = new jl_ArithmeticException;
-                    jl_RuntimeException__init_($mantissa, $rt_s(2814));
+                    jl_RuntimeException__init_($mantissa, $rt_s(2812));
                     $rt_throw($mantissa);
                 }
                 break a;
@@ -18551,13 +18597,13 @@ jm_BigDecimal_toIntScale = $longScale => {
     if ($longScale >= (-2147483648n)) {
         if ($longScale > 2147483647n) {
             var$2 = new jl_ArithmeticException;
-            jl_RuntimeException__init_(var$2, $rt_s(2815));
+            jl_RuntimeException__init_(var$2, $rt_s(2813));
             $rt_throw(var$2);
         }
         return Long_lo($longScale);
     }
     var$2 = new jl_ArithmeticException;
-    jl_RuntimeException__init_(var$2, $rt_s(2816));
+    jl_RuntimeException__init_(var$2, $rt_s(2814));
     $rt_throw(var$2);
 },
 jm_BigDecimal_getUnscaledValue = $this => {
@@ -18717,14 +18763,14 @@ jm_RoundingMode__init_ = (var_0, var_1, var_2) => {
 },
 jm_RoundingMode__clinit_ = () => {
     let var$1, var$2, var$3;
-    jm_RoundingMode_UP = jm_RoundingMode__init_($rt_s(2817), 0, 0);
-    jm_RoundingMode_DOWN = jm_RoundingMode__init_($rt_s(2818), 1, 1);
-    jm_RoundingMode_CEILING = jm_RoundingMode__init_($rt_s(2819), 2, 2);
-    jm_RoundingMode_FLOOR = jm_RoundingMode__init_($rt_s(2820), 3, 3);
-    jm_RoundingMode_HALF_UP = jm_RoundingMode__init_($rt_s(2821), 4, 4);
-    jm_RoundingMode_HALF_DOWN = jm_RoundingMode__init_($rt_s(2822), 5, 5);
-    jm_RoundingMode_HALF_EVEN = jm_RoundingMode__init_($rt_s(2823), 6, 6);
-    var$1 = jm_RoundingMode__init_($rt_s(2824), 7, 7);
+    jm_RoundingMode_UP = jm_RoundingMode__init_($rt_s(2815), 0, 0);
+    jm_RoundingMode_DOWN = jm_RoundingMode__init_($rt_s(2816), 1, 1);
+    jm_RoundingMode_CEILING = jm_RoundingMode__init_($rt_s(2817), 2, 2);
+    jm_RoundingMode_FLOOR = jm_RoundingMode__init_($rt_s(2818), 3, 3);
+    jm_RoundingMode_HALF_UP = jm_RoundingMode__init_($rt_s(2819), 4, 4);
+    jm_RoundingMode_HALF_DOWN = jm_RoundingMode__init_($rt_s(2820), 5, 5);
+    jm_RoundingMode_HALF_EVEN = jm_RoundingMode__init_($rt_s(2821), 6, 6);
+    var$1 = jm_RoundingMode__init_($rt_s(2822), 7, 7);
     jm_RoundingMode_UNNECESSARY = var$1;
     var$2 = $rt_createArray(jm_RoundingMode, 8);
     var$3 = var$2.data;
@@ -18917,7 +18963,7 @@ jm_Multiplication_powerOf10 = $exp => {
                     return jm_BigInteger_shiftLeft(jm_BigInteger_pow(jm_Multiplication_bigFivePows.data[1], $intExp), $intExp);
                 }
                 $powerOfFive = new jl_ArithmeticException;
-                jl_RuntimeException__init_($powerOfFive, $rt_s(2825));
+                jl_RuntimeException__init_($powerOfFive, $rt_s(2823));
                 $rt_throw($powerOfFive);
             }
             return jm_BigInteger_shiftLeft(jm_BigInteger_pow(jm_Multiplication_bigFivePows.data[1], $intExp), $intExp);
@@ -19222,7 +19268,7 @@ jm_BigInteger_testBit = ($this, $n) => {
             return $this.$sign0 < 0 ? 1 : 0;
         }
         var$5 = new jl_ArithmeticException;
-        jl_RuntimeException__init_(var$5, $rt_s(2826));
+        jl_RuntimeException__init_(var$5, $rt_s(2824));
         $rt_throw(var$5);
     }
     return $this.$digits.data[0] & 1 ? 1 : 0;
@@ -19359,7 +19405,7 @@ jm_BigInteger_pow = ($this, $exp) => {
         return jm_BigInteger_ONE;
     }
     var$2 = new jl_ArithmeticException;
-    jl_RuntimeException__init_(var$2, $rt_s(2827));
+    jl_RuntimeException__init_(var$2, $rt_s(2825));
     $rt_throw(var$2);
 },
 jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
@@ -19414,7 +19460,7 @@ jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
         return $thisDigits;
     }
     $divisor = new jl_ArithmeticException;
-    jl_RuntimeException__init_($divisor, $rt_s(2828));
+    jl_RuntimeException__init_($divisor, $rt_s(2826));
     $rt_throw($divisor);
 },
 jm_BigInteger_divide = ($this, $divisor) => {
@@ -19456,7 +19502,7 @@ jm_BigInteger_divide = ($this, $divisor) => {
         return $this;
     }
     $divisor = new jl_ArithmeticException;
-    jl_RuntimeException__init_($divisor, $rt_s(2828));
+    jl_RuntimeException__init_($divisor, $rt_s(2826));
     $rt_throw($divisor);
 },
 jm_BigInteger_remainder = ($this, $divisor) => {
@@ -19487,7 +19533,7 @@ jm_BigInteger_remainder = ($this, $divisor) => {
         return $this;
     }
     $divisor = new jl_ArithmeticException;
-    jl_RuntimeException__init_($divisor, $rt_s(2828));
+    jl_RuntimeException__init_($divisor, $rt_s(2826));
     $rt_throw($divisor);
 },
 jm_BigInteger_cutOffLeadingZeroes = $this => {
@@ -19688,7 +19734,7 @@ let jt_DecimalFormatParser_parse = ($this, $string) => {
                 var$4 = $this.$index;
                 var$5 = new jl_StringBuilder;
                 jl_AbstractStringBuilder__init_(var$5);
-                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(2829)), var$4), $rt_s(2830)), $string);
+                jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$5, $rt_s(2827)), var$4), $rt_s(2828)), $string);
                 jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(var$5));
                 $rt_throw(var$3);
             }
@@ -19701,7 +19747,7 @@ let jt_DecimalFormatParser_parse = ($this, $string) => {
     var$3 = new jl_IllegalArgumentException;
     var$5 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$5);
-    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(2831)), $string);
+    jl_StringBuilder_append(jl_StringBuilder_append(var$5, $rt_s(2829)), $string);
     jl_RuntimeException__init_(var$3, jl_AbstractStringBuilder_toString(var$5));
     $rt_throw(var$3);
 },
@@ -19757,7 +19803,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                         $sb = $this.$string;
                         var$6 = new jl_StringBuilder;
                         jl_AbstractStringBuilder__init_(var$6);
-                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2832)), $suffix), $rt_s(2830)), $sb);
+                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2830)), $suffix), $rt_s(2828)), $sb);
                         jl_RuntimeException__init_($fields, jl_AbstractStringBuilder_toString(var$6));
                         $rt_throw($fields);
                     case 37:
@@ -19781,7 +19827,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                             $sb = $this.$string;
                             var$6 = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_(var$6);
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2833)), $suffix), $rt_s(2834)), $sb);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2831)), $suffix), $rt_s(2832)), $sb);
                             jl_RuntimeException__init_($fields, jl_AbstractStringBuilder_toString(var$6));
                             $rt_throw($fields);
                         }
@@ -19813,7 +19859,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                         $sb = $this.$string;
                         var$6 = new jl_StringBuilder;
                         jl_AbstractStringBuilder__init_(var$6);
-                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2832)), $suffix), $rt_s(2830)), $sb);
+                        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2830)), $suffix), $rt_s(2828)), $sb);
                         jl_RuntimeException__init_($fields, jl_AbstractStringBuilder_toString(var$6));
                         $rt_throw($fields);
                     case 164:
@@ -19848,7 +19894,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
         $sb = $this.$string;
         var$6 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$6);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2832)), $suffix), $rt_s(2830)), $sb);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$6, $rt_s(2830)), $suffix), $rt_s(2828)), $sb);
         jl_RuntimeException__init_($fields, jl_AbstractStringBuilder_toString(var$6));
         $rt_throw($fields);
     }
@@ -19900,7 +19946,7 @@ jt_DecimalFormatParser_parseNumber = ($this, $apply) => {
                             var$6 = $this.$string;
                             var$7 = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_(var$7);
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2835)), $apply), $rt_s(2830)), var$6);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2833)), $apply), $rt_s(2828)), var$6);
                             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(var$7));
                             $rt_throw(var$5);
                         case 46:
@@ -19909,7 +19955,7 @@ jt_DecimalFormatParser_parseNumber = ($this, $apply) => {
                             var$6 = $this.$string;
                             var$7 = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_(var$7);
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2836)), $apply), $rt_s(2830)), var$6);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2834)), $apply), $rt_s(2828)), var$6);
                             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(var$7));
                             $rt_throw(var$5);
                         case 48:
@@ -19931,7 +19977,7 @@ jt_DecimalFormatParser_parseNumber = ($this, $apply) => {
             var$6 = $this.$string;
             var$7 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$7);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2837)), $apply), $rt_s(2830)), var$6);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2835)), $apply), $rt_s(2828)), var$6);
             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(var$7));
             $rt_throw(var$5);
         }
@@ -19967,7 +20013,7 @@ jt_DecimalFormatParser_parseNumber = ($this, $apply) => {
             var$6 = $this.$string;
             var$7 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$7);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2838)), $apply), $rt_s(2830)), var$6);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2836)), $apply), $rt_s(2828)), var$6);
             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(var$7));
             $rt_throw(var$5);
         }
@@ -19977,7 +20023,7 @@ jt_DecimalFormatParser_parseNumber = ($this, $apply) => {
             var$6 = $this.$string;
             var$7 = new jl_StringBuilder;
             jl_AbstractStringBuilder__init_(var$7);
-            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2839)), $apply), $rt_s(2830)), var$6);
+            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$7, $rt_s(2837)), $apply), $rt_s(2828)), var$6);
             jl_RuntimeException__init_(var$5, jl_AbstractStringBuilder_toString(var$7));
             $rt_throw(var$5);
         }
@@ -20005,7 +20051,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
                             var$8 = $this.$string;
                             var$9 = new jl_StringBuilder;
                             jl_AbstractStringBuilder__init_(var$9);
-                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2840)), $apply), $rt_s(2830)), var$8);
+                            jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2838)), $apply), $rt_s(2828)), var$8);
                             jl_RuntimeException__init_(var$7, jl_AbstractStringBuilder_toString(var$9));
                             $rt_throw(var$7);
                         }
@@ -20034,7 +20080,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$string;
         var$9 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$9);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2841)), var$10), $rt_s(2830)), var$8);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2839)), var$10), $rt_s(2828)), var$8);
         jl_RuntimeException__init_(var$7, jl_AbstractStringBuilder_toString(var$9));
         $rt_throw(var$7);
     }
@@ -20053,7 +20099,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$string;
         var$9 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$9);
-        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2842)), $optionalDigits), $rt_s(2830)), var$8);
+        jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2840)), $optionalDigits), $rt_s(2828)), var$8);
         jl_RuntimeException__init_(var$7, jl_AbstractStringBuilder_toString(var$9));
         $rt_throw(var$7);
     }
@@ -20062,7 +20108,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
     var$8 = $this.$string;
     var$9 = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_(var$9);
-    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2843)), $apply), $rt_s(2830)), var$8);
+    jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$9, $rt_s(2841)), $apply), $rt_s(2828)), var$8);
     jl_RuntimeException__init_(var$7, jl_AbstractStringBuilder_toString(var$9));
     $rt_throw(var$7);
 };
@@ -21233,8 +21279,8 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "Stage speed: ", "{\"owner\":", ",\"mode\":", ",\"stage\":", ",\"coins\":", ",\"score\":", ",\"goal\":", ",\"target\":", ",\"hearts\":", ",\"finished\":", ",\"won\":", ",\"paused\":", ",\"phase\":", ",\"countdown\":", ",\"height\":", ",\"jumpHeight\":", ",\"encounter\":", ",\"prompt\":", ",\"feedback\":", ",\"instructions\":", "{}", ",\"", "\":", "gateProgress", "gateAnimation", "windowOpen", "windowClose", "corridor", "voiceProgress", "stackOffset", "stackDropOffset", "stackDrop", "charge", "powerTarget", "powerTolerance",
 "cometProgress", "cometX", "cometBottom", "glowProgress", "glowX", "glowY", "melodyLandingX", "melodyFeet", "melodyGap", ",\"section\":", ",\"hint\":", ",\"failure\":", ",\"resolved\":", ",\"gateMatched\":", ",\"gateState\":", ",\"stackDropping\":", ",\"memoryShowing\":", ",\"memoryIndex\":", ",\"memoryLength\":", ",\"memoryVisible\":", ",\"watchFace\":", ",\"snackTreat\":", ",\"animal\":", ",\"pulses\":", ",\"flag\":", "\"", "\\\"", ",\"quiz\":", ",\"quizOptions\":[\"", "\",\"", "\"],\"quizAnswerIndex\":",
 ",\"quizPick\":", "playerDistance", "rivalDistance", "speed", "steer", "trafficProgress", ",\"trafficMask\":", ",\"stack\":[", ",", "\\", "\\\\", "\n", "\\n", "\r", "\\r", "Relax your face to calibrate", "Centre your head and hold still", "ar", "fr", "es", "pt", "{\"level\":", ",\"strength\":", ",\"active\":", ",\"ready\":", "Round stopped", "[", "{\"id\":", ",\"name\":", ",\"description\":", ",\"controlBrief\":", "[]", "Unknown game", "Relax your lips and eyes to calibrate", "No face - hold the front camera toward you",
-"Face ready - follow the cue", "Good job! ", " +1 coin", "Try again - that is not this country", "Try again. Heard: ", "0", "No face - move into view", " detected", " - return to neutral", "Relax, then try one expression", "Neutral - ready", "Relax briefly", "Open your eyes, keep relaxed", "Calibrating ", "% - stay relaxed", "Relax lips and eyes to calibrate", "Face squeeze", "None", "Eyes wide open", "Blink", "Show teeth", "Closed-lip smile", "Open mouth", "No head tracked - move into view", "Head calibration ",
-" / 8 - look centred", "Head ready - centre lane", "Move your head toward the middle of the selfie", "Head right - right lane", "Head centred - middle lane", "Head left - left lane", "stage", "complete", "fail", "pause", "start", "correct", "go", "countdown", "coin", "miss", "The round also ends if the remaining cues cannot reach the target.", "One life: the first collision or failed obstacle ends the round.", "Eating a pepper ends the round. Missed treats cost a life; an unreachable target also ends the round.",
+"Face ready - follow the cue", "Good job! ", " +1 coin", "Try again - that is not this country", "Try again. Heard: ", "B", "C", "A", "0", "No face - move into view", " detected", " - return to neutral", "Relax, then try one expression", "Neutral - ready", "Relax briefly", "Open your eyes, keep relaxed", "Calibrating ", "% - stay relaxed", "Relax lips and eyes to calibrate", "Face squeeze", "None", "Eyes wide open", "Blink", "Show teeth", "Closed-lip smile", "Open mouth", "No head tracked - move into view",
+"Head calibration ", " / 8 - look centred", "Head ready - centre lane", "Move your head toward the middle of the selfie", "Head right - right lane", "Head centred - middle lane", "Head left - left lane", "stage", "complete", "fail", "pause", "start", "correct", "go", "countdown", "coin", "miss", "The round also ends if the remaining cues cannot reach the target.", "One life: the first collision or failed obstacle ends the round.", "Eating a pepper ends the round. Missed treats cost a life; an unreachable target also ends the round.",
 "You have %1$d lives. Each missed cue costs a life; losing all lives ends the round.", "Beat the computer to the finish. If the computer finishes first, the mission fails.", "Missed! %1$d lives left", "Choose your language, then tap Apply. Device language follows your phone settings.", "Your best moments, ready to replay", "Play in your own words", "Apply language", "Your first clip starts here", "Recording %1$d", "Play recording", "Language", "Privacy policy", "How your camera, voice and clips are used", "\ud83c\udfae  Games",
 "Restart from Stage 1", "Input method", "Stages", "Sounds", "Choose another game", "Face / head check", "Preparing", "Finishing", "Stop", "Got it", "Record video (silent)", "No clips yet. Turn on Record video, choose a game and press Start. Finished recordings will appear here.", "View instructions", "Face controls (beta)", "Head steering", "Sound controls (optional microphone)", "Microphone required - sound controls only", "Reverse head steering", "Game sound effects", "Background music", "Preview game sounds",
 "Review your clip", "Delete this clip", "Delete this local clip?", "Delete", "Keep", "Camera + game - silent video. Saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.", "Thank you - rating saved on this phone", "Speech answers remain English", "Choose the language you play in", "Use phone language", "Changing language restarts the current round. Saved coins and records remain. Country-name answers are still English.", "Your play space",
@@ -21311,18 +21357,17 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "Centralize a cabeça para calibrar e mova-a à esquerda ou à direita para a faixa livre. Volte ao centro para a faixa central. Desvie dos carros. A perda de rastreamento pausa o trânsito; as fases seguintes são mais rápidas.", "Veja a bandeira e diga ou digite o país em inglês. Uma resposta correta vale uma moeda e mostra a próxima. O reconhecimento de voz continua em inglês em todos os idiomas da interface; também é possível digitar.", "Jogos", "Quer fechar este jogo?", "A partida atual terminará. Depois poderá escolher outro jogo.",
 "Sim", "Não", "Abra bem os dois olhos", "Contraia o rosto brevemente", "Faça uma expressão.\nFaça sua jogada.", "Bem-vindo ao Face Chaos: minijogos sobre sua selfie, controlados por expressões, movimentos da cabeça e sons.", "Escolha entre 15 jogos", "Toque em Jogos na tela da câmera, escolha um jogo e leia as instruções.", "Siga a indicação", "Faça a expressão, o movimento ou o som indicado. Relaxe entre as ações.", "Grave e compartilhe a diversão", "Nas instruções do jogo, ative “%1$s” para gravar você jogando. Compartilhe seu vídeo nas redes sociais.",
 "Vamos jogar", "A câmera abre na próxima tela. Nada é publicado automaticamente.", "Duração %1$s", "Uma gravação inclui as tentativas e fases do jogo. Toque em Parar para finalizar e em Vídeo para rever ou salvar. Máximo de 2 minutos.", "✨ Visual", "Visual da câmera", "Escolha Natural ou Suave. Ajuste a intensidade e segure para ver o original.", "Desligado", "Intensidade", "Temperatura", "Segure para ver o original", "Prévia original", "A suavização não está disponível neste aparelho. O brilho e a temperatura continuam disponíveis.",
-"Um pouco de brilho. Sempre você.", "Compartilhe um pouco de Face Chaos", "Escolha um aplicativo para preparar seu vídeo. Você decide se deseja publicar.", "the answer is ", "answer is ", "answer ", "option ", "choice ", "letter ", "i say ", "i choose ", "i pick ", "a", "ay", "eh", "first", "the first one", "b", "be", "bee", "second", "the second one", "c", "see", "sea", "cee", "third", "the third one", "Heard: ", " - say A, B or C", "Not quite - try again", "Say A, B or C, or tap to type", "! ", "Jump!", "stronger short sound",
+"Um pouco de brilho. Sempre você.", "Compartilhe um pouco de Face Chaos", "Escolha um aplicativo para preparar seu vídeo. Você decide se deseja publicar.", "the answer is ", "answer is ", "answer ", "option ", "choice ", "letter ", "i say ", "i choose ", "i pick ", "a", "ay", "eh", "first", "the first one", "b", "be", "bee", "second", "the second one", "c", "see", "sea", "cee", "third", "the third one", "Heard: ", " - say A, B or C", "Not quite - try again", "Tap or say A, B or C", "! ", "Jump!", "stronger short sound",
 "gentle short sound", "Stronger sound: high jump", "Soft sound: low jump", "Hold, release: high jump", "Quick tap: low jump", "Release in the gold window", "Hold briefly; release in gold", "Tap during the gold window", "Short sound now - then quiet", "Say the country name, or tap to type", "Finding your face", "Get ready", "Jaw drop", "Sound: jump", "Smile: plant", "Blink: bloom", "Hum to charge; quiet to launch", "Gentle steady sound", "Hold: accelerate", "Left lane", "Centre lane", "Right lane", "Say or type country",
-"Sound: lift", "Smile: spark", "Hum: star", "Say A, B or C", "Next gate. You can do it!", "Lovely! Relax your face", "Relax. Next action soon", "Smile to plant a seed", "Keep steady - short gentle hums", "Open your mouth for the treat", "Keep your mouth closed", "Smile when the block is centred", "Go quiet to launch now", "Hold to accelerate; release to coast", "Move your head to a clear lane", "Tap left, middle or right lane", "Which country is this?", "Smile to create a spark", "Hum gently to collect a star",
-"Face cue", "Sound cue", "Turn ", " of 6 - ", "Gate ", " of 6 - return to neutral after matching", ": obstacle ", " of 8", "Plant first", "Now make it blossom", "Flower ", "Act now", "Wait for the highlighted window", "Step ", " of 8 - ", " of 8 done. Next cue soon.", "Get comfortable. Follow the next cue.", "Resume when you are ready", "Wait for the action window", "Wait for the note ring", "A new flower!", "Seed planted!", "Lovely timing!", "Lovely!", "Spark ready! Now hum gently", "Try the highlighted action",
-"Float up!", "Block dropping - relax your smile", "Wait for the moving block", "Pepper eaten", "Wait for the treat window", "Face matched", "Try again - watch the sequence", "Watch the whole sequence first", "Matched! Relax while your hero passes.", "Try the expression on the gate", "Hit the overhang", "Too low - falling into the fire!", "No jump - falling into the fire!", "Too much power - hit the overhang!", "Jump too low or mistimed", "No jump before the obstacle", "Hit ", "Projectile hit before shielding",
-"Obstacle reached before attacking", "Take a breath. Try again.", "Fell into the fire", "Through the gate!", "Try the next gate", "Gate reached before matching its expression", "Follow the next expression", "Good job! +", " coin", "Traffic collision", "Time is up - try this question again", "Try again: say A, B or C", "Time is up - try this flag again", "Try again: say the country name", "Your turn!", "Try the next animal pattern", "Too many calls - follow the rhythm", "Keep each call shorter", "Stretch one meow a little longer",
-"Make each call a little clearer", "Meow too long - try the next cue", "Keep each call short - try the next cue", "Time up - copy the next rhythm", "Let the next firefly glow", "Time to watch the sequence again", "Launched! Watch the landing", "Block fell before placement", "Tower collapsed: block landed off centre", "Rocket fell short of the landing", "Rocket overshot the landing", "Launch window missed", "Treat missed - catch the next one", "Good job! Pepper avoided", "%.2fx", "First steps", "Find your rhythm",
-"Growing confidence", "Mastery", "Grand finale", "Stage ", " complete!", "Mission complete", "Good job", "Brilliant", "Exactly right", "Nailed it", "Sharp thinking", "Well done", "Lovely answer", "Star player", "LISTEN...", "HEAR PATTERN", " - animal ", " / ", "Lantern ", " / 6", "?", "YOUR TURN - make the faces in order", "YOUR TURN - tap the faces in order", "Sequence complete!", "WATCH - remember the order", "Sequence ", " / 3  -  ", " faces", "...", "+1", "Try again - watch closely", "Your turn - repeat the order",
-"Good job! Face matched", "Ready in ", " - make it, then relax", " - tap the answer", "Choose face ", " of ", "Remember face ", "Remember all ", "Next sequence coming up", "Stay quiet for a second", "Softer hum to guide the firefly", "Hum gently to fly to the lantern", "Repeat the faces", "Try the next cue", "Make each face, then relax", "Choose the face buttons below", "Remember the order", "Flight ", "% - sound only, stay in gold", "Rhythm pattern, not animal identity", "Copy the short / long beat markers",
-"sans-serif-medium", "Emoji Gates", "Face", "The expression parade", "Match the face on each approaching gate before it reaches your hero. Relax after matching, then watch your hero pass through. Pass the stage target number of gates; losing all lives ends the round.", "Expression Escape", "Face beta + sound", "A tiny hero, a delicious adventure", "Jump over each world\'s hurdles, shield against projectiles and chomp biscuits. Act during the highlighted window. Clear the stage target from eight obstacles.",
-"Bubble Garden", "Make a little world blossom", "Alternate a smile to plant and a blink to bloom. Grow six flowers. No rapid gestures are required.", "Voice Runner", "Sound", "Five worlds, one voice-powered adventure", "Hum gently to rise and stay quiet to drift down. Travel through Cloud Meadow, Jungle Ruins, Clockwork Canyon, Frost Caverns and Ember Keep. Match the safe gap as each obstacle arrives. Collect the stage target from eight stars; losing all lives ends the round. Each star earns one coin. Never shout.",
-"Melody Hop", "A moving course of fire, towers and drifting ledges", "Sound volume controls hop height. Make a short soft sound for low notes, a stronger sound for high notes, then go quiet. Follow a scrolling course: ember gaps, raised steps, twin fire pits, tall towers and drifting ledges. Sound power increases gradually from Simple through Difficult, Hard, Extreme and Finale. Leap between islands above fire. Weak, missing or mistimed jumps fall into the flames and cost a life. Clear the stage target from eight hops.",
+"Sound: lift", "Smile: spark", "Hum: star", "Next gate. You can do it!", "Lovely! Relax your face", "Relax. Next action soon", "Smile to plant a seed", "Keep steady - short gentle hums", "Open your mouth for the treat", "Keep your mouth closed", "Smile when the block is centred", "Go quiet to launch now", "Hold to accelerate; release to coast", "Move your head to a clear lane", "Tap left, middle or right lane", "Which country is this?", "Smile to create a spark", "Hum gently to collect a star", "Face cue", "Sound cue",
+"Turn ", " of 6 - ", "Gate ", " of 6 - return to neutral after matching", ": obstacle ", " of 8", "Plant first", "Now make it blossom", "Flower ", "Act now", "Wait for the highlighted window", "Step ", " of 8 - ", " of 8 done. Next cue soon.", "Get comfortable. Follow the next cue.", "Resume when you are ready", "Wait for the action window", "Wait for the note ring", "A new flower!", "Seed planted!", "Lovely timing!", "Lovely!", "Spark ready! Now hum gently", "Try the highlighted action", "Float up!", "Block dropping - relax your smile",
+"Wait for the moving block", "Pepper eaten", "Wait for the treat window", "Face matched", "Try again - watch the sequence", "Watch the whole sequence first", "Matched! Relax while your hero passes.", "Try the expression on the gate", "Hit the overhang", "Too low - falling into the fire!", "No jump - falling into the fire!", "Too much power - hit the overhang!", "Jump too low or mistimed", "No jump before the obstacle", "Hit ", "Projectile hit before shielding", "Obstacle reached before attacking", "Take a breath. Try again.",
+"Fell into the fire", "Through the gate!", "Try the next gate", "Gate reached before matching its expression", "Follow the next expression", "Good job! +", " coin", "Traffic collision", "Time is up - try this question again", "Try again: say A, B or C", "Time is up - try this flag again", "Try again: say the country name", "Your turn!", "Try the next animal pattern", "Too many calls - follow the rhythm", "Keep each call shorter", "Stretch one meow a little longer", "Make each call a little clearer", "Meow too long - try the next cue",
+"Keep each call short - try the next cue", "Time up - copy the next rhythm", "Let the next firefly glow", "Time to watch the sequence again", "Launched! Watch the landing", "Block fell before placement", "Tower collapsed: block landed off centre", "Rocket fell short of the landing", "Rocket overshot the landing", "Launch window missed", "Treat missed - catch the next one", "Good job! Pepper avoided", "%.2fx", "First steps", "Find your rhythm", "Growing confidence", "Mastery", "Grand finale", "Stage ", " complete!",
+"Mission complete", "Good job", "Brilliant", "Exactly right", "Nailed it", "Sharp thinking", "Well done", "Lovely answer", "Star player", "LISTEN...", "HEAR PATTERN", " - animal ", " / ", "Lantern ", " / 6", "?", "YOUR TURN - make the faces in order", "YOUR TURN - tap the faces in order", "Sequence complete!", "WATCH - remember the order", "Sequence ", " / 3  -  ", " faces", "...", "+1", "Try again - watch closely", "Your turn - repeat the order", "Good job! Face matched", "Ready in ", " - make it, then relax",
+" - tap the answer", "Choose face ", " of ", "Remember face ", "Remember all ", "Next sequence coming up", "Stay quiet for a second", "Softer hum to guide the firefly", "Hum gently to fly to the lantern", "Repeat the faces", "Try the next cue", "Make each face, then relax", "Choose the face buttons below", "Remember the order", "Flight ", "% - sound only, stay in gold", "Rhythm pattern, not animal identity", "Copy the short / long beat markers", "sans-serif-medium", "Emoji Gates", "Face", "The expression parade",
+"Match the face on each approaching gate before it reaches your hero. Relax after matching, then watch your hero pass through. Pass the stage target number of gates; losing all lives ends the round.", "Expression Escape", "Face beta + sound", "A tiny hero, a delicious adventure", "Jump over each world\'s hurdles, shield against projectiles and chomp biscuits. Act during the highlighted window. Clear the stage target from eight obstacles.", "Bubble Garden", "Make a little world blossom", "Alternate a smile to plant and a blink to bloom. Grow six flowers. No rapid gestures are required.",
+"Voice Runner", "Sound", "Five worlds, one voice-powered adventure", "Hum gently to rise and stay quiet to drift down. Travel through Cloud Meadow, Jungle Ruins, Clockwork Canyon, Frost Caverns and Ember Keep. Match the safe gap as each obstacle arrives. Collect the stage target from eight stars; losing all lives ends the round. Each star earns one coin. Never shout.", "Melody Hop", "A moving course of fire, towers and drifting ledges", "Sound volume controls hop height. Make a short soft sound for low notes, a stronger sound for high notes, then go quiet. Follow a scrolling course: ember gaps, raised steps, twin fire pits, tall towers and drifting ledges. Sound power increases gradually from Simple through Difficult, Hard, Extreme and Finale. Leap between islands above fire. Weak, missing or mistimed jumps fall into the flames and cost a life. Clear the stage target from eight hops.",
 "Star Duet", "Face + sound", "A conversation made of starlight", "Create a smile spark, then hum gently to light a star. Complete three pairs (six cues) to light the constellation. Each pair earns one coin. Face and sound are sequential.", "Snack Parade", "Face beta", "Treats yes, peppers no!", "Catch the stage target from 6 strawberries and avoid 3 peppers. Open your mouth only while a treat is in the catch window. Keep your mouth closed for peppers. Losing all lives ends the round. Each treat earns a coin.",
 "Smile Stack", "Build a tower with perfect timing", "Smile when the moving block lines up with the gold centre mark. Relax your smile between blocks. Watch each block land and place the stage target from 8 blocks. Losing all lives ends the round. Each successful landing earns a coin.", "Comet Launch", "A gentle hum, a little space adventure", "Hum gently to charge. Go quiet when the power meter reaches the gold zone. Land the stage target from 6 rockets at this section\'s destination. Losing all lives ends the round. Each landing earns a coin.",
 "Animal Choir", "Sound patterns", "Twelve animals, one playful choir", "Meet twelve animals: dog, cat, bird, cow, sheep, duck, owl, frog, rooster, lion, monkey and elephant. Copy each short/long call pattern. New animals and mixed rhythms appear in later stages. Each match earns a coin. Live mode checks sound rhythm and duration, not animal identity.", "Face Memory", "Face memory beta", "Remember a parade of faces", "Watch a sequence, then repeat it with your face or the touch answer cards. Complete three sequences that grow during the stage. Losing all lives ends the round. Each sequence earns one coin. Face mode includes neutral calibration; teeth detection is experimental.",
@@ -21356,50 +21401,50 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "% - shot ", "Smile now!", "Wait for the gold line", "Wait for the treat", "Closed lips - gentle smile", "Aligned - tap now", "Relax until the block is centred", "Relax your face for the next block", "Hum to charge - quiet launches - no touching", "Open for the treat, then relax", "Tap for the treat", "Pepper: do nothing", "Coin added to your balance", "Relax, then hum gently", "Hum gently to light a star", "Tap to light a star", "Smile, then relax your face", "Tap the hero for the smile", "Sound level only - one gentle hum",
 "Tap the star - sound preview", " / 3  -  smile, then sound", "Voice Runner artwork missing", "Easy, short hums", "Release to drift down", "Hold to rise", "Hit! Try the next gap", "LIVE VOICE: hum up / quiet down", "Obstacle ", "  |  ", "Expression Escape artwork missing", "SOUND: JUMP", "CLOSED-LIP SMILE", "SHOW TEETH", "VOLUME", "PRESS", "Next action coming up", "Your turn - match this face", "Get ready for this face", "Take a breath and relax", "Follow the face popup", "Good job!", "+1 coin", "+", "Cloud hoop",
 "Hanging vines", "Thorn ridge", "Moving pistons", "Wind tunnel", "Ice ceiling", "Drifting ice gate", "Lava jet", "Moving firebars", "Rise above the thorns", "Follow the moving piston gap", "Counter the canyon wind", "Stay low beneath the ice", "Follow the drifting ice gap", "Rise above the lava jet", "Follow the moving firebar gap", "Fly through the star hoop", "Stay low beneath the vines", "Cloud Meadow", "Jungle Ruins", "Clockwork Canyon", "Frost Caverns", "Ember Keep", "Get ready to name the flag", "Say its name in English  /  +1 coin",
-"WORLD TOUR", "FLAG ", "Listening...  Tap for other options", "Tap here: say answer or type answer", "BD", "BE", "BG", "CH", "DE", "DK", "EE", "FI", "HU", "IE", "IS", "NG", "NO", "PL", "PW", "SE", "AT", "FR", "ID", "IT", "NL", "RO", "UA", "Get ready for the next question", "Say A, B or C - or the full answer", "Correct answers earn +1 coin", "HISTORY QUEST", "PROVERB WISDOM", "FOOTBALL & SPORT", "HEALTH & REMEDIES", "AI & TECH", "CULTURE & TRADITIONS", "RELATIONSHIP & LIFE", "INTERVIEW PREP", "SURPRISE MIX",
-"BRAIN CHALLENGE", "QUESTION ", "A", "B", "C", "Quiz show", "Say: A, B or C", "Or the full answer", "FILL", "STROKE", "FILL_AND_STROKE", "[0,", "[1,", "[4]", "\\p{M}", "[^a-z ]", " ", " +", "the country is ", "this is ", "it is ", "it s ", "Japan", "France", "Germany", "Italy", "Nigeria", "Ukraine", "Poland", "Republic of Ireland", "Ireland", "Belgium", "Netherlands", "The Netherlands", "Holland", "Austria", "Sweden", "Finland", "Denmark", "Switzerland", "Bangladesh", "Romania", "Hungary", "Bulgaria", "Estonia",
-"Indonesia", "Norway", "Iceland", "Palau", "Which ancient civilisation built the pyramids at Giza?", "The Egyptians", "The Romans", "The Greeks", "In which year did humans first walk on the Moon?", "1959", "1969", "1979", "Which wall divided a European capital until 1989?", "The London Wall", "The Berlin Wall", "The Paris Wall", "Who was the first President of the United States?", "Thomas Jefferson", "Abraham Lincoln", "George Washington", "Which empire was ruled by Genghis Khan?", "The Mongol Empire", "The Ottoman Empire",
-"The Persian Empire", "The Renaissance began in which country?", "Spain", "Which ship famously sank on its maiden voyage in 1912?", "The Queen Mary", "The Lusitania", "The Titanic", "Who wrote the Declaration of Independence?", "Benjamin Franklin", "Which ancient wonder stood in Alexandria, Egypt?", "A lighthouse", "A colossus", "A hanging garden", "World War II ended in which year?", "1943", "1945", "1947", "Cleopatra was the last ruler of which kingdom?", "Nubia", "Greece", "Egypt", "Which trade route connected China to the Mediterranean?",
-"The Silk Road", "The Spice Trail", "The Amber Road", "Nelson Mandela became president of which country?", "Kenya", "South Africa", "The Great Wall was built mainly to protect against invasions from which direction?", "The south", "The north", "The sea", "Which civilisation gave us the Olympic Games?", "Ancient Rome", "Ancient Egypt", "Ancient Greece", "Who was the first woman to fly solo across the Atlantic?", "Amelia Earhart", "Marie Curie", "Harriet Tubman", "Which city was once called Constantinople?", "Athens",
-"Istanbul", "Cairo", "The printing press was popularised in Europe by whom?", "Leonardo da Vinci", "Johannes Gutenberg", "Isaac Newton", "Which country gifted the Statue of Liberty to the USA?", "England", "Julius Caesar ruled which empire?", "The Roman Empire", "The Greek Empire", "The Byzantine Empire", "Complete the proverb: Actions speak louder than...", "Words", "Thoughts", "Promises", "Complete the proverb: A stitch in time saves...", "Money", "Nine", "Trouble", "Complete the proverb: Don\'t count your chickens before they...",
-"Grow", "Eat", "Hatch", "Complete the proverb: The early bird catches the...", "Worm", "Sunrise", "Day", "Complete the proverb: When in Rome, do as the...", "Emperor", "Locals", "Romans do", "Complete the proverb: A picture is worth a thousand...", "Dollars", "Stories", "Complete the proverb: Better late than...", "Early", "Never", "Sorry", "Complete the proverb: Every cloud has a silver...", "Lining", "Edge", "Glow", "Complete the proverb: Don\'t put all your eggs in one...", "Kitchen", "Basket", "Box", "Complete the proverb: Honesty is the best...",
-"Policy", "Choice", "Gift", "Complete the proverb: Laughter is the best...", "Medicine", "Exercise", "Friend", "Complete the proverb: Too many cooks spoil the...", "Dinner", "Soup", "Broth", "Complete the proverb: Where there is a will, there is a...", "Way", "Wish", "Win", "Complete the proverb: Practice makes...", "Progress", "Perfect", "Sense", "Complete the proverb: The grass is always greener on the other...", "Field", "Garden", "Side", "Complete the proverb: An apple a day keeps the...", "Hunger away",
-"Doctor away", "Cold away", "Complete the proverb: You can\'t judge a book by its...", "Title", "Author", "Cover", "Complete the proverb: Two heads are better than...", "One", "Four", "Complete the proverb: Rome was not built in a...", "Week", "Year", "Complete the proverb: What goes around comes...", "Around", "Again", "How many players does a football team field at kick-off?", "9", "10", "11", "How long is a standard football match?", "80 minutes", "90 minutes", "100 minutes", "Which country has won the most FIFA World Cups?",
-"Argentina", "Brazil", "What is it called when a player scores three goals in one match?", "A hat-trick", "A triple", "A crown", "Which colour card sends a football player off the pitch?", "Yellow", "Red", "Blue", "The World Cup is held every how many years?", "Two", "Three", "Which tournament is known as \'the Champions League\'?", "Europe\'s club cup", "The Copa America", "The African Nations Cup", "In basketball, how many points is a free throw worth?", "How many rings are on the Olympic flag?", "Five", "Six",
-"Tennis is played at which famous London venue?", "Silverstone", "Wembley", "Wimbledon", "Which sport uses a shuttlecock?", "Table tennis", "Badminton", "Squash", "How many players are on a basketball court per team?", "What is the maximum break in snooker?", "147", "155", "180", "Which country hosted the first modern Olympics in 1896?", "In cricket, what is it called when the batter is out without scoring?", "A duck", "A goose", "A blank", "How often are the Olympic Games held?", "Every 2 years", "Every 4 years",
-"Every 5 years", "Which boxer was known as \'The Greatest\'?", "Mike Tyson", "Muhammad Ali", "Rocky Marciano", "A marathon is approximately how many kilometres?", "32", "42", "52", "Which sport is played at the Super Bowl?", "Basketball", "Baseball", "American football", "What does VAR stand for in football?", "Video Assistant Referee", "Virtual Action Replay", "Verified Automatic Ruling", "Which vitamin does sunlight help your body make?", "Vitamin A", "Vitamin C", "Vitamin D", "A common home remedy for a sore throat is warm water with honey and...",
-"Lemon", "Pepper", "Salt only", "How many glasses of water are commonly suggested per day?", "Eight", "Twelve", "Which food is famous for helping your eyes?", "Carrots", "Potatoes", "Bread", "Ginger tea is a traditional home remedy for what?", "A broken bone", "Nausea", "Sunburn", "What should you do first for a small burn?", "Ice it directly", "Rub butter on it", "Run cool water over it", "Roughly how many hours of sleep do adults need?", "4-5", "7-9", "11-12", "Which drink is traditionally used to calm an upset stomach?",
-"Peppermint tea", "Black coffee", "Cola", "Steam inhalation is a common home remedy for what?", "A blocked nose", "Back pain", "A sprained ankle", "Which mineral do bananas famously provide?", "Iron", "Calcium", "Potassium", "The best first step for a nosebleed is to lean...", "Backward", "Forward", "To the side", "Which everyday spice is traditionally added to milk for a cough?", "Turmeric", "Paprika", "Chili", "What does SPF on a sunscreen bottle protect against?", "Wind", "Cold", "Apple cider vinegar mixed in water is a folk remedy for what?",
-"Digestion", "Hair growth", "Ear pain", "The RICE method for a sprain stands for rest, ice, compression and...", "Elevation", "Energy", "Which tea is famous for helping people relax before sleep?", "Green tea", "Chamomile", "Black tea", "Oatmeal baths are a home remedy for what?", "Itchy skin", "Headaches", "Sore muscles", "How long should you wash your hands with soap?", "5 seconds", "20 seconds", "2 minutes", "Which activity is best described as cardio exercise?", "Lifting weights", "Brisk walking", "Stretching",
-"Salt water gargling is a traditional remedy for what?", "A sore throat", "A toothache", "Hiccups", "What does \'AI\' stand for?", "Automated Internet", "Artificial Intelligence", "Advanced Interface", "What does \'www\' stand for in a web address?", "World Wide Web", "Web World Wide", "World Web Window", "Which company makes the iPhone?", "Google", "Apple", "Samsung", "What does a \'chatbot\' do?", "Repairs phones", "Talks with users", "Prints documents", "What is \'machine learning\'?", "Teaching computers from data",
-"Fixing machines by hand", "A type of keyboard", "Which of these is a popular video-sharing app?", "Photoshop", "Excel", "TikTok", "What does \'Wi-Fi\' let your phone do?", "Charge faster", "Connect without cables", "Make calls only", "What is a \'smartphone\'?", "A phone with apps and internet", "A landline phone", "A phone for games only", "What do people mean by \'the cloud\'?", "A weather app", "Storing data on internet servers", "A type of drone", "Which company created ChatGPT?", "OpenAI", "Microsoft",
-"Meta", "What is a \'selfie\'?", "A photo you take of yourself", "A small phone", "A video call", "What does \'viral\' mean online?", "A computer bug", "Content spreading fast", "A private message", "What does a QR code do?", "Plays music", "Scans to open information", "Locks your phone", "What is \'Bluetooth\' used for?", "Wireless connections", "Brighter screens", "Longer battery", "What is an \'algorithm\'?", "A type of battery", "A step-by-step set of rules", "A phone brand", "Which of these is NOT a social media app?",
-"Instagram", "WhatsApp", "Calculator", "What does \'GPS\' help you do?", "Take photos", "Find your location", "Send emails", "What is a \'password\' for?", "Making calls", "Protecting your accounts", "Charging faster", "What does \'download\' mean?", "Deleting files", "Copying files to your device", "Printing files", "What is a \'voice assistant\'?", "Siri, Alexa and friends", "A music player", "A phone case", "In Japan, it is polite to do what before eating?", "Clap twice", "Say itadakimasu", "Ring a bell",
-"Which country is famous for the Day of the Dead celebration?", "Mexico", "Sushi comes from which country?", "China", "Thailand", "Carnival in Rio de Janeiro happens in which country?", "Portugal", "The Eid festival celebrates the end of which month?", "Ramadan", "December", "Harvest", "Which country is famous for afternoon tea?", "Morocco", "Diwali, the festival of lights, is celebrated mainly in which country?", "India", "Which food is a traditional part of a French breakfast?", "Tacos", "Croissants", "Noodles",
-"In many cultures, a wedding ring is worn on which hand?", "Left", "Right", "Either", "The Chinese New Year is also called what?", "The Lantern Month", "The Spring Festival", "The Moon Week", "Which country invented pizza?", "A \'siesta\' is a tradition from which country?", "Thanksgiving is celebrated mainly in which country?", "Canada and the USA", "Australia", "Which instrument is central to Scottish tradition?", "The sitar", "The bagpipes", "The drum", "In which country do people celebrate Hanukkah?", "Israel",
-"Korea", "The tango dance comes from which region?", "In Ethiopia, coffee is traditionally served in what?", "A paper cup", "A coffee ceremony", "A cold bottle", "Which flower is a national symbol of Japan?", "The rose", "The lotus", "The cherry blossom", "Ramadan is observed by followers of which religion?", "Islam", "Hinduism", "Buddhism", "Kente cloth is a famous textile from which region?", "East Asia", "West Africa", "South America", "What matters most in a strong relationship?", "Trust", "Fun", "Loyalty",
-"What is the best way to show someone you care?", "Words of kindness", "Quality time", "Thoughtful gifts", "What makes a first date great?", "Good conversation", "A fun activity", "Great food", "What is the secret to a lasting friendship?", "Honesty", "Shared interests", "Being there", "What is the most attractive quality in a person?", "Kindness", "Humour", "Confidence", "What makes a house feel like home?", "The people", "The comfort", "The memories", "What is the best way to solve an argument?", "Talking it out",
-"Taking a break", "Listening first", "What matters most in teamwork?", "Clear roles", "Shared goals", "Mutual respect", "What makes a weekend perfect?", "Resting", "Adventure", "Time with loved ones", "What is the best gift to give?", "Something useful", "Something meaningful", "Something fun", "What keeps a family close?", "Meals together", "Open communication", "Shared traditions", "What is the key to happiness?", "Gratitude", "Purpose", "Good company", "What makes a good leader?", "Vision", "Empathy", "Fairness",
-"What is the best way to learn about someone?", "Ask questions", "Spend time together", "Share a meal", "What makes a celebration memorable?", "The food", "The music", "What matters most when raising children?", "Love", "Discipline", "Good example", "When asked \'Tell me about yourself\', the best answer is...", "Your full life story", "A short professional summary", "Your salary demands", "What is the best way to answer \'What is your weakness?\'", "Claim you have none", "Name a real weakness plus how you fix it",
-"Refuse to answer", "How early should you arrive for an interview?", "30 minutes early", "Right on time", "10-15 minutes early", "When asked \'Why should we hire you?\', focus on...", "What the company can do for you", "How your skills solve their problems", "How badly you need the job", "What should you do before an interview?", "Research the company", "Memorise jokes", "Practise your autograph", "When asked about salary, the best approach is...", "Give a researched range", "Say any amount", "Avoid the topic rudely",
-"What is the STAR method used for?", "Rating movies", "Answering questions with Situation, Task, Action, Result", "Singing practice", "What should you wear to most interviews?", "Whatever is comfortable", "Clean professional clothing", "Your loudest outfit", "When asked \'Where do you see yourself in five years?\', the best answer shows...", "You will be their boss", "Growth aligned with the role", "You plan to retire", "After an interview, it is smart to...", "Wait by the phone all day", "Send a short thank-you note",
-"Call them every hour", "If you do not know an answer in an interview, you should...", "Make something up", "Stay silent", "Say so honestly and reason it out", "Which question is smart to ask the interviewer?", "When do I get paid?", "What does success look like in this role?", "How many holidays are there?", "What does a firm, confident tone say to an interviewer?", "You are nervous", "You are prepared", "You are impatient", "Why do interviewers ask about teamwork?", "To test your sports knowledge", "To see how you work with others",
-"To check your hobbies", "What is the best body language in an interview?", "Crossed arms", "Looking at your phone", "Good eye contact and open posture", "When asked about a past failure, the best answer includes...", "Blaming your old boss", "What you learned from it", "Denying it happened", "What is a common first question in interviews?", "Tell me about yourself", "What is your star sign?", "Pick a number", "How should you answer \'Do you have questions for us?\'", "Always say no", "Ask about the team or role",
-"Ask to leave early", "Which planet is known as the Red Planet?", "Venus", "Mars", "Jupiter", "How many days are there in a leap year?", "365", "366", "367", "What is the largest ocean on Earth?", "The Atlantic", "The Indian", "The Pacific", "How many legs does a spider have?", "Ten", "Which animal is known as the King of the Jungle?", "The tiger", "The lion", "The elephant", "What is the capital of France?", "London", "Paris", "Rome", "Water is made of hydrogen and what else?", "Oxygen", "Carbon", "Nitrogen",
-"How many colours are in a rainbow?", "Seven", "Which is the fastest land animal?", "The horse", "The cheetah", "What do bees make?", "Milk", "Honey", "Silk", "How many continents are there on Earth?", "Which shape has three sides?", "A square", "A triangle", "A circle", "What is the tallest animal in the world?", "The giraffe", "The ostrich", "Which season comes after autumn?", "Spring", "Winter", "Summer", "What do you call a baby cat?", "A puppy", "A cub", "A kitten", "Which fruit keeps its seeds on the outside?",
-"Strawberry", "Banana", "How many minutes are in one hour?", "Thirty", "Sixty", "Ninety", "Which of these animals can fly?", "The penguin", "The bat", "What is the main ingredient in guacamole?", "Tomato", "Avocado", "How many days are there in February in a normal year?", "28", "29", "30", "I speak without a mouth and hear without ears. What am I?", "An echo", "A shadow", "A bell", "The more you take, the more you leave behind. What am I?", "Footsteps", "Time", "Breath", "What has keys but cannot open a single lock?",
-"A door", "A map", "A piano", "I am always in front of you but cannot be seen. What am I?", "The future", "The air", "Tomorrow", "What gets wetter the more it dries?", "A sponge", "A towel", "The rain", "What has a head and a tail but no body?", "A snake", "A comet", "A coin", "The more you take away from me, the bigger I become. What am I?", "A hole", "A debt", "What can you catch but never throw?", "A ball", "A cold", "A fish", "If you have me you want to share me; once you share me you lose me. What am I?",
-"Food", "A secret", "What has one eye but cannot see?", "A needle", "A storm", "A potato", "What comes next: 2, 4, 8, 16...?", "24", "20", "A farmer has 17 sheep and all but 9 die. How many remain?", "8", "17", "Divide 30 by half and add 10. What do you get?", "25", "40", "70", "How many months have 28 days?", "All twelve", "What belongs to you but others use it more than you?", "Your name", "Your money", "Your time", "What breaks yet never falls, and falls yet never breaks?", "Day and night", "Ice and rain",
-"Waves and sand", "What is always coming but never arrives?", "The weekend", "The train", "What has many teeth but cannot bite?", "A saw", "A comb", "A zipper", "What goes up but never comes down?", "A balloon", "Smoke", "Your age", "What is so fragile that saying its name breaks it?", "Glass", "Silence", "Forward I am heavy, but backward I am not. What am I?", "The word ton", "A truck", "I have cities but no houses, mountains but no trees, water but no fish. What am I?", "A dream", "A photograph", "What can fill a room but takes up no space?",
-"Air", "Light", "If there are 3 apples and you take away 2, how many do you have?", "1", "2", "3", "You see me once in June, twice in November, never in May. What am I?", "The letter E", "Rain", "The moon", "Simple", "Difficult", "Hard", "Extreme", "Finale", "Ember gap", "Raised step", "Twin fire pits", "Tall tower", "Drifting ledge", "en", "CA", "zh", "CN", "de", "it", "ja", "ko", "KR", "TW", "GB", "US", "CENTER", "BUTT", "ROUND", "SQUARE", "CLAMP", ",0,", "%-%", "%", "Illegal width: ", "--#+ 0,(<", "+ ", "0-",
-"(", ")", "Can\'t convert code point ", " to char", "0x", "Illegal format flags ", " for conversion ", "Duplicate format flags: ", "Lower", "Upper", "ASCII", "Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank", "Cntrl", "XDigit", "javaLowerCase", "javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart",
-"javaUnicodeIdentifierStart", "Space", "w", "W", "s", "S", "d", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions", "SpacingModifierLetters", "CombiningDiacriticalMarks", "Greek", "Cyrillic", "CyrillicSupplement", "Armenian", "Hebrew", "Arabic", "Syriac", "ArabicSupplement", "Thaana", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Thai", "Lao", "Tibetan", "Myanmar", "Georgian", "HangulJamo", "Ethiopic",
-"EthiopicSupplement", "Cherokee", "UnifiedCanadianAboriginalSyllabics", "Ogham", "Runic", "Tagalog", "Hanunoo", "Buhid", "Tagbanwa", "Khmer", "Mongolian", "Limbu", "TaiLe", "NewTaiLue", "KhmerSymbols", "Buginese", "PhoneticExtensions", "PhoneticExtensionsSupplement", "CombiningDiacriticalMarksSupplement", "LatinExtendedAdditional", "GreekExtended", "GeneralPunctuation", "SuperscriptsandSubscripts", "CurrencySymbols", "CombiningMarksforSymbols", "LetterlikeSymbols", "NumberForms", "Arrows", "MathematicalOperators",
-"MiscellaneousTechnical", "ControlPictures", "OpticalCharacterRecognition", "EnclosedAlphanumerics", "BoxDrawing", "BlockElements", "GeometricShapes", "MiscellaneousSymbols", "Dingbats", "MiscellaneousMathematicalSymbols-A", "SupplementalArrows-A", "BraillePatterns", "SupplementalArrows-B", "MiscellaneousMathematicalSymbols-B", "SupplementalMathematicalOperators", "MiscellaneousSymbolsandArrows", "Glagolitic", "Coptic", "GeorgianSupplement", "Tifinagh", "EthiopicExtended", "SupplementalPunctuation", "CJKRadicalsSupplement",
-"KangxiRadicals", "IdeographicDescriptionCharacters", "CJKSymbolsandPunctuation", "Hiragana", "Katakana", "Bopomofo", "HangulCompatibilityJamo", "Kanbun", "BopomofoExtended", "CJKStrokes", "KatakanaPhoneticExtensions", "EnclosedCJKLettersandMonths", "CJKCompatibility", "CJKUnifiedIdeographsExtensionA", "YijingHexagramSymbols", "CJKUnifiedIdeographs", "YiSyllables", "YiRadicals", "ModifierToneLetters", "SylotiNagri", "HangulSyllables", "HighSurrogates", "HighPrivateUseSurrogates", "LowSurrogates", "PrivateUseArea",
-"CJKCompatibilityIdeographs", "AlphabeticPresentationForms", "ArabicPresentationForms-A", "VariationSelectors", "VerticalForms", "CombiningHalfMarks", "CJKCompatibilityForms", "SmallFormVariants", "ArabicPresentationForms-B", "HalfwidthandFullwidthForms", "all", "Specials", "Cn", "IsL", "Lu", "Ll", "Lt", "Lm", "Lo", "IsM", "Mn", "Me", "Mc", "N", "Nd", "Nl", "IsZ", "Zs", "Zl", "Zp", "IsC", "Cc", "Cf", "Co", "Cs", "IsP", "Pd", "Ps", "Pe", "Pc", "Po", "IsS", "Sm", "Sc", "Sk", "So", "Pi", "Pf", "Unknown format conversion: ",
-"Illegal format flags: ", "Either src or dest is null", "Illegal precision: ", "Missing format with for specifier ", "Can\'t format argument of ", " using ", " conversion", "This exception should not been thrown", "Currency not found: ", "-", "Can\'t avoid rounding", "Underflow", "Overflow", "UP", "DOWN", "CEILING", "FLOOR", "HALF_UP", "HALF_DOWN", "HALF_EVEN", "UNNECESSARY", "power of ten too big", "Negative bit address", "Negative exponent", "BigInteger divide by zero", "Expected \';\' at ", " in ", "Positive number pattern not found in ",
-"Prefix contains special character at ", "Quote opened at ", " was not closed in ", "Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ", "Unexpected char at exponent at ", "Pattern does not specify exponent digits at ", "Unexpected \'#\' at non-optional digit part at ", "Two group separators at ", "Group separator at the end of number at ", "Pattern does not specify integer digits at "]);
+"WORLD TOUR", "FLAG ", "Listening...  Tap for other options", "Tap here: say answer or type answer", "BD", "BE", "BG", "CH", "DE", "DK", "EE", "FI", "HU", "IE", "IS", "NG", "NO", "PL", "PW", "SE", "AT", "FR", "ID", "IT", "NL", "RO", "UA", "Get ready for the next question", "Correct answers earn +1 coin", "QUESTION ", "Quiz show", "Say: A, B or C", "Or the full answer", "FILL", "STROKE", "FILL_AND_STROKE", "[0,", "[1,", "[4]", "\\p{M}", "[^a-z ]", " ", " +", "the country is ", "this is ", "it is ", "it s ", "Japan",
+"France", "Germany", "Italy", "Nigeria", "Ukraine", "Poland", "Republic of Ireland", "Ireland", "Belgium", "Netherlands", "The Netherlands", "Holland", "Austria", "Sweden", "Finland", "Denmark", "Switzerland", "Bangladesh", "Romania", "Hungary", "Bulgaria", "Estonia", "Indonesia", "Norway", "Iceland", "Palau", "HISTORY QUEST", "PROVERB WISDOM", "FOOTBALL & SPORT", "HEALTH & REMEDIES", "AI & TECH", "CULTURE & TRADITIONS", "RELATIONSHIP & LIFE", "INTERVIEW PREP", "SURPRISE MIX", "BRAIN CHALLENGE", "Which ancient civilisation built the pyramids at Giza?",
+"The Egyptians", "The Romans", "The Greeks", "In which year did humans first walk on the Moon?", "1959", "1969", "1979", "Which wall divided a European capital until 1989?", "The London Wall", "The Berlin Wall", "The Paris Wall", "Who was the first President of the United States?", "Thomas Jefferson", "Abraham Lincoln", "George Washington", "Which empire was ruled by Genghis Khan?", "The Mongol Empire", "The Ottoman Empire", "The Persian Empire", "The Renaissance began in which country?", "Spain", "Which ship famously sank on its maiden voyage in 1912?",
+"The Queen Mary", "The Lusitania", "The Titanic", "Who wrote the Declaration of Independence?", "Benjamin Franklin", "Which ancient wonder stood in Alexandria, Egypt?", "A lighthouse", "A colossus", "A hanging garden", "World War II ended in which year?", "1943", "1945", "1947", "Cleopatra was the last ruler of which kingdom?", "Nubia", "Greece", "Egypt", "Which trade route connected China to the Mediterranean?", "The Silk Road", "The Spice Trail", "The Amber Road", "Nelson Mandela became president of which country?",
+"Kenya", "South Africa", "The Great Wall was built mainly to protect against invasions from which direction?", "The south", "The north", "The sea", "Which civilisation gave us the Olympic Games?", "Ancient Rome", "Ancient Egypt", "Ancient Greece", "Who was the first woman to fly solo across the Atlantic?", "Amelia Earhart", "Marie Curie", "Harriet Tubman", "Which city was once called Constantinople?", "Athens", "Istanbul", "Cairo", "The printing press was popularised in Europe by whom?", "Leonardo da Vinci",
+"Johannes Gutenberg", "Isaac Newton", "Which country gifted the Statue of Liberty to the USA?", "England", "Julius Caesar ruled which empire?", "The Roman Empire", "The Greek Empire", "The Byzantine Empire", "Complete the proverb: Actions speak louder than...", "Words", "Thoughts", "Promises", "Complete the proverb: A stitch in time saves...", "Money", "Nine", "Trouble", "Complete the proverb: Don\'t count your chickens before they...", "Grow", "Eat", "Hatch", "Complete the proverb: The early bird catches the...",
+"Worm", "Sunrise", "Day", "Complete the proverb: When in Rome, do as the...", "Emperor", "Locals", "Romans do", "Complete the proverb: A picture is worth a thousand...", "Dollars", "Stories", "Complete the proverb: Better late than...", "Early", "Never", "Sorry", "Complete the proverb: Every cloud has a silver...", "Lining", "Edge", "Glow", "Complete the proverb: Don\'t put all your eggs in one...", "Kitchen", "Basket", "Box", "Complete the proverb: Honesty is the best...", "Policy", "Choice", "Gift", "Complete the proverb: Laughter is the best...",
+"Medicine", "Exercise", "Friend", "Complete the proverb: Too many cooks spoil the...", "Dinner", "Soup", "Broth", "Complete the proverb: Where there is a will, there is a...", "Way", "Wish", "Win", "Complete the proverb: Practice makes...", "Progress", "Perfect", "Sense", "Complete the proverb: The grass is always greener on the other...", "Field", "Garden", "Side", "Complete the proverb: An apple a day keeps the...", "Hunger away", "Doctor away", "Cold away", "Complete the proverb: You can\'t judge a book by its...",
+"Title", "Author", "Cover", "Complete the proverb: Two heads are better than...", "One", "Four", "Complete the proverb: Rome was not built in a...", "Week", "Year", "Complete the proverb: What goes around comes...", "Around", "Again", "How many players does a football team field at kick-off?", "9", "10", "11", "How long is a standard football match?", "80 minutes", "90 minutes", "100 minutes", "Which country has won the most FIFA World Cups?", "Argentina", "Brazil", "What is it called when a player scores three goals in one match?",
+"A hat-trick", "A triple", "A crown", "Which colour card sends a football player off the pitch?", "Yellow", "Red", "Blue", "The World Cup is held every how many years?", "Two", "Three", "Which tournament is known as \'the Champions League\'?", "Europe\'s club cup", "The Copa America", "The African Nations Cup", "In basketball, how many points is a free throw worth?", "How many rings are on the Olympic flag?", "Five", "Six", "Tennis is played at which famous London venue?", "Silverstone", "Wembley", "Wimbledon",
+"Which sport uses a shuttlecock?", "Table tennis", "Badminton", "Squash", "How many players are on a basketball court per team?", "What is the maximum break in snooker?", "147", "155", "180", "Which country hosted the first modern Olympics in 1896?", "In cricket, what is it called when the batter is out without scoring?", "A duck", "A goose", "A blank", "How often are the Olympic Games held?", "Every 2 years", "Every 4 years", "Every 5 years", "Which boxer was known as \'The Greatest\'?", "Mike Tyson", "Muhammad Ali",
+"Rocky Marciano", "A marathon is approximately how many kilometres?", "32", "42", "52", "Which sport is played at the Super Bowl?", "Basketball", "Baseball", "American football", "What does VAR stand for in football?", "Video Assistant Referee", "Virtual Action Replay", "Verified Automatic Ruling", "Which vitamin does sunlight help your body make?", "Vitamin A", "Vitamin C", "Vitamin D", "A common home remedy for a sore throat is warm water with honey and...", "Lemon", "Pepper", "Salt only", "How many glasses of water are commonly suggested per day?",
+"Eight", "Twelve", "Which food is famous for helping your eyes?", "Carrots", "Potatoes", "Bread", "Ginger tea is a traditional home remedy for what?", "A broken bone", "Nausea", "Sunburn", "What should you do first for a small burn?", "Ice it directly", "Rub butter on it", "Run cool water over it", "Roughly how many hours of sleep do adults need?", "4-5", "7-9", "11-12", "Which drink is traditionally used to calm an upset stomach?", "Peppermint tea", "Black coffee", "Cola", "Steam inhalation is a common home remedy for what?",
+"A blocked nose", "Back pain", "A sprained ankle", "Which mineral do bananas famously provide?", "Iron", "Calcium", "Potassium", "The best first step for a nosebleed is to lean...", "Backward", "Forward", "To the side", "Which everyday spice is traditionally added to milk for a cough?", "Turmeric", "Paprika", "Chili", "What does SPF on a sunscreen bottle protect against?", "Wind", "Cold", "Apple cider vinegar mixed in water is a folk remedy for what?", "Digestion", "Hair growth", "Ear pain", "The RICE method for a sprain stands for rest, ice, compression and...",
+"Elevation", "Energy", "Which tea is famous for helping people relax before sleep?", "Green tea", "Chamomile", "Black tea", "Oatmeal baths are a home remedy for what?", "Itchy skin", "Headaches", "Sore muscles", "How long should you wash your hands with soap?", "5 seconds", "20 seconds", "2 minutes", "Which activity is best described as cardio exercise?", "Lifting weights", "Brisk walking", "Stretching", "Salt water gargling is a traditional remedy for what?", "A sore throat", "A toothache", "Hiccups", "What does \'AI\' stand for?",
+"Automated Internet", "Artificial Intelligence", "Advanced Interface", "What does \'www\' stand for in a web address?", "World Wide Web", "Web World Wide", "World Web Window", "Which company makes the iPhone?", "Google", "Apple", "Samsung", "What does a \'chatbot\' do?", "Repairs phones", "Talks with users", "Prints documents", "What is \'machine learning\'?", "Teaching computers from data", "Fixing machines by hand", "A type of keyboard", "Which of these is a popular video-sharing app?", "Photoshop", "Excel",
+"TikTok", "What does \'Wi-Fi\' let your phone do?", "Charge faster", "Connect without cables", "Make calls only", "What is a \'smartphone\'?", "A phone with apps and internet", "A landline phone", "A phone for games only", "What do people mean by \'the cloud\'?", "A weather app", "Storing data on internet servers", "A type of drone", "Which company created ChatGPT?", "OpenAI", "Microsoft", "Meta", "What is a \'selfie\'?", "A photo you take of yourself", "A small phone", "A video call", "What does \'viral\' mean online?",
+"A computer bug", "Content spreading fast", "A private message", "What does a QR code do?", "Plays music", "Scans to open information", "Locks your phone", "What is \'Bluetooth\' used for?", "Wireless connections", "Brighter screens", "Longer battery", "What is an \'algorithm\'?", "A type of battery", "A step-by-step set of rules", "A phone brand", "Which of these is NOT a social media app?", "Instagram", "WhatsApp", "Calculator", "What does \'GPS\' help you do?", "Take photos", "Find your location", "Send emails",
+"What is a \'password\' for?", "Making calls", "Protecting your accounts", "Charging faster", "What does \'download\' mean?", "Deleting files", "Copying files to your device", "Printing files", "What is a \'voice assistant\'?", "Siri, Alexa and friends", "A music player", "A phone case", "In Japan, it is polite to do what before eating?", "Clap twice", "Say itadakimasu", "Ring a bell", "Which country is famous for the Day of the Dead celebration?", "Mexico", "Sushi comes from which country?", "China", "Thailand",
+"Carnival in Rio de Janeiro happens in which country?", "Portugal", "The Eid festival celebrates the end of which month?", "Ramadan", "December", "Harvest", "Which country is famous for afternoon tea?", "Morocco", "Diwali, the festival of lights, is celebrated mainly in which country?", "India", "Which food is a traditional part of a French breakfast?", "Tacos", "Croissants", "Noodles", "In many cultures, a wedding ring is worn on which hand?", "Left", "Right", "Either", "The Chinese New Year is also called what?",
+"The Lantern Month", "The Spring Festival", "The Moon Week", "Which country invented pizza?", "A \'siesta\' is a tradition from which country?", "Thanksgiving is celebrated mainly in which country?", "Canada and the USA", "Australia", "Which instrument is central to Scottish tradition?", "The sitar", "The bagpipes", "The drum", "In which country do people celebrate Hanukkah?", "Israel", "Korea", "The tango dance comes from which region?", "In Ethiopia, coffee is traditionally served in what?", "A paper cup",
+"A coffee ceremony", "A cold bottle", "Which flower is a national symbol of Japan?", "The rose", "The lotus", "The cherry blossom", "Ramadan is observed by followers of which religion?", "Islam", "Hinduism", "Buddhism", "Kente cloth is a famous textile from which region?", "East Asia", "West Africa", "South America", "What matters most in a strong relationship?", "Trust", "Fun", "Loyalty", "What is the best way to show someone you care?", "Words of kindness", "Quality time", "Thoughtful gifts", "What makes a first date great?",
+"Good conversation", "A fun activity", "Great food", "What is the secret to a lasting friendship?", "Honesty", "Shared interests", "Being there", "What is the most attractive quality in a person?", "Kindness", "Humour", "Confidence", "What makes a house feel like home?", "The people", "The comfort", "The memories", "What is the best way to solve an argument?", "Talking it out", "Taking a break", "Listening first", "What matters most in teamwork?", "Clear roles", "Shared goals", "Mutual respect", "What makes a weekend perfect?",
+"Resting", "Adventure", "Time with loved ones", "What is the best gift to give?", "Something useful", "Something meaningful", "Something fun", "What keeps a family close?", "Meals together", "Open communication", "Shared traditions", "What is the key to happiness?", "Gratitude", "Purpose", "Good company", "What makes a good leader?", "Vision", "Empathy", "Fairness", "What is the best way to learn about someone?", "Ask questions", "Spend time together", "Share a meal", "What makes a celebration memorable?", "The food",
+"The music", "What matters most when raising children?", "Love", "Discipline", "Good example", "When asked \'Tell me about yourself\', the best answer is...", "Your full life story", "A short professional summary", "Your salary demands", "What is the best way to answer \'What is your weakness?\'", "Claim you have none", "Name a real weakness plus how you fix it", "Refuse to answer", "How early should you arrive for an interview?", "30 minutes early", "Right on time", "10-15 minutes early", "When asked \'Why should we hire you?\', focus on...",
+"What the company can do for you", "How your skills solve their problems", "How badly you need the job", "What should you do before an interview?", "Research the company", "Memorise jokes", "Practise your autograph", "When asked about salary, the best approach is...", "Give a researched range", "Say any amount", "Avoid the topic rudely", "What is the STAR method used for?", "Rating movies", "Answering questions with Situation, Task, Action, Result", "Singing practice", "What should you wear to most interviews?",
+"Whatever is comfortable", "Clean professional clothing", "Your loudest outfit", "When asked \'Where do you see yourself in five years?\', the best answer shows...", "You will be their boss", "Growth aligned with the role", "You plan to retire", "After an interview, it is smart to...", "Wait by the phone all day", "Send a short thank-you note", "Call them every hour", "If you do not know an answer in an interview, you should...", "Make something up", "Stay silent", "Say so honestly and reason it out", "Which question is smart to ask the interviewer?",
+"When do I get paid?", "What does success look like in this role?", "How many holidays are there?", "What does a firm, confident tone say to an interviewer?", "You are nervous", "You are prepared", "You are impatient", "Why do interviewers ask about teamwork?", "To test your sports knowledge", "To see how you work with others", "To check your hobbies", "What is the best body language in an interview?", "Crossed arms", "Looking at your phone", "Good eye contact and open posture", "When asked about a past failure, the best answer includes...",
+"Blaming your old boss", "What you learned from it", "Denying it happened", "What is a common first question in interviews?", "Tell me about yourself", "What is your star sign?", "Pick a number", "How should you answer \'Do you have questions for us?\'", "Always say no", "Ask about the team or role", "Ask to leave early", "Which planet is known as the Red Planet?", "Venus", "Mars", "Jupiter", "How many days are there in a leap year?", "365", "366", "367", "What is the largest ocean on Earth?", "The Atlantic",
+"The Indian", "The Pacific", "How many legs does a spider have?", "Ten", "Which animal is known as the King of the Jungle?", "The tiger", "The lion", "The elephant", "What is the capital of France?", "London", "Paris", "Rome", "Water is made of hydrogen and what else?", "Oxygen", "Carbon", "Nitrogen", "How many colours are in a rainbow?", "Seven", "Which is the fastest land animal?", "The horse", "The cheetah", "What do bees make?", "Milk", "Honey", "Silk", "How many continents are there on Earth?", "Which shape has three sides?",
+"A square", "A triangle", "A circle", "What is the tallest animal in the world?", "The giraffe", "The ostrich", "Which season comes after autumn?", "Spring", "Winter", "Summer", "What do you call a baby cat?", "A puppy", "A cub", "A kitten", "Which fruit keeps its seeds on the outside?", "Strawberry", "Banana", "How many minutes are in one hour?", "Thirty", "Sixty", "Ninety", "Which of these animals can fly?", "The penguin", "The bat", "What is the main ingredient in guacamole?", "Tomato", "Avocado", "How many days are there in February in a normal year?",
+"28", "29", "30", "I speak without a mouth and hear without ears. What am I?", "An echo", "A shadow", "A bell", "The more you take, the more you leave behind. What am I?", "Footsteps", "Time", "Breath", "What has keys but cannot open a single lock?", "A door", "A map", "A piano", "I am always in front of you but cannot be seen. What am I?", "The future", "The air", "Tomorrow", "What gets wetter the more it dries?", "A sponge", "A towel", "The rain", "What has a head and a tail but no body?", "A snake", "A comet",
+"A coin", "The more you take away from me, the bigger I become. What am I?", "A hole", "A debt", "What can you catch but never throw?", "A ball", "A cold", "A fish", "If you have me you want to share me; once you share me you lose me. What am I?", "Food", "A secret", "What has one eye but cannot see?", "A needle", "A storm", "A potato", "What comes next: 2, 4, 8, 16...?", "24", "20", "A farmer has 17 sheep and all but 9 die. How many remain?", "8", "17", "Divide 30 by half and add 10. What do you get?", "25",
+"40", "70", "How many months have 28 days?", "All twelve", "What belongs to you but others use it more than you?", "Your name", "Your money", "Your time", "What breaks yet never falls, and falls yet never breaks?", "Day and night", "Ice and rain", "Waves and sand", "What is always coming but never arrives?", "The weekend", "The train", "What has many teeth but cannot bite?", "A saw", "A comb", "A zipper", "What goes up but never comes down?", "A balloon", "Smoke", "Your age", "What is so fragile that saying its name breaks it?",
+"Glass", "Silence", "Forward I am heavy, but backward I am not. What am I?", "The word ton", "A truck", "I have cities but no houses, mountains but no trees, water but no fish. What am I?", "A dream", "A photograph", "What can fill a room but takes up no space?", "Air", "Light", "If there are 3 apples and you take away 2, how many do you have?", "1", "2", "3", "You see me once in June, twice in November, never in May. What am I?", "The letter E", "Rain", "The moon", "Simple", "Difficult", "Hard", "Extreme",
+"Finale", "Ember gap", "Raised step", "Twin fire pits", "Tall tower", "Drifting ledge", "en", "CA", "zh", "CN", "de", "it", "ja", "ko", "KR", "TW", "GB", "US", "CENTER", "BUTT", "ROUND", "SQUARE", "CLAMP", ",0,", "%-%", "%", "Illegal width: ", "--#+ 0,(<", "+ ", "0-", "(", ")", "Can\'t convert code point ", " to char", "0x", "Illegal format flags ", " for conversion ", "Duplicate format flags: ", "Lower", "Upper", "ASCII", "Alpha", "Digit", "Alnum", "Punct", "Graph", "Print", "Blank", "Cntrl", "XDigit", "javaLowerCase",
+"javaUpperCase", "javaWhitespace", "javaMirrored", "javaDefined", "javaDigit", "javaIdentifierIgnorable", "javaISOControl", "javaJavaIdentifierPart", "javaJavaIdentifierStart", "javaLetter", "javaLetterOrDigit", "javaSpaceChar", "javaTitleCase", "javaUnicodeIdentifierPart", "javaUnicodeIdentifierStart", "Space", "w", "W", "s", "S", "d", "D", "BasicLatin", "Latin-1Supplement", "LatinExtended-A", "LatinExtended-B", "IPAExtensions", "SpacingModifierLetters", "CombiningDiacriticalMarks", "Greek", "Cyrillic", "CyrillicSupplement",
+"Armenian", "Hebrew", "Arabic", "Syriac", "ArabicSupplement", "Thaana", "Devanagari", "Bengali", "Gurmukhi", "Gujarati", "Oriya", "Tamil", "Telugu", "Kannada", "Malayalam", "Sinhala", "Thai", "Lao", "Tibetan", "Myanmar", "Georgian", "HangulJamo", "Ethiopic", "EthiopicSupplement", "Cherokee", "UnifiedCanadianAboriginalSyllabics", "Ogham", "Runic", "Tagalog", "Hanunoo", "Buhid", "Tagbanwa", "Khmer", "Mongolian", "Limbu", "TaiLe", "NewTaiLue", "KhmerSymbols", "Buginese", "PhoneticExtensions", "PhoneticExtensionsSupplement",
+"CombiningDiacriticalMarksSupplement", "LatinExtendedAdditional", "GreekExtended", "GeneralPunctuation", "SuperscriptsandSubscripts", "CurrencySymbols", "CombiningMarksforSymbols", "LetterlikeSymbols", "NumberForms", "Arrows", "MathematicalOperators", "MiscellaneousTechnical", "ControlPictures", "OpticalCharacterRecognition", "EnclosedAlphanumerics", "BoxDrawing", "BlockElements", "GeometricShapes", "MiscellaneousSymbols", "Dingbats", "MiscellaneousMathematicalSymbols-A", "SupplementalArrows-A", "BraillePatterns",
+"SupplementalArrows-B", "MiscellaneousMathematicalSymbols-B", "SupplementalMathematicalOperators", "MiscellaneousSymbolsandArrows", "Glagolitic", "Coptic", "GeorgianSupplement", "Tifinagh", "EthiopicExtended", "SupplementalPunctuation", "CJKRadicalsSupplement", "KangxiRadicals", "IdeographicDescriptionCharacters", "CJKSymbolsandPunctuation", "Hiragana", "Katakana", "Bopomofo", "HangulCompatibilityJamo", "Kanbun", "BopomofoExtended", "CJKStrokes", "KatakanaPhoneticExtensions", "EnclosedCJKLettersandMonths", "CJKCompatibility",
+"CJKUnifiedIdeographsExtensionA", "YijingHexagramSymbols", "CJKUnifiedIdeographs", "YiSyllables", "YiRadicals", "ModifierToneLetters", "SylotiNagri", "HangulSyllables", "HighSurrogates", "HighPrivateUseSurrogates", "LowSurrogates", "PrivateUseArea", "CJKCompatibilityIdeographs", "AlphabeticPresentationForms", "ArabicPresentationForms-A", "VariationSelectors", "VerticalForms", "CombiningHalfMarks", "CJKCompatibilityForms", "SmallFormVariants", "ArabicPresentationForms-B", "HalfwidthandFullwidthForms", "all",
+"Specials", "Cn", "IsL", "Lu", "Ll", "Lt", "Lm", "Lo", "IsM", "Mn", "Me", "Mc", "N", "Nd", "Nl", "IsZ", "Zs", "Zl", "Zp", "IsC", "Cc", "Cf", "Co", "Cs", "IsP", "Pd", "Ps", "Pe", "Pc", "Po", "IsS", "Sm", "Sc", "Sk", "So", "Pi", "Pf", "Unknown format conversion: ", "Illegal format flags: ", "Either src or dest is null", "Illegal precision: ", "Missing format with for specifier ", "Can\'t format argument of ", " using ", " conversion", "This exception should not been thrown", "Currency not found: ", "-", "Can\'t avoid rounding",
+"Underflow", "Overflow", "UP", "DOWN", "CEILING", "FLOOR", "HALF_UP", "HALF_DOWN", "HALF_EVEN", "UNNECESSARY", "power of ten too big", "Negative bit address", "Negative exponent", "BigInteger divide by zero", "Expected \';\' at ", " in ", "Positive number pattern not found in ", "Prefix contains special character at ", "Quote opened at ", " was not closed in ", "Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ", "Unexpected char at exponent at ",
+"Pattern does not specify exponent digits at ", "Unexpected \'#\' at non-optional digit part at ", "Two group separators at ", "Group separator at the end of number at ", "Pattern does not specify integer digits at "]);
 jl_String.prototype.toString = function() {
     return $rt_ustr(this);
 };
@@ -21446,7 +21491,8 @@ $rt_export_function_297 = $rt_exportStaticMethod(cfm_AppleRules_tracking$exporte
 $rt_export_function_298 = $rt_exportStaticMethod(cfm_AppleRules_lane$exported$29),
 $rt_export_function_299 = $rt_exportStaticMethod(cfm_AppleRules_answer$exported$30),
 $rt_export_function_300 = $rt_exportStaticMethod(cfm_AppleRules_listening$exported$31),
-$rt_export_function_301 = $rt_exportStaticMethod(cfm_AppleRules_snapshot$exported$32);
+$rt_export_function_301 = $rt_exportStaticMethod(cfm_AppleRules_quizTap$exported$32),
+$rt_export_function_302 = $rt_exportStaticMethod(cfm_AppleRules_snapshot$exported$33);
 exports.language = $rt_export_function_269;
 exports.resetFace = $rt_export_function_270;
 exports.resetSound = $rt_export_function_271;
@@ -21479,4 +21525,5 @@ exports.tracking = $rt_export_function_297;
 exports.lane = $rt_export_function_298;
 exports.answer = $rt_export_function_299;
 exports.listening = $rt_export_function_300;
-exports.snapshot = $rt_export_function_301;
+exports.quizTap = $rt_export_function_301;
+exports.snapshot = $rt_export_function_302;

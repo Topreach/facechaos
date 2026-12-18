@@ -86,6 +86,7 @@ public final class AppleRules {
  @JSExport public static void lane(int owner,int lane){if(owner==generation&&game!=null)game.headLane=Math.max(-1,Math.min(1,lane));}
  @JSExport public static void answer(int owner,String answer){if(owner==generation&&game!=null)game.answerText(answer);}
  @JSExport public static void listening(int owner,boolean value){if(owner==generation&&game!=null)game.quizListening=value;}
+ @JSExport public static boolean quizTap(int owner,double y){return owner==generation&&game!=null&&game.quizTap((float)y);}
  @JSExport public static String snapshot(){
   if(game==null)return "{}";
   return "{\"owner\":"+generation+",\"mode\":"+game.mode+",\"stage\":"+game.stage+",\"coins\":"+game.runCoins()+",\"score\":"+game.score+",\"goal\":"+game.goal()+",\"target\":"+game.target()+",\"hearts\":"+game.hearts+",\"finished\":"+game.finished+",\"won\":"+game.won+",\"paused\":"+game.paused+",\"phase\":"+game.phase+",\"countdown\":"+game.countdown+",\"height\":"+game.height+",\"jumpHeight\":"+game.jumpHeight+",\"encounter\":"+game.encounter+",\"prompt\":"+quote(game.prompt())+",\"feedback\":"+quote(game.feedback)+",\"instructions\":"+quote(StageRules.describe(game))+details()+"}";

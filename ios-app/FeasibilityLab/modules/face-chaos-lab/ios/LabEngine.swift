@@ -345,8 +345,18 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       guard let self,self.mode>=0,self.game=="running" else {return}
       let ground=self.worldHeight-max(110,self.controlsHeight)+4
       if self.mode==9 && x>=115 && x<=275 && y>=ground-190 && y<=ground-156 {if phase=="touchUp"{self.hearPattern()};return}
+      // Quiz cards: a tap on a drawn A/B/C option row answers it directly - the
+      // hands-free speech path stays for players who prefer it, and tapping
+      // anywhere else on the card opens the speak/type prompt as before.
+      if self.mode>=15 {
+        if phase=="touchUp" {
+          if (try? self.rules?.quizTap(y:y)) ?? false {self.cancelSpeech();do{try self.updateRound()}catch{self.ruleError(error)}}
+          else if y>self.worldHeight*0.42 {self.answerPrompt=true;self.emit(extra:["answerRequested":true])}
+        }
+        return
+      }
       // Flag answers open even while paused, matching Android's listener order.
-      if self.mode>=14 {if phase=="touchUp" && y>self.worldHeight*0.42 {self.answerPrompt=true;self.emit(extra:["answerRequested":true])};return}
+      if self.mode==14 {if phase=="touchUp" && y>self.worldHeight*0.42 {self.answerPrompt=true;self.emit(extra:["answerRequested":true])};return}
       // Hands-free policy: face, head, sound and speech are the only ways to play.
       // Gameplay touches are never dispatched - no tap, hold or lane fallback.
       return
@@ -420,6 +430,12 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     for mode in 0...24 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
     return best
   }
+  private var starsCache: [String: Int] = [:]
+  private func stageStars() -> [String: Int] {
+    var stars: [String: Int] = [:]
+    for m in 0...24 { for s in 1...5 { let v = UserDefaults.standard.integer(forKey: "stars\(m)_\(s)"); if v > 0 { stars["\(m)_\(s)"] = v } } }
+    return stars
+  }
   private func updateRound() throws {
     guard let rules else { return }
     round = try rules.snapshot()
@@ -430,6 +446,13 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       game = round["won"] as? Bool == true ? "complete" : "failed"
       if !resultHandled {
         resultHandled=true
+        // Stage stars: keep the best star count (lives left) per cleared stage -
+        // the local ranking shown in the celebration popup and Stages sheet.
+        if round["won"] as? Bool == true && mode >= 0 {
+          let key="stars\(mode)_\(stage)"
+          UserDefaults.standard.set(max(UserDefaults.standard.integer(forKey:key),max(1,(round["hearts"] as? NSNumber)?.intValue ?? 0)),forKey:key)
+          starsCache = stageStars()
+        }
         // Android increments ratings.completed_rounds on every non-stopped finish, then
         // may prompt for a review. Live recording suppresses the prompt like Android's
         // encoder==null check.
@@ -782,7 +805,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     if stamp - clipCacheAt >= 1 {
       clipCacheAt = stamp
       clipCache = clips().map { ["name":$0.lastPathComponent,"bytes":((try? $0.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0)] as [String:Any] }
-      prefsCache = soundPrefs(); bestCache = bestGames()
+      prefsCache = soundPrefs(); bestCache = bestGames(); starsCache = stageStars()
       if stamp - lastTelemetry >= 1 { lastTelemetry = stamp; writeTelemetry() }
     }
     // Hands-free policy: with a required control switched off the game freezes on
@@ -792,7 +815,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       if [0,1,2,5,6,7,10,13].contains(mode) && !faceInput {banner="Face controls are required for this game - enable them in Game options."}
       else if ([1,3,4,5,8,9,11,12].contains(mode) || mode>=14) && !soundInput {banner="Microphone is required for this game - enable sound controls in Game options."}
     }
-    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": banner,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
+    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"stageStars": starsCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": banner,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
     values["clips"] = clipCache
     values.merge(extra) { _,new in new }
     if stamp - lastStateLog >= 2 {

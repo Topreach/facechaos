@@ -65,6 +65,7 @@ final class SharedGameEngine {
   func endGuide() throws {try call("endGuide",[owner])}
   func answer(_ name: String) throws { try call("answer",[owner,name]) }
   func listening(_ value: Bool) throws { try call("listening",[owner,value]) }
+  func quizTap(y: Double) throws -> Bool { (try call("quizTap",[owner,y])?.toBool()) ?? false }
   func snapshot() throws -> [String:Any] {
     guard let text = try call("snapshot",[])?.toString(), let data = text.data(using: .utf8),
           let result = try JSONSerialization.jsonObject(with: data) as? [String:Any] else {

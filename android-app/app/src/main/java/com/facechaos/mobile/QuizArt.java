@@ -15,7 +15,7 @@ final class QuizArt {
  }
  void scene(Canvas c,MiniGame g,float height,float safe,float reserved){
   QuizShow.Quiz item=g.quiz.question(g.encounter);
-  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?"Paused":g.countdown>0?"Get ready for the next question":"Say A, B or C - or the full answer",32,safe+106,17,Color.WHITE);
+  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?"Paused":g.countdown>0?"Get ready for the next question":"Tap or say A, B or C",32,safe+106,17,Color.WHITE);
   text(c,"Correct answers earn +1 coin",32,safe+125,12,0xFFFFDF7F);
   float bottom=height-Math.max(110,reserved)+2,top=Math.max(height*.48f,bottom-330);
   float enter=g.resolved?0:Math.max(0,1-g.phase/.55f)*40;
@@ -31,6 +31,7 @@ final class QuizArt {
    panel(c,30,y,330,30,bg);
    text(c,letters[i],44,y+20,15,correct||wrongPick?0xFF173E42:0xFFFFDF7F);
    text(c,fit(item.o[i],278,13),66,y+20,13,correct||wrongPick?0xFF173E42:Color.WHITE);
+   g.quizRowTop[i]=y;g.quizRowBottom[i]=y+30;g.quizRows=i+1;
    y+=36;
   }
   String line=g.resolved?g.feedback:g.quizStatus;

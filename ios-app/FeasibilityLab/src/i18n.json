@@ -734,6 +734,76 @@
     "es": "¡Etapa %1$d completada!",
     "pt": "Fase %1$d concluída!"
   },
+  "encourage_win": {
+    "en": "Keep going - the next stage is waiting for you!",
+    "ar": "واصل - المرحلة التالية في انتظارك!",
+    "fr": "Continue - la prochaine étape t'attend !",
+    "es": "¡Sigue así - la siguiente etapa te espera!",
+    "pt": "Continue - a próxima fase espera por você!"
+  },
+  "encourage_final": {
+    "en": "You cleared every stage - a true champion!",
+    "ar": "أكملت كل المراحل - بطل حقيقي!",
+    "fr": "Tu as terminé toutes les étapes - un vrai champion !",
+    "es": "¡Completaste todas las etapas - un verdadero campeón!",
+    "pt": "Você concluiu todas as fases - um verdadeiro campeão!"
+  },
+  "encourage_lost": {
+    "en": "So close! Every try makes you sharper - go again!",
+    "ar": "اقتربت كثيرًا! كل محاولة تجعلك أقوى - حاول مجددًا!",
+    "fr": "Presque ! Chaque essai te rend plus fort - réessaie !",
+    "es": "¡Casi lo logras! Cada intento te hace mejor - inténtalo de nuevo.",
+    "pt": "Quase lá! Cada tentativa te deixa melhor - tente de novo!"
+  },
+  "your_rank": {
+    "en": "Your rank: %1$s · %2$d stars",
+    "ar": "رتبتك: %1$s · %2$d نجمة",
+    "fr": "Ton rang : %1$s · %2$d étoiles",
+    "es": "Tu rango: %1$s · %2$d estrellas",
+    "pt": "Seu rank: %1$s · %2$d estrelas"
+  },
+  "rank_newcomer": {
+    "en": "Newcomer",
+    "ar": "وافد جديد",
+    "fr": "Nouveau",
+    "es": "Novato",
+    "pt": "Novato"
+  },
+  "rank_rising": {
+    "en": "Rising Star",
+    "ar": "نجم صاعد",
+    "fr": "Étoile montante",
+    "es": "Estrella en alza",
+    "pt": "Estrela em ascensão"
+  },
+  "rank_star": {
+    "en": "Star Player",
+    "ar": "لاعب مميز",
+    "fr": "Joueur star",
+    "es": "Jugador estrella",
+    "pt": "Jogador estrela"
+  },
+  "rank_pro": {
+    "en": "Pro",
+    "ar": "محترف",
+    "fr": "Pro",
+    "es": "Profesional",
+    "pt": "Profissional"
+  },
+  "rank_champion": {
+    "en": "Champion",
+    "ar": "بطل",
+    "fr": "Champion",
+    "es": "Campeón",
+    "pt": "Campeão"
+  },
+  "rank_legend": {
+    "en": "Legend",
+    "ar": "أسطورة",
+    "fr": "Légende",
+    "es": "Leyenda",
+    "pt": "Lenda"
+  },
   "stage_summary": {
     "en": "Stage %1$d of 5 · Speed %2$s · Target %3$d",
     "ar": "المرحلة %1$d من ٥ · السرعة %2$s · الهدف %3$d",
