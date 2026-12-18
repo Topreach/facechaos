@@ -7,13 +7,13 @@ import {cameraLifecycleAction} from './src/cameraLifecycle';
 import {setLanguage,onLanguageChange,t,type Language} from './src/i18n';
 import type {Reading,Source} from './src/inputTypes';
 
-type Telemetry=Reading&{awaitingStart:boolean;faceStatus:string;faceSamples:number;faceEvent:number;faceAction:number;faceReady:boolean;teethThreshold:number;faceInput:boolean;soundInput:boolean;reverseHead:boolean;soundPrefs:Record<string,boolean>;bestGames:Record<string,number>;roundGeneration:number;listening:boolean;mode:number;target:number;round:Record<string,unknown>;capturedFrames:number;renderedFrames:number;displayedFrames:number;previewAttached:boolean;clips:{name:string;bytes:number}[];stage:number;coins:number;best:number;lookMode:number;lookIntensity:number;lookWarmth:number;running:boolean;microphone:boolean;soundReady:boolean;fps:number;analysisMS:number;paused:boolean;game:string;worldTime:number;accepted:number;recording:boolean;finalizing:boolean;recordSeconds:number;written:number;dropped:number;hasClip:boolean;error:string;thermal:number;answerRequested?:boolean;notice?:string};
+type Telemetry=Reading&{awaitingStart:boolean;faceStatus:string;faceSamples:number;faceEvent:number;faceAction:number;faceReady:boolean;teethThreshold:number;faceInput:boolean;soundInput:boolean;reverseHead:boolean;soundPrefs:Record<string,boolean>;bestGames:Record<string,number>;roundGeneration:number;listening:boolean;mode:number;target:number;round:Record<string,unknown>;capturedFrames:number;renderedFrames:number;displayedFrames:number;previewAttached:boolean;clips:{name:string;bytes:number}[];stage:number;coins:number;best:number;lookMode:number;lookIntensity:number;lookWarmth:number;running:boolean;microphone:boolean;soundReady:boolean;fps:number;analysisMS:number;paused:boolean;game:string;worldTime:number;accepted:number;recording:boolean;finalizing:boolean;recordSeconds:number;written:number;dropped:number;hasClip:boolean;error:string;thermal:number;answerRequested?:boolean;notice?:string;audioEffects:boolean;audioMusic:boolean;ratingPrompt:boolean};
 type LabModule={tutorial:(mode:number)=>Promise<string>;listen:()=>Promise<void>;start:()=>Promise<boolean>;enableSound:()=>Promise<void>;command:(action:string,amount:number)=>Promise<void>;language:()=>Promise<string>;rate:()=>Promise<void>;addListener:(name:string,callback:(event:Telemetry)=>void)=>{remove:()=>void}};
 const lab=Platform.OS==='ios'?requireOptionalNativeModule<LabModule>('FaceChaosLab'):null;
 const Camera=lab?requireNativeViewManager<ViewProps>('FaceChaosLab'):null;
 const sources:Source[]=['mouth','smile','teeth','blink','eyes','squeeze','sound'];
 const labels:Record<Source,string>={mouth:'Open mouth',smile:'Closed-lip smile',blink:'Blink',teeth:'Show teeth · experimental',eyes:'Widen eyes',squeeze:'Face squeeze',sound:'Gentle sound'};
-const empty:Telemetry={awaitingStart:true,faceStatus:'Relax your face to calibrate',faceSamples:0,faceEvent:0,faceAction:-1,faceReady:false,teethThreshold:.6,faceInput:true,soundInput:true,reverseHead:false,soundPrefs:{},bestGames:{},roundGeneration:0,listening:false,mode:-1,target:0,round:{},capturedFrames:0,renderedFrames:0,displayedFrames:0,previewAttached:false,clips:[],stage:1,coins:0,best:0,lookMode:0,lookIntensity:.55,lookWarmth:0,face:false,mouth:0,width:0,teeth:0,sound:0,running:false,microphone:false,soundReady:false,fps:0,analysisMS:0,paused:false,game:'idle',worldTime:0,accepted:0,recording:false,finalizing:false,recordSeconds:0,written:0,dropped:0,hasClip:false,error:'',thermal:0};
+const empty:Telemetry={awaitingStart:true,faceStatus:'Relax your face to calibrate',faceSamples:0,faceEvent:0,faceAction:-1,faceReady:false,teethThreshold:.6,faceInput:true,soundInput:true,reverseHead:false,soundPrefs:{},bestGames:{},roundGeneration:0,listening:false,mode:-1,target:0,round:{},capturedFrames:0,renderedFrames:0,displayedFrames:0,previewAttached:false,clips:[],stage:1,coins:0,best:0,lookMode:0,lookIntensity:.55,lookWarmth:0,face:false,mouth:0,width:0,teeth:0,sound:0,running:false,microphone:false,soundReady:false,fps:0,analysisMS:0,paused:false,game:'idle',worldTime:0,accepted:0,recording:false,finalizing:false,recordSeconds:0,written:0,dropped:0,hasClip:false,error:'',thermal:0,audioEffects:true,audioMusic:true,ratingPrompt:false};
 
 
 function Action({title,onPress,disabled=false}:{title:string;onPress:()=>void;disabled?:boolean}){return <TouchableOpacity accessibilityRole="button" disabled={disabled} onPress={onPress} style={[styles.button,disabled&&styles.disabled]}><Text style={styles.buttonText}>{title}</Text></TouchableOpacity>;}
@@ -21,7 +21,7 @@ export default function App(){
   const [data,setData]=useState(empty),[source,setSource]=useState<Source>('mouth'),[sensitivity,setSensitivity]=useState(1),[count,setCount]=useState(0),[message,setMessage]=useState('Choose an expression to test the Android detector.'),[busy,setBusy]=useState(false);
   const [calibration,setCalibration]=useState({ready:false,samples:0});
   const cameraRequested=useRef(false);
-  const seenEvent=useRef(0),counts=useRef<Record<Source,number>>({mouth:0,smile:0,teeth:0,blink:0,eyes:0,squeeze:0,sound:0}),latest=useRef(empty);
+  const seenEvent=useRef(0),counts=useRef<Record<Source,number>>({mouth:0,smile:0,teeth:0,blink:0,eyes:0,squeeze:0,sound:0}),latest=useRef(empty),ratingShown=useRef(false);
   const command=useCallback((action:string,amount=0)=>{
     if(action==='listen')return lab?.listen().catch((e:Error)=>Alert.alert('Speech unavailable',e.message));
     if(action==='soundInput'&&amount>0)return lab?.command(action,amount).then(()=>lab.enableSound()).catch((e:Error)=>Alert.alert('Microphone unavailable',e.message));
@@ -42,6 +42,16 @@ export default function App(){
         ]);
       }
       if(event.notice)setMessage(event.notice);
+      // RatingPolicy parity: the engine flags a due review prompt after 3+ completed
+      // rounds; show it once until the player answers via ratingDone.
+      if(event.ratingPrompt&&!ratingShown.current){
+        ratingShown.current=true;
+        Alert.alert(t('rate'),t('rate_sub'),[
+          {text:t('not_now'),style:'cancel',onPress:()=>{ratingShown.current=false;void command('ratingDone',0);}},
+          {text:t('never_ask'),style:'destructive',onPress:()=>{void command('ratingDone',2);}},
+          {text:t('rate'),onPress:()=>{void lab?.rate();void command('ratingDone',1);}}
+        ]);
+      }
       if(event.error)setMessage(event.error);
       setCalibration({ready:event.faceReady,samples:event.faceSamples});
       if(event.faceEvent>seenEvent.current){

@@ -187,7 +187,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         guard self.writer==nil,!self.finalizing,(0...14).contains(Int(amount)) else {break}
         self.mode=Int(amount);self.stage=1;self.coins=0;self.startRound();self.awaitingStart=true;self.setPaused(true)
       case "stopRound":
-        self.cancelGuide();self.cancelSpeech();try? self.rules?.stopRound();self.setPaused(true);self.finishRecording()
+        // A player-stopped round is not a "completed round" for RatingPolicy.
+        self.resultHandled=true;self.cancelGuide();self.cancelSpeech();try? self.rules?.stopRound();self.setPaused(true);self.finishRecording()
       case "faceLab":self.faceLab=amount>0;if self.faceLab {try? self.rules?.resetFace();self.ready=false}
       case "sensitivity":self.sensitivity=max(0.7,min(1.3,amount));UserDefaults.standard.set(self.sensitivity,forKey:"faceSensitivity")
       case "startGame":
@@ -211,9 +212,9 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       case "ready": return
             case "game": break
       case "closeGame":
-        self.cancelGuide(); self.cancelSpeech()
+        self.resultHandled=true;self.cancelGuide(); self.cancelSpeech()
         guard self.writer == nil, !self.finalizing else { break }
-        self.androidAudio?.stop(); try? self.rules?.stopRound(); self.round = [:]; self.mode = -1; self.awaitingStart=true;self.game = "idle"; self.paused = true; self.worldTime = 0; self.hero = 0; self.velocity = 0; self.stage = 1; self.coins = 0; self.accepted = 0; self.obstacle = 700
+        self.androidAudio?.stop(); try? self.rules?.stopRound(); self.round = [:]; self.mode = -1; self.awaitingStart=true;self.game = "idle"; self.paused = true; self.worldTime = 0; self.hero = 0; self.velocity = 0; self.stage = 1; self.coins = 0; self.accepted = 0; self.obstacle = 700; self.ratingPrompt = false
       case "next":
         guard self.game == "complete", self.stage < 5 else { break }
         self.stage += 1; if self.mode >= 0 { self.startRound(); break }; self.game = "running"; self.worldTime = 0; self.hero = 0; self.velocity = 0; self.obstacle = 700; self.paused = false
@@ -225,6 +226,16 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         self.applyInputModes()
         if !self.soundInput && ![8,11].contains(self.mode) {self.removeMicrophone()}
       case "reverseHead": self.reverseHead = amount > 0; UserDefaults.standard.set(self.reverseHead,forKey:"reverseHead")
+      case "effects": UserDefaults.standard.set(amount>0,forKey:"audioEffects");self.refreshAudio()
+      case "music": UserDefaults.standard.set(amount>0,forKey:"audioMusic");self.refreshAudio()
+      // Android GameAudio.preview(): plays the stage jingle through the effects channel.
+      case "soundPreview": if self.effectsPref() {self.androidAudio?.update(cue:"stage",effects:true,musicAllowed:self.musicPref())}
+      // RatingPolicy feedback: 0 not now, 1 opened the review flow, 2 never ask again.
+      case "ratingDone":
+        let ratings=UserDefaults.standard
+        self.ratingPrompt=false
+        if amount==1 {ratings.set(true,forKey:"ratingsStoreOpened")}
+        if amount==2 {ratings.set(true,forKey:"ratingsDisabled")} else {ratings.set(Date().timeIntervalSince1970*1000,forKey:"ratingsLastPrompt")}
       case "safeTop": self.safeTop=max(0,amount);return
       case "controls": self.controlsHeight = max(94,amount); return
       case "lookMode": self.lookMode = min(2,max(0,Int(amount))); UserDefaults.standard.set(self.lookMode,forKey: "lookMode")
@@ -343,6 +354,9 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     paused=value
     if resuming {try? rules?.resetFace();try? rules?.resetSound(rhythm:mode==9);ready=false;soundReady=false;audioEnergy=0;audioSamples=0;audioDuration=0}
     do {try rules?.pause(value);try updateRound()}catch {errorMessage="Could not update game controls: "+error.localizedDescription}
+    // The paused overlay is cached, so SoundEvents.observe() would otherwise never see
+    // the pause/resume transition - fire it once here for the jingle and music gate.
+    self.refreshAudio()
     previousTime=nil
   }
   private func startRound() {
@@ -353,7 +367,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       roundGeneration += 1
       try rules?.start(mode: mode,seed: Int.random(in: 1...1_000_000),stage: stage,coins: coins)
       self.applyInputModes()
-      awaitingStart=false;try rules?.resetFace();try rules?.resetSound(rhythm:mode==9);ready=false;soundReady=false;faceSamples=0
+      awaitingStart=false;resultHandled=false;try rules?.resetFace();try rules?.resetSound(rhythm:mode==9);ready=false;soundReady=false;faceSamples=0
       setPaused(false); game = "running"; worldTime = 0; accepted = 0; errorMessage = ""
       try updateRound()
     } catch { ruleError(error) }
@@ -375,6 +389,24 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     if let saved = UserDefaults.standard.object(forKey: "soundChoice_\(mode)") as? Bool { return saved }
     return [3,4,9,12].contains(mode)
   }
+  /// Android GameAudio reads "effects"/"music" prefs on every cue; default is on.
+  private func effectsPref() -> Bool { UserDefaults.standard.object(forKey: "audioEffects") as? Bool ?? true }
+  private func musicPref() -> Bool { UserDefaults.standard.object(forKey: "audioMusic") as? Bool ?? true }
+  /// Re-evaluates the current audio gates outside the per-frame render path (pause,
+  /// preference toggles), so the pause jingle and music stop/start still fire.
+  private func refreshAudio() {
+    do { if let audio = try rules?.audio() { androidAudio?.update(cue:audio.0,effects:audio.1&&effectsPref(),musicAllowed:audio.2&&musicPref()); return } }
+    catch {}
+    androidAudio?.update(cue:nil,effects:false,musicAllowed:false)
+  }
+  /// Port of RatingPolicy.due: 3+ finished rounds, 7-day cooldown, never after the
+  /// review flow was opened or the player opted out.
+  private func ratingDue() -> Bool {
+    let ratings=UserDefaults.standard
+    guard ratings.integer(forKey:"ratingsCompleted")>=3,!ratings.bool(forKey:"ratingsStoreOpened"),!ratings.bool(forKey:"ratingsDisabled") else { return false }
+    let last=ratings.double(forKey:"ratingsLastPrompt")
+    return last==0 || Date().timeIntervalSince1970*1000-last>=7*24*60*60*1000
+  }
   private func soundPrefs() -> [String: Bool] {
     var prefs: [String: Bool] = [:]
     for mode in [1,3,4,5,9,12] { prefs["\(mode)"] = soundChoice(mode) }
@@ -391,7 +423,17 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     coins = (round["coins"] as? NSNumber)?.intValue ?? 0
     target = (round["target"] as? NSNumber)?.intValue ?? 0
     if coins > best { best = coins; UserDefaults.standard.set(best,forKey: "bestGame\(mode)") }
-    if round["finished"] as? Bool == true { game = round["won"] as? Bool == true ? "complete" : "failed" }
+    if round["finished"] as? Bool == true {
+      game = round["won"] as? Bool == true ? "complete" : "failed"
+      if !resultHandled {
+        resultHandled=true
+        // Android increments ratings.completed_rounds on every non-stopped finish, then
+        // may prompt for a review. Live recording suppresses the prompt like Android's
+        // encoder==null check.
+        let ratings=UserDefaults.standard;ratings.set(ratings.integer(forKey:"ratingsCompleted")+1,forKey:"ratingsCompleted")
+        if writer==nil && ratingDue() { ratingPrompt=true }
+      }
+    }
   }
   private func ruleError(_ error: Error) {
     setPaused(true); game = "failed"; errorMessage = "Could not run game: " + error.localizedDescription
@@ -592,6 +634,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   private var overlayCacheKey = ""
   private var overlayCacheImage: UIImage?
+  private var resultHandled = false
+  private var ratingPrompt = false
   private func gameImage()->UIImage {
     // A paused round renders identically every frame; reuse the last overlay instead of
     // re-running the JS renderer and canvas replay at camera rate while browsing sheets.
@@ -614,7 +658,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         drawing.cgContext.saveGState();defer {drawing.cgContext.restoreGState()}
         drawing.cgContext.scaleBy(x:size.width/390,y:size.width/390)
         try androidCanvas.draw(commands,in:drawing.cgContext)
-        let audio=try rules.audio();androidAudio?.update(cue:audio.0,effects:audio.1,musicAllowed:audio.2)
+        let audio=try rules.audio();androidAudio?.update(cue:audio.0,effects:audio.1&&effectsPref(),musicAllowed:audio.2&&musicPref())
       }catch{ruleError(error)}
     }
   }
@@ -738,7 +782,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       prefsCache = soundPrefs(); bestCache = bestGames()
       if stamp - lastTelemetry >= 1 { lastTelemetry = stamp; writeTelemetry() }
     }
-    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": errorMessage,"thermal": ProcessInfo.processInfo.thermalState.rawValue]
+    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": errorMessage,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
     values["clips"] = clipCache
     values.merge(extra) { _,new in new }
     if stamp - lastStateLog >= 2 {
