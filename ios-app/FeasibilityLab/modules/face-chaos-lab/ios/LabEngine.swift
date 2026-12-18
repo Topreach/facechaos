@@ -12,6 +12,9 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   weak var livePreview: AVCaptureVideoPreviewLayer?
   var report: (([String: Any]) -> Void)?
   private let queue = DispatchQueue(label: "FaceChaos.lab.capture")
+  // Composite + h264 encode run here so a take never steals capture-queue time from
+  // step()/commands — full-rate recording on the capture queue froze play.
+  private let recordQueue = DispatchQueue(label: "FaceChaos.lab.record")
   private let session = AVCaptureSession()
   private let context = CIContext(options: [.cacheIntermediates: false])
   private var configured = false, microphone = false, previewPending = false
@@ -49,7 +52,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var lookIntensity = UserDefaults.standard.object(forKey: "lookIntensity") as? Double ?? 0.55
   private var lookWarmth = UserDefaults.standard.double(forKey: "lookWarmth")
   private var comparing = false
-  private var recordingBase = 0.0, lastRecord = 0.0, lastPTS = CMTime.invalid, written = 0, dropped = 0
+  private var recordingBase = 0.0, lastRecord = 0.0, recordPending = false, lastPTS = CMTime.invalid, written = 0, dropped = 0
   private var recordingURL: URL?, lastClip: URL?, finalizing = false
   private var lastDuration = 0.0, errorMessage = ""
   private var lastStateLog = 0.0, lastTelemetry = 0.0
@@ -233,8 +236,10 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       case "pause": self.cancelGuide(); self.cancelSpeech(); self.setPaused(!self.paused)
       case "setPaused": self.cancelGuide(); self.cancelSpeech(); self.setPaused(amount>0)
       case "record":
-        guard self.game == "running", !self.finalizing else { break }
-        self.setPaused(false); self.beginRecording()
+        // Silent take: do not touch pause state — setPaused(false) would reset face
+        // calibration and freeze play on faceBlocked() until it re-armed.
+        guard !self.finalizing else { break }
+        self.beginRecording()
       case "stop": self.finishRecording()
       case "calibrate": try? self.rules?.resetFace();try? self.rules?.resetSound(rhythm:self.mode==9);self.soundReady=false;self.ready=false;self.faceSamples=0
       case "review": guard self.writer == nil, !self.finalizing else { break }; self.setPaused(true); self.presentReview()
@@ -457,28 +462,32 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     autoreleasepool {
       renderedTotal += 1
       let showLook = !comparing && lookMode>0 && lookIntensity>0
-      // Recording composites camera+overlay at ~15 fps. A full-rate composite plus encode
-      // on this serial queue starved step()/commands and froze play once a take started.
-      let recordDue = writer != nil && !paused && now - lastRecord >= 0.066
+      // Recording rides the preview slot: gameImage() is already rendered there, and the
+      // composite + encode run on recordQueue — the capture queue keeps only a cheap
+      // CGImage render per written frame. At most one record frame is in flight.
+      let recordDue = writer != nil && !paused && !recordPending && now - lastRecord >= 0.033
       var cameraPhoto:CGImage?
       if showLook || recordDue {
         if let photo=context.createCGImage(applyLook(raw),from:raw.extent) {cameraPhoto=photo}
         else if errorMessage.isEmpty {errorMessage="Camera effect could not render. Original camera preview remains available."}
       }
       // Overlay generation is the capture queue's heaviest work (JS render + canvas
-      // replay + bitmap). Build it only when a recording frame or a free preview
-      // slot will consume it; otherwise commands stay ahead of frame work.
-      var overlay:UIImage?
-      if recordDue {
-        lastRecord=now
-        overlay=gameImage()
-        if let cameraPhoto {append(recordImage(cameraPhoto,overlay!))}
-      }
+      // replay + bitmap). Build it only when a free preview slot will consume it;
+      // otherwise commands stay ahead of frame work.
       if !previewPending {
         previewPending=true
-        if overlay == nil {overlay=gameImage()}
+        let overlay=gameImage()
         let effect=showLook ? cameraPhoto.flatMap{photoImage($0).cgImage} : nil
-        let contents=overlay?.cgImage
+        let contents=overlay.cgImage
+        if recordDue,let cameraPhoto {
+          lastRecord=now;recordPending=true
+          let seconds=max(0,activeTime-recordingBase)
+          recordQueue.async {[weak self] in
+            guard let self else {return}
+            self.writeFrame(cameraPhoto,overlay,seconds:seconds)
+            self.queue.async {self.recordPending=false}
+          }
+        }
         DispatchQueue.main.async { [weak self] in
           guard let self else {return}
           let attached=self.preview != nil && !(self.preview?.bounds.isEmpty ?? true)
@@ -648,20 +657,20 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       recordingBase = activeTime; lastPTS = .invalid; written = 0; dropped = 0; errorMessage = ""
     } catch { fail(error.localizedDescription) }
   }
-  private func append(_ image: UIImage) {
+  /// Runs on recordQueue — never block the capture queue with composite/encode work.
+  private func writeFrame(_ photo:CGImage,_ overlay:UIImage,seconds:Double) {
     guard let writer, let input, let adaptor else { return }
-    if writer.status == .failed { finishRecording(); return }
-    guard input.isReadyForMoreMediaData, let pool = adaptor.pixelBufferPool else { dropped += 1; return }
+    if writer.status == .failed { queue.async { self.finishRecording() }; return }
+    guard input.isReadyForMoreMediaData, let pool = adaptor.pixelBufferPool,
+          let composed = recordImage(photo,overlay).cgImage else { queue.async { self.dropped += 1 }; return }
     var pixel: CVPixelBuffer?
     // Bounded pool: reject a frame rather than retaining unbounded frames during encoder backpressure.
     let result = CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(kCFAllocatorDefault,pool,[kCVPixelBufferPoolAllocationThresholdKey as String: 6] as CFDictionary,&pixel)
-    guard result == kCVReturnSuccess, let pixel, let cg = image.cgImage else { dropped += 1; return }
-    let seconds = max(0, activeTime-recordingBase)
+    guard result == kCVReturnSuccess, let pixel else { queue.async { self.dropped += 1 }; return }
     let pts = CMTime(seconds: seconds, preferredTimescale: 600)
-    if lastPTS.isValid && CMTimeCompare(pts,lastPTS) <= 0 { return }
-    context.render(CIImage(cgImage: cg), to: pixel)
-    guard adaptor.append(pixel,withPresentationTime: pts) else { finishRecording(); return }
-    lastPTS = pts; written += 1
+    context.render(CIImage(cgImage: composed), to: pixel)
+    guard adaptor.append(pixel,withPresentationTime: pts) else { queue.async { self.finishRecording() }; return }
+    queue.async { self.lastPTS = pts; self.written += 1 }
   }
   private func finishRecording() {
     guard let asset = writer, let track = input, let url = recordingURL else { return }
