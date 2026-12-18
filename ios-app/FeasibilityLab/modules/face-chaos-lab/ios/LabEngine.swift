@@ -49,7 +49,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var lookIntensity = UserDefaults.standard.object(forKey: "lookIntensity") as? Double ?? 0.55
   private var lookWarmth = UserDefaults.standard.double(forKey: "lookWarmth")
   private var comparing = false
-  private var recordingBase = 0.0, lastPTS = CMTime.invalid, written = 0, dropped = 0
+  private var recordingBase = 0.0, lastRecord = 0.0, lastPTS = CMTime.invalid, written = 0, dropped = 0
   private var recordingURL: URL?, lastClip: URL?, finalizing = false
   private var lastDuration = 0.0, errorMessage = ""
   private var lastStateLog = 0.0, lastTelemetry = 0.0
@@ -455,22 +455,29 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       } catch { ruleError(error) }
     }
     autoreleasepool {
-      var cameraImage:UIImage?
+      renderedTotal += 1
       let showLook = !comparing && lookMode>0 && lookIntensity>0
-      if showLook || writer != nil {
-        if let photo=context.createCGImage(applyLook(raw),from:raw.extent) {cameraImage=photoImage(photo)}
+      // Recording composites camera+overlay at ~15 fps. A full-rate composite plus encode
+      // on this serial queue starved step()/commands and froze play once a take started.
+      let recordDue = writer != nil && !paused && now - lastRecord >= 0.066
+      var cameraPhoto:CGImage?
+      if showLook || recordDue {
+        if let photo=context.createCGImage(applyLook(raw),from:raw.extent) {cameraPhoto=photo}
         else if errorMessage.isEmpty {errorMessage="Camera effect could not render. Original camera preview remains available."}
       }
-      renderedTotal += 1
       // Overlay generation is the capture queue's heaviest work (JS render + canvas
       // replay + bitmap). Build it only when a recording frame or a free preview
       // slot will consume it; otherwise commands stay ahead of frame work.
       var overlay:UIImage?
-      if writer != nil && !paused,let cameraImage {overlay=gameImage();append(recordingImage(cameraImage,overlay!))}
+      if recordDue {
+        lastRecord=now
+        overlay=gameImage()
+        if let cameraPhoto {append(recordImage(cameraPhoto,overlay!))}
+      }
       if !previewPending {
         previewPending=true
         if overlay == nil {overlay=gameImage()}
-        let effect=showLook ? cameraImage?.cgImage:nil
+        let effect=showLook ? cameraPhoto.flatMap{photoImage($0).cgImage} : nil
         let contents=overlay?.cgImage
         DispatchQueue.main.async { [weak self] in
           guard let self else {return}
@@ -602,10 +609,14 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       }catch{ruleError(error)}
     }
   }
-  private func recordingImage(_ camera:UIImage,_ overlay:UIImage)->UIImage {
+  private func recordImage(_ photo:CGImage,_ overlay:UIImage)->UIImage {
     let format=UIGraphicsImageRendererFormat();format.scale=1;format.opaque=true
-    return UIGraphicsImageRenderer(size:size,format:format).image { _ in
-      camera.draw(in:CGRect(origin:.zero,size:size));overlay.draw(in:CGRect(origin:.zero,size:size))
+    return UIGraphicsImageRenderer(size:size,format:format).image { drawing in
+      UIColor.black.setFill();drawing.fill(CGRect(origin:.zero,size:size))
+      let factor=max(size.width/CGFloat(photo.width),size.height/CGFloat(photo.height))
+      let fitted=CGSize(width:CGFloat(photo.width)*factor,height:CGFloat(photo.height)*factor)
+      UIImage(cgImage:photo).draw(in:CGRect(x:(size.width-fitted.width)/2,y:(size.height-fitted.height)/2,width:fitted.width,height:fitted.height))
+      overlay.draw(in:CGRect(origin:.zero,size:size))
     }
   }
   private func label(_ value: String, x: Double, y: Double, size: CGFloat) {
