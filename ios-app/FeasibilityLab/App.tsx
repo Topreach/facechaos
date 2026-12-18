@@ -12,19 +12,19 @@ type LabModule={tutorial:(mode:number,action:number)=>Promise<string>;listen:()=
 const lab=Platform.OS==='ios'?requireOptionalNativeModule<LabModule>('FaceChaosLab'):null;
 const Camera=lab?requireNativeViewManager<ViewProps>('FaceChaosLab'):null;
 const sources:Source[]=['mouth','smile','teeth','blink','eyes','squeeze','sound'];
-const labels:Record<Source,string>={mouth:'Open mouth',smile:'Closed-lip smile',blink:'Blink',teeth:'Show teeth · experimental',eyes:'Widen eyes',squeeze:'Face squeeze',sound:'Gentle sound'};
+const labels:Record<Source,Parameters<typeof t>[0]>={mouth:'src_mouth',smile:'src_smile',blink:'src_blink',teeth:'src_teeth',eyes:'src_eyes',squeeze:'src_squeeze',sound:'src_sound'};
 const empty:Telemetry={awaitingStart:true,faceStatus:'Relax your face to calibrate',faceSamples:0,faceEvent:0,faceAction:-1,faceReady:false,teethThreshold:.6,faceInput:true,soundInput:true,reverseHead:false,soundPrefs:{},bestGames:{},stageStars:{},roundGeneration:0,listening:false,mode:-1,target:0,round:{},capturedFrames:0,renderedFrames:0,displayedFrames:0,previewAttached:false,clips:[],stage:1,coins:0,best:0,lookMode:0,lookIntensity:.55,lookWarmth:0,face:false,mouth:0,width:0,teeth:0,sound:0,running:false,microphone:false,soundReady:false,fps:0,analysisMS:0,paused:false,game:'idle',worldTime:0,accepted:0,recording:false,finalizing:false,recordSeconds:0,written:0,dropped:0,hasClip:false,error:'',thermal:0,audioEffects:true,audioMusic:true,ratingPrompt:false};
 
 
 function Action({title,onPress,disabled=false}:{title:string;onPress:()=>void;disabled?:boolean}){return <TouchableOpacity accessibilityRole="button" disabled={disabled} onPress={onPress} style={[styles.button,disabled&&styles.disabled]}><Text style={styles.buttonText}>{title}</Text></TouchableOpacity>;}
 export default function App(){
-  const [data,setData]=useState(empty),[source,setSource]=useState<Source>('mouth'),[sensitivity,setSensitivity]=useState(1),[count,setCount]=useState(0),[message,setMessage]=useState('Choose an expression to test the Android detector.'),[busy,setBusy]=useState(false);
+  const [data,setData]=useState(empty),[source,setSource]=useState<Source>('mouth'),[sensitivity,setSensitivity]=useState(1),[count,setCount]=useState(0),[message,setMessage]=useState(()=>t('msg_pick')),[busy,setBusy]=useState(false);
   const [calibration,setCalibration]=useState({ready:false,samples:0});
   const cameraRequested=useRef(false);
   const seenEvent=useRef(0),counts=useRef<Record<Source,number>>({mouth:0,smile:0,teeth:0,blink:0,eyes:0,squeeze:0,sound:0}),latest=useRef(empty),ratingShown=useRef(false);
   const command=useCallback((action:string,amount=0)=>{
-    if(action==='listen')return lab?.listen().catch((e:Error)=>Alert.alert('Speech unavailable',e.message));
-    if(action==='soundInput'&&amount>0)return lab?.command(action,amount).then(()=>lab.enableSound()).catch((e:Error)=>Alert.alert('Microphone unavailable',e.message));
+    if(action==='listen')return lab?.listen().catch((e:Error)=>Alert.alert(t('speech_unavailable'),e.message));
+    if(action==='soundInput'&&amount>0)return lab?.command(action,amount).then(()=>lab.enableSound()).catch((e:Error)=>Alert.alert(t('mic_needed'),e.message));
     return lab?.command(action,amount).catch((e:Error)=>setMessage(e.message));
   },[]);
 
@@ -36,10 +36,10 @@ export default function App(){
       latest.current=event;setData(event);
       if(event.answerRequested){
         const quiz=event.mode>=15;
-        Alert.alert(quiz?'Answer the question':'Name the country',quiz?'Say A, B or C, speak the full answer, or type it.':'Speak its English name or type your answer.',[
-          {text:'Cancel',style:'cancel',onPress:()=>{void command('answerDismiss');}},
-          {text:'Speak answer',onPress:()=>{void command('listen');}},
-          {text:'Type answer',onPress:()=>{void command('answerEntry',1);Alert.prompt(quiz?'Your answer':'Which country?',quiz?'Say the letter or the answer text':'Enter its English name',[{text:'Cancel',style:'cancel',onPress:()=>{void command('answerEntry',0);}},{text:'Answer',onPress:answer=>{if(answer?.trim())void command('answer:'+answer);void command('answerEntry',0);}}]);}}
+        Alert.alert(quiz?t('answer_quiz'):t('answer_flag'),quiz?t('answer_quiz_sub'):t('answer_flag_sub'),[
+          {text:t('cancel'),style:'cancel',onPress:()=>{void command('answerDismiss');}},
+          {text:t('speak_answer'),onPress:()=>{void command('listen');}},
+          {text:t('type_answer'),onPress:()=>{void command('answerEntry',1);Alert.prompt(quiz?t('your_answer'):t('which_country'),quiz?t('type_quiz_hint'):t('type_flag_hint'),[{text:t('cancel'),style:'cancel',onPress:()=>{void command('answerEntry',0);}},{text:t('answer_button'),onPress:answer=>{if(answer?.trim())void command('answer:'+answer);void command('answerEntry',0);}}]);}}
         ]);
       }
       if(event.notice)setMessage(event.notice);
@@ -65,22 +65,22 @@ export default function App(){
     const lifecycle=AppState.addEventListener('change',state=>{const action=cameraLifecycleAction(state,cameraRequested.current);if(action){void command(action);}});
     return()=>{listener.remove();languageListener();lifecycle.remove();void command('background');};
   },[command]);
-  async function start(){if(!lab)return;cameraRequested.current=true;setBusy(true);setCalibration({ready:false,samples:0});try{await lab.start();setMessage('Relax your lips and eyes to calibrate, then follow the game cue.');}catch(error){cameraRequested.current=false;setMessage(String(error));}finally{setBusy(false);}}
+  async function start(){if(!lab)return;cameraRequested.current=true;setBusy(true);setCalibration({ready:false,samples:0});try{await lab.start();setMessage(t('msg_relax'));}catch(error){cameraRequested.current=false;setMessage(String(error));}finally{setBusy(false);}}
   /** Hands-free policy (iOS): no tap/hold fallback. Every game requires its
       primary control - face tracking for face games, the microphone for any
       game with sound-driven actions or spoken answers. */
   async function launch(mode:number):Promise<boolean>{
-    if(!lab)throw new Error('Install the native iPhone build to play.');
-    if(faceRequired(mode)&&!latest.current.faceInput){await lab.command('faceInput',1);setMessage('Face controls are required for this game - enabled.');}
+    if(!lab)throw new Error(t('msg_native'));
+    if(faceRequired(mode)&&!latest.current.faceInput){await lab.command('faceInput',1);setMessage(t('msg_face_required'));}
     const required=micRequired(mode);
     if(required&&!latest.current.soundInput)await lab.command('soundInput',1);
     if(required){
       try{await lab.enableSound();}
       catch{
-        await new Promise<void>(resolve=>Alert.alert('Microphone needed','This game is controlled by sound only. Allow microphone access in Settings, or choose another game.',[
-          {text:'Open Settings',onPress:()=>{void lab.command('openSettings',0);resolve();}},
-          {text:'Choose another game',style:'cancel',onPress:async()=>{await lab.command('closeGame',0);resolve();}},
-          {text:'Stay',style:'cancel',onPress:()=>resolve()}
+        await new Promise<void>(resolve=>Alert.alert(t('mic_needed'),t('mic_needed_sub'),[
+          {text:t('open_settings'),onPress:()=>{void lab.command('openSettings',0);resolve();}},
+          {text:t('other_game'),style:'cancel',onPress:async()=>{await lab.command('closeGame',0);resolve();}},
+          {text:t('stay'),style:'cancel',onPress:()=>resolve()}
         ]));
         return false;
       }
@@ -90,38 +90,38 @@ export default function App(){
   }
   function select(next:Source){
     if(next===source)return;
-    if(data.recording||data.finalizing){setMessage('Finish recording before switching controls.');return;}
+    if(data.recording||data.finalizing){setMessage(t('msg_finish_rec'));return;}
     applySource(next);
   }
   function applySource(next:Source){setSource(next);setCount(counts.current[next]);void command('source:'+next);if(next==='sound')void lab?.enableSound().catch((e:Error)=>setMessage(e.message));}
-  function calibrate(){setCalibration({ready:false,samples:0});counts.current={mouth:0,smile:0,teeth:0,blink:0,eyes:0,squeeze:0,sound:0};setCount(0);void command('calibrate');setMessage('Look straight ahead with a relaxed face and remain quiet.');}
+  function calibrate(){setCalibration({ready:false,samples:0});counts.current={mouth:0,smile:0,teeth:0,blink:0,eyes:0,squeeze:0,sound:0};setCount(0);void command('calibrate');setMessage(t('msg_calibrate'));}
 
 
   const diagnostics=<SafeAreaView style={styles.safe}><ScrollView contentContainerStyle={styles.body}>
     <Text style={styles.heading}>{t('face_check')}</Text><Text style={styles.copy}>{t('rv_face_help')}</Text>
-    {!lab||!Camera?<View style={styles.warning}><Text style={styles.heading}>Custom iOS build required</Text><Text style={styles.copy}>This screen cannot test native features in Snack, Expo Go, a browser or Android. No camera or reaction is simulated. Install the signed development build on the iPhone.</Text></View>:<>
-      <Action title={data.running?'Restart camera permissions/session':'Enable camera'} onPress={start} disabled={busy||data.recording||data.finalizing}/>
-      <Text style={styles.diagnostic}>{data.running?'Camera session active':'Camera stopped - tap Enable camera above'}</Text>
+    {!lab||!Camera?<View style={styles.warning}><Text style={styles.heading}>{t('diag_build')}</Text><Text style={styles.copy}>{t('diag_build_sub')}</Text></View>:<>
+      <Action title={data.running?t('diag_restart'):t('enable_camera')} onPress={start} disabled={busy||data.recording||data.finalizing}/>
+      <Text style={styles.diagnostic}>{data.running?t('diag_active'):t('diag_stopped')}</Text>
       {!!data.error&&<Text accessibilityRole="alert" style={styles.message}>{data.error}</Text>}
-      <Text style={styles.diagnostic}>Frames: capture {data.capturedFrames} / render {data.renderedFrames} / display {data.displayedFrames}. Preview {data.previewAttached?'attached':'not attached'}. Build 11.</Text>
+      <Text style={styles.diagnostic}>{t('diag_frames',data.capturedFrames,data.renderedFrames,data.displayedFrames,data.previewAttached?t('diag_attached'):t('diag_detached'))}</Text>
 
       <Text style={styles.heading}>{t('look_title')}</Text><Text style={styles.copy}>{t('look_note')}</Text>
       <View style={styles.wrap}>{[t('look_off'),t('look_natural'),t('look_smooth')].map((name,index)=><TouchableOpacity key={name} accessibilityRole="button" accessibilityState={{selected:data.lookMode===index}} style={[styles.lookButton,data.lookMode===index&&styles.selected]} onPress={()=>{void command('lookMode',index);}}><Text style={data.lookMode===index?styles.selectedText:styles.buttonText}>{name}</Text></TouchableOpacity>)}</View>
       <Text style={styles.copy}>{t('look_intensity')}</Text><View style={styles.wrap}>{[.25,.55,.85].map(value=><Action key={value} title={`${Math.round(value*100)}%`} onPress={()=>{void command('lookIntensity',value);}}/>)}</View>
-      <Text style={styles.copy}>{t('look_warmth')}</Text><View style={styles.wrap}>{[-1,0,1].map(value=><Action key={value} title={value<0?'Cool':value>0?'Warm':'Neutral'} onPress={()=>{void command('lookWarmth',value);}}/>)}</View>
+      <Text style={styles.copy}>{t('look_warmth')}</Text><View style={styles.wrap}>{[-1,0,1].map(value=><Action key={value} title={value<0?t('look_cool'):value>0?t('look_warm'):t('look_neutral')} onPress={()=>{void command('lookWarmth',value);}}/>)}</View>
       <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('look_compare')} onPressIn={()=>{void command('compare',1);}} onPressOut={()=>{void command('compare',0);}} style={styles.chip}><Text>{t('look_compare')}</Text></TouchableOpacity>
-      <Text style={styles.diagnostic}>Stage {data.stage}/5 - Coins {data.coins} - Best {data.best}</Text>
+      <Text style={styles.diagnostic}>{t('diag_stage',data.stage,data.coins,data.best)}</Text>
       {data.game==='complete'&&data.stage<5&&<Action title={t('next_stage')} onPress={()=>{void command('next');}}/>}
 
-      <Text style={styles.diagnostic}>Sensitivity {Math.round(100/sensitivity)}%</Text><Text style={styles.heading}>Choose one control</Text><View style={styles.wrap}>{sources.map(item=><TouchableOpacity key={item} accessibilityRole="button" accessibilityState={{selected:source===item}} onPress={()=>select(item)} style={[styles.chip,source===item&&styles.selected]}><Text style={source===item?styles.selectedText:styles.buttonText}>{labels[item]}</Text></TouchableOpacity>)}</View>
-      <Text style={styles.copy}>{source==='sound'?'Make a short soft sound, then go quiet. Use comfortable volume; never shout.':source==='teeth'?'Show your front teeth comfortably, even with a nearly closed jaw. Compare against lips and an open mouth with teeth covered.':'Relax between expressions. Keep your eyes and mouth visible.'}</Text>
-      <Text style={styles.diagnostic}>{data.face?'Face found':'NO FACE'} · {calibration.ready?'Calibrated':`Calibration samples ${calibration.samples}`} · {count} accepted {source} events</Text>
-      <Text style={styles.diagnostic}>{data.faceStatus}</Text><Text style={styles.diagnostic}>Jaw {data.mouth.toFixed(3)} · smile {data.width.toFixed(3)} · teeth {data.teeth.toFixed(3)} / {data.teethThreshold.toFixed(3)}</Text>
-      <Text style={styles.diagnostic}>Sound {data.sound.toFixed(2)} · {data.microphone?(data.soundReady?'ready':'remain quiet to calibrate'):'microphone unavailable'}</Text>
-      <View style={styles.wrap}><Action title="Recalibrate" onPress={calibrate} disabled={!data.running}/>{[.8,1,1.2].map(value=><Button key={value} title={`${value}× sensitivity`} onPress={()=>{setSensitivity(value);void command('sensitivity',value);}}/>)}</View>
+      <Text style={styles.diagnostic}>{t('diag_sensitivity',Math.round(100/sensitivity))}</Text><Text style={styles.heading}>{t('diag_choose')}</Text><View style={styles.wrap}>{sources.map(item=><TouchableOpacity key={item} accessibilityRole="button" accessibilityState={{selected:source===item}} onPress={()=>select(item)} style={[styles.chip,source===item&&styles.selected]}><Text style={source===item?styles.selectedText:styles.buttonText}>{t(labels[item])}</Text></TouchableOpacity>)}</View>
+      <Text style={styles.copy}>{source==='sound'?t('diag_sound_copy'):source==='teeth'?t('diag_teeth_copy'):t('diag_face_copy')}</Text>
+      <Text style={styles.diagnostic}>{data.face?t('diag_face_found'):t('diag_no_face')} · {calibration.ready?t('diag_calibrated'):t('diag_samples',calibration.samples)} · {t('diag_accepted',count,t(labels[source]))}</Text>
+      <Text style={styles.diagnostic}>{data.faceStatus}</Text><Text style={styles.diagnostic}>{t('diag_jaw',data.mouth.toFixed(3),data.width.toFixed(3),data.teeth.toFixed(3),data.teethThreshold.toFixed(3))}</Text>
+      <Text style={styles.diagnostic}>{t('diag_sound_state',data.sound.toFixed(2),data.microphone?(data.soundReady?t('diag_mic_ready'):t('diag_mic_wait')):t('diag_mic_off'))}</Text>
+      <View style={styles.wrap}><Action title={t('diag_recalibrate')} onPress={calibrate} disabled={!data.running}/>{[.8,1,1.2].map(value=><Button key={value} title={t('diag_sens_x',value)} onPress={()=>{setSensitivity(value);void command('sensitivity',value);}}/>)}</View>
       <Text style={styles.heading}>{t('your_videos')}</Text><Text style={styles.copy}>{t('review_note')}</Text>
       {data.clips.map((clip,index)=><View key={clip.name} style={styles.check}><View style={{flex:1}}><Text style={styles.checkCopy}>{t('library_recording',index+1)}</Text><Text style={styles.diagnostic}>{(clip.bytes/1048576).toFixed(1)} MB</Text><View style={styles.wrap}><Action title={t('library_open')} disabled={data.recording||data.finalizing} onPress={()=>{void command('clip:'+clip.name);}}/><Action title={t('delete')} disabled={data.recording||data.finalizing} onPress={()=>Alert.alert(t('delete_confirm'),'',[{text:t('cancel'),style:'cancel'},{text:t('delete'),style:'destructive',onPress:()=>{void command('delete:'+clip.name);}}])}/></View></View></View>)}
-      <Text style={styles.diagnostic}>{data.fps} output fps · {data.analysisMS.toFixed(1)}ms landmark processing · thermal state {data.thermal}</Text>
+      <Text style={styles.diagnostic}>{t('diag_perf',data.fps,data.analysisMS.toFixed(1),data.thermal)}</Text>
     </>}
     <Text style={styles.message}>{message}</Text>
 

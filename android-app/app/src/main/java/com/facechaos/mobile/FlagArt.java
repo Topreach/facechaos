@@ -1,4 +1,5 @@
 package com.facechaos.mobile;
+import android.content.Context;
 import android.graphics.*;
 
 /** Crisp vector flags, keeping national proportions; no answer text on an unanswered flag. */
@@ -7,22 +8,22 @@ final class FlagArt {
  private void rect(Canvas c,float x,float y,float w,float h,int color){p.setColor(color);c.drawRect(x,y,x+w,y+h,p);}
  private void text(Canvas c,String text,float x,float y,float size,int color){p.setColor(color);p.setTextSize(size);p.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));c.drawText(text,x,y,p);}
  private void panel(Canvas c,float x,float y,float w,float h,int color){p.setColor(color);c.drawRoundRect(x,y,x+w,y+h,18,18,p);}
- void scene(Canvas c,MiniGame g,float height,float safe,float reserved){
-  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?"Paused":g.countdown>0?"Get ready to name the flag":"Which country is this?",32,safe+106,18,Color.WHITE);
-  text(c,"Say its name in English  /  +1 coin",32,safe+125,12,0xFFFFDF7F);
+ void scene(Context ctx,Canvas c,MiniGame g,float height,float safe,float reserved){
+  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?ctx.getString(R.string.fc_paused):g.countdown>0?ctx.getString(R.string.fc_flag_ready):ctx.getString(R.string.fc_flag_which),32,safe+106,18,Color.WHITE);
+  text(c,ctx.getString(R.string.fc_flag_say),32,safe+125,12,0xFFFFDF7F);
   float bottom=height-Math.max(110,reserved)+2,top=Math.max(height*.57f,bottom-235);
   float enter=g.resolved?0:Math.max(0,1-g.phase/.55f)*40;
   panel(c,18,top,354,bottom-top,0xF5FFF9E9);
   text(c,"WORLD TOUR",34,top+25,12,0xFF47776E);text(c,"FLAG "+(g.encounter+1),280,top+25,12,0xFF47776E);
   float flagHeight=Math.min(100,Math.max(60,bottom-top-109));
   flag(c,g.flags.country(g.encounter).code,195+enter,top+36+flagHeight/2,172,flagHeight);
-  String line=g.resolved?g.feedback:g.quizStatus;
+  String line=QuizShow.local(ctx,g.resolved?g.feedback:g.quizStatus);
   text(c,fit(line,320,14),34,bottom-52,14,g.earnedCoin?0xFF247E53:0xFF173E42);
-  panel(c,30,bottom-37,330,29,0xFF173E42);text(c,g.quizListening?"Listening...  Tap for other options":"Tap here: say answer or type answer",43,bottom-17,12,Color.WHITE);
+  panel(c,30,bottom-37,330,29,0xFF173E42);text(c,g.quizListening?ctx.getString(R.string.fc_quiz_listening):ctx.getString(R.string.fc_quiz_bar),43,bottom-17,12,Color.WHITE);
   rect(c,34,top+33,322,3,0xFFDDE6DA);rect(c,34,top+33,322*Math.max(0,1-g.phase/g.flagLimit()),3,0xFFDEAF3D);
  }
  private String fit(String s,float max,float size){p.setTextSize(size);while(s.length()>1&&p.measureText(s)>max)s=s.substring(0,s.length()-2)+"…";return s;}
- void tutorial(Canvas c,float w,float h){c.drawColor(0xFFE6F2E7);panel(c,w*.06f,h*.1f,w*.88f,h*.8f,0xFFFFFAE9);flag(c,"JP",w*.3f,h*.44f,w*.32f,h*.5f);text(c,"See the flag",w*.55f,h*.35f,h*.09f,0xFF173E42);text(c,"Say: Japan",w*.55f,h*.55f,h*.09f,0xFF173E42);text(c,"Good job! +1 coin",w*.55f,h*.73f,h*.075f,0xFF247E53);}
+ void tutorial(Context ctx,Canvas c,float w,float h){c.drawColor(0xFFE6F2E7);panel(c,w*.06f,h*.1f,w*.88f,h*.8f,0xFFFFFAE9);flag(c,"JP",w*.3f,h*.44f,w*.32f,h*.5f);text(c,ctx.getString(R.string.fc_flag_see),w*.55f,h*.35f,h*.09f,0xFF173E42);text(c,ctx.getString(R.string.fc_flag_say_japan),w*.55f,h*.55f,h*.09f,0xFF173E42);text(c,ctx.getString(R.string.fc_good),w*.55f,h*.73f,h*.075f,0xFF247E53);}
  void flag(Canvas c,String code,float cx,float cy,float maxW,float maxH){
   float ratio=switch(code){case "NG","IE","HU"->2;case "DE","BD","BG"->5f/3;case "PL","SE","PW"->1.6f;case "BE"->13f/15;case "CH"->1;case "FI"->18f/11;case "DK"->37f/28;case "EE"->11f/7;case "NO"->22f/16;case "IS"->25f/18;default->1.5f;};
   float w=Math.min(maxW,maxH*ratio),h=w/ratio;c.save();c.translate(cx-w/2,cy-h/2);c.scale(w/300,h/200);

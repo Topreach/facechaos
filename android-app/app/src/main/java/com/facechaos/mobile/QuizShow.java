@@ -1,5 +1,6 @@
 package com.facechaos.mobile;
 
+import android.content.Context;
 import java.util.*;
 
 /** Spoken multiple-choice quiz banks: one game per category, all hands-free.
@@ -314,6 +315,16 @@ final class QuizShow {
  };
  private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE,BRAIN,FIRSTAID,TRAFFIC,FOOD,COMBOS};
  static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX","BRAIN CHALLENGE","FIRST AID & SAFETY","TRAFFIC & ROAD SIGNS","FOOD & BENEFITS","SMART FOOD COMBOS"}[mode-15];}
+ private static final int[] PRAISE_IDS={R.string.fc_praise1,R.string.fc_praise2,R.string.fc_praise3,R.string.fc_praise4,R.string.fc_praise5,R.string.fc_praise6,R.string.fc_praise7,R.string.fc_praise8};
+ /** Translates quiz/flag status and feedback lines, including praise prefixes and heard echoes. */
+ static String local(Context c,String s){
+  if(s==null)return null;
+  for(int i=0;i<MiniGame.PRAISE.length;i++)
+   if(s.startsWith(MiniGame.PRAISE[i]+"!"))return c.getString(PRAISE_IDS[i])+s.substring(MiniGame.PRAISE[i].length()).replace("+1 coin",c.getString(R.string.fc_coin));
+  if(s.startsWith("Heard: "))return c.getString(R.string.fc_quiz_heard,s.substring(7));
+  if(s.startsWith("Try again. Heard: "))return c.getString(R.string.fc_quiz_heard_retry,s.substring(18));
+  return AppText.t(c,s);
+ }
  static Quiz[] bank(int mode){return BANKS[Math.max(0,Math.min(BANKS.length-1,mode-15))];}
 
  private final int mode;

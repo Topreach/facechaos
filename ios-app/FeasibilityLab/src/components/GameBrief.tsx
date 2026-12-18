@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {Image,Pressable,StyleSheet,Switch,Text,View} from 'react-native';
-import {ANIMAL_CHOIR,ANIMAL_NAMES,FACE_NOTE,HEAD_NOTE,MIC_REQUIRED_NOTE,SECTIONS,SOUND_NOTE,SPOKEN_SWITCH,previewNote,tutorialBody,type BriefStep} from '../gameBrief';
+import {ANIMAL_CHOIR,ANIMAL_NAMES,FACE_NOTE,HEAD_NOTE,MIC_REQUIRED_NOTE,SECTIONS,SOUND_NOTE,previewNote,tutorialBody,type BriefStep} from '../gameBrief';
 import {faceRequired,micRequired,needsFace,soundChoiceFor,supportsMicrophone} from '../gameInput';
 import {language,t} from '../i18n';
 
@@ -31,7 +31,7 @@ export default function GameBrief({selected,data,tutorial,command,record,setReco
   <Text style={b.subtitle}>{english?selected.description:t('instructions')}</Text>
   {stage&&<Text style={b.summary}>{t('stage_summary',1,'1.00x',goal)}</Text>}
   <Text style={b.note}>{t('run_best',0,data.bestGames[String(selected.id)]??0)}</Text>
-  {headerUri?<Image source={{uri:headerUri}} accessibilityLabel={selected.name+' illustrated instructions'} style={b.art}/>:<Art mode={selected.id} action={-1} tutorial={tutorial}/>}
+  {headerUri?<Image source={{uri:headerUri}} accessibilityLabel={selected.name+'. '+t('instructions')} style={b.art}/>:<Art mode={selected.id} action={-1} tutorial={tutorial}/>}
   <Text style={b.policy}>{selected.id===12?t('rule_race'):selected.id===6?t('rule_pepper'):selected.singleLife||stage?.lives===1?t('rule_collision'):t('rule_attempts',stage?.lives??3)+([9,11].includes(selected.id)?' '+t('rule_unreachable'):'')}</Text>
   <Text style={b.note}>{(stageRules||selected.instructions)}{english?' Progress saves after each completed stage.':''}</Text>
   {sections&&<><Text style={b.sectionBrief}>{sections[0].brief}</Text><Text style={b.route}>{'Your five sections\n'+sections.map((section,i)=>`${i===0?'▶ ':' '}${i+1}. ${section.name}`).join('\n')}</Text></>}
@@ -47,7 +47,7 @@ export default function GameBrief({selected,data,tutorial,command,record,setReco
   {needsFace(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{selected.id===13?t('head_controls'):t('face_controls')}</Text><Switch value={faceRequired(selected.id)||data.faceInput} disabled={faceRequired(selected.id)} onValueChange={value=>command('faceInput',value?1:0)}/></View>{english&&<Text style={b.note}>{selected.id===13?HEAD_NOTE:FACE_NOTE}</Text>}</>}
   {english&&micRequired(selected.id)&&<Text style={b.note}>{MIC_REQUIRED_NOTE}</Text>}
   {(!english||!micRequired(selected.id))&&supportsMicrophone(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{[3,8,9,12].includes(selected.id)?t('voice_controls'):t('sound_controls')}</Text><Switch value={micRequired(selected.id)||soundChoiceFor(selected.id,data.soundPrefs)} disabled={micRequired(selected.id)} onValueChange={value=>command(`soundPref:${selected.id}:${value?1:0}`)}/></View>{english&&<Text style={b.note}>{SOUND_NOTE}</Text>}</>}
-  {selected.id>=14&&<View style={b.switchRow}><Text style={b.switchLabel}>{selected.id>=15?'Say quiz answers (microphone)':SPOKEN_SWITCH}</Text><Switch value={true} disabled={true} onValueChange={value=>command('soundInput',value?1:0)}/></View>}
+  {selected.id>=14&&<View style={b.switchRow}><Text style={b.switchLabel}>{selected.id>=15?t('spoken_quiz'):t('spoken_flag')}</Text><Switch value={true} disabled={true} onValueChange={value=>command('soundInput',value?1:0)}/></View>}
   <View style={b.switchRow}><Text style={b.switchLabel}>{t('record_round')}</Text><Switch value={record} onValueChange={setRecord}/></View>
   <Text style={b.note}>{t('record_session_note')}</Text>
   <Pressable accessibilityRole="button" disabled={launching||!data.running||locked} onPress={begin} style={[b.play,{backgroundColor:selected.color},(launching||!data.running||locked)&&b.dim]}><Text style={b.playText}>{launching?t('preparing'):t('lets_play')}</Text></Pressable>

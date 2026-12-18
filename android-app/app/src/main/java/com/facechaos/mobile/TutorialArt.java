@@ -48,8 +48,8 @@ final class TutorialArt extends View {
     @Override protected void onDraw(Canvas c){
         float w=getWidth(),h=getHeight();
         if(GameSections.applies(mode)&&(action<0||mode==1||mode==0)){journey(c,w,h);return;}
-        if(mode==14){new FlagArt().tutorial(c,w,h);return;}
-        if(mode>=15){new QuizArt().tutorial(c,w,h);return;}
+        if(mode==14){new FlagArt().tutorial(getContext(),c,w,h);return;}
+        if(mode>=15){new QuizArt().tutorial(getContext(),c,w,h);return;}
         if(racing!=null){racing.tutorial(c,w,h,mode);return;}
         if(extras!=null){extras.tutorial(c,w,h,mode,action);return;}
         if(collection!=null){collection.tutorial(c,w,h,mode,action);return;}

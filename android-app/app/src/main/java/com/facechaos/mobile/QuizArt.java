@@ -1,4 +1,5 @@
 package com.facechaos.mobile;
+import android.content.Context;
 import android.graphics.*;
 
 /** Question card for the spoken quiz games: question, three options, timer and status. */
@@ -13,14 +14,14 @@ final class QuizArt {
   for(String word:s.split(" ")){String test=line.length()==0?word:line+" "+word;if(p.measureText(test)>max&&line.length()>0){lines.add(line.toString());line=new StringBuilder(word);}else line=new StringBuilder(test);}
   if(line.length()>0)lines.add(line.toString());return lines;
  }
- void scene(Canvas c,MiniGame g,float height,float safe,float reserved){
+ void scene(Context ctx,Canvas c,MiniGame g,float height,float safe,float reserved){
   QuizShow.Quiz item=g.quiz.question(g.encounter);
-  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?"Paused":g.countdown>0?"Get ready for the next question":"Tap or say A, B or C",32,safe+106,17,Color.WHITE);
-  text(c,"Correct answers earn +1 coin",32,safe+125,12,0xFFFFDF7F);
+  panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?ctx.getString(R.string.fc_paused):g.countdown>0?ctx.getString(R.string.fc_quiz_ready):ctx.getString(R.string.fc_quiz_hint),32,safe+106,17,Color.WHITE);
+  text(c,ctx.getString(R.string.fc_quiz_coins),32,safe+125,12,0xFFFFDF7F);
   float bottom=height-Math.max(110,reserved)+2,top=Math.max(height*.48f,bottom-330)-(item.icon.length()>0?38:0);
   float enter=g.resolved?0:Math.max(0,1-g.phase/.55f)*40;
   panel(c,18,top,354,bottom-top,0xF5FFF9E9);
-  text(c,QuizShow.label(g.mode),34,top+25,12,0xFF47776E);text(c,"QUESTION "+(g.encounter+1),270,top+25,12,0xFF47776E);
+  text(c,QuizShow.label(g.mode),34,top+25,12,0xFF47776E);text(c,ctx.getString(R.string.fc_quiz_question,g.encounter+1),270,top+25,12,0xFF47776E);
   rect(c,34,top+33,322,3,0xFFDDE6DA);rect(c,34,top+33,322*Math.max(0,1-g.phase/g.flagLimit()),3,0xFFDEAF3D);
   float y=top+58;
   if(item.icon.length()>0){p.setTextSize(34);text(c,item.icon,195-p.measureText(item.icon)/2,y+26,34,0xFF173E42);y+=38;}
@@ -35,9 +36,9 @@ final class QuizArt {
    g.quizRowTop[i]=y;g.quizRowBottom[i]=y+30;g.quizRows=i+1;
    y+=36;
   }
-  String line=g.resolved?g.feedback:g.quizStatus;
+  String line=QuizShow.local(ctx,g.resolved?g.feedback:g.quizStatus);
   text(c,fit(line,320,13),34,bottom-52,13,g.earnedCoin?0xFF247E53:0xFF173E42);
-  panel(c,30,bottom-37,330,29,0xFF173E42);text(c,g.quizListening?"Listening...  Tap for other options":"Tap here: say answer or type answer",43,bottom-17,12,Color.WHITE);
+  panel(c,30,bottom-37,330,29,0xFF173E42);text(c,g.quizListening?ctx.getString(R.string.fc_quiz_listening):ctx.getString(R.string.fc_quiz_bar),43,bottom-17,12,Color.WHITE);
  }
- void tutorial(Canvas c,float w,float h){c.drawColor(0xFFE6F2E7);panel(c,w*.06f,h*.1f,w*.88f,h*.8f,0xFFFFFAE9);text(c,"Quiz show",w*.12f,h*.24f,h*.09f,0xFF173E42);text(c,"Say: A, B or C",w*.12f,h*.42f,h*.08f,0xFF173E42);text(c,"Or the full answer",w*.12f,h*.58f,h*.08f,0xFF173E42);text(c,"Good job! +1 coin",w*.12f,h*.76f,h*.07f,0xFF247E53);}
+ void tutorial(Context ctx,Canvas c,float w,float h){c.drawColor(0xFFE6F2E7);panel(c,w*.06f,h*.1f,w*.88f,h*.8f,0xFFFFFAE9);text(c,ctx.getString(R.string.fc_quiz_show),w*.12f,h*.24f,h*.09f,0xFF173E42);text(c,ctx.getString(R.string.fc_quiz_say),w*.12f,h*.42f,h*.08f,0xFF173E42);text(c,ctx.getString(R.string.fc_quiz_full),w*.12f,h*.58f,h*.08f,0xFF173E42);text(c,ctx.getString(R.string.fc_good),w*.12f,h*.76f,h*.07f,0xFF247E53);}
 }
