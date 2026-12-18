@@ -26,7 +26,7 @@ final class CameraLookPreview {
   void apply(View view,CameraLook look){
    if(look.strength()==0){view.setRenderEffect(null);return;}
    float radius=Math.max(1,Math.min(view.getWidth(),view.getHeight())*.006f);
-   shader.setFloatUniform("offset",radius,radius);shader.setFloatUniform("strength",look.strength());shader.setFloatUniform("softness",look.softness());shader.setFloatUniform("warmth",look.warmth);
+   shader.setFloatUniform("offset",radius,radius);shader.setFloatUniform("strength",look.strength());shader.setFloatUniform("softness",look.softness());shader.setFloatUniform("warmth",look.warmth);shader.setFloatUniform("basic",0f);
    view.setRenderEffect(android.graphics.RenderEffect.createRuntimeShaderEffect(shader,"image"));
   }
  }

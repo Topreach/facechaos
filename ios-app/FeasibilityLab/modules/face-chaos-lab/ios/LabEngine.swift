@@ -344,18 +344,11 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       guard let self,self.mode>=0,self.game=="running" else {return}
       let ground=self.worldHeight-max(110,self.controlsHeight)+4
       if self.mode==9 && x>=115 && x<=275 && y>=ground-190 && y<=ground-156 {if phase=="touchUp"{self.hearPattern()};return}
-      // Android swallows every touch on Comet Launch - "screen touches cannot charge or launch".
-      if self.mode==8 {return}
       // Flag answers open even while paused, matching Android's listener order.
       if self.mode==14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
-      guard !self.paused else {return}
-      if phase=="touchMove" && self.mode != 13 {return}
-      do {
-        if self.mode==10 {if phase=="touchUp"{try self.rules?.memoryTouch(x:x,y:y,ground:ground)}}
-        else if self.mode==13 {if phase != "touchUp" {try self.rules?.touchLane(x/390)}}
-        else {try self.rules?.touch(phase)}
-        try self.updateRound()
-      }catch{self.ruleError(error)}
+      // Hands-free policy: face, head, sound and speech are the only ways to play.
+      // Gameplay touches are never dispatched - no tap, hold or lane fallback.
+      return
     }
   }
   private func setPaused(_ value:Bool) {
@@ -383,12 +376,12 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   /// Android MiniGame gates: faceMode = faceChoice && supportsFace(mode);
   /// microphoneMode = mode==14 ? quizVoice : supportsMicrophone(mode) && soundChoice(mode).
-  /// The global switches act as master enables on top of the per-game choice.
+  /// iOS hands-free policy: there is no touch fallback, so every game with a
+  /// sound-driven action always runs microphoneMode when the master switch is on.
   private func applyInputModes() {
     guard let rules else { return }
     let supportsFace = [0,1,2,5,6,7,10,13].contains(mode)
-    let supportsMic = [1,3,4,5,8,9,11,12].contains(mode)
-    let sound = soundInput && (mode == 14 || (supportsMic && ([8,11].contains(mode) || soundChoice(mode))))
+    let sound = soundInput && (mode == 14 || [1,3,4,5,8,9,11,12].contains(mode))
     try? rules.inputModes(face: faceInput && supportsFace, sound: sound)
   }
   /// Mirrors Android SoundInputSettings.enabled: required games always use the mic,
@@ -791,7 +784,14 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       prefsCache = soundPrefs(); bestCache = bestGames()
       if stamp - lastTelemetry >= 1 { lastTelemetry = stamp; writeTelemetry() }
     }
-    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": errorMessage,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
+    // Hands-free policy: with a required control switched off the game freezes on
+    // faceBlocked()/micReady - explain why instead of looking dead.
+    var banner=errorMessage
+    if banner.isEmpty && game=="running" && mode>=0 {
+      if [0,1,2,5,6,7,10,13].contains(mode) && !faceInput {banner="Face controls are required for this game - enable them in Game options."}
+      else if [1,3,4,5,8,9,11,12,14].contains(mode) && !soundInput {banner="Microphone is required for this game - enable sound controls in Game options."}
+    }
+    var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": banner,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
     values["clips"] = clipCache
     values.merge(extra) { _,new in new }
     if stamp - lastStateLog >= 2 {

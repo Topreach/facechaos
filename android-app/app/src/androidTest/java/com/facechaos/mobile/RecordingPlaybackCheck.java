@@ -26,7 +26,7 @@ final class RecordingPlaybackCheck {
   throw new AssertionError("Missing button: "+text);
  }
  static String runGame(Instrumentation check) throws Exception {
-  MainActivity activity=(MainActivity)check.startActivitySync(new android.content.Intent(check.getTargetContext(),MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+  MainActivity activity=(MainActivity)check.startActivitySync(new android.content.Intent(check.getTargetContext(),MainActivity.class).putExtra("skip_onboarding",true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
   check.waitForIdleSync();Thread.sleep(2000);
   boolean originalFace=(Boolean)field(activity,"faceChoice");
   android.widget.Switch recording=(android.widget.Switch)field(activity,"recordSwitch");

@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {Image,Pressable,StyleSheet,Switch,Text,View} from 'react-native';
 import {ANIMAL_CHOIR,ANIMAL_NAMES,FACE_NOTE,HEAD_NOTE,MIC_REQUIRED_NOTE,SECTIONS,SOUND_NOTE,SPOKEN_SWITCH,previewNote,tutorialBody,type BriefStep} from '../gameBrief';
-import {needsFace,requiresMicrophone,soundChoiceFor,supportsMicrophone} from '../gameInput';
+import {faceRequired,micRequired,needsFace,soundChoiceFor,supportsMicrophone} from '../gameInput';
 import {language,t} from '../i18n';
 
 export type BriefGame={id:number;name:string;description:string;instructions:string;color:string;controlBrief:string;singleLife:boolean;stages:{stage:number;goal:number;lives:number;speed:number}[]};
@@ -44,10 +44,10 @@ export default function GameBrief({selected,data,tutorial,command,record,setReco
    <Text style={b.briefText}>{t(('brief'+selected.id) as Parameters<typeof t>[0])}</Text>
    <Text style={b.note}>{t('calibration_tip')}</Text>
   </>}
-  {needsFace(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{selected.id===13?t('head_controls'):t('face_controls')}</Text><Switch value={data.faceInput} onValueChange={value=>command('faceInput',value?1:0)}/></View>{english&&<Text style={b.note}>{selected.id===13?HEAD_NOTE:FACE_NOTE}</Text>}</>}
-  {english&&requiresMicrophone(selected.id)&&<Text style={b.note}>{MIC_REQUIRED_NOTE}</Text>}
-  {(!english||!requiresMicrophone(selected.id))&&supportsMicrophone(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{[3,8,9,12].includes(selected.id)?t('voice_controls'):t('sound_controls')}</Text><Switch value={soundChoiceFor(selected.id,data.soundPrefs)} onValueChange={value=>command(`soundPref:${selected.id}:${value?1:0}`)}/></View>{english&&<Text style={b.note}>{SOUND_NOTE}</Text>}</>}
-  {selected.id===14&&<View style={b.switchRow}><Text style={b.switchLabel}>{SPOKEN_SWITCH}</Text><Switch value={data.soundInput} onValueChange={value=>command('soundInput',value?1:0)}/></View>}
+  {needsFace(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{selected.id===13?t('head_controls'):t('face_controls')}</Text><Switch value={faceRequired(selected.id)||data.faceInput} disabled={faceRequired(selected.id)} onValueChange={value=>command('faceInput',value?1:0)}/></View>{english&&<Text style={b.note}>{selected.id===13?HEAD_NOTE:FACE_NOTE}</Text>}</>}
+  {english&&micRequired(selected.id)&&<Text style={b.note}>{MIC_REQUIRED_NOTE}</Text>}
+  {(!english||!micRequired(selected.id))&&supportsMicrophone(selected.id)&&<><View style={b.switchRow}><Text style={b.switchLabel}>{[3,8,9,12].includes(selected.id)?t('voice_controls'):t('sound_controls')}</Text><Switch value={micRequired(selected.id)||soundChoiceFor(selected.id,data.soundPrefs)} disabled={micRequired(selected.id)} onValueChange={value=>command(`soundPref:${selected.id}:${value?1:0}`)}/></View>{english&&<Text style={b.note}>{SOUND_NOTE}</Text>}</>}
+  {selected.id===14&&<View style={b.switchRow}><Text style={b.switchLabel}>{SPOKEN_SWITCH}</Text><Switch value={true} disabled={true} onValueChange={value=>command('soundInput',value?1:0)}/></View>}
   <View style={b.switchRow}><Text style={b.switchLabel}>{t('record_round')}</Text><Switch value={record} onValueChange={setRecord}/></View>
   <Text style={b.note}>{t('record_session_note')}</Text>
   <Pressable accessibilityRole="button" disabled={launching||!data.running||locked} onPress={begin} style={[b.play,{backgroundColor:selected.color},(launching||!data.running||locked)&&b.dim]}><Text style={b.playText}>{launching?t('preparing'):t('lets_play')}</Text></Pressable>

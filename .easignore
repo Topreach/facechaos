@@ -1,0 +1,23 @@
+# EAS currently builds only the isolated iOS feasibility application.
+# Native Android releases are built with Gradle, outside EAS.
+*
+!ios-app
+ios-app/*
+!ios-app/FeasibilityLab
+!ios-app/FeasibilityLab/**
+**/node_modules
+**/.expo
+**/.claude
+**/dist
+**/build
+/ios-app/FeasibilityLab/ios
+/ios-app/FeasibilityLab/android
+**/.env*
+**/*.p8
+**/*.p12
+**/*.key
+**/*.jks
+**/*.keystore
+**/*.mobileprovision
+**/credentials.json
+**/*.log

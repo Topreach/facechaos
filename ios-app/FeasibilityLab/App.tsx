@@ -2,7 +2,7 @@ import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Alert,AppState,Button,Platform,SafeAreaView,ScrollView,StyleSheet,Text,TouchableOpacity,View,type ViewProps} from 'react-native';
 import {requireOptionalNativeModule,requireNativeViewManager} from 'expo-modules-core';
 import CameraScreen from './src/components/CameraScreen';
-import {requiresMicrophone,soundChoiceFor} from './src/gameInput';
+import {faceRequired,micRequired} from './src/gameInput';
 import {cameraLifecycleAction} from './src/cameraLifecycle';
 import {setLanguage,onLanguageChange,t,type Language} from './src/i18n';
 import type {Reading,Source} from './src/inputTypes';
@@ -65,25 +65,23 @@ export default function App(){
     return()=>{listener.remove();languageListener();lifecycle.remove();void command('background');};
   },[command]);
   async function start(){if(!lab)return;cameraRequested.current=true;setBusy(true);setCalibration({ready:false,samples:0});try{await lab.start();setMessage('Relax your lips and eyes to calibrate, then follow the game cue.');}catch(error){cameraRequested.current=false;setMessage(String(error));}finally{setBusy(false);}}
-  /** Mirrors Android startGameSession: mic runs only when the game supports it,
-      the per-game choice (or required-mic rule) says yes, and the master switch allows it. */
+  /** Hands-free policy (iOS): no tap/hold fallback. Every game requires its
+      primary control - face tracking for face games, the microphone for any
+      game with sound-driven actions or spoken answers. */
   async function launch(mode:number):Promise<boolean>{
     if(!lab)throw new Error('Install the native iPhone build to play.');
-    const required=requiresMicrophone(mode);
+    if(faceRequired(mode)&&!latest.current.faceInput){await lab.command('faceInput',1);setMessage('Face controls are required for this game - enabled.');}
+    const required=micRequired(mode);
     if(required&&!latest.current.soundInput)await lab.command('soundInput',1);
-    const wantMic=soundChoiceFor(mode,latest.current.soundPrefs)&&latest.current.soundInput;
-    if(wantMic){
+    if(required){
       try{await lab.enableSound();}
       catch{
-        if(required){
-          await new Promise<void>(resolve=>Alert.alert('Microphone needed','This game is controlled by sound only. Allow microphone access in Settings, or choose another game.',[
-            {text:'Open Settings',onPress:()=>{void lab.command('openSettings',0);resolve();}},
-            {text:'Choose another game',style:'cancel',onPress:async()=>{await lab.command('closeGame',0);resolve();}},
-            {text:'Stay',style:'cancel',onPress:()=>resolve()}
-          ]));
-          return false;
-        }
-        setMessage('Microphone unavailable - touch controls are ready.');
+        await new Promise<void>(resolve=>Alert.alert('Microphone needed','This game is controlled by sound only. Allow microphone access in Settings, or choose another game.',[
+          {text:'Open Settings',onPress:()=>{void lab.command('openSettings',0);resolve();}},
+          {text:'Choose another game',style:'cancel',onPress:async()=>{await lab.command('closeGame',0);resolve();}},
+          {text:'Stay',style:'cancel',onPress:()=>resolve()}
+        ]));
+        return false;
       }
     }
     await lab.command('startGame',mode);

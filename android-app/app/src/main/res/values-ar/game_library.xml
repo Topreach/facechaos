@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">الألعاب</string>
+    <string name="library_subtitle">اختر مغامرتك التالية. %1$d لعبة للاستكشاف.</string>
+    <string name="library_all">الكل</string>
+    <string name="library_face">الوجه</string>
+    <string name="library_sound">الصوت</string>
+    <string name="library_head">الرأس</string>
+    <string name="library_close">العودة إلى الكاميرا</string>
+</resources>

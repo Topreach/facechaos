@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_title">Vos vidéos</string>
+    <string name="video_subtitle">Gardez, revoyez et partagez vos moments.</string>
+    <string name="video_private_title">Enregistrements originaux</string>
+    <string name="video_private_copy">Vos enregistrements restent dans cette application avant tout partage ou copie. Désinstaller l’application supprime ces originaux.</string>
+    <string name="video_gallery_copy">Enregistrer crée une copie dans Galerie → Movies → Face Chaos. Supprimer un original ici ne supprime pas les copies de la galerie.</string>
+    <string name="video_loading">Chargement de la vidéo…</string>
+    <string name="video_play">Lire</string>
+    <string name="video_pause">Pause</string>
+    <string name="video_replay">Revoir</string>
+    <string name="video_seek">Position de la vidéo</string>
+    <string name="video_play_error">Impossible de lire cette vidéo. Fermez cet écran et réessayez.</string>
+    <string name="video_delete">Supprimer ce clip</string>
+    <string name="video_delete_error">Impossible de supprimer ce clip. Réessayez.</string>
+    <string name="video_review_short">Vidéo sans son. Gardez une copie dans la galerie ou choisissez où la partager.</string>
+</resources>

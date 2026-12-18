@@ -65,3 +65,13 @@ Gaps closed in this pass:
 | E | Rating prompt | completed_rounds>=3, 7-day cooldown, never after store opened / opted out; prompt on nextOrRetryStage | Engine counts non-stopped finished rounds (ratingsCompleted) and emits ratingPrompt when due (suppressed while recording); RN Alert -> rate (marks ratingsStoreOpened) / not now (ratingsLastPrompt) / never ask (ratingsDisabled) |
 
 Still open: GuidedTour walkthrough, standalone SoundPractice panel (diagnostics screen is the closest equivalent), App Store share URL (needs app id), StoreKit purchases (CommercialPolicy inactive on Android too - not a gap).
+
+## Hands-free policy (deliberate iOS divergence from Android)
+
+Product objective: Face Chaos is played by face, head, sound and speech only - no tap/hold/holding is ever required to play. Android intentionally ships touch as a per-game fallback ("switch face/sound off for touch-only play"); iOS does not.
+
+- LabEngine.touch() never dispatches gameplay touches (no touchDown/touchUp, touchLane, memoryTouch). The only remaining taps are UI-level: the Animal Choir "hear pattern" replay button and the Flag quiz answer prompt (speech retry / typed accessibility fallback).
+- Required controls are enforced, not optional: faceRequired = all supportsFace modes (0,1,2,5,6,7,10,13); micRequired = every mode with a sound-only action (1,3,4,5,8,9,11,12) plus spoken flag answers (14). micRequired is a superset of supportsMicrophone - no game can degrade to touch.
+- launch() auto-enables the required control and blocks a mic-required start when the mic is unavailable (same alert path Android uses for modes 8/11). applyInputModes() forces microphoneMode for the required set, ignoring per-game soundChoice.
+- Mid-game switch-offs freeze the game on faceBlocked()/micReady and emit an explanatory banner; required switches are disabled-on in the brief and options sheets.
+- Note: the English brief copy still mentions Android's touch fallback verbatim - flag for a copy pass if desired.

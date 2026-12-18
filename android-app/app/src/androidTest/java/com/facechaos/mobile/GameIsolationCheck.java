@@ -22,7 +22,7 @@ final class GameIsolationCheck {
   require(!game.finished&&!game.resolved&&!game.paused&&!game.faceReady&&!game.micReady,"New game lifecycle/calibration must reset for game "+mode);
  }
  static String run(Instrumentation check) throws Exception {
-  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).putExtra("skip_onboarding",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
   check.waitForIdleSync();Thread.sleep(1800);
   GameOverlay overlay=(GameOverlay)field(activity,"overlay");Switch recording=(Switch)field(activity,"recordSwitch");
   boolean originalRecording=recording.isChecked(),originalFace=(Boolean)field(activity,"faceChoice");

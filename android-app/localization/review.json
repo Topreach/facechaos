@@ -1,0 +1,359 @@
+{
+  "sound_start": [
+    "Tap Enable to start the live microphone meter.",
+    "اضغط تفعيل لبدء مقياس الميكروفون المباشر.",
+    "Touchez Activer pour démarrer le niveau du micro.",
+    "Toca Activar para iniciar el medidor del micrófono.",
+    "Toque em Ativar para iniciar o medidor do microfone."
+  ],
+  "finish_recording": [
+    "Finish recording before opening this action.",
+    "أنه التسجيل قبل فتح هذا الإجراء.",
+    "Terminez l’enregistrement avant cette action.",
+    "Finaliza la grabación antes de esta acción.",
+    "Termine a gravação antes desta ação."
+  ],
+  "help_title": [
+    "Help and practice",
+    "المساعدة والتدريب",
+    "Aide et entraînement",
+    "Ayuda y práctica",
+    "Ajuda e prática"
+  ],
+  "help_sub": [
+    "Get comfortable with your camera and controls",
+    "تعرّف على الكاميرا وأدوات التحكم",
+    "Prenez vos marques avec les commandes",
+    "Conoce la cámara y los controles",
+    "Conheça a câmara e os controlos"
+  ],
+  "tour_title": [
+    "Your first Face Chaos adventure",
+    "مغامرتك الأولى في Face Chaos",
+    "Votre première aventure Face Chaos",
+    "Tu primera aventura en Face Chaos",
+    "A sua primeira aventura Face Chaos"
+  ],
+  "tour_sub": [
+    "Try it step by step. Skip whenever you like.",
+    "تدرّب خطوة بخطوة. يمكنك التخطي متى شئت.",
+    "Essayez étape par étape, à votre rythme.",
+    "Prueba paso a paso. Puedes saltarlo cuando quieras.",
+    "Experimente passo a passo. Pode saltar quando quiser."
+  ],
+  "tour_start": [
+    "Start guided practice",
+    "بدء التدريب الموجّه",
+    "Démarrer le guide interactif",
+    "Iniciar práctica guiada",
+    "Iniciar prática guiada"
+  ],
+  "share_app": [
+    "Share Face Chaos",
+    "مشاركة Face Chaos",
+    "Partager Face Chaos",
+    "Compartir Face Chaos",
+    "Partilhar Face Chaos"
+  ],
+  "share_sub": [
+    "Invite a friend with the app link",
+    "ادعُ صديقاً عبر رابط التطبيق",
+    "Invitez un ami avec le lien de l’application",
+    "Invita a un amigo con el enlace",
+    "Convide um amigo com a ligação da aplicação"
+  ],
+  "rate_sub": [
+    "Leave a review on Google Play",
+    "اكتب مراجعة على Google Play",
+    "Laissez un avis sur Google Play",
+    "Deja una reseña en Google Play",
+    "Deixe uma avaliação no Google Play"
+  ],
+  "rate_title": [
+    "Rate Face Chaos on Google Play",
+    "قيّم Face Chaos على Google Play",
+    "Évaluer Face Chaos sur Google Play",
+    "Valorar Face Chaos en Google Play",
+    "Avaliar Face Chaos no Google Play"
+  ],
+  "rate_body": [
+    "Open Face Chaos on Google Play to leave a review or testing feedback when available. Google Play decides eligibility. This is optional and never changes coins or progress.",
+    "افتح Face Chaos على Google Play لكتابة مراجعة أو ملاحظات اختبار عندما تتوفر. يحدد Google Play الأهلية. هذا اختياري ولا يؤثر على العملات أو التقدم.",
+    "Ouvrez Face Chaos sur Google Play pour laisser un avis ou un retour de test lorsque disponible. Google Play décide de votre éligibilité. C’est facultatif et sans effet sur les pièces ou la progression.",
+    "Abre Face Chaos en Google Play para dejar una reseña o comentarios de prueba cuando esté disponible. Google Play determina quién puede hacerlo. Es opcional y no afecta a las monedas ni al progreso.",
+    "Abra o Face Chaos no Google Play para deixar uma avaliação ou comentários de teste quando disponível. O Google Play decide a elegibilidade. É opcional e não altera moedas nem progresso."
+  ],
+  "rate_action": [
+    "Open Google Play",
+    "فتح Google Play",
+    "Ouvrir Google Play",
+    "Abrir Google Play",
+    "Abrir Google Play"
+  ],
+  "share_message": [
+    "Play with facial expressions, head movement and sound in Face Chaos. Record your reactions and share the fun! %1$s",
+    "العب بتعابير وجهك وحركة رأسك وصوتك في Face Chaos. سجّل ردود فعلك وشارك المرح! %1$s",
+    "Jouez avec vos expressions, votre tête et votre voix dans Face Chaos. Enregistrez vos réactions et partagez vos moments ! %1$s",
+    "Juega con expresiones, movimientos de cabeza y sonidos en Face Chaos. ¡Graba tus reacciones y comparte la diversión! %1$s",
+    "Jogue com expressões, movimentos da cabeça e sons no Face Chaos. Grave as suas reações e partilhe a diversão! %1$s"
+  ],
+  "share_chooser": [
+    "Share the Face Chaos app",
+    "مشاركة تطبيق Face Chaos",
+    "Partager l’application Face Chaos",
+    "Compartir la aplicación Face Chaos",
+    "Partilhar a aplicação Face Chaos"
+  ],
+  "external_unavailable": [
+    "No compatible app is available to open this action.",
+    "لا يتوفر تطبيق متوافق لتنفيذ هذا الإجراء.",
+    "Aucune application compatible ne peut ouvrir cette action.",
+    "No hay una aplicación compatible para esta acción.",
+    "Não existe uma aplicação compatível com esta ação."
+  ],
+  "feedback": [
+    "Send feedback",
+    "إرسال ملاحظات",
+    "Envoyer un commentaire",
+    "Enviar comentarios",
+    "Enviar comentários"
+  ],
+  "feedback_subject": [
+    "Face Chaos feedback",
+    "ملاحظات Face Chaos",
+    "Commentaire sur Face Chaos",
+    "Comentarios sobre Face Chaos",
+    "Comentários sobre Face Chaos"
+  ],
+  "feedback_draft": [
+    "Game or screen:\nWhat happened:\nWhat I expected:\n\nPlease do not include private photos, videos or passwords.",
+    "اللعبة أو الشاشة:\nما الذي حدث:\nما الذي توقعته:\n\nيرجى عدم تضمين صور أو فيديوهات خاصة أو كلمات مرور.",
+    "Jeu ou écran :\nCe qui s’est passé :\nCe que j’attendais :\n\nN’incluez pas de photos, vidéos privées ou mots de passe.",
+    "Juego o pantalla:\nQué ocurrió:\nQué esperaba:\n\nNo incluyas fotos, vídeos privados ni contraseñas.",
+    "Jogo ou ecrã:\nO que aconteceu:\nO que esperava:\n\nNão inclua fotografias, vídeos privados nem palavras-passe."
+  ],
+  "camera_title": [
+    "A clear view of you",
+    "رؤية واضحة لك",
+    "Un visage bien visible",
+    "Que se te vea bien",
+    "Uma imagem nítida do rosto"
+  ],
+  "camera_help": [
+    "Face a soft light, wipe the lens and keep your eyes and mouth visible. Hold the phone steady at eye level. Camera access is needed for facial and head controls; denied access can be changed in Android Settings.",
+    "واجه إضاءة لطيفة ونظّف العدسة وأبقِ عينيك وفمك ظاهرين. ثبّت الهاتف بمستوى العين. تتطلب أدوات الوجه والرأس إذن الكاميرا، ويمكن تغييره في إعدادات Android.",
+    "Placez-vous face à une lumière douce, nettoyez l’objectif et gardez les yeux et la bouche visibles. Stabilisez le téléphone à hauteur des yeux. Les commandes visage/tête nécessitent la caméra ; les autorisations se règlent dans Android.",
+    "Busca luz suave de frente, limpia la lente y deja visibles ojos y boca. Mantén el móvil estable a la altura de los ojos. Los controles faciales necesitan cámara; cambia los permisos en Ajustes de Android.",
+    "Use luz suave de frente, limpe a lente e mantenha olhos e boca visíveis. Segure o telefone estável ao nível dos olhos. Os controlos faciais precisam da câmara; altere as permissões nas Definições Android."
+  ],
+  "face_title": [
+    "Practice one expression",
+    "تدرّب على تعبير واحد",
+    "Essayez une expression",
+    "Practica una expresión",
+    "Pratique uma expressão"
+  ],
+  "face_help": [
+    "Relax to calibrate, then try one movement and relax again. Face/head check shows real detection counters and sensitivity. Teeth detection is experimental; compare visible teeth with a closed-lip smile and an open mouth with teeth covered. Do not force uncomfortable expressions.",
+    "استرخِ للمعايرة، ثم جرّب حركة واحدة واسترح مجدداً. يعرض فحص الوجه والرأس عدادات الكشف والحساسية. كشف الأسنان تجريبي؛ قارن الأسنان الظاهرة بابتسامة مغلقة وبفم مفتوح دون أسنان ظاهرة. لا تُجهد وجهك.",
+    "Détendez-vous pour calibrer, faites un mouvement puis relâchez. Le test visage/tête affiche les détections et la sensibilité. Les dents sont expérimentales : comparez dents visibles, sourire fermé et bouche ouverte sans dents visibles. Restez à l’aise.",
+    "Relájate para calibrar, haz un movimiento y vuelve a relajarte. La prueba facial muestra detecciones y sensibilidad. La detección de dientes es experimental: compara dientes visibles, sonrisa cerrada y boca abierta con dientes cubiertos. No fuerces gestos.",
+    "Relaxe para calibrar, faça um movimento e relaxe novamente. O teste facial mostra deteções e sensibilidade. Os dentes são experimentais: compare dentes visíveis, sorriso fechado e boca aberta sem dentes à vista. Não force expressões."
+  ],
+  "sound_title": [
+    "Find your comfortable sound",
+    "اكتشف مستوى صوتك المريح",
+    "Trouvez un son confortable",
+    "Encuentra un sonido cómodo",
+    "Encontre um som confortável"
+  ],
+  "sound_help": [
+    "Stay quiet briefly to measure the room, then make a short gentle hum. Stronger comfortable sound gives more power in volume-controlled games. Go quiet between bursts. Never shout or hold your breath. Sound-only games need microphone access.",
+    "ابقَ هادئاً قليلاً لقياس ضوضاء المكان، ثم أصدر همهمة لطيفة قصيرة. يعطي الصوت الأقوى المريح قوة أكبر في ألعاب مستوى الصوت. اصمت بين المحاولات. لا تصرخ ولا تحبس أنفاسك. تتطلب الألعاب الصوتية إذن الميكروفون.",
+    "Restez silencieux pour mesurer le bruit ambiant, puis fredonnez doucement. Un son plus fort mais confortable donne plus de puissance dans les jeux de volume. Faites une pause entre les sons. Ne criez pas et ne retenez pas votre souffle. Les jeux uniquement sonores nécessitent le micro.",
+    "Guarda silencio para medir el ruido y luego emite un zumbido suave. Un sonido más fuerte, sin esfuerzo, da más potencia en juegos de volumen. Haz pausas. No grites ni contengas la respiración. Los juegos solo de sonido necesitan micrófono.",
+    "Fique em silêncio para medir o ruído e depois faça um som suave. Um som mais forte e confortável dá mais potência nos jogos de volume. Faça pausas. Nunca grite nem prenda a respiração. Os jogos apenas de som precisam do microfone."
+  ],
+  "controls_title": [
+    "Play your way",
+    "العب بطريقتك",
+    "Jouez à votre façon",
+    "Juega a tu manera",
+    "Jogue à sua maneira"
+  ],
+  "controls_help": [
+    "Game options → Input method lets you choose supported touch alternatives. Face/head check adjusts sensitivity and head steering can be reversed. Touch is available only where the game supports it; choose another game if a required sensor is unavailable.",
+    "تتيح خيارات اللعبة ← طريقة الإدخال بدائل اللمس المدعومة. يضبط فحص الوجه الحساسية ويمكن عكس توجيه الرأس. اللمس متاح في ألعاب محددة؛ اختر لعبة أخرى إذا تعذّر استخدام مستشعر مطلوب.",
+    "Options du jeu → Méthode de saisie propose les alternatives tactiles compatibles. Le test règle la sensibilité et la direction de tête peut être inversée. Si un capteur requis manque, choisissez un autre jeu.",
+    "Opciones del juego → Método de entrada ofrece alternativas táctiles compatibles. La prueba ajusta sensibilidad y permite invertir la dirección de cabeza. Si falta un sensor obligatorio, elige otro juego.",
+    "Opções do jogo → Método de entrada permite alternativas táteis compatíveis. O teste ajusta a sensibilidade e a direção da cabeça pode ser invertida. Escolha outro jogo se um sensor obrigatório estiver indisponível."
+  ],
+  "record_title": [
+    "Make a reaction video",
+    "أنشئ فيديو لردود فعلك",
+    "Créez une vidéo de réactions",
+    "Crea un vídeo de reacciones",
+    "Crie um vídeo de reações"
+  ],
+  "record_help": [
+    "Choose Record my round before Start. The circle pauses/resumes play and an active take; Stop finalizes the take. My recordings lets you replay, save to Gallery or share with another app. Clips are silent. Nothing is posted automatically.",
+    "اختر تسجيل الجولة قبل البدء. توقف الدائرة اللعب والتسجيل مؤقتاً وتستأنفهما، وينهي زر الإيقاف التسجيل. تتيح تسجيلاتي العرض والحفظ في المعرض والمشاركة. المقاطع صامتة ولا تُنشر تلقائياً.",
+    "Activez l’enregistrement avant Démarrer. Le cercle met en pause/reprend le jeu et la prise ; Arrêter finalise la vidéo. Mes vidéos permet de revoir, enregistrer dans la galerie ou partager. Les clips sont muets et rien n’est publié automatiquement.",
+    "Activa grabar la ronda antes de empezar. El círculo pausa y reanuda juego y grabación; Detener finaliza el vídeo. Mis grabaciones permite reproducir, guardar o compartir. Los vídeos son silenciosos y no se publican automáticamente.",
+    "Ative gravar a ronda antes de começar. O círculo pausa e retoma o jogo e a gravação; Parar finaliza o vídeo. As gravações permitem rever, guardar ou partilhar. Os vídeos são silenciosos e nada é publicado automaticamente."
+  ],
+  "step": [
+    "Step %1$d of %2$d",
+    "الخطوة %1$d من %2$d",
+    "Étape %1$d sur %2$d",
+    "Paso %1$d de %2$d",
+    "Passo %1$d de %2$d"
+  ],
+  "next": [
+    "Next step",
+    "الخطوة التالية",
+    "Étape suivante",
+    "Siguiente paso",
+    "Passo seguinte"
+  ],
+  "skip": [
+    "Skip / close guide",
+    "تخطي أو إغلاق الدليل",
+    "Passer / fermer le guide",
+    "Saltar / cerrar guía",
+    "Saltar / fechar guia"
+  ],
+  "finish": [
+    "Finish guided practice",
+    "إنهاء التدريب الموجّه",
+    "Terminer le guide",
+    "Terminar práctica guiada",
+    "Concluir prática guiada"
+  ],
+  "choose_title": [
+    "First, choose a game",
+    "اختر لعبة أولاً",
+    "Choisissez un jeu",
+    "Primero, elige un juego",
+    "Primeiro, escolha um jogo"
+  ],
+  "choose_help": [
+    "Tap Games to explore the real library and choose a card. In this guide, selecting a game only practices navigation: it does not start a round or change your coins.",
+    "اضغط الألعاب لاستكشاف المكتبة واختيار بطاقة. في هذا الدليل، اختيار اللعبة تدريب على التنقل فقط؛ لا يبدأ جولة ولا يغيّر عملاتك.",
+    "Touchez Jeux pour explorer la bibliothèque et choisir une carte. Dans ce guide, cela sert uniquement à apprendre la navigation : aucune partie ni pièce ne change.",
+    "Toca Juegos para explorar la biblioteca y elegir una tarjeta. Aquí solo practicas la navegación: no empieza una ronda ni cambian tus monedas.",
+    "Toque em Jogos para explorar a biblioteca e escolher um cartão. Neste guia, apenas pratica a navegação: nenhuma ronda começa e as moedas não mudam."
+  ],
+  "face_step": [
+    "Open live face practice. Relax for calibration, then open your mouth or smile with lips closed. The real detection counter should increase. You may skip if you prefer touch controls.",
+    "افتح تدريب الوجه المباشر. استرخِ للمعايرة، ثم افتح فمك أو ابتسم بشفتين مغلقتين. ينبغي أن يزيد عداد الكشف الحقيقي. يمكنك التخطي إذا فضّلت اللمس.",
+    "Ouvrez le test du visage. Détendez-vous, puis ouvrez la bouche ou souriez lèvres fermées. Le compteur réel doit augmenter. Vous pouvez passer pour utiliser le tactile.",
+    "Abre la práctica facial. Relájate y luego abre la boca o sonríe con labios cerrados. El contador real debería subir. Puedes saltarlo si prefieres controles táctiles.",
+    "Abra a prática facial. Relaxe e depois abra a boca ou sorria com os lábios fechados. O contador real deverá aumentar. Pode saltar se preferir controlos táteis."
+  ],
+  "sound_step": [
+    "Enable the microphone, stay quiet for calibration, then make a gentle short sound. Watch the live meter and reaction count. Go quiet between sounds. No audio is saved, and no game is running.",
+    "فعّل الميكروفون وابقَ هادئاً للمعايرة، ثم أصدر صوتاً لطيفاً قصيراً. راقب المقياس والعداد المباشرين واصمت بين الأصوات. لا يُحفظ الصوت ولا توجد لعبة قيد التشغيل.",
+    "Activez le micro, restez silencieux pour calibrer puis faites un son doux et court. Regardez le niveau et le compteur réels. Faites une pause entre les sons. Aucun audio enregistré ni jeu en cours.",
+    "Activa el micrófono, guarda silencio para calibrar y emite un sonido suave. Observa el medidor y el contador reales. Haz pausas entre sonidos. No se guarda audio ni hay una partida activa.",
+    "Ative o microfone, fique em silêncio para calibrar e faça um som suave e curto. Observe o medidor e o contador reais. Faça pausas entre sons. Não se guarda áudio e nenhum jogo está a decorrer."
+  ],
+  "record_step": [
+    "Try the practice switch below. In a real game, enable recording before Start. The circle pauses/resumes and Stop finishes your take. This guide does not record a video or change your recording settings.",
+    "جرّب مفتاح التدريب أدناه. في اللعبة فعّل التسجيل قبل البدء. توقف الدائرة التسجيل وتستأنفه، وينهي زر الإيقاف المقطع. هذا الدليل لا يسجّل فيديو ولا يغيّر إعدادات التسجيل.",
+    "Essayez le bouton ci-dessous. En jeu, activez l’enregistrement avant Démarrer. Le cercle pause/reprend et Arrêter termine la prise. Ce guide ne crée aucune vidéo et ne modifie pas vos réglages.",
+    "Prueba el interruptor. En una partida, activa grabación antes de empezar. El círculo pausa y reanuda; Detener finaliza. Esta guía no graba vídeos ni cambia tus ajustes.",
+    "Experimente o interruptor. Num jogo, ative a gravação antes de começar. O círculo pausa/retoma e Parar finaliza. Este guia não grava vídeos nem altera as suas definições."
+  ],
+  "ready_title": [
+    "Ready for your first round",
+    "جاهز لجولتك الأولى",
+    "Prêt pour votre première partie",
+    "Listo para tu primera ronda",
+    "Pronto para a primeira ronda"
+  ],
+  "ready_help": [
+    "Open Games, read the instructions and press Start when ready. Follow each cue above the game. Return to Help and practice whenever you want. Completing this guide does not certify detection accuracy.",
+    "افتح الألعاب واقرأ التعليمات واضغط البدء حين تستعد. اتبع الإشارات فوق اللعبة. عُد إلى المساعدة والتدريب متى شئت. إكمال الدليل لا يثبت دقة الكشف.",
+    "Ouvrez Jeux, lisez les instructions puis Démarrer. Suivez les consignes au-dessus du jeu. Revenez à Aide et entraînement à tout moment. Finir ce guide ne certifie pas la précision des détections.",
+    "Abre Juegos, lee las instrucciones y pulsa Empezar. Sigue las indicaciones sobre el juego. Vuelve a Ayuda y práctica cuando quieras. Completar la guía no certifica la precisión del reconocimiento.",
+    "Abra Jogos, leia as instruções e comece quando quiser. Siga os sinais acima do jogo. Volte a Ajuda e prática sempre que precisar. Concluir o guia não certifica a precisão das deteções."
+  ],
+  "face_practice": [
+    "Try live face/head check",
+    "جرّب فحص الوجه والرأس المباشر",
+    "Tester le visage / la tête",
+    "Probar cara y cabeza en directo",
+    "Testar rosto e cabeça ao vivo"
+  ],
+  "sound_practice": [
+    "Try live sound practice",
+    "جرّب التدريب الصوتي المباشر",
+    "Tester le son en direct",
+    "Probar sonidos en directo",
+    "Testar som ao vivo"
+  ],
+  "practice_seen": [
+    "Detected reactions: %1$d",
+    "ردود الفعل المكتشفة: %1$d",
+    "Réactions détectées : %1$d",
+    "Reacciones detectadas: %1$d",
+    "Reações detetadas: %1$d"
+  ],
+  "practice_optional": [
+    "Practice is optional. No reaction has been confirmed in this guide yet.",
+    "التدريب اختياري. لم يُؤكّد أي رد فعل في هذا الدليل بعد.",
+    "Le test est facultatif. Aucune réaction confirmée dans ce guide pour l’instant.",
+    "La práctica es opcional. Aún no se ha confirmado ninguna reacción en esta guía.",
+    "A prática é opcional. Ainda não foi confirmada nenhuma reação neste guia."
+  ],
+  "demo_off": [
+    "Practice only: recording option off. No video is recorded.",
+    "تدريب فقط: خيار التسجيل متوقف. لا يتم تسجيل فيديو.",
+    "Démonstration : option désactivée. Aucune vidéo enregistrée.",
+    "Solo práctica: grabación desactivada. No se graba vídeo.",
+    "Apenas prática: gravação desativada. Não se grava vídeo."
+  ],
+  "demo_on": [
+    "Practice only: option enabled. No video is recorded.",
+    "تدريب فقط: الخيار مفعّل. لا يتم تسجيل فيديو.",
+    "Démonstration : option activée. Aucune vidéo enregistrée.",
+    "Solo práctica: opción activada. No se graba vídeo.",
+    "Apenas prática: opção ativada. Não se grava vídeo."
+  ],
+  "sound_wait": [
+    "Stay quiet while sound calibrates…",
+    "ابقَ هادئاً أثناء معايرة الصوت…",
+    "Restez silencieux pendant le calibrage…",
+    "Guarda silencio durante la calibración…",
+    "Fique em silêncio durante a calibração…"
+  ],
+  "sound_enable": [
+    "Enable / recalibrate microphone",
+    "تفعيل الميكروفون أو إعادة معايرته",
+    "Activer / recalibrer le micro",
+    "Activar / recalibrar micrófono",
+    "Ativar / recalibrar microfone"
+  ],
+  "sound_denied": [
+    "Microphone is off. Enable it to practice, or close to skip. Permission can be changed in Android Settings.",
+    "الميكروفون متوقف. فعّله للتدريب أو أغلق للتخطي. يمكنك تغيير الإذن في إعدادات Android.",
+    "Micro désactivé. Activez-le pour essayer ou fermez pour passer. Autorisations dans les réglages Android.",
+    "Micrófono desactivado. Actívalo para practicar o cierra para saltar. Cambia el permiso en Ajustes de Android.",
+    "Microfone desligado. Ative para praticar ou feche para saltar. Altere a permissão nas Definições Android."
+  ],
+  "sound_level": [
+    "Sound level %1$d%% · reactions %2$d",
+    "مستوى الصوت %1$d%% · ردود الفعل %2$d",
+    "Niveau %1$d%% · réactions %2$d",
+    "Nivel %1$d%% · reacciones %2$d",
+    "Nível %1$d%% · reações %2$d"
+  ],
+  "sound_failed": [
+    "Microphone unavailable. Close other recording apps, check permission and retry, or skip.",
+    "الميكروفون غير متاح. أغلق تطبيقات التسجيل الأخرى وتحقق من الإذن ثم أعد المحاولة أو تخطَّ.",
+    "Micro indisponible. Fermez les autres enregistreurs, vérifiez l’autorisation et réessayez, ou passez.",
+    "Micrófono no disponible. Cierra otras grabadoras, revisa permisos y reintenta o sáltalo.",
+    "Microfone indisponível. Feche outras gravações, verifique a permissão e tente novamente ou salte."
+  ]
+}

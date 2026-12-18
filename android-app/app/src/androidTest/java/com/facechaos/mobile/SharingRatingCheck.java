@@ -14,8 +14,8 @@ final class SharingRatingCheck {
    try(InputStream in=context.getContentResolver().openInputStream(uri)){require(in!=null&&in.read()==1,"Shared provider opens selected synthetic clip");}
    boolean denied=false;try{context.getContentResolver().openFileDescriptor(uri,"w");}catch(FileNotFoundException expected){denied=true;}require(denied,"Provider is read-only");
    for(String name:new String[]{"../README.md","other.mp4","facechaos_bad.mp4"})require(!ClipSharing.validName(name),"Unrelated files excluded");
-   android.content.SharedPreferences prefs=context.getSharedPreferences("rating_test_only",0);prefs.edit().clear().putInt("stars",1).commit();require(prefs.getInt("stars",0)==1,"One-star feedback accepted");prefs.edit().putInt("stars",5).commit();require(prefs.getInt("stars",0)==5,"Five-star feedback accepted equally");context.deleteSharedPreferences("rating_test_only");
-   return "PASS: six share destinations, selected-clip URI grants, read-only provider, invalid filenames and isolated local rating persistence; no social app opened and no user clip accessed";
+   require(StoreActions.review(true).getDataString().equals("market://details?id=com.facechaos.mobile"),"Public Play identity");require(StoreActions.review(false).getDataString().equals(StoreActions.URL),"Browser fallback");require(StoreActions.share(context).getType().equals("text/plain")&&!StoreActions.share(context).hasExtra(Intent.EXTRA_STREAM),"App sharing has no private clip");
+   return "PASS: six share destinations, selected-clip URI grants, read-only provider, invalid filenames and public review/app-share intents; no social app opened and no user clip accessed";
   }catch(Exception error){throw new RuntimeException(error);}finally{if(test.exists()&&!test.delete())throw new AssertionError("Synthetic clip cleanup failed");}
  }
 }

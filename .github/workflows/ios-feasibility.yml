@@ -1,0 +1,36 @@
+name: iOS feasibility compile check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator-build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios-app/FeasibilityLab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ios-app/FeasibilityLab/package-lock.json
+      - run: npm ci
+      - run: npm test && npm run typecheck && npm run lint
+      - run: npx expo prebuild --platform ios --no-install
+        env:
+          CI: '1'
+      - run: pod install --project-directory=ios
+      - name: Compile native module and iOS simulator application without signing
+        run: |
+          set -o pipefail
+          workspace=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          xcodebuild -workspace "$workspace" -scheme FaceChaosLab -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-feasibility-build-log
+          path: ios-app/FeasibilityLab/build.log
+          if-no-files-found: ignore

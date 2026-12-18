@@ -75,6 +75,12 @@ public final class MainActivity extends Activity {
     private Button playMenu;
     private LinearLayout actions;
     private boolean resumed;
+    private GuidedTour guidedTour;
+    private SoundPractice soundPractice;
+    private Dialog tourLibrary,faceDialog;
+    private boolean guidedFace,cameraPermissionPending;
+    private Runnable afterRatingOnResume;
+
     private boolean paused;
     private boolean awaitingStart=true;
     private int gameGeneration, permissionGeneration;
@@ -229,7 +235,7 @@ public final class MainActivity extends Activity {
         options.setContentDescription("Game options, recordings and rating");options.setOnClickListener(v -> showAppOptions());
         FrameLayout.LayoutParams optionsLayout=new FrameLayout.LayoutParams(dp(56),dp(48),Gravity.TOP|Gravity.RIGHT);optionsLayout.topMargin=dp(32);optionsLayout.rightMargin=dp(6);
         root.addView(options,optionsLayout);
-        lookButton=new Button(this);lookButton.setText(R.string.fc_look_button);lookButton.setTextSize(13);lookButton.setAllCaps(false);lookButton.setTextColor(0xFF173E42);lookButton.setTypeface(null,android.graphics.Typeface.BOLD);lookButton.setBackground(cardBackground(0xE6F4F4E8,0x80FFFFFF));lookButton.setBackgroundTintList(null);lookButton.setContentDescription(getString(R.string.fc_look_title));lookButton.setOnClickListener(v->showCameraLook());FrameLayout.LayoutParams lookLayout=new FrameLayout.LayoutParams(dp(108),dp(44),Gravity.TOP|Gravity.START);lookLayout.topMargin=dp(102);lookLayout.setMarginStart(dp(12));root.addView(lookButton,lookLayout);
+        lookButton=new Button(this);lookButton.setText(R.string.fc_look_button);lookButton.setTextSize(12);lookButton.setMinWidth(0);lookButton.setMinimumWidth(0);lookButton.setPadding(dp(8),0,dp(8),0);lookButton.setAllCaps(false);lookButton.setTextColor(0xFF173E42);lookButton.setTypeface(null,android.graphics.Typeface.BOLD);lookButton.setBackground(cardBackground(0xE6F4F4E8,0x80FFFFFF));lookButton.setBackgroundTintList(null);lookButton.setContentDescription(getString(R.string.fc_look_title));lookButton.setOnClickListener(v->showCameraLook());FrameLayout.LayoutParams lookLayout=new FrameLayout.LayoutParams(dp(72),dp(48),Gravity.TOP|Gravity.START);lookLayout.topMargin=dp(102);lookLayout.setMarginStart(dp(12));root.addView(lookButton,lookLayout);
         setContentView(root);gameAudio=new GameAudio(this);
         String clipName=getPreferences(0).getString("last_clip","");
         if(clipName.matches("facechaos_[0-9]+\\.mp4")){File folder=getExternalFilesDir(Environment.DIRECTORY_MOVIES);if(folder!=null){File saved=new File(folder,clipName);if(saved.isFile())lastClip=saved;}}
@@ -350,8 +356,8 @@ public final class MainActivity extends Activity {
             public void select(int which){
                 selected[0]=true;menu.dismiss();setRoundPaused(wasPaused);
                 if(which==0){if(awaitingStart)showGameBrief(GameCatalog.ALL[overlay.game.mode],null);else if(gameVisible())showPlayMenu();else showGames();}
-                else if(which==1)showRecordings();else if(which==2)showRating(null);else if(which==4)showLanguage();else if(which==5)showPrivacyPolicy();
-                else{setRoundPaused(true);AlertDialog info=new AlertDialog.Builder(MainActivity.this).setTitle(AppText.t(MainActivity.this,"Your videos")).setMessage(getString(R.string.fc_storage_info)).setPositiveButton(AppText.t(MainActivity.this,"Got it"),null).create();info.setOnDismissListener(x->{if(resumed)setRoundPaused(wasPaused);});info.show();}
+                else if(which==1)showRecordings();else if(which==2)showRating(null);else if(which==4)showLanguage();else if(which==5)showPrivacyPolicy();else if(which==6)shareApplication();else if(which==7)showHelp();
+                else showVideoStorage();
             }
         });
         ScrollView scroll=new ScrollView(this){@Override protected void onMeasure(int width,int height){super.onMeasure(width,View.MeasureSpec.makeMeasureSpec((int)(getResources().getDisplayMetrics().heightPixels*.86f),View.MeasureSpec.AT_MOST));}};scroll.setFillViewport(false);scroll.setClipToPadding(false);scroll.addView(panel);scroll.setBackgroundColor(Color.TRANSPARENT);menu.setContentView(scroll);
@@ -370,6 +376,12 @@ public final class MainActivity extends Activity {
         LanguagePanel panel=new LanguagePanel(this,AppLanguage.current(this),target->{picker[0].dismiss();AppLanguage.set(this,target);});
         picker[0]=CanvasSheet.show(this,3,panel,()->{if(resumed&&overlay.game==owner)setRoundPaused(wasPaused);});
     }
+    private void showVideoStorage(){
+        boolean wasPaused=paused;final MiniGame owner=overlay.game;setRoundPaused(true);
+        Dialog[] sheet={null};boolean[] selected={false};
+        VideoStoragePanel panel=new VideoStoragePanel(this,()->{selected[0]=true;sheet[0].dismiss();if(resumed&&overlay.game==owner){setRoundPaused(wasPaused);showRecordings();}});
+        sheet[0]=CanvasSheet.show(this,5,panel,()->{if(!selected[0]&&resumed&&overlay.game==owner)setRoundPaused(wasPaused);});
+    }
     private void showRecordings(){
         if(encoder!=null){Toast.makeText(this,"Finish recording before opening your clips",Toast.LENGTH_LONG).show();return;}
         File folder=getExternalFilesDir(Environment.DIRECTORY_MOVIES);File[] clips=folder==null?new File[0]:folder.listFiles(f->f.isFile()&&ClipSharing.validName(f.getName()));if(clips==null)clips=new File[0];
@@ -380,12 +392,68 @@ public final class MainActivity extends Activity {
         library[0]=CanvasSheet.show(this,2,panel,()->{panel.close();if(!selected[0]&&resumed&&overlay.game==owner)setRoundPaused(wasPaused);});panel.loadDetails();
     }
     private void showRating(Runnable after){
-        if(encoder!=null){Toast.makeText(this,"Finish recording before rating",Toast.LENGTH_LONG).show();return;}
-        boolean wasPaused=paused;setRoundPaused(true);android.content.SharedPreferences prefs=getSharedPreferences("ratings",0);prefs.edit().putLong("last_prompt",System.currentTimeMillis()).apply();
-        RatingPanel body=new RatingPanel(this);android.widget.RatingBar stars=body.stars;ScrollView ratingScroll=new ScrollView(this);ratingScroll.addView(body);
-        AlertDialog dialog=new AlertDialog.Builder(this,android.R.style.Theme_Material_Light_Dialog_Alert).setTitle(AppText.t(MainActivity.this,"Rate Face Chaos")).setView(ratingScroll).setPositiveButton(AppText.t(MainActivity.this,"Save rating"),null).setNegativeButton(AppText.t(MainActivity.this,"Not now"),null).setNeutralButton(AppText.t(MainActivity.this,"Don't ask again"),(d,w)->prefs.edit().putBoolean("disabled",true).apply()).create();
-        dialog.setOnDismissListener(d->{if(resumed){setRoundPaused(wasPaused);if(after!=null)after.run();}});
-        dialog.setOnShowListener(d->{Button save=dialog.getButton(AlertDialog.BUTTON_POSITIVE);save.setEnabled(false);stars.setOnRatingBarChangeListener((bar,value,user)->save.setEnabled(RatingPolicy.valid(value)));save.setOnClickListener(v->{float rating=stars.getRating();if(!RatingPolicy.valid(rating))return;prefs.edit().putInt("stars",(int)rating).putLong("rated_at",System.currentTimeMillis()).apply();Toast.makeText(this,getString(R.string.fc_rating_thanks),Toast.LENGTH_LONG).show();dialog.dismiss();});});dialog.show();
+        if(encoder!=null){Toast.makeText(this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();return;}
+        if(after==null){openStoreRating(null);return;}
+        final boolean wasPaused=paused;final MiniGame owner=overlay.game;setRoundPaused(true);
+        android.content.SharedPreferences prefs=getSharedPreferences("ratings",0);prefs.edit().putLong("last_prompt",System.currentTimeMillis()).apply();
+        final boolean[] opening={false};
+        AlertDialog dialog=new AlertDialog.Builder(this,android.R.style.Theme_Material_Light_Dialog_Alert).setTitle(R.string.rv_rate_title).setView(new RatingPanel(this))
+            .setPositiveButton(R.string.rv_rate_action,(d,w)->{opening[0]=true;openStoreRating(()->{if(overlay.game==owner)after.run();});})
+            .setNegativeButton(AppText.t(this,"Not now"),null).setNeutralButton(AppText.t(this,"Don't ask again"),(d,w)->prefs.edit().putBoolean("disabled",true).apply()).create();
+        dialog.setOnDismissListener(d->{if(resumed&&overlay.game==owner&&!opening[0]){setRoundPaused(wasPaused);after.run();}});dialog.show();
+    }
+    private void openStoreRating(Runnable after){
+        setRoundPaused(true);
+        if(StoreActions.openReview(this)){getSharedPreferences("ratings",0).edit().putBoolean("store_opened",true).apply();afterRatingOnResume=after;}
+        else{Toast.makeText(this,R.string.rv_external_unavailable,Toast.LENGTH_LONG).show();if(after!=null)after.run();}
+    }
+    private void shareApplication(){
+        if(encoder!=null){Toast.makeText(this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();return;}
+        setRoundPaused(true);
+        try{startActivity(Intent.createChooser(StoreActions.share(this),getString(R.string.rv_share_chooser)));}
+        catch(android.content.ActivityNotFoundException unavailable){Toast.makeText(this,R.string.rv_external_unavailable,Toast.LENGTH_LONG).show();}
+    }
+    private void composeFeedback(){
+        if(encoder!=null){Toast.makeText(this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();return;}
+        setRoundPaused(true);
+        try{startActivity(StoreActions.feedback(this));}catch(android.content.ActivityNotFoundException unavailable){Toast.makeText(this,R.string.rv_external_unavailable,Toast.LENGTH_LONG).show();}
+    }
+    private void showHelp(){
+        boolean wasPaused=paused;final MiniGame owner=overlay.game;setRoundPaused(true);Dialog[] dialog={null};boolean[] selected={false};
+        HelpPanel panel=new HelpPanel(this,new HelpPanel.Actions(){
+            private void choose(Runnable action){selected[0]=true;dialog[0].dismiss();action.run();}
+            public void tour(){choose(()->{setRoundPaused(wasPaused);showGuidedTour();});}
+            public void face(){choose(()->{if(encoder!=null){Toast.makeText(MainActivity.this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();setRoundPaused(wasPaused);}else showFaceCheck(wasPaused);});}
+            public void sound(){choose(()->showSoundPractice(wasPaused,count->{}));}
+            public void feedback(){choose(()->composeFeedback());}
+        });
+        dialog[0]=CanvasSheet.show(this,8,panel,()->{if(!selected[0]&&resumed&&overlay.game==owner)setRoundPaused(wasPaused);});
+    }
+    private void maybeShowGuidedIntro(){
+        if(!resumed||cameraPermissionPending||guidedTour!=null||(gameVisible()&&!awaitingStart)||encoder!=null||getIntent().getBooleanExtra("skip_onboarding",false)||getSharedPreferences("onboarding",0).getBoolean("tour_seen",false))return;
+        showGuidedTour();
+    }
+    private void showGuidedTour(){
+        if(encoder!=null){Toast.makeText(this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();return;}
+        if(guidedTour!=null){guidedTour.resume();return;}
+        final MiniGame owner=overlay.game;final boolean wasPaused=paused;setRoundPaused(true);
+        getSharedPreferences("onboarding",0).edit().putBoolean("tour_seen",true).apply();
+        guidedTour=new GuidedTour(this,new GuidedTour.Host(){
+            public boolean active(){return resumed;}
+            public void library(java.util.function.Consumer<GameCatalog.Entry> chosen,Runnable cancelled){
+                Dialog picker=new Dialog(MainActivity.this);tourLibrary=picker;boolean[] selected={false};
+                picker.setContentView(new GameLibraryPanel(MainActivity.this,new GameLibraryPanel.Listener(){public void select(GameCatalog.Entry entry){selected[0]=true;picker.dismiss();chosen.accept(entry);}public void close(){picker.dismiss();}}));
+                picker.setOnDismissListener(d->{if(tourLibrary==picker)tourLibrary=null;if(!selected[0])cancelled.run();});picker.show();picker.getWindow().setBackgroundDrawableResource(android.R.color.transparent);picker.getWindow().setGravity(Gravity.BOTTOM);picker.getWindow().setLayout(Math.min(getResources().getDisplayMetrics().widthPixels,dp(720)),Math.round(getResources().getDisplayMetrics().heightPixels*.84f));
+            }
+            public void face(java.util.function.IntConsumer observed){guidedFace=true;showFaceCheck(true,()->{int sum=0;for(int count:faceTrialCounts)sum+=count;observed.accept(sum);});}
+            public void sound(java.util.function.IntConsumer observed){showSoundPractice(true,observed);}
+            public void closed(boolean completed){guidedTour=null;if(completed)getSharedPreferences("onboarding",0).edit().putBoolean("tour_completed",true).apply();if(resumed&&overlay.game==owner)setRoundPaused(wasPaused);}
+        });guidedTour.resume();
+    }
+    private void showSoundPractice(boolean restorePause,java.util.function.IntConsumer observed){
+        if(encoder!=null){Toast.makeText(this,R.string.rv_finish_recording,Toast.LENGTH_LONG).show();setRoundPaused(restorePause);observed.accept(0);return;}
+        final MiniGame owner=overlay.game;setRoundPaused(true);
+        soundPractice=new SoundPractice(this,()->requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},14),count->{soundPractice=null;if(resumed&&overlay.game==owner)setRoundPaused(restorePause);observed.accept(count);});
     }
     private void showPlayMenu() {
         boolean wasPaused = paused;
@@ -437,14 +505,15 @@ public final class MainActivity extends Activity {
         }).setNegativeButton(AppText.t(MainActivity.this,"Back"),(d,w)->setRoundPaused(wasPaused)).create();
         controls.setOnCancelListener(d->setRoundPaused(wasPaused));controls.show();
     }
-    private void showFaceCheck(boolean wasPaused){
+    private void showFaceCheck(boolean wasPaused){showFaceCheck(wasPaused,null);}
+    private void showFaceCheck(boolean wasPaused,Runnable after){
         faceLab=true;overlay.setFaceCheckOpen(true);java.util.Arrays.fill(faceTrialCounts,0);
-        faceLabAction=FaceGameInput.expected(overlay.game);
-        Dialog check=new Dialog(this);
+        faceLabAction=guidedFace?FaceSignals.NONE:FaceGameInput.expected(overlay.game);
+        Dialog check=new Dialog(this);faceDialog=check;
         LinearLayout shell=new LinearLayout(this);shell.setOrientation(LinearLayout.VERTICAL);shell.setPadding(dp(12),dp(8),dp(12),dp(8));shell.setBackground(cardBackground(0xF5F9F9F0,0xFF335C5F));
         ScrollView scroll=new ScrollView(this);LinearLayout body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);
-        TextView title=sheetText(overlay.game.mode==13?"Head calibration":"Face calibration",14,0xFF173E42);title.setTypeface(null,android.graphics.Typeface.BOLD);body.addView(title);
-        if(overlay.game.mode!=13){
+        TextView title=sheetText((overlay.game.mode==13&&!guidedFace)?"Head calibration":"Face calibration",14,0xFF173E42);title.setTypeface(null,android.graphics.Typeface.BOLD);body.addView(title);
+        if((overlay.game.mode!=13||guidedFace)){
             android.widget.Spinner reaction=new android.widget.Spinner(this);
             reaction.setAdapter(new android.widget.ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"Test all reactions","Open mouth","Closed-lip smile","Show teeth","Blink","Eyes wide open","Face squeeze"}){
                 @Override public View getView(int position,View recycled,android.view.ViewGroup parent){View row=super.getView(position,recycled,parent);((TextView)row).setTextColor(0xFF173E42);return row;}
@@ -455,13 +524,13 @@ public final class MainActivity extends Activity {
             body.addView(reaction,new LinearLayout.LayoutParams(-1,dp(44)));
         }
         faceCheckText=sheetText("Loading face detector...",13,0xFF214F67);faceCheckText.setMinLines(2);body.addView(faceCheckText);
-        body.addView(sheetText(overlay.game.mode==13?"Look comfortably centred, then move left and right.":"Relax briefly, then try one expression at a time. Return to neutral between reactions.",12,0xFF52736B));
+        body.addView(sheetText((overlay.game.mode==13&&!guidedFace)?"Look comfortably centred, then move left and right.":"Relax briefly, then try one expression at a time. Return to neutral between reactions.",12,0xFF52736B));
         TextView sensitivity=sheetText("Sensitivity: "+Math.round(100/faceSensitivity)+"%",12,0xFF52736B);body.addView(sensitivity);
         android.widget.SeekBar slider=new android.widget.SeekBar(this);slider.setMax(60);slider.setProgress(Math.round((1.3f-faceSensitivity)*100));body.addView(slider,new LinearLayout.LayoutParams(-1,dp(36)));
         slider.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener(){public void onStartTrackingTouch(android.widget.SeekBar b){}public void onStopTrackingTouch(android.widget.SeekBar b){}public void onProgressChanged(android.widget.SeekBar b,int value,boolean user){faceSensitivity=1.3f-value/100f;if(faceRecognition!=null)faceRecognition.sensitivity=faceSensitivity;sensitivity.setText(AppText.t(MainActivity.this,"Sensitivity: ")+Math.round(100/faceSensitivity)+"%");getSharedPreferences("controls",0).edit().putFloat("face_sensitivity",faceSensitivity).apply();}});
         scroll.addView(body);shell.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout buttons=new LinearLayout(this);addButton(buttons,"Recalibrate",()->{java.util.Arrays.fill(faceTrialCounts,0);overlay.game.faceReady=false;if(faceRecognition!=null)faceRecognition.recalibrate();else startFaceRecognition();});addButton(buttons,"Done",check::dismiss);shell.addView(buttons,new LinearLayout.LayoutParams(-1,dp(44)));
-        check.setContentView(shell);check.setOnDismissListener(d->{faceLab=false;faceCheckText=null;overlay.setFaceCheckOpen(false);stopFaceRecognition();setRoundPaused(wasPaused);});check.show();
+        check.setContentView(shell);check.setOnDismissListener(d->{if(faceDialog==check)faceDialog=null;faceLab=false;guidedFace=false;faceCheckText=null;overlay.setFaceCheckOpen(false);stopFaceRecognition();setRoundPaused(wasPaused);if(after!=null)after.run();});check.show();
         check.getWindow().setBackgroundDrawableResource(android.R.color.transparent);check.getWindow().setGravity(Gravity.BOTTOM);check.getWindow().setDimAmount(0);check.getWindow().setLayout(-1,Math.round(getResources().getDisplayMetrics().heightPixels*.32f));startFaceRecognition();
     }
     private void startFaceRecognition(){
@@ -471,23 +540,23 @@ public final class MainActivity extends Activity {
         faceRecognition=new FaceRecognition(this,new FaceRecognition.Listener(){
             public void bounds(float left,float top,float right,float bottom){ui.post(()->{if(generation==faceGeneration&&resumed&&(faceLab||!overlay.game.finished))overlay.setFaceBottom(bottom);});}
             public void result(boolean ready,String state,int action,String measurements){ui.post(()->{
-                if(generation!=faceGeneration||!resumed||!faceLab&&overlay.game.finished)return;lastFaceResult=SystemClock.uptimeMillis();if(overlay.game.mode==13)return;
+                if(generation!=faceGeneration||!resumed||!faceLab&&overlay.game.finished)return;lastFaceResult=SystemClock.uptimeMillis();if((overlay.game.mode==13&&!guidedFace))return;
                 if(faceLab&&action>=0&&action<faceTrialCounts.length)faceTrialCounts[action]++;
                 if(faceCheckText!=null)faceCheckText.setText(state+"\nMouth "+faceTrialCounts[0]+"   Smile "+faceTrialCounts[1]+"   Teeth "+faceTrialCounts[2]+"   Blink "+faceTrialCounts[3]+"\nWide eyes "+faceTrialCounts[4]+"   Face squeeze "+faceTrialCounts[5]+"\n"+measurements);
-                if(faceLab||overlay.game.mode==13)return;
+                if(faceLab||(overlay.game.mode==13&&!guidedFace))return;
                 if(!camera.hasFreshAnalysisFrame()){overlay.game.faceReady=false;overlay.game.faceStatus="Camera paused - reconnect or use touch";overlay.invalidate();return;}
                 overlay.game.faceReady=ready;overlay.game.faceStatus=state;
                 if(action>=0)FaceGameInput.send(overlay.game,action);overlay.invalidate();
             });}
             public void head(boolean ready,int lane,float offset,String state){ui.post(()->{
-                if(generation!=faceGeneration||!resumed||overlay.game.mode!=13||!faceLab&&overlay.game.finished)return;
+                if(generation!=faceGeneration||!resumed||(overlay.game.mode!=13||guidedFace)||!faceLab&&overlay.game.finished)return;
                 lastFaceResult=SystemClock.uptimeMillis();int direction=reverseHead?-lane:lane;
                 if(faceLab){if(faceCheckText!=null)faceCheckText.setText(state+String.format(java.util.Locale.US,"\nHead offset %.2f - %s",offset,direction<0?"LEFT":direction>0?"RIGHT":"MIDDLE"));return;}
                 if(!camera.hasFreshAnalysisFrame())readyHeadLost();
                 else{if(ready&&!overlay.game.faceReady&&overlay.game.countdown<=0)overlay.game.headGrace=.6f;overlay.game.faceReady=ready;overlay.game.headLane=direction;overlay.game.faceStatus=ready?(direction<0?"Steering LEFT":direction>0?"Steering RIGHT":"Steering MIDDLE"):state;overlay.invalidate();}
             });}
             public void failed(){ui.post(()->{if(generation!=faceGeneration||!faceLab&&overlay.game.finished)return;stopFaceRecognition();overlay.game.faceMode=false;overlay.game.faceReady=false;setRoundPaused(true);if(faceCheckText!=null)faceCheckText.setText(AppText.t(MainActivity.this,"Face detector unavailable. Touch controls remain available."));Toast.makeText(MainActivity.this,"Face detector unavailable - resume for touch controls",Toast.LENGTH_LONG).show();});}
-        },overlay.game.mode==13);faceRecognition.sensitivity=faceSensitivity;ui.removeCallbacks(faceFrame);ui.post(faceFrame);
+        },(overlay.game.mode==13&&!guidedFace));faceRecognition.sensitivity=faceSensitivity;ui.removeCallbacks(faceFrame);ui.post(faceFrame);
     }
     private void readyHeadLost(){overlay.game.faceReady=false;overlay.game.faceStatus="Head camera interrupted - reconnect or use touch";overlay.invalidate();}
     private void stopFaceRecognition(){faceGeneration++;ui.removeCallbacks(faceFrame);if(faceRecognition!=null){faceRecognition.close();faceRecognition=null;}if(overlay!=null){overlay.game.faceReady=false;overlay.setFaceBottom(-1);}}
@@ -511,40 +580,18 @@ public final class MainActivity extends Activity {
         boolean wasPaused = paused;
         setRoundPaused(true);
         Dialog picker = new Dialog(this);
-        LinearLayout sheet = new LinearLayout(this); sheet.setOrientation(LinearLayout.VERTICAL);
-        sheet.setPadding(dp(16), dp(12), dp(16), dp(24));
-        GradientDrawable background = new GradientDrawable(); background.setColor(0xFF173E42);
-        background.setCornerRadii(new float[]{dp(24),dp(24),dp(24),dp(24),0,0,0,0});
-        sheet.setBackground(background);
-        sheet.addView(sheetText("Choose your game", 25, Color.WHITE));
-        sheet.addView(sheetText("Face, head and sound - "+GameCatalog.ALL.length+" games. New flag game first.", 13, 0xFFB9DCCE));
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout cards = new LinearLayout(this); cards.setOrientation(LinearLayout.VERTICAL);
-        for(int choice=0;choice<GameCatalog.ALL.length;choice++){
-            final GameCatalog.Entry entry=GameCatalog.ALL[choice==0?14:choice-1];
-            Button card = new Button(this); card.setAllCaps(false);
-            GradientDrawable tile = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{entry.color, 0xFFF6F6EE}); tile.setCornerRadius(dp(20));
-            card.setBackground(tile); card.setBackgroundTintList(null); card.setTextColor(0xFF173E42); card.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-            card.setText(AppText.english(this)?(entry.id==14?"NEW  ":"")+entry.name + "\n" + entry.input + " · " + entry.description + "\n" + (entry.id==14?"View instructions - spoken or typed country names":MiniGame.requiresMicrophone(entry.id)?"View instructions - microphone required":MiniGame.supportsMicrophone(entry.id)?"View instructions - optional microphone":"View instructions - camera or touch"):entry.name+"\n"+AppText.shortBrief(this,entry.id));
-            card.setTextSize(15); card.setPadding(dp(16),dp(12),dp(16),dp(12));
-            card.setContentDescription(entry.name+". "+AppText.brief(this,entry.id));
-            card.setOnClickListener(v -> showGameBrief(entry, picker));
-            LinearLayout.LayoutParams tileLayout = new LinearLayout.LayoutParams(-1,dp(112));
-            tileLayout.bottomMargin = dp(12); cards.addView(card,tileLayout);
-        }
-        scroll.addView(cards);
-        sheet.addView(scroll, new LinearLayout.LayoutParams(-1,0,1));
-        Button clear = new Button(this); clear.setText(AppText.t(MainActivity.this,"Back to play")); clear.setAllCaps(false);
-        clear.setOnClickListener(v -> { picker.dismiss(); }); sheet.addView(clear);
+        GameLibraryPanel sheet=new GameLibraryPanel(this,new GameLibraryPanel.Listener(){
+            public void select(GameCatalog.Entry entry){showGameBrief(entry,picker);}
+            public void close(){picker.dismiss();}
+        });
         picker.setContentView(sheet);
         picker.setOnDismissListener(dialog -> { if(overlay.game==owner)setRoundPaused(wasPaused); });
         picker.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         picker.getWindow().setGravity(Gravity.BOTTOM);
-        picker.getWindow().setDimAmount(.15f);
-        picker.getWindow().setLayout(-1, Math.round(getResources().getDisplayMetrics().heightPixels * .68f));
+        picker.getWindow().setDimAmount(.28f);
         picker.show();
-        picker.getWindow().setLayout(-1, Math.round(getResources().getDisplayMetrics().heightPixels * .68f));
+        int libraryWidth=Math.min(getResources().getDisplayMetrics().widthPixels,dp(720));
+        picker.getWindow().setLayout(libraryWidth, Math.round(getResources().getDisplayMetrics().heightPixels * .84f));
     }
     private GradientDrawable cardBackground(int color,int stroke){
         GradientDrawable bg=new GradientDrawable();bg.setColor(color);bg.setCornerRadius(dp(22));bg.setStroke(dp(2),stroke);return bg;
@@ -706,7 +753,7 @@ public final class MainActivity extends Activity {
     private void nextOrRetryStage(){
         MiniGame current=overlay.game;Runnable next=()->runStage(current.mode,current.nextRunStage(),current.coinsForNextStage());
         android.content.SharedPreferences ratings=getSharedPreferences("ratings",0);
-        if(encoder==null&&RatingPolicy.due(ratings.getInt("completed_rounds",0),ratings.getLong("last_prompt",0),ratings.contains("stars"),ratings.getBoolean("disabled",false),System.currentTimeMillis()))showRating(next);else next.run();
+        if(encoder==null&&RatingPolicy.due(ratings.getInt("completed_rounds",0),ratings.getLong("last_prompt",0),ratings.getBoolean("store_opened",false),ratings.getBoolean("disabled",false),System.currentTimeMillis()))showRating(next);else next.run();
     }
     private void stopCountrySpeech(){
         speechGeneration++;
@@ -860,20 +907,13 @@ public final class MainActivity extends Activity {
     private void showClip(File clip){
         if(!clip.isFile()){Toast.makeText(this,"This recording is no longer available",Toast.LENGTH_LONG).show();return;}
         boolean wasPaused=paused;setRoundPaused(true);
-        LinearLayout body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(12),dp(8),dp(12),dp(8));
-        VideoView video=new VideoView(this);body.addView(video,new LinearLayout.LayoutParams(-1,dp(320)));
-        TextView clipLength=sheetText("",13,0xFF314B50);body.addView(clipLength);
-        body.addView(sheetText(getString(R.string.fc_review_note),13,0xFF314B50));
-        Button delete=new Button(this);delete.setText(AppText.t(MainActivity.this,"Delete this clip"));body.addView(delete);
-        LinearLayout actions=new LinearLayout(this);body.addView(actions,new LinearLayout.LayoutParams(-1,-2));
-        Button save=new Button(this);save.setText(R.string.fc_save_gallery);save.setAllCaps(false);save.setMinHeight(dp(52));save.setTextColor(0xFF173E42);save.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFF4D452));actions.addView(save,new LinearLayout.LayoutParams(0,-2,1));
-        Button share=new Button(this);share.setText(R.string.fc_share);share.setAllCaps(false);share.setMinHeight(dp(52));share.setTextColor(0xFF173E42);share.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFFD9EBE2));actions.addView(share,new LinearLayout.LayoutParams(0,-2,1));
-        final MiniGame owner=overlay.game;Dialog review=CanvasSheet.show(this,4,body,()->{video.stopPlayback();if(resumed&&overlay.game==owner)setRoundPaused(wasPaused);});
-        save.setOnClickListener(v->saveClip(clip));share.setOnClickListener(v->{review.dismiss();shareClip(clip);});
-        delete.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(AppText.t(MainActivity.this,"Delete this local clip?")).setMessage("A copy already saved to your gallery will remain.")
-            .setPositiveButton(AppText.t(MainActivity.this,"Delete"),(d,w)->{if(clip.delete()){if(clip.equals(lastClip)){lastClip=null;getPreferences(0).edit().remove("last_clip").apply();}review.dismiss();updateCaptureControls();}}).setNegativeButton(AppText.t(MainActivity.this,"Keep"),null).show());
-        MediaController media=new MediaController(this);media.setAnchorView(video);video.setMediaController(media);video.setVideoURI(Uri.fromFile(clip));video.setOnPreparedListener(player->{clipLength.setText(getString(R.string.fc_clip_duration,ClipDetails.time(player.getDuration())));video.start();});
+        ClipReviewPanel body=new ClipReviewPanel(this,clip);
+        final MiniGame owner=overlay.game;Dialog review=CanvasSheet.show(this,4,body,()->{body.close();if(resumed&&overlay.game==owner)setRoundPaused(wasPaused);});
+        body.save.setOnClickListener(v->saveClip(clip));body.share.setOnClickListener(v->{body.video.pause();body.play.setText(R.string.video_play);shareClip(clip);});
+        body.delete.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(AppText.t(MainActivity.this,"Delete this local clip?")).setMessage(getString(R.string.video_gallery_copy))
+            .setPositiveButton(AppText.t(MainActivity.this,"Delete"),(d,w)->{body.close();if(clip.delete()){if(clip.equals(lastClip)){lastClip=null;getPreferences(0).edit().remove("last_clip").apply();}review.dismiss();updateCaptureControls();}else Toast.makeText(this,R.string.video_delete_error,Toast.LENGTH_LONG).show();}).setNegativeButton(AppText.t(MainActivity.this,"Keep"),null).show());
     }
+
     private void shareClip(File file){
         if(!file.isFile()){Toast.makeText(this,"Recording not found",Toast.LENGTH_LONG).show();return;}
         final boolean wasPaused=paused;final MiniGame owner=overlay.game;setRoundPaused(true);
@@ -953,7 +993,7 @@ public final class MainActivity extends Activity {
             animalGuideTrack=track;track.write(samples,0,samples.length);track.setVolume(.4f);track.play();ui.postDelayed(()->{if(animalGuideTrack==track){stopAnimalGuide();if(after!=null)after.run();}},samples.length*1000L/16000+300);
         }catch(Exception error){stopAnimalGuide();Toast.makeText(this,"Sound guide unavailable. Follow the written pattern.",Toast.LENGTH_LONG).show();if(after!=null)after.run();}
     }
-    private void requestCamera() { requestPermissions(new String[]{Manifest.permission.CAMERA}, 10); }
+    private void requestCamera() { cameraPermissionPending=true;requestPermissions(new String[]{Manifest.permission.CAMERA}, 10); }
     private void requestGamePermission(String[] permissions,int request){permissionGeneration=gameGeneration;requestPermissions(permissions,request);}
     private void pauseForWindowChange(){
         if(camera==null)return;
@@ -967,16 +1007,19 @@ public final class MainActivity extends Activity {
         preview.post(()->{if(resumed&&checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)camera.start();});
     }
     @Override protected void onResume() {
-        super.onResume(); resumed = true;ui.removeCallbacks(tick);ui.post(tick);if(faceLab)startFaceRecognition();
+        super.onResume(); resumed = true;if(soundPractice!=null)soundPractice.resume();if(guidedTour!=null)guidedTour.resume();if(afterRatingOnResume!=null){Runnable next=afterRatingOnResume;afterRatingOnResume=null;ui.post(next);}ui.removeCallbacks(tick);ui.post(tick);if(faceLab)startFaceRecognition();
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) camera.start();
         else if (!getPreferences(0).getBoolean("asked", false)) {
             getPreferences(0).edit().putBoolean("asked", true).apply(); requestCamera();
         } else showCameraStatus("Allow camera access to see yourself.");
+        ui.postDelayed(this::maybeShowGuidedIntro,300);
     }
-    @Override protected void onPause() { if(gameAudio!=null)gameAudio.suspend();stopAnimalGuide();stopMicrophone();stopFaceRecognition();resumed=false;ui.removeCallbacks(tick);ui.removeCallbacks(captureFrame);setRoundPaused(true);if(encoder!=null)stopVideo(null);camera.stop();super.onPause(); }
-    @Override protected void onDestroy(){if(gameAudio!=null)gameAudio.release();super.onDestroy();}
+    @Override protected void onPause() { if(soundPractice!=null)soundPractice.stop();if(gameAudio!=null)gameAudio.suspend();stopAnimalGuide();stopMicrophone();stopFaceRecognition();resumed=false;ui.removeCallbacks(tick);ui.removeCallbacks(captureFrame);setRoundPaused(true);if(encoder!=null)stopVideo(null);camera.stop();super.onPause(); }
+    @Override protected void onDestroy(){if(guidedTour!=null)guidedTour.close();if(tourLibrary!=null)tourLibrary.dismiss();if(faceDialog!=null)faceDialog.dismiss();if(soundPractice!=null)soundPractice.close();if(gameAudio!=null)gameAudio.release();super.onDestroy();}
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] grants) {
         super.onRequestPermissionsResult(request, permissions, grants);
+        if(request==14){if(soundPractice!=null&&resumed)soundPractice.resume();return;}
+        if(request==10){cameraPermissionPending=false;ui.postDelayed(this::maybeShowGuidedIntro,300);}
         if((request==11||request==12||request==13)&&permissionGeneration!=gameGeneration)return;
         if(request==12){quizVoice=grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED;previewGame(14);if(!resumed)setRoundPaused(true);return;}
         if(request==13){quizVoice=grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED;overlay.game.microphoneMode=quizVoice;setRoundPaused(false);return;}

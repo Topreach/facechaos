@@ -14,7 +14,7 @@ final class CameraLookLiveCheck {
  static Object field(Object owner,String name){return RecordingPlaybackCheck.field(owner,name);}
  static void call(MainActivity activity,String name){RecordingPlaybackCheck.call(activity,name);}
  static String run(Instrumentation check)throws Exception{
-  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));check.waitForIdleSync();
+  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).putExtra("skip_onboarding",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));check.waitForIdleSync();
   SelfieCamera camera=(SelfieCamera)field(activity,"camera");TextureView texture=(TextureView)field(activity,"preview");CameraLook original=(CameraLook)field(activity,"cameraLook");Bitmap before=null,after=null;Bitmap[] raw={null},rawAfter={null};
   try{
    long end=SystemClock.uptimeMillis()+12000;while(!camera.hasFreshFrame()&&SystemClock.uptimeMillis()<end)Thread.sleep(50);require(camera.hasFreshFrame(),"Live camera unavailable");

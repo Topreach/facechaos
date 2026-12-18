@@ -17,7 +17,7 @@ final class ContinuousRecordingCheck {
  static void call(MainActivity activity,String name){RecordingPlaybackCheck.call(activity,name);}
  static byte[] hash(InputStream input)throws Exception{try(InputStream in=input){java.security.MessageDigest digest=java.security.MessageDigest.getInstance("SHA-256");byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)digest.update(buffer,0,n);return digest.digest();}}
  static String run(Instrumentation check)throws Exception{
-  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));check.waitForIdleSync();Thread.sleep(1600);
+  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).putExtra("skip_onboarding",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));check.waitForIdleSync();Thread.sleep(1600);
   GameOverlay overlay=(GameOverlay)field(activity,"overlay");android.widget.Switch recording=(android.widget.Switch)field(activity,"recordSwitch");boolean originalRecording=recording.isChecked(),originalFace=(Boolean)field(activity,"faceChoice");CameraLook originalLook=(CameraLook)field(activity,"cameraLook");File original=(File)field(activity,"lastClip");File[] recorded={null};Uri exported=null;
   try{
    check.runOnMainSync(()->{overlay.setPersistenceEnabled(false);GameIsolationCheck.set(activity,"faceChoice",false);recording.setChecked(true);GameIsolationCheck.select(activity,7);});Thread.sleep(2200);check.waitForIdleSync();

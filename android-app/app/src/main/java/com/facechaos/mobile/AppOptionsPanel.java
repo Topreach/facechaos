@@ -20,10 +20,12 @@ final class AppOptionsPanel extends LinearLayout {
   TextView intro=text("Everything for your next great take.",14,0xFF648078,false);intro.setPadding(0,dp(6),0,dp(22));addView(intro);
   row("Game options","Controls, sounds and your next challenge",0,0xFFFFE18A,actions);
   row("My recordings","Replay, save and share your best moments",1,0xFFBDE9DC,actions);
-  row("Rate Face Chaos","Tell us how the game feels",2,0xFFE0D4F6,actions);
+  row("Rate Face Chaos",context.getString(R.string.rv_rate_sub),2,0xFFE0D4F6,actions);
   row("Video storage","Find your clips and Gallery copies",3,0xFFCBE5F5,actions);
   row("Language","Choose the language you play in",4,0xFFFFD9BE,actions);
   row("Privacy policy","How your camera, voice and clips are used",5,0xFFCADFD9,actions);
+  row(context.getString(R.string.rv_share_app),context.getString(R.string.rv_share_sub),6,0xFFFFE18A,actions);
+  row(context.getString(R.string.rv_help_title),context.getString(R.string.rv_help_sub),7,0xFFBDE9DC,actions);
   Button back=new Button(context);back.setText(AppText.t(context,"Back to camera"));back.setAllCaps(false);back.setTextSize(16);back.setTypeface(null,Typeface.BOLD);back.setTextColor(ink);back.setBackground(shape(0xFFF4CD59,18));back.setBackgroundTintList(null);back.setOnClickListener(v->actions.close());LayoutParams done=new LayoutParams(-1,dp(54));done.topMargin=dp(14);addView(back,done);
  }
  private void row(String title,String subtitle,int index,int color,Actions actions){
@@ -46,6 +48,8 @@ final class AppOptionsPanel extends LinearLayout {
    else if(type==2){Path star=new Path();for(int i=0;i<10;i++){double a=-Math.PI/2+i*Math.PI/5;float radius=i%2==0?13:6;float x=23+(float)Math.cos(a)*radius,y=23+(float)Math.sin(a)*radius;if(i==0)star.moveTo(x,y);else star.lineTo(x,y);}star.close();canvas.drawPath(star,p);}
    else if(type==5){Path shield=new Path();shield.moveTo(23,9);shield.lineTo(35,14);shield.lineTo(34,25);shield.quadTo(32,33,23,37);shield.quadTo(14,33,12,25);shield.lineTo(11,14);shield.close();canvas.drawPath(shield,p);canvas.drawLine(18,23,22,27,p);canvas.drawLine(22,27,29,19,p);}
    else if(type==4){canvas.drawCircle(23,23,13,p);canvas.drawOval(17,10,29,36,p);canvas.drawLine(10,23,36,23,p);canvas.drawLine(12,17,34,17,p);canvas.drawLine(12,29,34,29,p);}
+   else if(type==6){canvas.drawLine(13,23,32,13,p);canvas.drawLine(13,23,32,33,p);canvas.drawCircle(13,23,4,p);canvas.drawCircle(32,13,4,p);canvas.drawCircle(32,33,4,p);}
+   else if(type==7){canvas.drawCircle(23,23,14,p);canvas.drawArc(18,14,28,24,180,240,false,p);canvas.drawLine(23,23,23,27,p);canvas.drawCircle(23,32,1,p);}
    else{Path folder=new Path();folder.moveTo(10,17);folder.lineTo(10,13);folder.lineTo(20,13);folder.lineTo(24,17);folder.lineTo(36,17);folder.lineTo(36,33);folder.lineTo(10,33);folder.close();canvas.drawPath(folder,p);canvas.drawLine(23,20,23,29,p);canvas.drawLine(19,25,23,29,p);canvas.drawLine(27,25,23,29,p);}
    p.setStyle(Paint.Style.FILL);canvas.restore();
   }

@@ -21,7 +21,7 @@ final class AdaptiveWindowCheck {
     OverlayLayout geometry=view.gameLayout();require(geometry.instructionTop>=0&&geometry.gameTop<geometry.gameBottom,"Game clipped: "+mode+" at "+window[0]+"x"+window[1]);
    }
   });
-  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+  MainActivity activity=(MainActivity)check.startActivitySync(new Intent(check.getTargetContext(),MainActivity.class).putExtra("skip_onboarding",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
   check.waitForIdleSync();Thread.sleep(1200);
   GameOverlay overlay=(GameOverlay)RecordingPlaybackCheck.field(activity,"overlay");MiniGame owner=overlay.game;
   check.runOnMainSync(()->{overlay.setPersistenceEnabled(false);owner.score=3;owner.coins=2;owner.hearts=2;activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);});

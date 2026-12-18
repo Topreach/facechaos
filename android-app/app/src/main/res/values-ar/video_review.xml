@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_title">فيديوهاتك</string>
+    <string name="video_subtitle">احتفظ بلحظاتك وأعد تشغيلها وشاركها.</string>
+    <string name="video_private_title">التسجيلات الأصلية</string>
+    <string name="video_private_copy">تبقى تسجيلاتك داخل التطبيق حتى تختار مشاركتها أو حفظ نسخة. يؤدي إلغاء تثبيت التطبيق إلى حذف النسخ الأصلية.</string>
+    <string name="video_gallery_copy">ينشئ الحفظ نسخة منفصلة في المعرض ضمن Movies / Face Chaos. حذف النسخة الأصلية هنا لا يحذف نسخ المعرض.</string>
+    <string name="video_loading">جارٍ تحميل الفيديو…</string>
+    <string name="video_play">تشغيل</string>
+    <string name="video_pause">إيقاف مؤقت</string>
+    <string name="video_replay">إعادة التشغيل</string>
+    <string name="video_seek">موضع الفيديو</string>
+    <string name="video_play_error">تعذر تشغيل هذا الفيديو. يمكنك إغلاق الشاشة والمحاولة مجدداً.</string>
+    <string name="video_delete">حذف هذا المقطع</string>
+    <string name="video_delete_error">تعذر حذف هذا المقطع. يرجى المحاولة مجدداً.</string>
+    <string name="video_review_short">فيديو صامت. احفظ نسخة في المعرض أو اختر تطبيقاً للمشاركة.</string>
+</resources>

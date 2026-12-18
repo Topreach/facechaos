@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_title">Tus vídeos</string>
+    <string name="video_subtitle">Guarda, reproduce y comparte tus momentos.</string>
+    <string name="video_private_title">Grabaciones originales</string>
+    <string name="video_private_copy">Tus grabaciones permanecen en esta aplicación hasta que decidas compartirlas o guardar una copia. Desinstalar la aplicación elimina los originales.</string>
+    <string name="video_gallery_copy">Guardar crea una copia en Galería → Movies → Face Chaos. Eliminar un original aquí no elimina las copias de la galería.</string>
+    <string name="video_loading">Cargando vídeo…</string>
+    <string name="video_play">Reproducir</string>
+    <string name="video_pause">Pausar</string>
+    <string name="video_replay">Repetir</string>
+    <string name="video_seek">Posición del vídeo</string>
+    <string name="video_play_error">No se pudo reproducir este vídeo. Cierra esta pantalla e inténtalo de nuevo.</string>
+    <string name="video_delete">Eliminar este vídeo</string>
+    <string name="video_delete_error">No se pudo eliminar este vídeo. Inténtalo de nuevo.</string>
+    <string name="video_review_short">Vídeo sin sonido. Guarda una copia en la galería o elige dónde compartirla.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Juegos</string>
+    <string name="library_subtitle">Elige tu próxima aventura. %1$d juegos para explorar.</string>
+    <string name="library_all">Todos</string>
+    <string name="library_face">Rostro</string>
+    <string name="library_sound">Sonido</string>
+    <string name="library_head">Cabeza</string>
+    <string name="library_close">Volver a la cámara</string>
+</resources>

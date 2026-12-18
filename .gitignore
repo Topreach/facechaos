@@ -38,3 +38,4 @@ android-app/checks/out/
 *.apks
 .env
 .env.*
+/ios-app/SharedRules/build/

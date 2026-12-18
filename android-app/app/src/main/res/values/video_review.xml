@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_title">Your videos</string>
+    <string name="video_subtitle">Keep, replay and share your moments.</string>
+    <string name="video_private_title">Original recordings</string>
+    <string name="video_private_copy">Your recordings stay in this app until you choose to share or save a copy. Uninstalling the app removes these originals.</string>
+    <string name="video_gallery_copy">Save creates a separate copy in Gallery → Movies → Face Chaos. Deleting an original here does not delete Gallery copies.</string>
+    <string name="video_loading">Loading video…</string>
+    <string name="video_play">Play</string>
+    <string name="video_pause">Pause</string>
+    <string name="video_replay">Replay</string>
+    <string name="video_seek">Video position</string>
+    <string name="video_play_error">This video could not be played. You can close this screen and try again.</string>
+    <string name="video_delete">Delete this clip</string>
+    <string name="video_delete_error">Could not delete this clip. Please try again.</string>
+    <string name="video_review_short">Silent video. Save keeps a Gallery copy; Share lets you choose where to post.</string>
+</resources>
