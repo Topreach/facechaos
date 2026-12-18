@@ -725,7 +725,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private func writeTelemetry() {
     guard let base = FileManager.default.urls(for: .applicationSupportDirectory,in: .userDomainMask).first else { return }
     let url = base.appendingPathComponent("telemetry.log")
-    let line = String(format: "%.0f mode=%ld game=%@ paused=%ld awaiting=%ld face=%ld ready=%ld status=%@ sound=%.2f mic=%ld run=%ld fps=%.1f cfps=%.1f afps=%.1f analysis=%.1f frames=%ld bw=%ld bh=%ld cmd=%@#%ld err=%@\n",CACurrentMediaTime()*1000,mode,game,paused ? 1 : 0,awaitingStart ? 1 : 0,face ? 1 : 0,ready ? 1 : 0,faceStatus,sound,microphone ? 1 : 0,session.isRunning ? 1 : 0,Double(previewFPS),Double(fps),analysisMS,capturedTotal,lastBufferW,lastBufferH,lastCommand,commandCount,errorMessage)
+    let line = String(format: "%.0f mode=%ld game=%@ paused=%ld awaiting=%ld face=%ld ready=%ld status=%@ sound=%.2f mic=%ld run=%ld fps=%.1f cfps=%.1f analysis=%.1f frames=%ld bw=%ld bh=%ld cmd=%@#%ld err=%@\n",CACurrentMediaTime()*1000,mode,game,paused ? 1 : 0,awaitingStart ? 1 : 0,face ? 1 : 0,ready ? 1 : 0,faceStatus,sound,microphone ? 1 : 0,session.isRunning ? 1 : 0,Double(previewFPS),Double(fps),analysisMS,capturedTotal,lastBufferW,lastBufferH,lastCommand,commandCount,errorMessage)
     if let handle = try? FileHandle(forWritingTo: url) {
       handle.seekToEndOfFile(); handle.write(line.data(using: .utf8)!); try? handle.close()
     } else {
