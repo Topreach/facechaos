@@ -39,7 +39,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var mouth = 0.0, width = 0.0, teeth = 0.0, sound = 0.0
   private var analysisMS = 0.0
   private var previousTime: Double?, activeTime = 0.0, worldTime = 0.0
-  private var lastAnalysis = -1.0, lastReport = -1.0, frames = 0, fps = 0, lastFPS = 0.0
+  private var lastAnalysis = -1.0, lastReport = -1.0, lastRoundSnap = -1.0, frames = 0, fps = 0, lastFPS = 0.0
   private var previewFrames = 0, previewFPS = 0
   private var capturedTotal = 0, renderedTotal = 0, displayedTotal = 0, previewAttached = false
   private var hero = 0.0, velocity = 0.0, obstacle = 700.0, accepted = 0
@@ -448,11 +448,13 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       do {
         guard let rules else { throw problem("Game rules are unavailable") }
         try rules.face(enabled: faceInput && [0,1,2,5,6,7,10,13].contains(mode), ready: face && ready)
-        if !listening && !flagTyping { try rules.step(dt) }; worldTime += dt; try updateRound()
+        if !listening && !flagTyping { try rules.step(dt) }; worldTime += dt
+        // snapshot() is a JS round-trip; per-frame copies only feed the RN HUD,
+        // so they track the same cadence as emit() instead of camera rate.
+        if now - lastRoundSnap >= 0.15 { lastRoundSnap = now; try updateRound() }
       } catch { ruleError(error) }
     }
     autoreleasepool {
-      let overlay=gameImage()
       var cameraImage:UIImage?
       let showLook = !comparing && lookMode>0 && lookIntensity>0
       if showLook || writer != nil {
@@ -460,16 +462,22 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         else if errorMessage.isEmpty {errorMessage="Camera effect could not render. Original camera preview remains available."}
       }
       renderedTotal += 1
-      if writer != nil && !paused,let cameraImage {append(recordingImage(cameraImage,overlay));}
+      // Overlay generation is the capture queue's heaviest work (JS render + canvas
+      // replay + bitmap). Build it only when a recording frame or a free preview
+      // slot will consume it; otherwise commands stay ahead of frame work.
+      var overlay:UIImage?
+      if writer != nil && !paused,let cameraImage {overlay=gameImage();append(recordingImage(cameraImage,overlay!))}
       if !previewPending {
         previewPending=true
+        if overlay == nil {overlay=gameImage()}
         let effect=showLook ? cameraImage?.cgImage:nil
+        let contents=overlay?.cgImage
         DispatchQueue.main.async { [weak self] in
           guard let self else {return}
           let attached=self.preview != nil && !(self.preview?.bounds.isEmpty ?? true)
           CATransaction.begin();CATransaction.setDisableActions(true)
           self.lookPreview?.contents=effect
-          self.preview?.contents=overlay.cgImage
+          self.preview?.contents=contents
           if let connection=self.livePreview?.connection {
             if connection.isVideoOrientationSupported {connection.videoOrientation = .portrait}
             if connection.isVideoMirroringSupported {connection.automaticallyAdjustsVideoMirroring=false;connection.isVideoMirrored=true}
@@ -484,7 +492,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     if writer != nil && !paused && activeTime-recordingBase >= 120 { finishRecording() }
     // Full-rate telemetry only matters while a round is live; idle/paused/sheet states
     // get 2 Hz so the RN bridge and sheet scrolling stay responsive.
-    let reportInterval = (paused || awaitingStart || game == "idle" || game == "failed" || game == "complete") ? 0.5 : 0.1
+    let reportInterval = (paused || awaitingStart || game == "idle" || game == "failed" || game == "complete") ? 0.5 : 0.15
     if now - lastReport >= reportInterval { lastReport = now; emit() }
   }
   private func analyze(_ buffer:CVPixelBuffer,time:Double) {
@@ -503,8 +511,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       teeth=(result["teeth"] as? NSNumber)?.doubleValue ?? 0;teethThreshold=(result["threshold"] as? NSNumber)?.doubleValue ?? 0.6
       eyes=min((reading["eyeWideLeft"] as? NSNumber)?.doubleValue ?? 0,(reading["eyeWideRight"] as? NSNumber)?.doubleValue ?? 0)
       let action=(result["action"] as? NSNumber)?.intValue ?? -1
-      if action>=0 {faceAction=action;faceEvent+=1;accepted+=1}
-      if mode>=0 {try updateRound()}
+      if action>=0 {faceAction=action;faceEvent+=1;accepted+=1;if mode>=0 {try updateRound()}}
     }catch {face=false;ready=false;faceStatus="Face detector unavailable: "+error.localizedDescription;fail(faceStatus);setPaused(true)}
   }
   private func measureSound(_ sample: CMSampleBuffer) {
