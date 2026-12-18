@@ -73,7 +73,7 @@ public final class AppleRules {
   return c.json();
  }
  @JSExport public static int create(int mode,int seed,int stage,int carriedCoins){
-  if(mode<0||mode>24)throw new IllegalArgumentException("Unknown game");
+  if(mode<0||mode>28)throw new IllegalArgumentException("Unknown game");
   game=new MiniGame(mode,seed,stage);game.coinsBeforeStage=Math.max(0,carriedCoins);return ++generation;
  }
  @JSExport public static void step(int owner,double delta){if(owner==generation&&game!=null&&Double.isFinite(delta)&&delta>=0)game.step((float)Math.min(.05,delta));}

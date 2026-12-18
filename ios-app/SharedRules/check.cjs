@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const rules=require('./build/generated/teavm/js/face-chaos-rules.js');
 function snapshot(){return JSON.parse(rules.snapshot());}
 let rounds=0;
-for(let mode=0;mode<25;mode++)for(let stage=1;stage<=5;stage++){
+for(let mode=0;mode<29;mode++)for(let stage=1;stage<=5;stage++){
  const owner=rules.create(mode,123,stage,0);
  const initial=snapshot();assert.equal(initial.mode,mode);assert.equal(initial.stage,stage);assert.equal(initial.coins,0);assert(initial.goal>0);assert(initial.instructions.length>10);
  rules.face(owner,false,true);rules.sound(owner,0,true);
@@ -13,7 +13,7 @@ for(let mode=0;mode<25;mode++)for(let stage=1;stage<=5;stage++){
  rules.action(owner,0);rules.step(owner,.05);rules.jump(owner,1);rules.answer(owner,'France');assert.deepEqual(snapshot(),fresh,'Old round callback changed replacement');assert(next>owner);
  rounds++;
 }
-assert.throws(()=>rules.create(25,0,1,0));
+assert.throws(()=>rules.create(29,0,1,0));
 console.log(`PASS: ${rounds} actual Android-rule game/stage combinations, pause, replacement ownership and invalid mode`);
 
 function tick(owner,seconds){for(let i=0;i<Math.ceil(seconds/.05);i++)rules.step(owner,.05);}
@@ -44,7 +44,7 @@ for(const mode of [0,2,5,6,7,10,12,13,14]){
  assert(snapshot().won,`mode ${mode} could not complete with valid input: ${JSON.stringify(snapshot())}`);
 }
 // Quiz-show family: spoken letters A/B/C (or any option for polls) complete rounds.
-for(let mode=15;mode<25;mode++){
+for(let mode=15;mode<29;mode++){
  const owner=rules.create(mode,123,1,0);rules.face(owner,false,true);rules.sound(owner,0,true);
  const letters=['a','b','c'];
  for(let i=0;i<12000&&!snapshot().finished;i++){
@@ -56,7 +56,7 @@ for(let mode=15;mode<25;mode++){
  assert(won.won,`quiz mode ${mode} could not complete by voice: ${JSON.stringify(won)}`);
  assert(won.coins>=won.goal,`quiz mode ${mode} missed praise coins`);
 }
-console.log('PASS: first-collision terminal rules and positive wins for gates, garden, duet, snacks, stack, memory, racing, dodge, flags and all ten spoken quizzes');
+console.log('PASS: first-collision terminal rules and positive wins for gates, garden, duet, snacks, stack, memory, racing, dodge, flags and all fourteen spoken quizzes');
 
 for(const mode of [1,3,4,8,9,11]){
  const owner=rules.create(mode,123,1,0);rules.face(owner,true,true);rules.sound(owner,0,true);
@@ -77,7 +77,7 @@ for(const mode of [1,3,4,8,9,11]){
 console.log('PASS: continuous microphone signals complete escape, voice runner, melody, launch, animal rhythms and glow');
 
 let drawings=0;
-for(let mode=0;mode<25;mode++)for(let stage=1;stage<=5;stage++){
+for(let mode=0;mode<29;mode++)for(let stage=1;stage<=5;stage++){
  const owner=rules.create(mode,321,stage,0);rules.face(owner,true,true);rules.sound(owner,0,true);
  for(const seconds of [0,2.5,1]){
   tick(owner,seconds);
@@ -89,8 +89,8 @@ for(let mode=0;mode<25;mode++)for(let stage=1;stage<=5;stage++){
  }
  const tutorial=JSON.parse(rules.tutorial(mode,stage,-1));assert(tutorial.some(command=>command[0]>=7),'Missing original tutorial artwork');
 }
-assert.equal(JSON.parse(rules.catalog()).length,25);
-console.log(`PASS: ${drawings} original Android scene command streams and 125 original tutorials; balanced drawing state and no gameplay mutation`);
+assert.equal(JSON.parse(rules.catalog()).length,29);
+console.log(`PASS: ${drawings} original Android scene command streams and 145 original tutorials; balanced drawing state and no gameplay mutation`);
 
 {
  const owner=rules.create(2,321,1,0);rules.inputModes(owner,false,false);tick(owner,2.1);

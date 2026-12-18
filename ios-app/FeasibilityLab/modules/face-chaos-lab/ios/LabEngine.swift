@@ -184,7 +184,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       self.lastCommand = action; self.commandCount += 1
       switch action {
       case "previewGame":
-        guard self.writer==nil,!self.finalizing,(0...24).contains(Int(amount)) else {break}
+        guard self.writer==nil,!self.finalizing,(0...28).contains(Int(amount)) else {break}
         self.mode=Int(amount);self.stage=1;self.coins=0;self.startRound();self.awaitingStart=true;self.setPaused(true)
       case "stopRound":
         // A player-stopped round is not a "completed round" for RatingPolicy.
@@ -193,7 +193,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       case "sensitivity":self.sensitivity=max(0.7,min(1.3,amount));UserDefaults.standard.set(self.sensitivity,forKey:"faceSensitivity")
       case "startGame":
         self.cancelGuide(); self.cancelSpeech()
-        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...24).contains(Int(amount)) else { break }
+        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...28).contains(Int(amount)) else { break }
         // previewGame already created a live round for this mode; reuse it instead of
         // paying for a second create() and re-randomized seed.
         let reusePreview = self.awaitingStart && self.game == "running" && self.rules != nil && self.mode == Int(amount)
@@ -427,13 +427,13 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   private func bestGames() -> [String: Int] {
     var best: [String: Int] = [:]
-    for mode in 0...24 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
+    for mode in 0...28 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
     return best
   }
   private var starsCache: [String: Int] = [:]
   private func stageStars() -> [String: Int] {
     var stars: [String: Int] = [:]
-    for m in 0...24 { for s in 1...5 { let v = UserDefaults.standard.integer(forKey: "stars\(m)_\(s)"); if v > 0 { stars["\(m)_\(s)"] = v } } }
+    for m in 0...28 { for s in 1...5 { let v = UserDefaults.standard.integer(forKey: "stars\(m)_\(s)"); if v > 0 { stars["\(m)_\(s)"] = v } } }
     return stars
   }
   private func updateRound() throws {

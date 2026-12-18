@@ -17,12 +17,13 @@ final class QuizArt {
   QuizShow.Quiz item=g.quiz.question(g.encounter);
   panel(c,18,safe+82,354,53,0xED173E42);text(c,g.paused?"Paused":g.countdown>0?"Get ready for the next question":"Tap or say A, B or C",32,safe+106,17,Color.WHITE);
   text(c,"Correct answers earn +1 coin",32,safe+125,12,0xFFFFDF7F);
-  float bottom=height-Math.max(110,reserved)+2,top=Math.max(height*.48f,bottom-330);
+  float bottom=height-Math.max(110,reserved)+2,top=Math.max(height*.48f,bottom-330)-(item.icon.length()>0?38:0);
   float enter=g.resolved?0:Math.max(0,1-g.phase/.55f)*40;
   panel(c,18,top,354,bottom-top,0xF5FFF9E9);
   text(c,QuizShow.label(g.mode),34,top+25,12,0xFF47776E);text(c,"QUESTION "+(g.encounter+1),270,top+25,12,0xFF47776E);
   rect(c,34,top+33,322,3,0xFFDDE6DA);rect(c,34,top+33,322*Math.max(0,1-g.phase/g.flagLimit()),3,0xFFDEAF3D);
   float y=top+58;
+  if(item.icon.length()>0){p.setTextSize(34);text(c,item.icon,195-p.measureText(item.icon)/2,y+26,34,0xFF173E42);y+=38;}
   for(String line:wrap(item.q,320+enter,16)){text(c,line,34+enter,y,16,0xFF173E42);y+=21;}
   String[] letters={"A","B","C"};y+=6;
   for(int i=0;i<item.o.length&&y<bottom-70;i++){

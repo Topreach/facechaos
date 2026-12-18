@@ -54,6 +54,10 @@ final class GameCatalog {
   new Entry(21,"Relationship & Life","Spoken choice","There are no wrong answers","Poll-style life and relationship questions. Say A, B or C - every answer earns praise and a coin. Perfect clips to share with friends.",0xFFFFC4D6),
   new Entry(22,"Interview Prep","Spoken choice","Ace the interview","Pick the strongest answer to common interview questions. Say A, B or C. Correct picks earn coins and praise.",0xFFC3D7F0),
   new Entry(23,"Surprise Mix","Spoken choice","Anything can appear","A shuffled mix of trivia from every category. Say A, B or C. Correct answers earn coins and praise.",0xFFE3C8F5),
-  new Entry(24,"Brain Challenge","Spoken choice","Riddles that make you think","Riddles, number puzzles and lateral-thinking questions. Think deep, then say A, B or C - or the full answer. Correct answers earn coins and praise.",0xFFBFE0D4)
+  new Entry(24,"Brain Challenge","Spoken choice","Riddles that make you think","Riddles, number puzzles and lateral-thinking questions. Think deep, then say A, B or C - or the full answer. Correct answers earn coins and praise.",0xFFBFE0D4),
+  new Entry(25,"First Aid & Safety","Spoken choice","Help when it matters","First aid, home safety and car precautions everyone should know. Tap or say A, B or C. Correct answers earn coins and praise.",0xFFF4B8B8),
+  new Entry(26,"Traffic & Road Signs","Spoken choice","Know the road","Road signs, traffic rules and driving safety with picture hints. Tap or say A, B or C. Correct answers earn coins and praise.",0xFFBFE3F7),
+  new Entry(27,"Food & Benefits","Spoken choice","Eat smart, live well","Everyday foods and what they do for your body. Tap or say A, B or C. Correct answers earn coins and praise.",0xFFFFD9A8),
+  new Entry(28,"Smart Food Combos","Spoken choice","Better together","Food pairings and their benefits - combinations that boost health. Tap or say A, B or C. Correct answers earn coins and praise.",0xFFD8F0C0)
  };
 }

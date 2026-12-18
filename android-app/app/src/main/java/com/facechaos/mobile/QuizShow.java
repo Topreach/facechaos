@@ -7,10 +7,12 @@ import java.util.*;
     accept every option so relationship/life questions always earn praise. */
 final class QuizShow {
  static final class Quiz {
-  final String q; final String[] o; final int a;
-  Quiz(String q,String a,String b,String c,int answer){this.q=q;this.o=new String[]{a,b,c};this.a=answer;}
+  final String q; final String[] o; final int a; final String icon;
+  Quiz(String q,String a,String b,String c,int answer){this("",q,a,b,c,answer);}
+  Quiz(String icon,String q,String a,String b,String c,int answer){this.q=q;this.o=new String[]{a,b,c};this.a=answer;this.icon=icon;}
  }
  private static Quiz q(String question,String a,String b,String c,int answer){return new Quiz(question,a,b,c,answer);}
+ private static Quiz q(String icon,String question,String a,String b,String c,int answer){return new Quiz(icon,question,a,b,c,answer);}
 
  static final Quiz[] HISTORY={
   q("Which ancient civilisation built the pyramids at Giza?","The Egyptians","The Romans","The Greeks",0),
@@ -232,8 +234,86 @@ final class QuizShow {
   q("If there are 3 apples and you take away 2, how many do you have?","1","2","3",1),
   q("You see me once in June, twice in November, never in May. What am I?","The letter E","Rain","The moon",0)
  };
- private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE,BRAIN};
- static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX","BRAIN CHALLENGE"}[mode-15];}
+ static final Quiz[] FIRSTAID={
+  q("🩹","Someone is bleeding heavily from a cut. What is the first step?","Press firmly on the wound","Give them water","Lift the arm high",0),
+  q("🔥","A small burn from hot water. Best first aid?","Put butter on it","Cool it under running water","Cover it tightly",1),
+  q("🫁","An adult is choking and cannot speak or cough. First action?","Give them water","Back blows and abdominal thrusts","Make them lie down",1),
+  q("🚗","The safest habit before driving is...","Buckle up before starting","Adjust mirrors while moving","Check your phone first",0),
+  q("🧯","A small pan fire in the kitchen. Safest move?","Throw water on it","Blow on it hard","Cover it with a lid or use an extinguisher",2),
+  q("😵","Someone faints in front of you. What do you do first?","Splash water on their face","Lay them flat and raise their legs","Sit them up quickly",1),
+  q("🐝","A bee stings you. Best first step?","Squeeze the sting out","Scratch the area","Scrape the sting off and cool the area",2),
+  q("🩸","Nosebleed - what should you do?","Tilt the head back","Lean forward and pinch the soft nose","Lie flat on the floor",1),
+  q("⚡","Someone is touching a live wire. First thing to do?","Pull them away by hand","Throw water on them","Switch off the power first",2),
+  q("🚿","A chemical splashes into an eye. First aid?","Rub the eye gently","Rinse with clean running water","Close the eye tightly",1),
+  q("🧊","A twisted ankle swells up. Best immediate care?","Keep walking it off","A hot compress","Rest, ice, compression, elevation",2),
+  q("🍬","A conscious person with low blood sugar should...","Eat or drink something sweet","Take a cold shower","Sleep it off",0),
+  q("🦴","You suspect a broken arm. What first?","Straighten the bone","Massage it gently","Immobilise it and get medical help",2),
+  q("🌡️","Warning signs of heat stroke include...","Hot dry skin and confusion","Feeling hungry","Cold hands and feet",0),
+  q("🛟","Someone is drowning. The safest rescue is...","Jump in right away","Throw something that floats or reach with an object","Wait and watch",1),
+  q("🧤","Why wear gloves when giving first aid?","To look professional","To protect against infection","To keep hands warm",1),
+  q("🚨","Before helping at an accident scene, first...","Check the scene is safe","Take a photo","Call your friends",0),
+  q("🪑","A child is choking but still coughing hard. Best response?","Encourage them to keep coughing","Give water immediately","Start abdominal thrusts",0),
+ };
+ static final Quiz[] TRAFFIC={
+  q("🛑","A red octagon sign means...","Slow down","Stop completely","No entry",1),
+  q("🚦","A flashing yellow traffic light means...","Stop and wait","Proceed with caution","Speed up",1),
+  q("🚸","A sign showing children walking warns of...","A school zone","A playground","A bus stop",0),
+  q("🔻","An upside-down red triangle means...","Yield - give way","Stop","Danger",0),
+  q("🚗","The safe following distance is usually...","One second","Two seconds or more","Half a second",1),
+  q("⛔","A red circle with a white bar means...","Do not enter","Parking allowed","Roundabout ahead",0),
+  q("🅿️","A blue sign with a white P means...","Police ahead","Hospital","Parking area",2),
+  q("🔄","At a roundabout, who has priority?","Cars entering","Cars already inside","The fastest car",1),
+  q("🚶","A pedestrian on a zebra crossing...","Must wait for cars","Has the right of way","Should run across",1),
+  q("📵","Using a handheld phone while driving is...","Safe at red lights","Illegal and dangerous","Fine on highways",1),
+  q("🍷","The safest rule about drinking and driving?","One drink is fine","Never drink and drive","Coffee fixes it",1),
+  q("🌧️","When it rains heavily, you should...","Drive faster to arrive","Slow down and increase distance","Use high beams",1),
+  q("🦺","Seatbelts save lives mainly because they...","Keep you in the seat during a crash","Make you drive slower","Are required by law",0),
+  q("🚧","An orange diamond sign usually means...","Road works ahead","Hotel ahead","Parking area",0),
+  q("🛣️","On a highway, the far lane is usually for...","Parking","Slow trucks","Overtaking",2),
+  q("🔵","Round blue signs usually give...","Warnings","Mandatory instructions","Tourist directions",1),
+  q("👀","Before changing lanes you must...","Signal and check mirrors and the blind spot","Speed up first","Honk first",0),
+  q("🌙","At night, dip your headlights when...","Following another car","On any empty road","Only in fog",0),
+ };
+ static final Quiz[] FOOD={
+  q("🍎","An apple a day is linked to...","Better digestion and heart health","Bigger muscles","Whiter teeth",0),
+  q("🐟","Fatty fish like salmon are rich in...","Vitamin C","Omega-3 for brain and heart","Calcium",1),
+  q("🥑","Avocados are famous for...","Healthy fats and potassium","Lots of sugar","Caffeine",0),
+  q("🍌","Bananas give quick energy and plenty of...","Iron","Omega-3","Potassium",2),
+  q("🥦","Broccoli is packed with...","Vitamins C and K plus fibre","Fat","Caffeine",0),
+  q("🍯","Honey is traditionally used to...","Soothe coughs and sore throats","Build bones","Lower fever",0),
+  q("🧄","Garlic is known for supporting...","Eyesight","Immunity and heart health","Better sleep",1),
+  q("🍊","Oranges are the classic source of...","Vitamin C","Vitamin D","Protein",0),
+  q("🥕","Carrots help your eyes because of...","Iron","Beta-carotene","Vitamin B12",1),
+  q("🥛","Milk and yoghurt mainly provide...","Calcium for bones","Vitamin C","Fibre",0),
+  q("🥜","Nuts like almonds are rich in...","Healthy fats, protein and vitamin E","Water","Vitamin C",0),
+  q("🍅","Tomatoes contain lycopene, which supports...","Heart and skin health","Hair growth","Hearing",0),
+  q("🫐","Berries are called brain food because of their...","Sugar","Antioxidants","Salt",1),
+  q("🍠","Sweet potatoes are rich in...","Beta-carotene and fibre","Caffeine","Trans fats",0),
+  q("🥬","Leafy greens like spinach give you...","Iron and folate","Sugar","Saturated fat",0),
+  q("🍫","Dark chocolate in moderation is linked to...","Tooth repair","Heart-friendly antioxidants","Dehydration",1),
+  q("🫚","Ginger is best known for calming...","Nausea and digestion","Broken bones","Screen headaches",0),
+  q("🥚","Eggs are one of the best sources of...","Complete protein","Vitamin C","Water",0),
+ };
+ static final Quiz[] COMBOS={
+  q("🍋","Lemon water in the morning is popular for...","Hydration and vitamin C","Weight gain","Stronger bones",0),
+  q("🥗","Adding olive oil to salad helps you...","Absorb fat-soluble vitamins","Digest faster","Stay awake",0),
+  q("🍵","Green tea with lemon is loved for a...","Better sleep","Stronger antioxidant effect","Higher caffeine kick",1),
+  q("🥛","Turmeric in warm milk (golden milk) is used for...","Joint comfort and better sleep","Quick energy","Cooling drinks",0),
+  q("🌶️","A pinch of black pepper with turmeric...","Only makes it hotter","Boosts curcumin absorption","Adds calcium",1),
+  q("🍌","Banana with peanut butter is a great combo for...","Energy, protein and potassium","Vitamin C","Hydration",0),
+  q("🫐","Yoghurt with berries gives you...","Protein plus antioxidants","Caffeine","Extra salt",0),
+  q("🍅","Cooking tomatoes with a little oil increases...","Sugar","Salt","Lycopene absorption",2),
+  q("🫚","Ginger and lemon in warm water is a classic for...","Digestion and soothing colds","Muscle growth","Vision",0),
+  q("🍚","Beans with rice together make...","A complete protein","A dessert","More fat",0),
+  q("🥑","Avocado on wholegrain toast gives you...","Healthy fats and fibre","Vitamin C","Quick sugar",0),
+  q("🍯","Honey in warm water is traditionally used to...","Soothe throats and aid digestion","Build muscle","Whiten teeth",0),
+  q("🥣","Oats with nuts and fruit make a breakfast for...","Lasting energy and fibre","Less nutrition","More caffeine",0),
+  q("🧄","Garlic with honey is a folk remedy for...","Eye health","Immune support","Hair loss",1),
+  q("🍎","Apple slices with peanut butter combine...","Fibre, protein and healthy fat","Only sugar","Vitamin D",0),
+  q("🥕","Carrot and orange juice together is rich in...","Vitamins A and C","Protein","Iron",0),
+ };
+ private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE,BRAIN,FIRSTAID,TRAFFIC,FOOD,COMBOS};
+ static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX","BRAIN CHALLENGE","FIRST AID & SAFETY","TRAFFIC & ROAD SIGNS","FOOD & BENEFITS","SMART FOOD COMBOS"}[mode-15];}
  static Quiz[] bank(int mode){return BANKS[Math.max(0,Math.min(BANKS.length-1,mode-15))];}
 
  private final int mode;
