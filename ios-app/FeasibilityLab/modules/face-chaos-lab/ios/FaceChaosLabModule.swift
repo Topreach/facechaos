@@ -15,7 +15,7 @@ public final class FaceChaosLabModule: Module {
       try await LabEngine.shared.authorizeAndStart()
       return true
     }
-    AsyncFunction("tutorial") { (mode: Int) async throws -> String in try await LabEngine.shared.tutorial(mode:mode) }
+    AsyncFunction("tutorial") { (mode: Int, action: Int) async throws -> String in try await LabEngine.shared.tutorial(mode:mode,action:action) }
     AsyncFunction("listen") { () async throws in try await LabEngine.shared.listen() }
     AsyncFunction("language") { () -> String in UserDefaults.standard.string(forKey: "appLanguage") ?? "" }
     AsyncFunction("rate") { () in

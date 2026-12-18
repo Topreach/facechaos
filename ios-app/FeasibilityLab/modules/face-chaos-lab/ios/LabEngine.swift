@@ -276,6 +276,12 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
           do { try FileManager.default.removeItem(at: url); if self.lastClip == url { self.lastClip = self.clips().first } }
           catch { self.fail("Could not delete recording: " + error.localizedDescription) }
         } else { self.lastClip = url; self.setPaused(true); self.presentReview() }
+      } else if action.hasPrefix("guide:") {
+        // Brief-time pattern preview, like Android's playAnimalGuide buttons.
+        if let animal=Int(action.dropFirst(6)),(0..<12).contains(animal) {
+          if self.androidAudio==nil {self.androidAudio=try? AndroidGameAudio()}
+          _=self.androidAudio?.guide(animal)
+        }
       } else if action.hasPrefix("language:") {
         let code = String(action.dropFirst(9))
         guard ["","en","ar","fr","es","pt"].contains(code) else { break }
@@ -338,12 +344,15 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       guard let self,self.mode>=0,self.game=="running" else {return}
       let ground=self.worldHeight-max(110,self.controlsHeight)+4
       if self.mode==9 && x>=115 && x<=275 && y>=ground-190 && y<=ground-156 {if phase=="touchUp"{self.hearPattern()};return}
+      // Android swallows every touch on Comet Launch - "screen touches cannot charge or launch".
+      if self.mode==8 {return}
+      // Flag answers open even while paused, matching Android's listener order.
+      if self.mode==14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
       guard !self.paused else {return}
       if phase=="touchMove" && self.mode != 13 {return}
-      if self.mode==14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
       do {
         if self.mode==10 {if phase=="touchUp"{try self.rules?.memoryTouch(x:x,y:y,ground:ground)}}
-        else if self.mode==13 {try self.rules?.touchLane(x/390)}
+        else if self.mode==13 {if phase != "touchUp" {try self.rules?.touchLane(x/390)}}
         else {try self.rules?.touch(phase)}
         try self.updateRound()
       }catch{self.ruleError(error)}
@@ -448,14 +457,14 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       self.size=CGSize(width:720,height:CGFloat(Int((height/width*720)/2)*2))
     }
   }
-  func tutorial(mode:Int) async throws -> String {
+  func tutorial(mode:Int,action:Int = -1) async throws -> String {
     try await withCheckedThrowingContinuation { continuation in
       queue.async { [weak self] in
         guard let self else {continuation.resume(throwing:NSError(domain:"FaceChaos",code:1));return}
         do {
           if self.rules==nil {self.rules=try self.makeRules()}
           if self.androidCanvas==nil {self.androidCanvas=try AndroidCanvas()}
-          let commands=try self.rules!.tutorial(mode:mode)
+          let commands=try self.rules!.tutorial(mode:mode,action:action)
           let format=UIGraphicsImageRendererFormat();format.scale=2
           let image=UIGraphicsImageRenderer(size:CGSize(width:390,height:220),format:format).image { drawing in
             do {try self.androidCanvas!.draw(commands,in:drawing.cgContext)}catch {self.ruleError(error)}
