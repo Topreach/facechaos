@@ -205,8 +205,35 @@ final class QuizShow {
   q("How many days are there in February in a normal year?","28","29","30",0)
  };
 
- private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE};
- static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX"}[mode-15];}
+ static final Quiz[] BRAIN={
+  q("I speak without a mouth and hear without ears. What am I?","An echo","A shadow","A bell",0),
+  q("The more you take, the more you leave behind. What am I?","Footsteps","Time","Breath",0),
+  q("What has keys but cannot open a single lock?","A door","A map","A piano",2),
+  q("I am always in front of you but cannot be seen. What am I?","The future","The air","Tomorrow",0),
+  q("What gets wetter the more it dries?","A sponge","A towel","The rain",1),
+  q("What has a head and a tail but no body?","A snake","A comet","A coin",2),
+  q("The more you take away from me, the bigger I become. What am I?","A hole","A debt","A shadow",0),
+  q("What can you catch but never throw?","A ball","A cold","A fish",1),
+  q("If you have me you want to share me; once you share me you lose me. What am I?","Money","Food","A secret",2),
+  q("What has one eye but cannot see?","A needle","A storm","A potato",0),
+  q("What comes next: 2, 4, 8, 16...?","24","32","20",1),
+  q("A farmer has 17 sheep and all but 9 die. How many remain?","8","9","17",1),
+  q("Divide 30 by half and add 10. What do you get?","25","40","70",2),
+  q("How many months have 28 days?","One","Two","All twelve",2),
+  q("What belongs to you but others use it more than you?","Your name","Your money","Your time",0),
+  q("What breaks yet never falls, and falls yet never breaks?","Day and night","Ice and rain","Waves and sand",0),
+  q("What is always coming but never arrives?","Tomorrow","The weekend","The train",0),
+  q("What has many teeth but cannot bite?","A saw","A comb","A zipper",1),
+  q("What goes up but never comes down?","A balloon","Smoke","Your age",2),
+  q("What is so fragile that saying its name breaks it?","Glass","Silence","A secret",1),
+  q("Forward I am heavy, but backward I am not. What am I?","The word ton","A truck","Time",0),
+  q("I have cities but no houses, mountains but no trees, water but no fish. What am I?","A map","A dream","A photograph",0),
+  q("What can fill a room but takes up no space?","Air","Light","Sound",1),
+  q("If there are 3 apples and you take away 2, how many do you have?","1","2","3",1),
+  q("You see me once in June, twice in November, never in May. What am I?","The letter E","Rain","The moon",0)
+ };
+ private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE,BRAIN};
+ static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX","BRAIN CHALLENGE"}[mode-15];}
  static Quiz[] bank(int mode){return BANKS[Math.max(0,Math.min(BANKS.length-1,mode-15))];}
 
  private final int mode;

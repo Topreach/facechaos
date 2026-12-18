@@ -37,7 +37,7 @@ export default function App(){
       if(event.answerRequested){
         const quiz=event.mode>=15;
         Alert.alert(quiz?'Answer the question':'Name the country',quiz?'Say A, B or C, speak the full answer, or type it.':'Speak its English name or type your answer.',[
-          {text:'Cancel',style:'cancel'},
+          {text:'Cancel',style:'cancel',onPress:()=>{void command('answerDismiss');}},
           {text:'Speak answer',onPress:()=>{void command('listen');}},
           {text:'Type answer',onPress:()=>{void command('answerEntry',1);Alert.prompt(quiz?'Your answer':'Which country?',quiz?'Say the letter or the answer text':'Enter its English name',[{text:'Cancel',style:'cancel',onPress:()=>{void command('answerEntry',0);}},{text:'Answer',onPress:answer=>{if(answer?.trim())void command('answer:'+answer);void command('answerEntry',0);}}]);}}
         ]);

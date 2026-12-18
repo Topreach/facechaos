@@ -1078,5 +1078,50 @@
         "speed": 2.1
       }
     ]
+  },
+  {
+    "id": 24,
+    "name": "Brain Challenge",
+    "description": "Riddles that make you think",
+    "instructions": "Riddles, number puzzles and lateral-thinking questions. Think deep, then say A, B or C - or the full answer. Correct answers earn coins and praise.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#BFE0D4",
+    "icon": "🧩",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
   }
 ]

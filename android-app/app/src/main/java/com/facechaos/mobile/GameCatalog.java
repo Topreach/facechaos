@@ -53,6 +53,7 @@ final class GameCatalog {
   new Entry(20,"Culture & Traditions","Spoken choice","Customs from around the world","Festivals, food and traditions from every culture. Say A, B or C. Correct answers earn coins and praise.",0xFFF7B7D2),
   new Entry(21,"Relationship & Life","Spoken choice","There are no wrong answers","Poll-style life and relationship questions. Say A, B or C - every answer earns praise and a coin. Perfect clips to share with friends.",0xFFFFC4D6),
   new Entry(22,"Interview Prep","Spoken choice","Ace the interview","Pick the strongest answer to common interview questions. Say A, B or C. Correct picks earn coins and praise.",0xFFC3D7F0),
-  new Entry(23,"Surprise Mix","Spoken choice","Anything can appear","A shuffled mix of trivia from every category. Say A, B or C. Correct answers earn coins and praise.",0xFFE3C8F5)
+  new Entry(23,"Surprise Mix","Spoken choice","Anything can appear","A shuffled mix of trivia from every category. Say A, B or C. Correct answers earn coins and praise.",0xFFE3C8F5),
+  new Entry(24,"Brain Challenge","Spoken choice","Riddles that make you think","Riddles, number puzzles and lateral-thinking questions. Think deep, then say A, B or C - or the full answer. Correct answers earn coins and praise.",0xFFBFE0D4)
  };
 }

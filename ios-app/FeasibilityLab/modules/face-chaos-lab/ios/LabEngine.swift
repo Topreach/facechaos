@@ -20,7 +20,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var configured = false, microphone = false, previewPending = false
   private var paused = false, face = false, source = "mouth", game = "idle"
   private let speech = FlagSpeech()
-  private var listening = false, flagTyping = false
+  private var listening = false, flagTyping = false, answerPrompt = false
   private var androidCanvas: AndroidCanvas?
   private var androidAudio: AndroidGameAudio?
   private var faceInput = UserDefaults.standard.object(forKey:"faceInput") as? Bool ?? true
@@ -172,11 +172,11 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
           else if !self.paused { do { try self.rules?.answer(answer); try self.updateRound() } catch { self.ruleError(error) } }
           self.emit()
         }
-        self.listening=true;try? self.rules?.listening(true);self.errorMessage="";self.emit()
+        self.listening=true;self.answerPrompt=false;try? self.rules?.listening(true);self.errorMessage="";self.emit()
       } catch { self.fail(error.localizedDescription) }
     }
   }
-  private func cancelSpeech() { speech.cancel();listening=false;flagTyping=false }
+  private func cancelSpeech() { speech.cancel();listening=false;flagTyping=false;answerPrompt=false }
   func command(_ action: String, amount: Double) {
     guard amount.isFinite else { return }
     queue.async { [weak self] in
@@ -184,7 +184,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       self.lastCommand = action; self.commandCount += 1
       switch action {
       case "previewGame":
-        guard self.writer==nil,!self.finalizing,(0...23).contains(Int(amount)) else {break}
+        guard self.writer==nil,!self.finalizing,(0...24).contains(Int(amount)) else {break}
         self.mode=Int(amount);self.stage=1;self.coins=0;self.startRound();self.awaitingStart=true;self.setPaused(true)
       case "stopRound":
         // A player-stopped round is not a "completed round" for RatingPolicy.
@@ -193,7 +193,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       case "sensitivity":self.sensitivity=max(0.7,min(1.3,amount));UserDefaults.standard.set(self.sensitivity,forKey:"faceSensitivity")
       case "startGame":
         self.cancelGuide(); self.cancelSpeech()
-        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...23).contains(Int(amount)) else { break }
+        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...24).contains(Int(amount)) else { break }
         // previewGame already created a live round for this mode; reuse it instead of
         // paying for a second create() and re-randomized seed.
         let reusePreview = self.awaitingStart && self.game == "running" && self.rules != nil && self.mode == Int(amount)
@@ -205,7 +205,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
           self.setPaused(false);self.worldTime=0;self.accepted=0;self.errorMessage=""
           try? self.updateRound()
         } else { self.startRound() }
-      case "answerEntry": self.flagTyping = amount > 0
+      case "answerEntry": self.flagTyping = amount > 0; self.answerPrompt = false
+      case "answerDismiss": self.answerPrompt = false
       case "openSettings":
         if let url = URL(string: UIApplication.openSettingsURLString) { DispatchQueue.main.async { UIApplication.shared.open(url) } }
         return
@@ -345,7 +346,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       let ground=self.worldHeight-max(110,self.controlsHeight)+4
       if self.mode==9 && x>=115 && x<=275 && y>=ground-190 && y<=ground-156 {if phase=="touchUp"{self.hearPattern()};return}
       // Flag answers open even while paused, matching Android's listener order.
-      if self.mode>=14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
+      if self.mode>=14 {if phase=="touchUp" && y>self.worldHeight*0.42 {self.answerPrompt=true;self.emit(extra:["answerRequested":true])};return}
       // Hands-free policy: face, head, sound and speech are the only ways to play.
       // Gameplay touches are never dispatched - no tap, hold or lane fallback.
       return
@@ -416,7 +417,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   private func bestGames() -> [String: Int] {
     var best: [String: Int] = [:]
-    for mode in 0...23 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
+    for mode in 0...24 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
     return best
   }
   private func updateRound() throws {
@@ -497,7 +498,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       do {
         guard let rules else { throw problem("Game rules are unavailable") }
         try rules.face(enabled: faceInput && [0,1,2,5,6,7,10,13].contains(mode), ready: face && ready)
-        if !listening && !flagTyping { try rules.step(dt) }; worldTime += dt
+        if !listening && !flagTyping && !answerPrompt { try rules.step(dt) }; worldTime += dt
         // snapshot() is a JS round-trip; per-frame copies only feed the RN HUD,
         // so they track the same cadence as emit() instead of camera rate.
         if now - lastRoundSnap >= 0.15 { lastRoundSnap = now; try updateRound() }

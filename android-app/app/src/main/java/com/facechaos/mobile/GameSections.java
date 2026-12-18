@@ -8,7 +8,7 @@ final class GameSections {
   Section(String name,int biome,String brief){this.name=name;this.biome=biome;this.brief=brief;}
  }
  private static Section s(String name,int biome,String brief){return new Section(name,biome,brief);}
- private static final Section[][] ALL=new Section[24][];
+ private static final Section[][] ALL=new Section[25][];
  static {
   ALL[0]=new Section[]{s("Petal Parade",MEADOW,"Learn five expressions: mouth, smile, teeth, wide eyes and face squeeze."),s("Dune Doorways",DESERT,"Read a different face order as the gates arrive faster."),s("Crystal Crossing",FROST,"Watch the gate carefully; the order changes again."),s("Neon Portals",NEON,"Faster portals leave less time to match and relax."),s("Ember Arches",EMBER,"One life: match every gate in the final parade.")};
   ALL[1]=new Section[]{s("Cookie Trail",CANDY,"Learn low and high jumps, smile shields and cookie chomps."),s("Bramble Bakery",JUNGLE,"Jump the thorn bundles, shield the seeds and chomp cookies."),s("Frosted Citadel",FROST,"Ice hurdles and snow crystals arrive in tighter action windows."),s("Clockwork Kitchen",CLOCKWORK,"Jump gear hurdles and block cog projectiles at a faster pace."),s("Dragon Oven",EMBER,"Clear ember hurdles and fire sparks with one life.")};
