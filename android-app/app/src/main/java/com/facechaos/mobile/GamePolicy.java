@@ -5,6 +5,7 @@ final class GamePolicy {
  static boolean singleLife(int mode){return mode==0||mode==1||mode==3||mode==4||mode==7||mode==8||mode==13;}
  static int lives(int mode,int stage){return singleLife(mode)||stage==5?1:3;}
  static String describe(MiniGame game){
+  if(game.mode>=15)return "Wrong answers or timeouts cost a life. Poll questions have no wrong answer - every pick earns praise.";
   if(game.mode==12)return "First across the finish wins. Losing the race ends the round.";
   if(singleLife(game.mode))return "One life. The first collision or failed obstacle ends the round.";
   if(game.mode==6)return "Eating a pepper ends the round immediately. Missed treats cost a life. The round ends if the target becomes unreachable.";

@@ -23,7 +23,8 @@ sourceSets.main.java {
     srcDirs = ['src', compatibleSources]
     srcDir '../../android-app/app/src/main/java'
     include 'com/facechaos/mobile/AppleRules.java'
-    ['MiniGame','RacingGame','GameSections','GamePolicy','StageRules','AnimalPatterns','AnimalGuide','MelodyCourse','VoiceCourse','GameCatalog','EmojiGatesRenderer','GateExtraArt','EscapeArt','VoiceArt','VoiceCourseArt','DuetArt','CollectionArt','ExtrasArt','RacingArt','SectionArt','FlagArt','InstructionPanel','OverlayLayout','TutorialArt','SoundEvents','FaceSignals','HeadSignals','FaceGameInput','TeethEvidence','SoundGate','R','Strings','AppText','GameLanguage','LocalizedCanvas'].each { include "com/facechaos/mobile/${it}.java" }
+    ['MiniGame','RacingGame','GameSections','GamePolicy','StageRules','AnimalPatterns','AnimalGuide','MelodyCourse','VoiceCourse','GameCatalog','EmojiGatesRenderer','GateExtraArt','EscapeArt','VoiceArt','VoiceCourseArt','DuetArt','CollectionArt','ExtrasArt','RacingArt','SectionArt','FlagArt','QuizArt','InstructionPanel','OverlayLayout','TutorialArt','SoundEvents','FaceSignals','HeadSignals','FaceGameInput','TeethEvidence','SoundGate','R','Strings','AppText','GameLanguage','LocalizedCanvas'].each { include "com/facechaos/mobile/${it}.java" }
+    include 'com/facechaos/mobile/QuizShow.java'
     include 'android/**'
     exclude { it.file.absolutePath.contains('android-app') && ['AppText.java','GameLanguage.java','LocalizedCanvas.java'].contains(it.file.name) }
     include 'com/facechaos/mobile/FlagQuiz.java'

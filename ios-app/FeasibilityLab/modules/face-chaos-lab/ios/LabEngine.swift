@@ -161,18 +161,18 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     guard await FlagSpeech.authorize() else { throw problem("Speech permission denied. You can type the country name instead.") }
     try await enableSound()
     queue.async { [weak self] in
-      guard let self,self.mode==14,self.game=="running",!self.paused,!self.listening,
+      guard let self,self.mode>=14,self.game=="running",!self.paused,!self.listening,
         (self.round["countdown"] as? NSNumber)?.doubleValue == 0 else { return }
       do {
         let owner=self.roundGeneration, encounter=(self.round["encounter"] as? NSNumber)?.intValue
         try self.speech.start(queue:self.queue) { [weak self] answer,error in
-          guard let self,self.mode==14,self.roundGeneration==owner,(self.round["encounter"] as? NSNumber)?.intValue==encounter else { return }
-          self.listening=false
+          guard let self,self.mode>=14,self.roundGeneration==owner,(self.round["encounter"] as? NSNumber)?.intValue==encounter else { return }
+          self.listening=false;try? self.rules?.listening(false)
           if !error.isEmpty { self.errorMessage=error }
           else if !self.paused { do { try self.rules?.answer(answer); try self.updateRound() } catch { self.ruleError(error) } }
           self.emit()
         }
-        self.listening=true;self.errorMessage="";self.emit()
+        self.listening=true;try? self.rules?.listening(true);self.errorMessage="";self.emit()
       } catch { self.fail(error.localizedDescription) }
     }
   }
@@ -184,7 +184,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       self.lastCommand = action; self.commandCount += 1
       switch action {
       case "previewGame":
-        guard self.writer==nil,!self.finalizing,(0...14).contains(Int(amount)) else {break}
+        guard self.writer==nil,!self.finalizing,(0...23).contains(Int(amount)) else {break}
         self.mode=Int(amount);self.stage=1;self.coins=0;self.startRound();self.awaitingStart=true;self.setPaused(true)
       case "stopRound":
         // A player-stopped round is not a "completed round" for RatingPolicy.
@@ -193,7 +193,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       case "sensitivity":self.sensitivity=max(0.7,min(1.3,amount));UserDefaults.standard.set(self.sensitivity,forKey:"faceSensitivity")
       case "startGame":
         self.cancelGuide(); self.cancelSpeech()
-        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...14).contains(Int(amount)) else { break }
+        guard (self.writer == nil || self.mode == Int(amount)), !self.finalizing, (0...23).contains(Int(amount)) else { break }
         // previewGame already created a live round for this mode; reuse it instead of
         // paying for a second create() and re-randomized seed.
         let reusePreview = self.awaitingStart && self.game == "running" && self.rules != nil && self.mode == Int(amount)
@@ -267,7 +267,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         }
       } else if action.hasPrefix("answer:") {
         self.cancelSpeech()
-        if self.mode == 14 && !self.paused { do { try self.rules?.answer(String(action.dropFirst(7))); try self.updateRound() } catch { self.ruleError(error) } }
+        if self.mode >= 14 && !self.paused { do { try self.rules?.answer(String(action.dropFirst(7))); try self.updateRound() } catch { self.ruleError(error) } }
       } else if action.hasPrefix("clip:") || action.hasPrefix("delete:") {
         guard self.writer == nil, !self.finalizing else { break }
         let name = String(action.dropFirst(action.hasPrefix("clip:") ? 5 : 7))
@@ -300,7 +300,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       } else if action.hasPrefix("source:") {
         self.source = String(action.dropFirst(7))
         self.trialSource=["mouth":0,"smile":1,"teeth":2,"blink":3,"eyes":4,"squeeze":5][self.source] ?? -1
-        if self.source != "sound" && self.microphone && ![8,11].contains(self.mode) && (!self.soundInput || ![1,3,4,5,8,9,11,12,14].contains(self.mode)) {self.removeMicrophone()}
+        if self.source != "sound" && self.microphone && ![8,11].contains(self.mode) && (!self.soundInput || ![1,3,4,5,8,9,11,12].contains(self.mode) && self.mode<14) {self.removeMicrophone()}
 
       }
       }
@@ -345,7 +345,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       let ground=self.worldHeight-max(110,self.controlsHeight)+4
       if self.mode==9 && x>=115 && x<=275 && y>=ground-190 && y<=ground-156 {if phase=="touchUp"{self.hearPattern()};return}
       // Flag answers open even while paused, matching Android's listener order.
-      if self.mode==14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
+      if self.mode>=14 {if phase=="touchUp" && y>self.worldHeight*0.55 {self.emit(extra:["answerRequested":true])};return}
       // Hands-free policy: face, head, sound and speech are the only ways to play.
       // Gameplay touches are never dispatched - no tap, hold or lane fallback.
       return
@@ -381,7 +381,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private func applyInputModes() {
     guard let rules else { return }
     let supportsFace = [0,1,2,5,6,7,10,13].contains(mode)
-    let sound = soundInput && (mode == 14 || [1,3,4,5,8,9,11,12].contains(mode))
+    let sound = soundInput && (mode >= 14 || [1,3,4,5,8,9,11,12].contains(mode))
     try? rules.inputModes(face: faceInput && supportsFace, sound: sound)
   }
   /// Mirrors Android SoundInputSettings.enabled: required games always use the mic,
@@ -416,7 +416,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   private func bestGames() -> [String: Int] {
     var best: [String: Int] = [:]
-    for mode in 0...14 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
+    for mode in 0...23 { let value = UserDefaults.standard.integer(forKey: "bestGame\(mode)"); if value > 0 { best["\(mode)"] = value } }
     return best
   }
   private func updateRound() throws {
@@ -789,7 +789,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     var banner=errorMessage
     if banner.isEmpty && game=="running" && mode>=0 {
       if [0,1,2,5,6,7,10,13].contains(mode) && !faceInput {banner="Face controls are required for this game - enable them in Game options."}
-      else if [1,3,4,5,8,9,11,12,14].contains(mode) && !soundInput {banner="Microphone is required for this game - enable sound controls in Game options."}
+      else if ([1,3,4,5,8,9,11,12].contains(mode) || mode>=14) && !soundInput {banner="Microphone is required for this game - enable sound controls in Game options."}
     }
     var values: [String: Any] = ["capturedFrames": capturedTotal,"renderedFrames": renderedTotal,"displayedFrames": displayedTotal,"previewAttached": previewAttached,"faceInput": faceInput,"soundInput": soundInput,"reverseHead": reverseHead,"soundPrefs": prefsCache,"bestGames": bestCache,"roundGeneration": roundGeneration,"listening": listening,"mode": mode,"target": target,"round": round,"running": session.isRunning,"face": face,"eyes": eyes,"mouth": mouth,"width": width,"teeth": teeth,"sound": sound,"microphone": microphone,"soundReady": soundReady,"fps": previewFPS,"captureFPS": fps,"analysisMS": analysisMS,"awaitingStart": awaitingStart,"faceStatus": faceStatus,"faceSamples":faceSamples,"faceEvent":faceEvent,"faceAction":faceAction,"teethThreshold":teethThreshold,"faceReady": face && ready,"paused": paused,"game": game,"stage": stage,"coins": coins,"best": best,"lookMode": lookMode,"lookIntensity": lookIntensity,"lookWarmth": lookWarmth,"worldTime": worldTime,"accepted": accepted,"recording": writer != nil,"finalizing": finalizing,"recordSeconds": writer == nil ? lastDuration : max(0,activeTime-recordingBase),"written": written,"dropped": dropped,"hasClip": lastClip != nil,"error": banner,"thermal": ProcessInfo.processInfo.thermalState.rawValue,"audioEffects":effectsPref(),"audioMusic":musicPref(),"ratingPrompt":ratingPrompt]
     values["clips"] = clipCache

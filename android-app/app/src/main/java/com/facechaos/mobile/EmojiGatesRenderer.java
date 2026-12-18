@@ -48,6 +48,7 @@ final class EmojiGatesRenderer {
         horizon = Math.max(height * .56f, ground - 254);
         sectionArt.scene(canvas,game,height,controlsHeight);
         if(game.mode==14){new FlagArt().scene(canvas,game,height,safeTop,controlsHeight);drawHud(canvas,game,safeTop);escapeArt.wallet(canvas,game,safeTop);if(game.finished)drawResults(canvas,game);return;}
+        if(game.mode>=15){new QuizArt().scene(canvas,game,height,safeTop,controlsHeight);drawHud(canvas,game,safeTop);escapeArt.wallet(canvas,game,safeTop);if(game.finished)drawResults(canvas,game);return;}
         if(game.mode==12||game.mode==13){racingArt.scene(canvas,game,height,safeTop,controlsHeight);drawHud(canvas,game,safeTop);escapeArt.wallet(canvas,game,safeTop);if(game.finished)drawResults(canvas,game);return;}
         if(game.mode>=9){
             extrasArt.scene(canvas,game,height,safeTop,controlsHeight);drawHud(canvas,game,safeTop);escapeArt.wallet(canvas,game,safeTop);

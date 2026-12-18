@@ -1,0 +1,233 @@
+package com.facechaos.mobile;
+
+import java.util.*;
+
+/** Spoken multiple-choice quiz banks: one game per category, all hands-free.
+    The player says A, B or C - or speaks the full answer. Poll banks (a=-1)
+    accept every option so relationship/life questions always earn praise. */
+final class QuizShow {
+ static final class Quiz {
+  final String q; final String[] o; final int a;
+  Quiz(String q,String a,String b,String c,int answer){this.q=q;this.o=new String[]{a,b,c};this.a=answer;}
+ }
+ private static Quiz q(String question,String a,String b,String c,int answer){return new Quiz(question,a,b,c,answer);}
+
+ static final Quiz[] HISTORY={
+  q("Which ancient civilisation built the pyramids at Giza?","The Egyptians","The Romans","The Greeks",0),
+  q("In which year did humans first walk on the Moon?","1959","1969","1979",1),
+  q("Which wall divided a European capital until 1989?","The London Wall","The Berlin Wall","The Paris Wall",1),
+  q("Who was the first President of the United States?","Thomas Jefferson","Abraham Lincoln","George Washington",2),
+  q("Which empire was ruled by Genghis Khan?","The Mongol Empire","The Ottoman Empire","The Persian Empire",0),
+  q("The Renaissance began in which country?","Spain","Italy","France",1),
+  q("Which ship famously sank on its maiden voyage in 1912?","The Queen Mary","The Lusitania","The Titanic",2),
+  q("Who wrote the Declaration of Independence?","George Washington","Thomas Jefferson","Benjamin Franklin",1),
+  q("Which ancient wonder stood in Alexandria, Egypt?","A lighthouse","A colossus","A hanging garden",0),
+  q("World War II ended in which year?","1943","1945","1947",1),
+  q("Cleopatra was the last ruler of which kingdom?","Nubia","Greece","Egypt",2),
+  q("Which trade route connected China to the Mediterranean?","The Silk Road","The Spice Trail","The Amber Road",0),
+  q("Nelson Mandela became president of which country?","Kenya","Nigeria","South Africa",2),
+  q("The Great Wall was built mainly to protect against invasions from which direction?","The south","The north","The sea",1),
+  q("Which civilisation gave us the Olympic Games?","Ancient Rome","Ancient Egypt","Ancient Greece",2),
+  q("Who was the first woman to fly solo across the Atlantic?","Amelia Earhart","Marie Curie","Harriet Tubman",0),
+  q("Which city was once called Constantinople?","Athens","Istanbul","Cairo",1),
+  q("The printing press was popularised in Europe by whom?","Leonardo da Vinci","Johannes Gutenberg","Isaac Newton",1),
+  q("Which country gifted the Statue of Liberty to the USA?","England","Spain","France",2),
+  q("Julius Caesar ruled which empire?","The Roman Empire","The Greek Empire","The Byzantine Empire",0)
+ };
+ static final Quiz[] PROVERBS={
+  q("Complete the proverb: Actions speak louder than...","Words","Thoughts","Promises",0),
+  q("Complete the proverb: A stitch in time saves...","Money","Nine","Trouble",1),
+  q("Complete the proverb: Don't count your chickens before they...","Grow","Eat","Hatch",2),
+  q("Complete the proverb: The early bird catches the...","Worm","Sunrise","Day",0),
+  q("Complete the proverb: When in Rome, do as the...","Emperor","Locals","Romans do",2),
+  q("Complete the proverb: A picture is worth a thousand...","Words","Dollars","Stories",0),
+  q("Complete the proverb: Better late than...","Early","Never","Sorry",1),
+  q("Complete the proverb: Every cloud has a silver...","Lining","Edge","Glow",0),
+  q("Complete the proverb: Don't put all your eggs in one...","Kitchen","Basket","Box",1),
+  q("Complete the proverb: Honesty is the best...","Policy","Choice","Gift",0),
+  q("Complete the proverb: Laughter is the best...","Medicine","Exercise","Friend",0),
+  q("Complete the proverb: Too many cooks spoil the...","Dinner","Soup","Broth",2),
+  q("Complete the proverb: Where there is a will, there is a...","Way","Wish","Win",0),
+  q("Complete the proverb: Practice makes...","Progress","Perfect","Sense",1),
+  q("Complete the proverb: The grass is always greener on the other...","Field","Garden","Side",2),
+  q("Complete the proverb: An apple a day keeps the...","Hunger away","Doctor away","Cold away",1),
+  q("Complete the proverb: You can't judge a book by its...","Title","Author","Cover",2),
+  q("Complete the proverb: Two heads are better than...","One","None","Four",0),
+  q("Complete the proverb: Rome was not built in a...","Week","Day","Year",1),
+  q("Complete the proverb: What goes around comes...","Back","Around","Again",1)
+ };
+ static final Quiz[] SPORT={
+  q("How many players does a football team field at kick-off?","9","10","11",2),
+  q("How long is a standard football match?","80 minutes","90 minutes","100 minutes",1),
+  q("Which country has won the most FIFA World Cups?","Germany","Argentina","Brazil",2),
+  q("What is it called when a player scores three goals in one match?","A hat-trick","A triple","A crown",0),
+  q("Which colour card sends a football player off the pitch?","Yellow","Red","Blue",1),
+  q("The World Cup is held every how many years?","Two","Three","Four",2),
+  q("Which tournament is known as 'the Champions League'?","Europe's club cup","The Copa America","The African Nations Cup",0),
+  q("In basketball, how many points is a free throw worth?","One","Two","Three",0),
+  q("How many rings are on the Olympic flag?","Four","Five","Six",1),
+  q("Tennis is played at which famous London venue?","Silverstone","Wembley","Wimbledon",2),
+  q("Which sport uses a shuttlecock?","Table tennis","Badminton","Squash",1),
+  q("How many players are on a basketball court per team?","Four","Five","Six",1),
+  q("What is the maximum break in snooker?","147","155","180",0),
+  q("Which country hosted the first modern Olympics in 1896?","Italy","France","Greece",2),
+  q("In cricket, what is it called when the batter is out without scoring?","A duck","A goose","A blank",0),
+  q("How often are the Olympic Games held?","Every 2 years","Every 4 years","Every 5 years",1),
+  q("Which boxer was known as 'The Greatest'?","Mike Tyson","Muhammad Ali","Rocky Marciano",1),
+  q("A marathon is approximately how many kilometres?","32","42","52",1),
+  q("Which sport is played at the Super Bowl?","Basketball","Baseball","American football",2),
+  q("What does VAR stand for in football?","Video Assistant Referee","Virtual Action Replay","Verified Automatic Ruling",0)
+ };
+ static final Quiz[] HEALTH={
+  q("Which vitamin does sunlight help your body make?","Vitamin A","Vitamin C","Vitamin D",2),
+  q("A common home remedy for a sore throat is warm water with honey and...","Lemon","Pepper","Salt only",0),
+  q("How many glasses of water are commonly suggested per day?","Four","Eight","Twelve",1),
+  q("Which food is famous for helping your eyes?","Carrots","Potatoes","Bread",0),
+  q("Ginger tea is a traditional home remedy for what?","A broken bone","Nausea","Sunburn",1),
+  q("What should you do first for a small burn?","Ice it directly","Rub butter on it","Run cool water over it",2),
+  q("Roughly how many hours of sleep do adults need?","4-5","7-9","11-12",1),
+  q("Which drink is traditionally used to calm an upset stomach?","Peppermint tea","Black coffee","Cola",0),
+  q("Steam inhalation is a common home remedy for what?","A blocked nose","Back pain","A sprained ankle",0),
+  q("Which mineral do bananas famously provide?","Iron","Calcium","Potassium",2),
+  q("The best first step for a nosebleed is to lean...","Backward","Forward","To the side",1),
+  q("Which everyday spice is traditionally added to milk for a cough?","Turmeric","Paprika","Chili",0),
+  q("What does SPF on a sunscreen bottle protect against?","Wind","Sunburn","Cold",1),
+  q("Apple cider vinegar mixed in water is a folk remedy for what?","Digestion","Hair growth","Ear pain",0),
+  q("The RICE method for a sprain stands for rest, ice, compression and...","Exercise","Elevation","Energy",1),
+  q("Which tea is famous for helping people relax before sleep?","Green tea","Chamomile","Black tea",1),
+  q("Oatmeal baths are a home remedy for what?","Itchy skin","Headaches","Sore muscles",0),
+  q("How long should you wash your hands with soap?","5 seconds","20 seconds","2 minutes",1),
+  q("Which activity is best described as cardio exercise?","Lifting weights","Brisk walking","Stretching",1),
+  q("Salt water gargling is a traditional remedy for what?","A sore throat","A toothache","Hiccups",0)
+ };
+ static final Quiz[] TECH={
+  q("What does 'AI' stand for?","Automated Internet","Artificial Intelligence","Advanced Interface",1),
+  q("What does 'www' stand for in a web address?","World Wide Web","Web World Wide","World Web Window",0),
+  q("Which company makes the iPhone?","Google","Apple","Samsung",1),
+  q("What does a 'chatbot' do?","Repairs phones","Talks with users","Prints documents",1),
+  q("What is 'machine learning'?","Teaching computers from data","Fixing machines by hand","A type of keyboard",0),
+  q("Which of these is a popular video-sharing app?","Photoshop","Excel","TikTok",2),
+  q("What does 'Wi-Fi' let your phone do?","Charge faster","Connect without cables","Make calls only",1),
+  q("What is a 'smartphone'?","A phone with apps and internet","A landline phone","A phone for games only",0),
+  q("What do people mean by 'the cloud'?","A weather app","Storing data on internet servers","A type of drone",1),
+  q("Which company created ChatGPT?","OpenAI","Microsoft","Meta",0),
+  q("What is a 'selfie'?","A photo you take of yourself","A small phone","A video call",0),
+  q("What does 'viral' mean online?","A computer bug","Content spreading fast","A private message",1),
+  q("What does a QR code do?","Plays music","Scans to open information","Locks your phone",1),
+  q("What is 'Bluetooth' used for?","Wireless connections","Brighter screens","Longer battery",0),
+  q("What is an 'algorithm'?","A type of battery","A step-by-step set of rules","A phone brand",1),
+  q("Which of these is NOT a social media app?","Instagram","WhatsApp","Calculator",2),
+  q("What does 'GPS' help you do?","Take photos","Find your location","Send emails",1),
+  q("What is a 'password' for?","Making calls","Protecting your accounts","Charging faster",1),
+  q("What does 'download' mean?","Deleting files","Copying files to your device","Printing files",1),
+  q("What is a 'voice assistant'?","Siri, Alexa and friends","A music player","A phone case",0)
+ };
+ static final Quiz[] CULTURE={
+  q("In Japan, it is polite to do what before eating?","Clap twice","Say itadakimasu","Ring a bell",1),
+  q("Which country is famous for the Day of the Dead celebration?","Spain","Mexico","Brazil",1),
+  q("Sushi comes from which country?","China","Thailand","Japan",2),
+  q("Carnival in Rio de Janeiro happens in which country?","Brazil","Portugal","Argentina",0),
+  q("The Eid festival celebrates the end of which month?","Ramadan","December","Harvest",0),
+  q("Which country is famous for afternoon tea?","Italy","England","Morocco",1),
+  q("Diwali, the festival of lights, is celebrated mainly in which country?","India","Japan","Egypt",0),
+  q("Which food is a traditional part of a French breakfast?","Tacos","Croissants","Noodles",1),
+  q("In many cultures, a wedding ring is worn on which hand?","Left","Right","Either",0),
+  q("The Chinese New Year is also called what?","The Lantern Month","The Spring Festival","The Moon Week",1),
+  q("Which country invented pizza?","France","Greece","Italy",2),
+  q("A 'siesta' is a tradition from which country?","Spain","Japan","Norway",0),
+  q("Thanksgiving is celebrated mainly in which country?","Canada and the USA","Australia","India",0),
+  q("Which instrument is central to Scottish tradition?","The sitar","The bagpipes","The drum",1),
+  q("In which country do people celebrate Hanukkah?","Israel","Brazil","Korea",0),
+  q("The tango dance comes from which region?","Spain","Argentina","Egypt",1),
+  q("In Ethiopia, coffee is traditionally served in what?","A paper cup","A coffee ceremony","A cold bottle",1),
+  q("Which flower is a national symbol of Japan?","The rose","The lotus","The cherry blossom",2),
+  q("Ramadan is observed by followers of which religion?","Islam","Hinduism","Buddhism",0),
+  q("Kente cloth is a famous textile from which region?","East Asia","West Africa","South America",1)
+ };
+ static final Quiz[] POLL={
+  q("What matters most in a strong relationship?","Trust","Fun","Loyalty",-1),
+  q("What is the best way to show someone you care?","Words of kindness","Quality time","Thoughtful gifts",-1),
+  q("What makes a first date great?","Good conversation","A fun activity","Great food",-1),
+  q("What is the secret to a lasting friendship?","Honesty","Shared interests","Being there",-1),
+  q("What is the most attractive quality in a person?","Kindness","Humour","Confidence",-1),
+  q("What makes a house feel like home?","The people","The comfort","The memories",-1),
+  q("What is the best way to solve an argument?","Talking it out","Taking a break","Listening first",-1),
+  q("What matters most in teamwork?","Clear roles","Shared goals","Mutual respect",-1),
+  q("What makes a weekend perfect?","Resting","Adventure","Time with loved ones",-1),
+  q("What is the best gift to give?","Something useful","Something meaningful","Something fun",-1),
+  q("What keeps a family close?","Meals together","Open communication","Shared traditions",-1),
+  q("What is the key to happiness?","Gratitude","Purpose","Good company",-1),
+  q("What makes a good leader?","Vision","Empathy","Fairness",-1),
+  q("What is the best way to learn about someone?","Ask questions","Spend time together","Share a meal",-1),
+  q("What makes a celebration memorable?","The people","The food","The music",-1),
+  q("What matters most when raising children?","Love","Discipline","Good example",-1)
+ };
+ static final Quiz[] INTERVIEW={
+  q("When asked 'Tell me about yourself', the best answer is...","Your full life story","A short professional summary","Your salary demands",1),
+  q("What is the best way to answer 'What is your weakness?'","Claim you have none","Name a real weakness plus how you fix it","Refuse to answer",1),
+  q("How early should you arrive for an interview?","30 minutes early","Right on time","10-15 minutes early",2),
+  q("When asked 'Why should we hire you?', focus on...","What the company can do for you","How your skills solve their problems","How badly you need the job",1),
+  q("What should you do before an interview?","Research the company","Memorise jokes","Practise your autograph",0),
+  q("When asked about salary, the best approach is...","Give a researched range","Say any amount","Avoid the topic rudely",0),
+  q("What is the STAR method used for?","Rating movies","Answering questions with Situation, Task, Action, Result","Singing practice",1),
+  q("What should you wear to most interviews?","Whatever is comfortable","Clean professional clothing","Your loudest outfit",1),
+  q("When asked 'Where do you see yourself in five years?', the best answer shows...","You will be their boss","Growth aligned with the role","You plan to retire",1),
+  q("After an interview, it is smart to...","Wait by the phone all day","Send a short thank-you note","Call them every hour",1),
+  q("If you do not know an answer in an interview, you should...","Make something up","Stay silent","Say so honestly and reason it out",2),
+  q("Which question is smart to ask the interviewer?","When do I get paid?","What does success look like in this role?","How many holidays are there?",1),
+  q("What does a firm, confident tone say to an interviewer?","You are nervous","You are prepared","You are impatient",1),
+  q("Why do interviewers ask about teamwork?","To test your sports knowledge","To see how you work with others","To check your hobbies",1),
+  q("What is the best body language in an interview?","Crossed arms","Looking at your phone","Good eye contact and open posture",2),
+  q("When asked about a past failure, the best answer includes...","Blaming your old boss","What you learned from it","Denying it happened",1),
+  q("What is a common first question in interviews?","Tell me about yourself","What is your star sign?","Pick a number",0),
+  q("How should you answer 'Do you have questions for us?'","Always say no","Ask about the team or role","Ask to leave early",1)
+ };
+ static final Quiz[] SURPRISE={
+  q("Which planet is known as the Red Planet?","Venus","Mars","Jupiter",1),
+  q("How many days are there in a leap year?","365","366","367",1),
+  q("What is the largest ocean on Earth?","The Atlantic","The Indian","The Pacific",2),
+  q("How many legs does a spider have?","Six","Eight","Ten",1),
+  q("Which animal is known as the King of the Jungle?","The tiger","The lion","The elephant",1),
+  q("What is the capital of France?","London","Paris","Rome",1),
+  q("Water is made of hydrogen and what else?","Oxygen","Carbon","Nitrogen",0),
+  q("How many colours are in a rainbow?","Five","Six","Seven",2),
+  q("Which is the fastest land animal?","The lion","The horse","The cheetah",2),
+  q("What do bees make?","Milk","Honey","Silk",1),
+  q("How many continents are there on Earth?","Five","Six","Seven",2),
+  q("Which shape has three sides?","A square","A triangle","A circle",1),
+  q("What is the tallest animal in the world?","The elephant","The giraffe","The ostrich",1),
+  q("Which season comes after autumn?","Spring","Winter","Summer",1),
+  q("What do you call a baby cat?","A puppy","A cub","A kitten",2),
+  q("Which fruit keeps its seeds on the outside?","Strawberry","Banana","Apple",0),
+  q("How many minutes are in one hour?","Thirty","Sixty","Ninety",1),
+  q("Which of these animals can fly?","The penguin","The bat","The ostrich",1),
+  q("What is the main ingredient in guacamole?","Tomato","Avocado","Pepper",1),
+  q("How many days are there in February in a normal year?","28","29","30",0)
+ };
+
+ private static final Quiz[][] BANKS={HISTORY,PROVERBS,SPORT,HEALTH,TECH,CULTURE,POLL,INTERVIEW,SURPRISE};
+ static String label(int mode){return new String[]{"HISTORY QUEST","PROVERB WISDOM","FOOTBALL & SPORT","HEALTH & REMEDIES","AI & TECH","CULTURE & TRADITIONS","RELATIONSHIP & LIFE","INTERVIEW PREP","SURPRISE MIX"}[mode-15];}
+ static Quiz[] bank(int mode){return BANKS[Math.max(0,Math.min(BANKS.length-1,mode-15))];}
+
+ private final int mode;
+ final int[] deck;
+ QuizShow(int mode,int seed,int stage){this.mode=mode;Quiz[] items=bank(mode);int size=Math.min(items.length,8+(stage-1)*4);List<Integer> ids=new ArrayList<>();for(int i=0;i<size;i++)ids.add(i);Collections.shuffle(ids,new Random(seed));deck=new int[size];for(int i=0;i<size;i++)deck[i]=ids.get(i);}
+ Quiz question(int card){return bank(mode)[deck[Math.floorMod(card,deck.length)]];}
+ /** Normalise a spoken answer, then resolve it to option 0/1/2 or -1.
+     Accepts the letter, common letter homophones, ordinals, or the option text. */
+ static int pick(Quiz item,String spoken){
+  String text=FlagQuiz.normalize(spoken);
+  for(String prefix:new String[]{"the answer is ","answer is ","answer ","option ","choice ","letter ","i say ","i choose ","i pick "})
+   if(text.startsWith(prefix)){text=text.substring(prefix.length());break;}
+  int letter=letter(text);
+  if(letter>=0)return letter;
+  for(int i=0;i<item.o.length;i++)if(text.equals(FlagQuiz.normalize(item.o[i])))return i;
+  return -1;
+ }
+ private static int letter(String text){
+  if(text.equals("a")||text.equals("ay")||text.equals("eh")||text.equals("first")||text.equals("the first one"))return 0;
+  if(text.equals("b")||text.equals("be")||text.equals("bee")||text.equals("second")||text.equals("the second one"))return 1;
+  if(text.equals("c")||text.equals("see")||text.equals("sea")||text.equals("cee")||text.equals("third")||text.equals("the third one"))return 2;
+  return -1;
+ }
+}

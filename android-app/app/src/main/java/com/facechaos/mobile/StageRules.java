@@ -3,6 +3,7 @@ package com.facechaos.mobile;
 final class StageRules {
     static String describe(MiniGame game){return (GameSections.applies(game.mode)?GameSections.at(game.mode,game.stage).name+". ":"")+"Stage speed: "+game.paceLabel()+". "+details(game)+" "+GamePolicy.describe(game);}
     private static String details(MiniGame game){
+        if(game.mode>=15)return "Answer "+game.goal()+" questions to finish. Say A, B or C, or speak the full answer. Each correct answer earns one coin and praise. You have "+String.format(java.util.Locale.US,"%.1f",game.flagLimit()/game.pace())+" seconds per question. Wrong answers or timeouts cost a life.";
         switch(game.mode){
             case 14:return "Name "+game.goal()+" flags to finish. Each correct country earns one coin. You have "+String.format(java.util.Locale.US,"%.1f",game.flagLimit()/game.pace())+" seconds per flag. Speech setup and processing pause the timer; each request is limited to 13 seconds. Wrong countries or timeouts cost a life. English spoken or typed answers.";
             case 12:return "Beat the CPU across "+(int)RacingGame.FINISH+" metres. Sound volume sets speed; quiet coasts. Touch mode: hold to accelerate. The CPU gets stronger each stage.";

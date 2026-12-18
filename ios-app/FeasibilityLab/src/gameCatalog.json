@@ -673,5 +673,410 @@
       }
     ],
     "controlBrief": "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time."
+  },
+  {
+    "id": 15,
+    "name": "History Quest",
+    "description": "Travel through time, answer by voice",
+    "instructions": "Answer history and world-knowledge questions. Say A, B or C - or speak the full answer. Correct answers earn coins and praise; wrong answers and timeouts cost a life. Later stages ask harder questions.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#9CC8F5",
+    "icon": "🏛️",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Proverbs & Sayings",
+    "description": "Complete the wisdom",
+    "instructions": "Finish each famous proverb or saying by saying A, B or C. Correct answers earn coins and praise; five stages of timeless wisdom.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#F5C6A5",
+    "icon": "📜",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Football & Sport Quiz",
+    "description": "Trivia for the fans",
+    "instructions": "Football and sport trivia for fans. Say A, B or C - or the full answer. Correct answers earn coins and praise; later stages get tougher.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#A5E3A8",
+    "icon": "⚽",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Health & Remedies Quiz",
+    "description": "Everyday wellness wisdom",
+    "instructions": "Everyday health, first-aid and home-remedy questions. Say A, B or C. Correct answers earn coins. For fun - not medical advice.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#A8DDD9",
+    "icon": "🌿",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "AI & Tech Quiz",
+    "description": "Test your tech sense",
+    "instructions": "Questions about AI, gadgets, apps and the internet. Say A, B or C. Each correct answer earns a coin; five stages.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#B8C9FF",
+    "icon": "🤖",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Culture & Traditions",
+    "description": "Customs from around the world",
+    "instructions": "Festivals, food and traditions from every culture. Say A, B or C. Correct answers earn coins and praise.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#F7B7D2",
+    "icon": "🎎",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Relationship & Life",
+    "description": "There are no wrong answers",
+    "instructions": "Poll-style life and relationship questions. Say A, B or C - every answer earns praise and a coin. Perfect clips to share with friends.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#FFC4D6",
+    "icon": "💞",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Interview Prep",
+    "description": "Ace the interview",
+    "instructions": "Pick the strongest answer to common interview questions. Say A, B or C. Correct picks earn coins and praise.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#C3D7F0",
+    "icon": "💼",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Surprise Mix",
+    "description": "Anything can appear",
+    "instructions": "A shuffled mix of trivia from every category. Say A, B or C. Correct answers earn coins and praise.",
+    "controlBrief": "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.",
+    "category": "quiz",
+    "controls": "Spoken choice",
+    "color": "#E3C8F5",
+    "icon": "🎁",
+    "singleLife": false,
+    "plannedFree": true,
+    "stages": [
+      {
+        "stage": 1,
+        "goal": 5,
+        "lives": 3,
+        "speed": 1
+      },
+      {
+        "stage": 2,
+        "goal": 6,
+        "lives": 3,
+        "speed": 1.25
+      },
+      {
+        "stage": 3,
+        "goal": 7,
+        "lives": 3,
+        "speed": 1.5
+      },
+      {
+        "stage": 4,
+        "goal": 8,
+        "lives": 3,
+        "speed": 1.8
+      },
+      {
+        "stage": 5,
+        "goal": 9,
+        "lives": 1,
+        "speed": 2.1
+      }
+    ]
   }
 ]

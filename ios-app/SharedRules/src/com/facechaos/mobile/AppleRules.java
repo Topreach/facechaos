@@ -73,7 +73,7 @@ public final class AppleRules {
   return c.json();
  }
  @JSExport public static int create(int mode,int seed,int stage,int carriedCoins){
-  if(mode<0||mode>14)throw new IllegalArgumentException("Unknown game");
+  if(mode<0||mode>23)throw new IllegalArgumentException("Unknown game");
   game=new MiniGame(mode,seed,stage);game.coinsBeforeStage=Math.max(0,carriedCoins);return ++generation;
  }
  @JSExport public static void step(int owner,double delta){if(owner==generation&&game!=null&&Double.isFinite(delta)&&delta>=0)game.step((float)Math.min(.05,delta));}
@@ -84,7 +84,8 @@ public final class AppleRules {
  @JSExport public static void face(int owner,boolean enabled,boolean ready){if(owner==generation&&game!=null){game.faceMode=enabled;game.faceReady=ready;}}
  @JSExport public static void tracking(int owner,boolean present,boolean ready){if(owner==generation&&game!=null)game.faceStatus=ready?"Face ready - follow the cue":present?"Relax your lips and eyes to calibrate":"No face - hold the front camera toward you";}
  @JSExport public static void lane(int owner,int lane){if(owner==generation&&game!=null)game.headLane=Math.max(-1,Math.min(1,lane));}
- @JSExport public static void answer(int owner,String answer){if(owner==generation&&game!=null)game.flagAnswer(answer);}
+ @JSExport public static void answer(int owner,String answer){if(owner==generation&&game!=null)game.answerText(answer);}
+ @JSExport public static void listening(int owner,boolean value){if(owner==generation&&game!=null)game.quizListening=value;}
  @JSExport public static String snapshot(){
   if(game==null)return "{}";
   return "{\"owner\":"+generation+",\"mode\":"+game.mode+",\"stage\":"+game.stage+",\"coins\":"+game.runCoins()+",\"score\":"+game.score+",\"goal\":"+game.goal()+",\"target\":"+game.target()+",\"hearts\":"+game.hearts+",\"finished\":"+game.finished+",\"won\":"+game.won+",\"paused\":"+game.paused+",\"phase\":"+game.phase+",\"countdown\":"+game.countdown+",\"height\":"+game.height+",\"jumpHeight\":"+game.jumpHeight+",\"encounter\":"+game.encounter+",\"prompt\":"+quote(game.prompt())+",\"feedback\":"+quote(game.feedback)+",\"instructions\":"+quote(StageRules.describe(game))+details()+"}";
@@ -105,6 +106,7 @@ public final class AppleRules {
    +",\"memoryVisible\":"+game.memoryFaceVisible()+",\"watchFace\":"+game.memoryAt(game.memoryWatchIndex())+",\"snackTreat\":"+game.snackIsTreat()
    +",\"animal\":"+quote(AnimalPatterns.get(game.target()).name)+",\"pulses\":"+game.soundPulses;
   if(game.flags!=null)s+=",\"flag\":"+quote(game.flags.country(game.encounter).code);
+  if(game.quiz!=null){QuizShow.Quiz item=game.quiz.question(game.encounter);s+=",\"quiz\":"+quote(item.q)+",\"quizOptions\":[\""+item.o[0].replace("\"","\\\"")+"\",\""+item.o[1].replace("\"","\\\"")+"\",\""+item.o[2].replace("\"","\\\"")+"\"],\"quizAnswerIndex\":"+item.a+",\"quizPick\":"+game.quizPick;}
   if(game.racing!=null)s+=number("playerDistance",game.racing.playerDistance)+number("rivalDistance",game.racing.rivalDistance)+number("speed",game.racing.playerSpeed)+number("steer",game.racing.steerPosition)+number("trafficProgress",game.racing.trafficProgress())+",\"trafficMask\":"+game.racing.trafficMask;
   s+=",\"stack\":[";for(int i=0;i<game.stackOffsets.length;i++)s+=(i>0?",":"")+game.stackOffsets[i];return s+"]";
  }

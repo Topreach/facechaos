@@ -9,6 +9,7 @@ final class GameCatalog {
    this.id=id;this.name=name;this.input=input;this.description=description;this.instructions=instructions;this.color=color;
   }
   String controlBrief() {
+   if(id>=15)return "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.";
    switch(id) {
     case 14:return "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time.";
     case 12:return "Sound volume sets your car speed.\nSoft sound: slower; stronger comfortable sound: faster.\nQuiet lets the car coast. Beat the CPU to the finish.\nWithout a microphone: hold to accelerate, release to coast.";
@@ -43,6 +44,15 @@ final class GameCatalog {
   new Entry(11,"Firefly Glow","Sound","Hum to guide a glowing firefly","Use your microphone to guide the firefly to six lanterns. Hum in the gold sound range to move forward; quiet makes it drift back. Each reached lantern earns a coin. Microphone required; touching cannot move the firefly.",0xFFDFD1F5),
   new Entry(12,"Sound Grand Prix","Sound race","Your voice is the accelerator","Race a computer-controlled car to the finish. A stronger comfortable sound increases your speed; quiet lets you coast. Touch control is available. Later stages are faster and the CPU is stronger.",0xFF8DDFF0),
   new Entry(13,"Head Dodge","Head steering","Move your head, weave through traffic","Calibrate your centred head, then move left or right to dodge incoming cars. Return to centre for the middle lane. Touch steering is available. Later stages bring faster traffic and more blocked lanes.",0xFFAABCF8),
-  new Entry(14,"Flag World Tour","Spoken names","See a flag. Say its country.","Name the country shown on each flag. A correct answer earns one coin and brings the next flag. Wrong answers and timeouts cost a life. Five stages introduce more countries and faster rounds. Typed answers are available.",0xFF8CE0BA)
+  new Entry(14,"Flag World Tour","Spoken names","See a flag. Say its country.","Name the country shown on each flag. A correct answer earns one coin and brings the next flag. Wrong answers and timeouts cost a life. Five stages introduce more countries and faster rounds. Typed answers are available.",0xFF8CE0BA),
+  new Entry(15,"History Quest","Spoken choice","Travel through time, answer by voice","Answer history and world-knowledge questions. Say A, B or C - or speak the full answer. Correct answers earn coins and praise; wrong answers and timeouts cost a life. Later stages ask harder questions.",0xFF9CC8F5),
+  new Entry(16,"Proverbs & Sayings","Spoken choice","Complete the wisdom","Finish each famous proverb or saying by saying A, B or C. Correct answers earn coins and praise; five stages of timeless wisdom.",0xFFF5C6A5),
+  new Entry(17,"Football & Sport Quiz","Spoken choice","Trivia for the fans","Football and sport trivia for fans. Say A, B or C - or the full answer. Correct answers earn coins and praise; later stages get tougher.",0xFFA5E3A8),
+  new Entry(18,"Health & Remedies Quiz","Spoken choice","Everyday wellness wisdom","Everyday health, first-aid and home-remedy questions. Say A, B or C. Correct answers earn coins. For fun - not medical advice.",0xFFA8DDD9),
+  new Entry(19,"AI & Tech Quiz","Spoken choice","Test your tech sense","Questions about AI, gadgets, apps and the internet. Say A, B or C. Each correct answer earns a coin; five stages.",0xFFB8C9FF),
+  new Entry(20,"Culture & Traditions","Spoken choice","Customs from around the world","Festivals, food and traditions from every culture. Say A, B or C. Correct answers earn coins and praise.",0xFFF7B7D2),
+  new Entry(21,"Relationship & Life","Spoken choice","There are no wrong answers","Poll-style life and relationship questions. Say A, B or C - every answer earns praise and a coin. Perfect clips to share with friends.",0xFFFFC4D6),
+  new Entry(22,"Interview Prep","Spoken choice","Ace the interview","Pick the strongest answer to common interview questions. Say A, B or C. Correct picks earn coins and praise.",0xFFC3D7F0),
+  new Entry(23,"Surprise Mix","Spoken choice","Anything can appear","A shuffled mix of trivia from every category. Say A, B or C. Correct answers earn coins and praise.",0xFFE3C8F5)
  };
 }

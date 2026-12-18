@@ -22,7 +22,7 @@ export const needsFace=(mode:number)=>[0,1,2,5,6,7,10,13].includes(mode);
     for games with any sound-driven action (including the duet/escape mixes and
     spoken flag answers). */
 export const faceRequired=(mode:number)=>needsFace(mode);
-export const micRequired=(mode:number)=>[1,3,4,5,8,9,11,12,14].includes(mode);
+export const micRequired=(mode:number)=>[1,3,4,5,8,9,11,12].includes(mode)||mode>=14;
 /** SoundInputSettings defaults: voice-primary games start with the mic on. */
 export const defaultSoundChoice=(mode:number)=>[3,4,9,12].includes(mode);
 /** Modes whose microphone choice is remembered per game (Android SoundInputSettings.remember). */

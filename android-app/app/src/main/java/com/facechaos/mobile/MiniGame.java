@@ -4,15 +4,28 @@ final class MiniGame {
  final int mode,stage;
  final RacingGame racing;
  final FlagQuiz flags;
+ final QuizShow quiz;
  boolean quizListening,quizProcessing;
- int flagAttempt;
+ int flagAttempt,quizPick=-1;
  String quizStatus="Say the country name, or tap to type";
+ static final String[] PRAISE={"Good job","Brilliant","Exactly right","Nailed it","Sharp thinking","Well done","Lovely answer","Star player"};
  float flagLimit(){return 18;}
+ void answerText(String answer){if(mode==14)flagAnswer(answer);else quizAnswer(answer);}
  void flagAnswer(String answer){
   if(mode!=14||paused||finished||countdown>0||resolved||answer==null||answer.trim().isEmpty())return;
   quizListening=false;quizProcessing=false;flagAttempt++;
   if(flags.country(encounter).matches(answer)){score++;awardCoin();resolved=true;flightTime=0;flash=.9f;feedback="Good job! "+flags.country(encounter).name+" +1 coin";if(score>=goal())finish(true);}
   else {earnedCoin=false;phase=0;miss("Try again - that is not this country");quizStatus="Try again. Heard: "+answer;}
+ }
+ /** Spoken answer for the quiz-show family (modes 15+): letters A/B/C, the full
+     option text, or any option for no-wrong-answer polls. */
+ void quizAnswer(String answer){
+  if(quiz==null||paused||finished||countdown>0||resolved||answer==null||answer.trim().isEmpty())return;
+  quizListening=false;quizProcessing=false;flagAttempt++;
+  QuizShow.Quiz item=quiz.question(encounter);quizPick=QuizShow.pick(item,answer);
+  if(item.a<0?quizPick>=0:quizPick==item.a){score++;awardCoin();resolved=true;flightTime=0;flash=.9f;feedback=PRAISE[(score+encounter)%PRAISE.length]+"! "+item.o[quizPick]+" +1 coin";if(score>=goal())finish(true);}
+  else if(quizPick>=0){earnedCoin=false;phase=0;miss("Not quite - try again");quizStatus="Say A, B or C, or tap to type";}
+  else {quizStatus="Heard: "+answer+" - say A, B or C";}
  }
  int headLane;
  float headGrace;
@@ -62,7 +75,7 @@ final class MiniGame {
  float raceThrottle(){return microphoneMode?(micReady&&voiceActive&&Float.isFinite(soundStrength)?Math.max(0,Math.min(1,soundStrength)):0):voiceActive?Math.min(1,.2f+touchHoldTime*.9f):0;}
  void touchLane(float fraction){if(mode==13&&!faceMode&&!paused&&!finished&&countdown<=0)headLane=fraction<1f/3?-1:fraction>2f/3?1:0;}
  void touchDown(){
-  if(requiresMicrophone(mode)||paused||finished||countdown>0||liveSoundCue()||needsFaceNow())return;
+  if(mode>=15||requiresMicrophone(mode)||paused||finished||countdown>0||liveSoundCue()||needsFaceNow())return;
   touchHolding=true;touchHoldTime=0;touchEncounter=encounter;touchAction=target();
   if(mode==3||mode==8||mode==9||mode==11||mode==12)voiceActive=true;
  }
@@ -99,10 +112,10 @@ final class MiniGame {
  float missNotice;
  MiniGame(int mode){this(mode,0);}
  MiniGame(int mode,int seed){this(mode,seed,1);}
- MiniGame(int mode,int seed,int stage){this.mode=mode;microphoneMode=requiresMicrophone(mode);this.stage=Math.max(1,Math.min(STAGE_COUNT,stage));hearts=GamePolicy.lives(mode,this.stage);memoryRandom=new java.util.Random(seed);makeMemorySequence();racing=mode==12||mode==13?new RacingGame(mode,this.stage,seed):null;flags=mode==14?new FlagQuiz(seed,this.stage):null;}
- int goal(){return mode==14?4+stage:mode==12?100:mode==13?racing.trafficRequired():mode==9?(stage==5?AnimalPatterns.cues(stage):AnimalPatterns.cues(stage)-1):mode==11?extrasTarget():mode==10?3:mode==6?(stage==5?6:5):mode==7?8:mode==8?6:mode==2?12:mode==1||mode==3||mode==4?8:mode==0?5+stage:6;}
+ MiniGame(int mode,int seed,int stage){this.mode=mode;microphoneMode=requiresMicrophone(mode);this.stage=Math.max(1,Math.min(STAGE_COUNT,stage));hearts=GamePolicy.lives(mode,this.stage);memoryRandom=new java.util.Random(seed);makeMemorySequence();racing=mode==12||mode==13?new RacingGame(mode,this.stage,seed):null;flags=mode==14?new FlagQuiz(seed,this.stage):null;quiz=mode>=15?new QuizShow(mode,seed,stage):null;if(quiz!=null)quizStatus="Say A, B or C, or tap to type";}
+ int goal(){return mode>=14?4+stage:mode==12?100:mode==13?racing.trafficRequired():mode==9?(stage==5?AnimalPatterns.cues(stage):AnimalPatterns.cues(stage)-1):mode==11?extrasTarget():mode==10?3:mode==6?(stage==5?6:5):mode==7?8:mode==8?6:mode==2?12:mode==1||mode==3||mode==4?8:mode==0?5+stage:6;}
  int target(){if(mode==9)return AnimalPatterns.at(stage,encounter);if(mode==10)return memoryAt(memoryIndex);if(mode==0)return GameSections.faceAt(stage,score);if(mode==1)return encounter%3;if(mode==2||mode==5)return score%2;return 0;}
- String[] controls(){switch(mode){
+ String[] controls(){if(mode>=15)return new String[]{"Say A, B or C"};switch(mode){
  case 14:return new String[]{"Say or type country"};
  case 12:return new String[]{"Hold: accelerate"};
  case 13:return new String[]{"Left lane","Centre lane","Right lane"};
@@ -120,6 +133,7 @@ final class MiniGame {
  default:return new String[]{"Smile: spark","Hum: star"};}}
  String prompt(){
   if(mode==0&&(gateMatched||gateState!=0))return gateState==2?"Next gate. You can do it!":"Lovely! Relax your face";
+  if(mode>=15)return "Say A, B or C";
   if((mode==1||mode==4)&&resolved)return "Relax. Next action soon";
   switch(mode){
    case 14:return "Which country is this?";
@@ -179,7 +193,7 @@ final class MiniGame {
  void input(int action){
   if(finished||paused||faceBlocked()||countdown>0||flash>.28f||action<0||action>=controls().length)return;
   if(mode==13){if(!faceMode)headLane=action-1;return;}
-  if(mode==12||mode==14)return;
+  if(mode==12||mode>=14)return;
   if(mode==0){
    if(gateState!=0||gateMatched)return;
    if(action!=target()){feedback="Try the expression on the gate";return;}
@@ -242,8 +256,13 @@ final class MiniGame {
   if(finished)return;
   if(mode==14){
    if(quizProcessing){phase-=dt;return;}
-   if(resolved){flightTime+=dt;if(flightTime>=1.2f){encounter++;phase=0;resolved=false;earnedCoin=false;quizStatus="Say the country name, or tap to type";}}
+   if(resolved){flightTime+=dt;if(flightTime>=1.2f){encounter++;phase=0;resolved=false;earnedCoin=false;quizStatus="Say the country name, or tap to type";quizPick=-1;}}
    else if(phase>=flagLimit()){phase=0;flagAttempt++;quizListening=false;quizProcessing=false;earnedCoin=false;miss("Time is up - try this flag again");quizStatus="Try again: say the country name";}return;
+  }
+  if(quiz!=null){
+   if(quizProcessing){phase-=dt;return;}
+   if(resolved){flightTime+=dt;if(flightTime>=1.2f){encounter++;phase=0;resolved=false;earnedCoin=false;quizStatus="Say A, B or C, or tap to type";quizPick=-1;}}
+   else if(phase>=flagLimit()){phase=0;flagAttempt++;quizListening=false;quizProcessing=false;earnedCoin=false;miss("Time is up - try this question again");quizStatus="Try again: say A, B or C";}return;
   }
   if(mode==12||mode==13){
    int oldCrashes=racing.crashes,oldCoins=racing.coins;

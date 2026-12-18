@@ -95,7 +95,10 @@ export function tutorialBody(mode:number,color:string,goal:number,stageRules:str
    {n:'1',title:'See the flag',copy:'A country flag arrives below your face. The answer stays hidden. Watch the time bar and name the country in English.',color},
    {n:'2',title:'Say the country name',copy:'Wait for Listening, then say one country clearly. A correct answer shows Good job!, earns one coin and brings the next flag. Tap the card to retry speech or type.',color:C.cream},
    {n:'3',title:'Travel through five stages',copy:'Later stages introduce more countries and shorten the answer time. Wrong answers or timeouts cost a life. The last stage has one life.',color:C.indigo}]};
-  default:return generic(color,stageRules,controlBrief);
+  default:return mode>=15?{steps:[
+   {n:'1',title:'Read the question',copy:'A question card appears below your face. Read it, then answer before the time bar runs out.',color},
+   {n:'2',title:'Say A, B or C',copy:'Tap the card, choose Speak answer, then say A, B or C - or speak the full answer. A correct answer shows praise and earns one coin. Some games have no wrong answers at all - every pick is praised.',color:C.cream},
+   {n:'3',title:'Finish the round',copy:`Answer ${goal} questions to clear the stage. Wrong answers and timeouts cost a life; later stages ask harder questions faster.`,color:C.indigo}]}:generic(color,stageRules,controlBrief);
  }
 }
 
@@ -112,7 +115,7 @@ export function previewNote(mode:number):string {
   case 8:return 'COMET LAUNCH - SOUND ONLY: hum gently to charge, then go quiet in gold. Watch the full flight and landing before earning a coin. Nothing to hold or press during play.';
   case 3:return 'VOICE MODE: optional microphone sound-level control. Touch practice: hold to rise, release to drift down.';
   case 0:case 1:case 2:case 4:return mode===0||mode===2?'FACE CONTROLS: enable facial expressions below, or switch off for touch. Teeth baring is experimental.':'JUMP CONTROLS: touch is ready by default: quick tap = low jump; hold briefly and release = high jump. Optional sound: soft = low; stronger = high. Keep quiet for the first second to set the noise baseline. No shouting. Expression Escape supports face controls; teeth detection is experimental.';
-  default:return mode===6||mode===7?'FACE MODE: open mouth for treats or smile to place blocks. Switch face mode off for touch control.':'Choose face, optional sound or touch controls below.';
+  default:return mode>=15?'SPOKEN QUIZ ANSWERS: tap the card, choose Speak answer, then say A, B or C clearly - or speak the full answer. On-device speech recognition is preferred; English only for this first version. No audio is saved by Face Chaos. Typed answers always work without a microphone. Questions are general knowledge for fun - not professional advice.':mode===6||mode===7?'FACE MODE: open mouth for treats or smile to place blocks. Switch face mode off for touch control.':'Choose face, optional sound or touch controls below.';
  }
 }
 
