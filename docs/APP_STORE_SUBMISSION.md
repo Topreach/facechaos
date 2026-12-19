@@ -18,6 +18,11 @@ EAS Submit for upload, iPad support stays on.
 - [x] `eas.json > submit.production` configured (API key + ascAppId)
 - [x] `asc.py` fixed: derives `iat` from Apple's Date header (local clock skew)
 - [x] app.json version `1.0.0` matches the ASC version `1.0`
+- [x] **Build 17 uploaded + processed VALID** (build id
+      `a2e16c8f-51c3-4dc3-8e97-1ab908fe2e39`) and linked to version 1.0.
+      Build 16 was rejected by ITMS-90683 (missing
+      NSPhotoLibraryUsageDescription) — fixed in app.json. ITMS-90725
+      (iOS 26.2 SDK) is warning-only until April 2027.
 
 ## Upload flow
 
