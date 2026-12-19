@@ -61,10 +61,10 @@ EAS Submit for upload, iPad support stays on.
       appPrivacyDetails endpoint (404). Fill "App Privacy" in the web UI:
       Camera (gameplay, not collected), Microphone (on-device level only),
       no tracking, nothing linked to identity
-- [ ] Review notes + contact info: POST /v1/appStoreReviewDetails with
-      relationship to version 29d28568 - notes must explain face/sound
-      gameplay so the reviewer doesn't flag "unresponsive controls";
-      camera+mic are required to play. Needs your name/email/phone.
+- [x] Review notes + contact info: POST /v1/appStoreReviewDetails done
+      (id a4a964c8) - Saheed Seun Peter / intelligence@resultscaleai.com,
+      notes explain hands-free face/voice gameplay + tap/type quiz fallback,
+      no account needed
 - [ ] Export compliance: ITSAppUsesNonExemptEncryption=false already set
 - [ ] Content rights; support URL (topreach.github.io/facechaos)
 - [ ] Share URL: swap APP_URL to apps.apple.com link once the app is live
