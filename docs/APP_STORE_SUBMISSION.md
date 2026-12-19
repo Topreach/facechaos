@@ -22,8 +22,12 @@ EAS Submit for upload, iPad support stays on.
 ## Upload flow
 
 1. Wait for CI → download artifact `FaceChaos-iOS-appstore.ipa` (unzip)
-2. `bunx eas-cli submit -p ios --path FaceChaos.ipa` — uploads via the API key,
-   no Apple ID/2FA needed. Build appears in ASC → TestFlight → processing (~15 min)
+2. `npx eas-cli submit -p ios --path FaceChaos.ipa` — uploads via the API key,
+   no Apple ID/2FA needed.
+   **First upload done** (submission `facb2bf9-3546-473e-9da1-0af1e1f0408f`).
+   Builds appear in ASC → TestFlight → Builds after Apple finishes processing
+   (~15-60 min). If the build never appears, check the account-holder email
+   for `ITMS-*` failure messages (common cause: missing PrivacyInfo manifest).
 3. In ASC: select the build for version 1.0, complete the listing, submit for review
 
 ## Store listing checklist (App Store Connect web)
