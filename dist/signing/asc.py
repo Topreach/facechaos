@@ -1,7 +1,7 @@
 import json,time,urllib.request,jwt
-KEY_ID="3B899558FB"
+KEY_ID="UG9UL5827H"
 ISSUER="fc6554d6-a8a2-4210-8bc9-82d7129a5df2"
-P8=r"C:\Users\DELL\Downloads\AuthKey_3B899558FB.p8"
+P8=r"C:\Users\DELL\Downloads\AuthKey_UG9UL5827H.p8"
 API="https://api.appstoreconnect.apple.com"
 
 def _server_now():

@@ -9,10 +9,10 @@
     "production": {
       "ios": {
         "appleTeamId": "CRZ3NRC49Q",
-        "ascApiKeyId": "REPLACE_WITH_NEW_KEY_ID",
-        "ascApiKeyIssuerId": "REPLACE_WITH_ISSUER_ID",
-        "ascApiKeyPath": "../AuthKey_REPLACE_KEY_ID.p8",
-        "ascAppId": "REPLACE_WITH_ASC_APP_ID"
+        "ascApiKeyId": "UG9UL5827H",
+        "ascApiKeyIssuerId": "fc6554d6-a8a2-4210-8bc9-82d7129a5df2",
+        "ascApiKeyPath": "C:/Users/DELL/Downloads/AuthKey_UG9UL5827H.p8",
+        "ascAppId": "6848316437"
       }
     }
   }

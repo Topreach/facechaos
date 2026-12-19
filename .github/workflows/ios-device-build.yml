@@ -51,13 +51,15 @@ jobs:
           security import dist-cert.p12 -k build.keychain -P "$IOS_P12_PASSWORD" -T /usr/bin/codesign
           security list-keychains -d user -s build.keychain
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
-      - name: Install provisioning profile
+      - name: Install provisioning profiles
         env:
           IOS_PROVISIONING_PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE }}
+          IOS_PROVISIONING_PROFILE_APPSTORE: ${{ secrets.IOS_PROVISIONING_PROFILE_APPSTORE }}
         run: |
           set -e
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           echo "$IOS_PROVISIONING_PROFILE" | base64 --decode > "$HOME/Library/MobileDevice/Provisioning Profiles/323d28e8-f462-4f3f-a99b-80c2f89e3dfc.mobileprovision"
+          echo "$IOS_PROVISIONING_PROFILE_APPSTORE" | base64 --decode > "$HOME/Library/MobileDevice/Provisioning Profiles/4d790596-0d13-44b1-aef5-9f21cafc354f.mobileprovision"
       - name: Archive for device
         run: |
           set -o pipefail
@@ -79,10 +81,30 @@ jobs:
           EOF
           xcodebuild -exportArchive -archivePath build/FaceChaos.xcarchive -exportPath build/ipa -exportOptionsPlist export.plist | tee export.log
           ls -la build/ipa/
+      - name: Export App Store IPA
+        run: |
+          cat > export-appstore.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store</string>
+            <key>teamID</key><string>CRZ3NRC49Q</string>
+            <key>provisioningProfiles</key><dict><key>com.facechaos.mobile.lab</key><string>FaceChaos AppStore</string></dict>
+            <key>compileBitcode</key><false/>
+            <key>signingStyle</key><string>manual</string>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath build/FaceChaos.xcarchive -exportPath build/ipa-store -exportOptionsPlist export-appstore.plist | tee export-appstore.log
+          ls -la build/ipa-store/
       - uses: actions/upload-artifact@v4
         with:
           name: FaceChaos-iOS-adhoc.ipa
           path: ios-app/FeasibilityLab/build/ipa/*.ipa
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FaceChaos-iOS-appstore.ipa
+          path: ios-app/FeasibilityLab/build/ipa-store/*.ipa
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
@@ -91,4 +113,5 @@ jobs:
           path: |
             ios-app/FeasibilityLab/archive.log
             ios-app/FeasibilityLab/export.log
+            ios-app/FeasibilityLab/export-appstore.log
           if-no-files-found: ignore

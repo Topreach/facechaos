@@ -1,33 +1,30 @@
 # App Store submission runbook
 
-Target: **Face Chaos** `com.facechaos.mobile` on the Apple App Store.
-Decisions: clean bundle ID (not `.lab`), EAS Submit for upload, iPad support stays on.
+Target: **Face Chaos** on the Apple App Store.
+Decisions: keep `com.facechaos.mobile.lab` (the app record already exists under it;
+bundle ID is invisible to users — the store URL uses the numeric app ID),
+EAS Submit for upload, iPad support stays on.
 
-## Blocked on: new App Store Connect API key
+## State — done
 
-Key `3B899558FB` (issuer `fc6554d6-...`) returns `NOT_AUTHORIZED` — revoked or no access.
-Create: App Store Connect → Users and Access → Integrations → App Store Connect API → +.
-Role: **Admin** (needed to create the app record; App Manager suffices for uploads only).
-Download the `.p8` — Apple only lets you fetch it once.
+- [x] ASC API key `UG9UL5827H` (issuer `fc6554d6-a8a2-4210-8bc9-82d7129a5df2`) — working
+- [x] App record exists: **app id `6848316437`**, name "Face Chaos",
+      sku `face-chaos`, locale `en-GB`, version `1.0` in PREPARE_FOR_SUBMISSION
+- [x] App Store distribution profile `FaceChaos AppStore` created
+      (uuid `4d790596-0d13-44b1-aef5-9f21cafc354f`, expires 2027-12-13)
+- [x] `IOS_PROVISIONING_PROFILE_APPSTORE` secret set in GitHub Actions
+- [x] Workflow exports **two** IPAs per run: `FaceChaos-iOS-adhoc.ipa` (device)
+      and `FaceChaos-iOS-appstore.ipa` (submission)
+- [x] `eas.json > submit.production` configured (API key + ascAppId)
+- [x] `asc.py` fixed: derives `iat` from Apple's Date header (local clock skew)
+- [x] app.json version `1.0.0` matches the ASC version `1.0`
 
-Provide to the agent: key ID, issuer ID, and the `.p8` file path.
+## Upload flow
 
-## Once the key works (agent-automated via dist/signing/asc.py)
-
-1. `POST /v1/bundleIds` — register `com.facechaos.mobile` (platform IOS).
-2. `POST /v1/profiles` — create **App Store** distribution profile for the new ID
-   (plus an AdHoc one if device installs should keep working before release).
-3. `POST /v1/apps` — create the app record:
-   name "Face Chaos", bundleId from step 1, sku `face-chaos`, primaryLocale en.
-   Returns `ascAppId` (numeric) → fill `eas.json > submit.production.ios.ascAppId`
-   and update the share URL (open item: final App Store link needs this ID).
-4. One atomic commit:
-   - `app.json`: `bundleIdentifier` → `com.facechaos.mobile`, version `1.0.0` (done)
-   - `.github/workflows/ios-device-build.yml`: second export lane with
-     `method=app-store`, new profile name/UUID in export.plist + specifier
-   - GitHub secrets: `IOS_PROVISIONING_PROFILE` replaced/added for the new profile
-5. Upload: `bunx eas-cli submit -p ios --path <ipa>` (uses ascApiKey fields in
-   eas.json — no Apple ID / 2FA needed).
+1. Wait for CI → download artifact `FaceChaos-iOS-appstore.ipa` (unzip)
+2. `bunx eas-cli submit -p ios --path FaceChaos.ipa` — uploads via the API key,
+   no Apple ID/2FA needed. Build appears in ASC → TestFlight → processing (~15 min)
+3. In ASC: select the build for version 1.0, complete the listing, submit for review
 
 ## Store listing checklist (App Store Connect web)
 
@@ -39,21 +36,22 @@ Provide to the agent: key ID, issuer ID, and the `.p8` file path.
 - [ ] Privacy nutrition labels: Camera (used for gameplay, not collected),
       Microphone (on-device sound level only), no tracking
 - [ ] Review notes: explain face/sound-controlled gameplay so the reviewer
-      doesn't flag "unresponsive controls"; mention camera+mic are required
+      doesn't flag "unresponsive controls"; camera+mic are required to play
 - [ ] Export compliance: ITSAppUsesNonExemptEncryption=false already set
 - [ ] Content rights + contact info; support URL (topreach.github.io/facechaos)
+- [ ] Share URL: swap APP_URL to apps.apple.com link once the app is live
 
 ## Before submitting
 
 - [ ] First iPad screenshot pass (supportsTablet is ON)
 - [ ] Decide on StoreKit purchase (open item — can ship without it)
-- [ ] Guided first-run tour (open item — not required for review)
 - [ ] Smoke-test release build on device: language switch, quiz flow, recording
 
 ## Verify commands
 
 ```bash
-python dist/signing/asc.py GET /v1/apps                      # lists apps when key works
-python dist/signing/asc.py GET /v1/bundleIds                 # list registered bundle IDs
-bunx eas-cli submit -p ios --path build.ipa                  # upload
+python dist/signing/asc.py GET /v1/apps                      # lists apps
+python dist/signing/asc.py GET /v1/bundleIds                 # registered bundle IDs
+python dist/signing/asc.py GET /v1/profiles                  # provisioning profiles
+bunx eas-cli submit -p ios --path FaceChaos.ipa              # upload
 ```
