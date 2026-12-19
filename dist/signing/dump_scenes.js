@@ -24,12 +24,16 @@ function fresh(mode, stage){
 
 // 1. Emoji Gates (mode 0) mid-game — face actions match each gate.
 fresh(0, 2);
+let lastGate = -1;
 for (let i = 0; i < 400; i++) {
   const g = snap();
-  if (g.countdown === 0) rules.action(owner, g.target);
+  if (g.countdown === 0 && !g.resolved && g.encounter !== lastGate) {
+    rules.action(owner, g.target);
+    lastGate = g.encounter;
+  }
   rules.face(owner, true, true);
   rules.step(owner, .05);
-  if (g.score >= 3 && i > 200) break;
+  if (g.score >= 2 && i > 160 && g.hearts === 3) break;
   if (g.finished) break;
 }
 save('gates', render());
@@ -104,5 +108,32 @@ const end = snap();
 console.log('win scene won=', end.won, 'coins=', end.coins);
 tick(30);
 save('win', render());
+
+// 7-10. Marketing scenes: melody, stack, racing, dodge — mid-game moments
+function drive(mode, stage, name, fn, seconds) {
+  fresh(mode, stage);
+  rules.face(owner, true, true);
+  rules.sound(owner, 0, true);
+  const n = Math.round((seconds || 20) / .05);
+  for (let i = 0; i < n && !snap().finished; i++) { fn(snap()); rules.step(owner, .05); }
+  save(name, render());
+}
+// Melody (4): sustained tone inside the note window — stage 1, mid-run
+drive(4, 1, 'melody', g => {
+  rules.sound(owner, g.phase >= 2.05 && g.phase <= 2.35 ? .65 : 0, true);
+}, 12);
+// Stack (7): act when the block is aligned over the tower
+drive(7, 1, 'stack', g => {
+  if (g.phase >= .5 && Math.abs(g.stackOffset) < .1) rules.action(owner, 0);
+}, 30);
+// Racing (12): full throttle voice — catch it mid-race
+drive(12, 1, 'racing', g => {
+  rules.sound(owner, 1, true);
+}, 14);
+// Dodge (13): steer toward the clear lane
+drive(13, 2, 'dodge', g => {
+  let lane = 0; while (g.trafficMask & (1 << lane)) lane++;
+  rules.lane(owner, lane - 1);
+}, 14);
 
 console.log('done');

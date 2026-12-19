@@ -70,8 +70,8 @@ def split_runs(text):
     return runs
 
 class Renderer:
-    def __init__(self, w, h, scale, offy=0.0):
-        self.img = Image.new('RGBA', (w, h), (0, 0, 0, 255))
+    def __init__(self, w, h, scale, offy=0.0, opaque=True):
+        self.img = Image.new('RGBA', (w, h), (0, 0, 0, 255 if opaque else 0))
         self.base = (scale, 0, 0, scale, 0, offy)   # world -> device
         self.m = self.base
         self.stack = []

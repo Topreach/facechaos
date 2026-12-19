@@ -3,8 +3,8 @@ import hashlib, json, os, sys, urllib.request
 from asc import call
 
 LOC = '4cf21a65-a305-4d79-b059-44e54c456d83'
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'final')
-ORDER = ['gates', 'traffic', 'brain', 'flag', 'choir', 'win']
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'marketing')
+ORDER = ['gates', 'melody', 'stack', 'racing', 'dodge', 'traffic']
 SETS = {  # displayType -> file prefix
     'APP_IPHONE_67': 'iphone',
     'APP_IPAD_PRO_3GEN_129': 'ipad',
