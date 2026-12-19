@@ -10,11 +10,12 @@
       "appleTeamId": "CRZ3NRC49Q",
       "supportsTablet": true,
       "bundleIdentifier": "com.facechaos.mobile.lab",
-      "buildNumber": "15",
+      "buildNumber": "17",
       "infoPlist": {
         "NSCameraUsageDescription": "Use the front camera to test facial controls and optional camera/game recordings.",
         "NSMicrophoneUsageDescription": "Measure sound level on-device to test sound-controlled jumps. Test videos are silent.",
         "NSPhotoLibraryAddUsageDescription": "Save a test recording to Photos only when you choose Save to Photos.",
+        "NSPhotoLibraryUsageDescription": "Open your recorded Face Chaos clips from Photos when you choose a recording.",
         "ITSAppUsesNonExemptEncryption": false,
         "NSSpeechRecognitionUsageDescription": "Recognise country names on-device when you choose Speak answer in Flag World Tour."
       }
