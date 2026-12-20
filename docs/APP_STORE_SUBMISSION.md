@@ -83,9 +83,22 @@ EAS Submit for upload, iPad support stays on.
   head (EmojiGatesRenderer.faceCue) - full face box plumbed via
   GameOverlay.setFaceBox / LabEngine faceX+faceTop; render() signature is
   now (height,safeTop,controls,faceBottom,faceX,faceTop,best).
+- Journeys extended from five stages to seven (commit bb614c0): GameSections,
+  MelodyCourse, VoiceCourse, AnimalPatterns cue tables, MiniGame policy
+  arrays, DuetArt constellations, SectionArt petals, iOS session caps and
+  all stage-count copy updated across the five languages.
+- FaceSignals hardening: sticky expression candidate with a two-frame grace
+  window survives per-frame flicker (a real squeeze could never fire on
+  noisy camera streams before); re-arm now requires a genuine release.
+  ios-app/SharedRules/face_probe.cjs replays synthetic face frames through
+  acceptFace to regression-test latency.
 - Build 19 (commit c81513e: voice clips + face cue) uploaded via eas submit
   2026-12-20, VALID as a442c891-ba78-4ce4-a390-011e08a3a42c, swapped into
   the version-1.0 slot via PATCH appStoreVersions/relationships/build.
+- Build 20 (commit 48c8a6b: seven-stage journeys + face-detection
+  hardening) uploaded via eas submit 2026-12-20, VALID as
+  be463cb1-af81-4366-a0a3-4f2278a62f7f, swapped into the version-1.0
+  slot the same way (supersedes build 19).
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
