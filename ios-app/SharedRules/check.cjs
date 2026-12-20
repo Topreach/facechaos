@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const rules=require('./build/generated/teavm/js/face-chaos-rules.js');
 function snapshot(){return JSON.parse(rules.snapshot());}
 let rounds=0;
-for(let mode=0;mode<29;mode++)for(let stage=1;stage<=5;stage++){
+for(let mode=0;mode<29;mode++)for(let stage=1;stage<=7;stage++){
  const owner=rules.create(mode,123,stage,0);
  const initial=snapshot();assert.equal(initial.mode,mode);assert.equal(initial.stage,stage);assert.equal(initial.coins,0);assert(initial.goal>0);assert(initial.instructions.length>10);
  rules.face(owner,false,true);rules.sound(owner,0,true);
@@ -77,7 +77,7 @@ for(const mode of [1,3,4,8,9,11]){
 console.log('PASS: continuous microphone signals complete escape, voice runner, melody, launch, animal rhythms and glow');
 
 let drawings=0;
-for(let mode=0;mode<29;mode++)for(let stage=1;stage<=5;stage++){
+for(let mode=0;mode<29;mode++)for(let stage=1;stage<=7;stage++){
  const owner=rules.create(mode,321,stage,0);rules.face(owner,true,true);rules.sound(owner,0,true);
  for(const seconds of [0,2.5,1]){
   tick(owner,seconds);

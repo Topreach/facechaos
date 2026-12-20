@@ -5,7 +5,7 @@ final class VoiceCourse {
  static final float BODY_RADIUS=24;
  static final String[] WORLDS={"Cloud Meadow","Jungle Ruins","Clockwork Canyon","Frost Caverns","Ember Keep"};
  static String world(int stage){return WORLDS[Math.max(0,Math.min(4,stage-1))];}
- static int obstacle(int stage,int encounter){return (stage-1)*2+(stage==1?0:encounter%2);}
+ static int obstacle(int stage,int encounter){return (Math.min(stage,5)-1)*2+(stage==1?0:encounter%2);}
  static String obstacleName(int stage,int encounter){return new String[]{"Cloud hoop","Cloud hoop","Hanging vines","Thorn ridge","Moving pistons","Wind tunnel","Ice ceiling","Drifting ice gate","Lava jet","Moving firebars"}[obstacle(stage,encounter)];}
  static float target(int stage,int encounter,float phase){
   switch(obstacle(stage,encounter)){

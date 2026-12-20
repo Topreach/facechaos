@@ -8,8 +8,8 @@ final class DuetArt {
     private final Bitmap faces;
     private final VoiceArt voice;
     private final Paint p=new Paint(3);
-    private static final float[][] patterns={{83,141,195,249,307,195},{90,155,230,307,240,160},{83,130,195,260,307,195},{105,155,195,235,285,195},{95,120,195,270,295,195}};
-    private static final float[][] levels={{20,-4,22,-4,20,60},{45,0,30,0,45,65},{50,5,-10,5,50,70},{25,0,60,0,25,-15},{55,-5,28,-5,55,70}};
+    private static final float[][] patterns={{83,141,195,249,307,195},{90,155,230,307,240,160},{83,130,195,260,307,195},{105,155,195,235,285,195},{95,120,195,270,295,195},{120,80,195,300,270,195},{70,160,195,230,320,195}};
+    private static final float[][] levels={{20,-4,22,-4,20,60},{45,0,30,0,45,65},{50,5,-10,5,50,70},{25,0,60,0,25,-15},{55,-5,28,-5,55,70},{10,40,-10,30,60,0},{30,-15,45,-15,30,65}};
     private final Rect smile=new Rect(560,30,976,440);
     private final RectF dst=new RectF();
     DuetArt(Context context){faces=BitmapFactory.decodeResource(context.getResources(),R.drawable.emoji_atlas);voice=new VoiceArt(context);}

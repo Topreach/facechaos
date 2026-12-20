@@ -4,7 +4,7 @@ final class GameLanguage {
  static String policy(Context c,MiniGame g){return g.mode==12?c.getString(R.string.fc_rule_race):g.mode==6?c.getString(R.string.fc_rule_pepper):GamePolicy.singleLife(g.mode)?c.getString(R.string.fc_rule_collision):c.getString(R.string.fc_rule_attempts,g.hearts)+((g.mode==9||g.mode==11)?" "+c.getString(R.string.fc_rule_unreachable):"");}
  static String action(Context c,MiniGame g){
   int id;
-  if(g.finished)return g.stopped?c.getString(R.string.fc_stopped):g.won?(g.stage<5?c.getString(R.string.fc_stage_complete,g.stage):c.getString(R.string.fc_all_complete)):c.getString(R.string.fc_failed);
+  if(g.finished)return g.stopped?c.getString(R.string.fc_stopped):g.won?(g.stage<MiniGame.STAGE_COUNT?c.getString(R.string.fc_stage_complete,g.stage):c.getString(R.string.fc_all_complete)):c.getString(R.string.fc_failed);
   if(g.paused)return c.getString(R.string.fc_paused);
   if(g.faceBlocked())return c.getString(g.mode==13?R.string.fc_centre_head:R.string.fc_find_face);
   if(g.microphoneMode&&!g.micReady)return c.getString(R.string.fc_calibrating);

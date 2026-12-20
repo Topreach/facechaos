@@ -735,11 +735,11 @@
   "pt": "Fase %1$d concluída!"
  },
  "stage_summary": {
-  "en": "Stage %1$d of 5 · Speed %2$s · Target %3$d",
-  "ar": "المرحلة %1$d من ٥ · السرعة %2$s · الهدف %3$d",
-  "fr": "Étape %1$d sur 5 · Vitesse %2$s · Objectif %3$d",
-  "es": "Etapa %1$d de 5 · Velocidad %2$s · Objetivo %3$d",
-  "pt": "Fase %1$d de 5 · Velocidade %2$s · Meta %3$d"
+  "en": "Stage %1$d of 7 · Speed %2$s · Target %3$d",
+  "ar": "المرحلة %1$d من ٧ · السرعة %2$s · الهدف %3$d",
+  "fr": "Étape %1$d sur 7 · Vitesse %2$s · Objectif %3$d",
+  "es": "Etapa %1$d de 7 · Velocidad %2$s · Objetivo %3$d",
+  "pt": "Fase %1$d de 7 · Velocidade %2$s · Meta %3$d"
  },
  "progress": {
   "en": "Progress %1$d / %2$d · Relax between actions",
@@ -980,11 +980,11 @@
   "pt": "Cantarole suavemente para subir e fique em silêncio para descer. Atravesse as passagens de cinco mundos. Cada obstáculo superado vale uma moeda. Não grite."
  },
  "brief4": {
-  "en": "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Five difficulty levels increase gradually; no shouting is needed.",
-  "ar": "اعبر مسارًا متحركًا من فجوات النار والدرجات والأبراج والمنصات المتحركة. أصدر صوتًا قصيرًا عند الإشارة الذهبية. الصوت الأقوى يرفع القفزة، لكن السقف المنخفض يعاقب القوة الزائدة. السقوط في النار يفقدك حياة. تتدرج الصعوبة عبر خمس مراحل بلا حاجة للصراخ.",
-  "fr": "Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Cinq niveaux progressifs, sans crier.",
-  "es": "Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Cinco dificultades progresivas, sin gritar.",
-  "pt": "Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Cinco dificuldades progressivas, sem gritar."
+  "en": "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Seven difficulty levels increase gradually; no shouting is needed.",
+  "ar": "اعبر مسارًا متحركًا من فجوات النار والدرجات والأبراج والمنصات المتحركة. أصدر صوتًا قصيرًا عند الإشارة الذهبية. الصوت الأقوى يرفع القفزة، لكن السقف المنخفض يعاقب القوة الزائدة. السقوط في النار يفقدك حياة. تتدرج الصعوبة عبر سبع مراحل بلا حاجة للصراخ.",
+  "fr": "Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Sept niveaux progressifs, sans crier.",
+  "es": "Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Siete dificultades progresivas, sin gritar.",
+  "pt": "Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Sete dificuldades progressivas, sem gritar."
  },
  "brief5": {
   "en": "Smile with closed lips to make a spark, then hum gently to light a star. Complete three pairs. Relax between expressions and go quiet between sounds.",
@@ -1302,11 +1302,11 @@
   "pt": "Responda a perguntas de história e cultura geral com a sua voz. Leia a pergunta, toque no cartão, escolha Responder por voz e diga A, B ou C - ou diga a resposta completa. Respostas certas ganham moedas e elogios; erros e tempo esgotado custam uma vida."
  },
  "brief16": {
-  "en": "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; five stages of timeless wisdom.",
-  "ar": "أكمل الأمثال والحكم الشهيرة بصوتك. قل A أو B أو C. كل إجابة صحيحة تكسبك عملة ومديحاً؛ خمس مراحل من الحكمة الخالدة.",
-  "fr": "Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; cinq étapes de sagesse intemporelle.",
-  "es": "Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; cinco etapas de sabiduría eterna.",
-  "pt": "Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; cinco fases de sabedoria eterna."
+  "en": "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; seven stages of timeless wisdom.",
+  "ar": "أكمل الأمثال والحكم الشهيرة بصوتك. قل A أو B أو C. كل إجابة صحيحة تكسبك عملة ومديحاً؛ سبع مراحل من الحكمة الخالدة.",
+  "fr": "Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; sept étapes de sagesse intemporelle.",
+  "es": "Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; siete etapas de sabiduría eterna.",
+  "pt": "Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; sete fases de sabedoria eterna."
  },
  "brief17": {
   "en": "Football and sport trivia for fans. Say A, B or C - or the full answer. Correct answers earn coins and praise; later stages get tougher.",
@@ -1848,11 +1848,11 @@
   "pt": "não conectada"
  },
  "diag_stage": {
-  "en": "Stage %1$d/5 - Coins %2$d - Best %3$d",
-  "ar": "المرحلة %1$d/5 - العملات %2$d - الأفضل %3$d",
-  "fr": "Étape %1$d/5 - Pièces %2$d - Record %3$d",
-  "es": "Etapa %1$d/5 - Monedas %2$d - Récord %3$d",
-  "pt": "Fase %1$d/5 - Moedas %2$d - Recorde %3$d"
+  "en": "Stage %1$d/7 - Coins %2$d - Best %3$d",
+  "ar": "المرحلة %1$d/7 - العملات %2$d - الأفضل %3$d",
+  "fr": "Étape %1$d/7 - Pièces %2$d - Record %3$d",
+  "es": "Etapa %1$d/7 - Monedas %2$d - Récord %3$d",
+  "pt": "Fase %1$d/7 - Moedas %2$d - Recorde %3$d"
  },
  "diag_sensitivity": {
   "en": "Sensitivity %1$d%%",
@@ -2338,11 +2338,11 @@
   "pt": "Crie um vídeo de reações"
  },
  "rv_record_help": {
-  "en": "Choose Record my round before Start. The circle pauses/resumes play and an active take; Stop finalizes the take. My recordings lets you replay, save to Gallery or share with another app. Clips include your voice when the microphone is allowed. Nothing is posted automatically.",
-  "ar": "اختر تسجيل الجولة قبل البدء. توقف الدائرة اللعب والتسجيل مؤقتاً وتستأنفهما، وينهي زر الإيقاف التسجيل. تتيح تسجيلاتي العرض والحفظ في المعرض والمشاركة. تتضمن المقاطع صوتك عند السماح بالميكروفون ولا تُنشر تلقائياً.",
-  "fr": "Activez l’enregistrement avant Démarrer. Le cercle met en pause/reprend le jeu et la prise ; Arrêter finalise la vidéo. Mes vidéos permet de revoir, enregistrer dans la galerie ou partager. Les clips incluent votre voix quand le micro est autorisé et rien n’est publié automatiquement.",
-  "es": "Activa grabar la ronda antes de empezar. El círculo pausa y reanuda juego y grabación; Detener finaliza el vídeo. Mis grabaciones permite reproducir, guardar o compartir. Los clips incluyen tu voz cuando el micrófono está permitido y no se publican automáticamente.",
-  "pt": "Ative gravar a ronda antes de começar. O círculo pausa e retoma o jogo e a gravação; Parar finaliza o vídeo. As gravações permitem rever, guardar ou partilhar. Os clipes incluem sua voz quando o microfone é permitido e nada é publicado automaticamente."
+  "en": "Choose Record my round before Start. The circle pauses/resumes play and an active take; Stop finalizes the take. My recordings lets you replay, save to Gallery or share with another app. Clips are silent. Nothing is posted automatically.",
+  "ar": "اختر تسجيل الجولة قبل البدء. توقف الدائرة اللعب والتسجيل مؤقتاً وتستأنفهما، وينهي زر الإيقاف التسجيل. تتيح تسجيلاتي العرض والحفظ في المعرض والمشاركة. المقاطع صامتة ولا تُنشر تلقائياً.",
+  "fr": "Activez l’enregistrement avant Démarrer. Le cercle met en pause/reprend le jeu et la prise ; Arrêter finalise la vidéo. Mes vidéos permet de revoir, enregistrer dans la galerie ou partager. Les clips sont muets et rien n’est publié automatiquement.",
+  "es": "Activa grabar la ronda antes de empezar. El círculo pausa y reanuda juego y grabación; Detener finaliza el vídeo. Mis grabaciones permite reproducir, guardar o compartir. Los vídeos son silenciosos y no se publican automáticamente.",
+  "pt": "Ative gravar a ronda antes de começar. O círculo pausa e retoma o jogo e a gravação; Parar finaliza o vídeo. As gravações permitem rever, guardar ou partilhar. Os vídeos são silenciosos e nada é publicado automaticamente."
  },
  "rv_step": {
   "en": "Step %1$d of %2$d",

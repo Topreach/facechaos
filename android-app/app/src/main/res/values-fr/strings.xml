@@ -105,7 +105,7 @@
     <string name="fc_calibration_tip">Détendez le visage pour le calibrage et restez silencieux un instant pour le micro. Revenez au repos entre les expressions. Inutile de crier. Les enregistrements incluent votre voix quand le micro est autorisé.</string>
     <string name="fc_ready">Départ dans %1$d</string>
     <string name="fc_stage_complete">Étape %1$d terminée !</string>
-    <string name="fc_stage_summary">Étape %1$d sur 5 · Vitesse %2$s · Objectif %3$d</string>
+    <string name="fc_stage_summary">Étape %1$d sur 7 · Vitesse %2$s · Objectif %3$d</string>
     <string name="fc_progress">Progression %1$d / %2$d · Reposez-vous entre les gestes</string>
     <string name="fc_run_best">Manche : %1$d pièces · Record : %2$d</string>
     <string name="fc_calibrating">Calibrage - restez silencieux</string>
@@ -140,7 +140,7 @@
     <string name="fc_brief1">Suivez chaque consigne. Un son bref fait sauter ; plus de volume fait sauter plus haut. Souriez lèvres fermées pour protéger, montrez les dents pour attaquer. Agissez au signal doré puis détendez-vous.</string>
     <string name="fc_brief2">Souriez pour planter une graine, puis clignez des yeux pour la faire fleurir. Faites pousser six fleurs et détendez-vous entre les gestes.</string>
     <string name="fc_brief3">Fredonnez doucement pour monter, restez silencieux pour descendre. Traversez les ouvertures de cinq mondes. Chaque obstacle franchi rapporte une pièce. Ne criez pas.</string>
-    <string name="fc_brief4">Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Cinq niveaux progressifs, sans crier.</string>
+    <string name="fc_brief4">Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Sept niveaux progressifs, sans crier.</string>
     <string name="fc_brief5">Souriez lèvres fermées pour créer une étincelle, puis fredonnez pour allumer une étoile. Réussissez trois paires. Détendez-vous entre les gestes et faites silence entre les sons.</string>
     <string name="fc_brief6">Ouvrez la bouche quand une fraise arrive dans la zone. Gardez-la fermée pour les piments. Une fraise rapporte une pièce ; un piment coûte une vie.</string>
     <string name="fc_brief7">Attendez que le bloc atteigne la ligne dorée puis souriez lèvres fermées pour le lâcher. Détendez-vous avant le suivant. Une bonne pose rapporte une pièce ; une erreur coûte une vie.</string>
@@ -186,7 +186,7 @@
     <string name="fc_share_subtitle">Partagez un peu de Face Chaos</string>
     <string name="fc_share_note">Choisissez une application pour préparer votre vidéo. Vous décidez de la publier.</string>
     <string name="fc_brief15">Répondez à des questions d\'histoire et de culture générale avec votre voix. Lisez la question, touchez la carte, choisissez Réponse vocale, puis dites A, B ou C - ou dites la réponse complète. Les bonnes réponses rapportent des pièces et des éloges; les erreurs et le temps écoulé coûtent une vie.</string>
-    <string name="fc_brief16">Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; cinq étapes de sagesse intemporelle.</string>
+    <string name="fc_brief16">Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; sept étapes de sagesse intemporelle.</string>
     <string name="fc_brief17">Quiz de football et de sport pour les fans. Dites A, B ou C - ou la réponse complète. Les bonnes réponses rapportent des pièces et des éloges; les étapes suivantes sont plus difficiles.</string>
     <string name="fc_brief18">Questions sur la santé quotidienne, les premiers secours et les remèdes maison. Dites A, B ou C. Les bonnes réponses rapportent des pièces. Pour le plaisir - pas un avis médical.</string>
     <string name="fc_brief19">Testez votre sens de la tech: questions sur l\'IA, les gadgets, les applis et internet. Dites A, B ou C. Chaque bonne réponse rapporte une pièce.</string>
@@ -264,7 +264,7 @@
     <string name="fc_diag_frames">Images : capture %1$d / rendu %2$d / affichage %3$d. Aperçu %4$s.</string>
     <string name="fc_diag_attached">attaché</string>
     <string name="fc_diag_detached">non attaché</string>
-    <string name="fc_diag_stage">Étape %1$d/5 - Pièces %2$d - Record %3$d</string>
+    <string name="fc_diag_stage">Étape %1$d/7 - Pièces %2$d - Record %3$d</string>
     <string name="fc_diag_sensitivity">Sensibilité %1$d%%</string>
     <string name="fc_diag_sens_x">Sensibilité %1$s×</string>
     <string name="fc_diag_choose">Choisissez un contrôle</string>

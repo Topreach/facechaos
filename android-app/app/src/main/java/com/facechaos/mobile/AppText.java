@@ -109,7 +109,7 @@ final class AppText {
   case "Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Recordings include your voice when the microphone is allowed.":return c.getString(R.string.fc_calibration_tip);
   case "Ready in %1$d":return c.getString(R.string.fc_ready);
   case "Stage %1$d complete!":return c.getString(R.string.fc_stage_complete);
-  case "Stage %1$d of 5 \u00b7 Speed %2$s \u00b7 Target %3$d":return c.getString(R.string.fc_stage_summary);
+  case "Stage %1$d of 7 \u00b7 Speed %2$s \u00b7 Target %3$d":return c.getString(R.string.fc_stage_summary);
   case "Progress %1$d / %2$d \u00b7 Relax between actions":return c.getString(R.string.fc_progress);
   case "Run: %1$d coins \u00b7 Best: %2$d":return c.getString(R.string.fc_run_best);
   case "Calibrating - stay quiet":return c.getString(R.string.fc_calibrating);
@@ -144,7 +144,7 @@ final class AppText {
   case "Follow each obstacle cue. A short sound jumps; stronger volume jumps higher. Smile with closed lips to shield. Show teeth to attack. Act in the gold window and relax afterwards.":return c.getString(R.string.fc_brief1);
   case "Smile to plant a seed, then blink once to bloom. Grow six flowers. Return to a relaxed face between actions.":return c.getString(R.string.fc_brief2);
   case "Hum gently to rise; stay quiet to drift down. Guide the character through approaching gaps in five worlds. Each cleared obstacle earns a coin. Never shout.":return c.getString(R.string.fc_brief3);
-  case "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Five difficulty levels increase gradually; no shouting is needed.":return c.getString(R.string.fc_brief4);
+  case "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Seven difficulty levels increase gradually; no shouting is needed.":return c.getString(R.string.fc_brief4);
   case "Smile with closed lips to make a spark, then hum gently to light a star. Complete three pairs. Relax between expressions and go quiet between sounds.":return c.getString(R.string.fc_brief5);
   case "Open your mouth when a strawberry reaches the catch window. Keep your mouth closed for peppers. Each caught treat earns a coin; a pepper costs a life.":return c.getString(R.string.fc_brief6);
   case "Wait until the moving block reaches the gold centre line, then smile with closed lips to drop it. Relax before the next block. Successful landings earn coins; off-centre blocks cost a life.":return c.getString(R.string.fc_brief7);
@@ -190,7 +190,7 @@ final class AppText {
   case "Share a little Face Chaos":return c.getString(R.string.fc_share_subtitle);
   case "Choose an app to prepare your clip. You decide whether to post it.":return c.getString(R.string.fc_share_note);
   case "Answer history and world-knowledge questions with your voice. Read the question, tap the card, choose Speak answer, then say A, B or C - or speak the full answer. Correct answers earn coins and praise; wrong answers and timeouts cost a life.":return c.getString(R.string.fc_brief15);
-  case "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; five stages of timeless wisdom.":return c.getString(R.string.fc_brief16);
+  case "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; seven stages of timeless wisdom.":return c.getString(R.string.fc_brief16);
   case "Football and sport trivia for fans. Say A, B or C - or the full answer. Correct answers earn coins and praise; later stages get tougher.":return c.getString(R.string.fc_brief17);
   case "Everyday health, first-aid and home-remedy questions. Say A, B or C. Correct answers earn coins. For fun - not medical advice.":return c.getString(R.string.fc_brief18);
   case "Test your tech sense: questions about AI, gadgets, apps and the internet. Say A, B or C. Each correct answer earns a coin.":return c.getString(R.string.fc_brief19);
@@ -268,7 +268,7 @@ final class AppText {
   case "Frames: capture %1$d / render %2$d / display %3$d. Preview %4$s.":return c.getString(R.string.fc_diag_frames);
   case "attached":return c.getString(R.string.fc_diag_attached);
   case "not attached":return c.getString(R.string.fc_diag_detached);
-  case "Stage %1$d/5 - Coins %2$d - Best %3$d":return c.getString(R.string.fc_diag_stage);
+  case "Stage %1$d/7 - Coins %2$d - Best %3$d":return c.getString(R.string.fc_diag_stage);
   case "Sensitivity %1$d%%":return c.getString(R.string.fc_diag_sensitivity);
   case "%1$s\u00d7 sensitivity":return c.getString(R.string.fc_diag_sens_x);
   case "Choose one control":return c.getString(R.string.fc_diag_choose);

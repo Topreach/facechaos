@@ -52,7 +52,7 @@ final class SectionArt {
    }
   }
   // Each kind of game gets its own functional-looking setting, in addition to the biome.
-  if(g.mode==2){for(int i=0;i<8;i++){float x=28+i*47;p.setColor(0xFF799C73);p.setStrokeWidth(2);c.drawLine(x,bottom-7,x,bottom-30,p);for(int petal=0;petal<5;petal++){double a=petal*Math.PI*2/5;p.setColor(new int[]{0xFFFFD1DC,0xFFFFE396,0xFFD8C8F6,0xFFECFAFF,0xFFE4CEFF}[g.stage-1]);c.drawCircle(x+(float)Math.cos(a)*5,bottom-33+(float)Math.sin(a)*5,4,p);}}}
+  if(g.mode==2){for(int i=0;i<8;i++){float x=28+i*47;p.setColor(0xFF799C73);p.setStrokeWidth(2);c.drawLine(x,bottom-7,x,bottom-30,p);for(int petal=0;petal<5;petal++){double a=petal*Math.PI*2/5;p.setColor(new int[]{0xFFFFD1DC,0xFFFFE396,0xFFD8C8F6,0xFFECFAFF,0xFFE4CEFF,0xFFCFF0FF,0xFFFFE0B8}[g.stage-1]);c.drawCircle(x+(float)Math.cos(a)*5,bottom-33+(float)Math.sin(a)*5,4,p);}}}
   if(g.mode==4){p.setColor(0x44FFFFFF);p.setStrokeWidth(1);for(int i=0;i<5;i++)c.drawLine(20,bottom-40-i*9,370,bottom-40-i*9,p);}
   if(g.mode==6){for(int i=0;i<9;i++)box(c,15+i*40,top,40,15,i%2==0?light(g):floor(g),2);}
   if(g.mode==7){for(int i=0;i<5;i++)box(c,22+i*74,bottom-18,54,18+i%3*8,light(g),4);}

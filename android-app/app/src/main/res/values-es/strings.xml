@@ -105,7 +105,7 @@
     <string name="fc_calibration_tip">Relaja el rostro para calibrarlo y guarda silencio un momento para calibrar el micrófono. Vuelve a una expresión neutra entre gestos. No hace falta gritar. Las grabaciones incluyen tu voz cuando el micrófono está permitido.</string>
     <string name="fc_ready">Empieza en %1$d</string>
     <string name="fc_stage_complete">¡Etapa %1$d completada!</string>
-    <string name="fc_stage_summary">Etapa %1$d de 5 · Velocidad %2$s · Objetivo %3$d</string>
+    <string name="fc_stage_summary">Etapa %1$d de 7 · Velocidad %2$s · Objetivo %3$d</string>
     <string name="fc_progress">Progreso %1$d / %2$d · Relájate entre acciones</string>
     <string name="fc_run_best">Ronda: %1$d monedas · Récord: %2$d</string>
     <string name="fc_calibrating">Calibrando: guarda silencio</string>
@@ -140,7 +140,7 @@
     <string name="fc_brief1">Sigue cada señal. Un sonido corto hace saltar; más volumen da más altura. Sonríe con labios cerrados para protegerte y muestra los dientes para atacar. Actúa en la ventana dorada y relájate.</string>
     <string name="fc_brief2">Sonríe para plantar y parpadea una vez para florecer. Cultiva seis flores y relaja el rostro entre acciones.</string>
     <string name="fc_brief3">Tararea suavemente para subir y guarda silencio para bajar. Cruza los huecos de cinco mundos. Cada obstáculo superado da una moneda. No grites.</string>
-    <string name="fc_brief4">Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Cinco dificultades progresivas, sin gritar.</string>
+    <string name="fc_brief4">Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Siete dificultades progresivas, sin gritar.</string>
     <string name="fc_brief5">Sonríe con labios cerrados para crear una chispa y tararea para encender una estrella. Completa tres parejas. Relaja el rostro y guarda silencio entre sonidos.</string>
     <string name="fc_brief6">Abre la boca cuando la fresa llegue a la zona de captura. Ciérrala ante los pimientos. Cada fruta da una moneda; un pimiento cuesta una vida.</string>
     <string name="fc_brief7">Espera a que el bloque llegue a la línea dorada y sonríe con labios cerrados para soltarlo. Relájate antes del siguiente. Un aterrizaje correcto da una moneda; un error cuesta una vida.</string>
@@ -186,7 +186,7 @@
     <string name="fc_share_subtitle">Comparte un poco de Face Chaos</string>
     <string name="fc_share_note">Elige una aplicación para preparar tu vídeo. Tú decides si lo publicas.</string>
     <string name="fc_brief15">Responde preguntas de historia y cultura general con tu voz. Lee la pregunta, toca la tarjeta, elige Responder en voz alta y di A, B o C - o di la respuesta completa. Las respuestas correctas ganan monedas y elogios; las incorrectas y el tiempo agotado cuestan una vida.</string>
-    <string name="fc_brief16">Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; cinco etapas de sabiduría eterna.</string>
+    <string name="fc_brief16">Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; siete etapas de sabiduría eterna.</string>
     <string name="fc_brief17">Trivia de fútbol y deportes para aficionados. Di A, B o C - o la respuesta completa. Las respuestas correctas ganan monedas y elogios; las etapas posteriores son más difíciles.</string>
     <string name="fc_brief18">Preguntas de salud cotidiana, primeros auxilios y remedios caseros. Di A, B o C. Las respuestas correctas ganan monedas. Para divertirse - no es consejo médico.</string>
     <string name="fc_brief19">Pon a prueba tu sentido tecnológico: preguntas sobre IA, gadgets, apps e internet. Di A, B o C. Cada respuesta correcta gana una moneda.</string>
@@ -264,7 +264,7 @@
     <string name="fc_diag_frames">Fotogramas: captura %1$d / render %2$d / muestra %3$d. Vista previa %4$s.</string>
     <string name="fc_diag_attached">conectada</string>
     <string name="fc_diag_detached">no conectada</string>
-    <string name="fc_diag_stage">Etapa %1$d/5 - Monedas %2$d - Récord %3$d</string>
+    <string name="fc_diag_stage">Etapa %1$d/7 - Monedas %2$d - Récord %3$d</string>
     <string name="fc_diag_sensitivity">Sensibilidad %1$d%%</string>
     <string name="fc_diag_sens_x">Sensibilidad %1$s×</string>
     <string name="fc_diag_choose">Elige un control</string>

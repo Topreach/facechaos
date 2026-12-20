@@ -4,12 +4,12 @@ package com.facechaos.mobile;
 final class FaceSignals {
  static final int NONE=-1,MOUTH=0,SMILE=1,TEETH=2,BLINK=3,WIDE_EYES=4,FACE_SQUEEZE=5;
  int neutralFrames,releaseFrames,candidate=NONE;
- long candidateSince,lastEvent=-1000,neutralSince=-1,releaseSince=-1,lastSample=-1;
+ long candidateSince,lastEvent=-1000,neutralSince=-1,releaseSince=-1,lastSample=-1,candidateSeen;
  float jawBase,smileBase,wideBase;
  boolean ready,armed,recovering;
  String status="Relax your face to calibrate";
  static float teethThreshold(float sensitivity){float scale=Float.isFinite(sensitivity)?Math.max(.7f,Math.min(1.3f,sensitivity)):1;return Math.max(.45f,Math.min(.75f,.60f*scale));}
- void reset(){neutralFrames=releaseFrames=0;candidate=NONE;candidateSince=0;lastEvent=-1000;neutralSince=releaseSince=lastSample=-1;jawBase=smileBase=wideBase=0;ready=armed=recovering=false;status="Relax your face to calibrate";}
+ void reset(){neutralFrames=releaseFrames=0;candidate=NONE;candidateSince=candidateSeen=0;lastEvent=-1000;neutralSince=releaseSince=lastSample=-1;jawBase=smileBase=wideBase=0;ready=armed=recovering=false;status="Relax your face to calibrate";}
  void lost(){recovering=ready;armed=false;releaseFrames=0;releaseSince=-1;candidate=NONE;if(!ready){neutralFrames=0;neutralSince=-1;jawBase=smileBase=wideBase=0;}status="No face - move into view";}
  static float squeezeScore(float blink,float squint,float cheek,float brow,float nose){return Math.min(blink,Math.max(Math.max(squint,cheek),Math.max(brow,nose)));}
  int accept(float jaw,float smile,float blink,float teeth,long now,float sensitivity){
@@ -35,10 +35,13 @@ final class FaceSignals {
   boolean neutral=jaw<Math.max(.18f,jawBase+.08f)&&smile<Math.max(.28f,smileBase+.10f)&&blink<.28f&&teeth<.35f&&(!extended||wide<Math.max(.28f,wideBase+.10f)&&squeeze<.25f);
   if(neutral){
    if(releaseSince<0)releaseSince=now;
-   if(++releaseFrames>=2&&now-releaseSince>=70){armed=true;recovering=false;}
+   if(++releaseFrames>=3&&now-releaseSince>=90){armed=true;recovering=false;}
    // Slow adaptation only during confirmed relaxation, never during an expression.
-   if(releaseFrames>=3){jawBase=jawBase*.99f+jaw*.01f;smileBase=smileBase*.99f+smile*.01f;wideBase=wideBase*.99f+wide*.01f;}
-   candidate=NONE;status=armed?"Neutral - ready":"Relax briefly";return NONE;
+   if(releaseFrames>=4){jawBase=jawBase*.99f+jaw*.01f;smileBase=smileBase*.99f+smile*.01f;wideBase=wideBase*.99f+wide*.01f;}
+   // Blendshape values dip under the threshold for a frame or two mid-hold;
+   // a candidate survives brief neutral gaps instead of restarting its dwell.
+   if(candidate!=NONE&&now-candidateSeen>200)candidate=NONE;
+   status=armed?"Neutral - ready":"Relax briefly";return NONE;
   }
   releaseFrames=0;releaseSince=-1;
   float scale=Float.isFinite(sensitivity)?Math.max(.7f,Math.min(1.3f,sensitivity)):1;
@@ -54,7 +57,13 @@ final class FaceSignals {
   // must not consume the neutral rearm while the player is forming the requested cue.
   if(expected!=NONE&&action!=expected)action=NONE;
   status=action==NONE?"Relax, then try one expression":name(action)+(armed?" detected":" - return to neutral");
-  if(action!=candidate){candidate=action;candidateSince=now;}
+  if(action==candidate&&action!=NONE)candidateSeen=now;
+  else {
+   // Tolerate short dips below threshold inside a held expression so the
+   // dwell window measures the whole attempt, not just the first clean run.
+   boolean toleratedGap=action==NONE&&candidate!=NONE&&now-candidateSeen<=200;
+   if(!toleratedGap){candidate=action;candidateSince=now;if(action!=NONE)candidateSeen=now;}
+  }
   long dwell=action==BLINK?0:action==FACE_SQUEEZE?350:action==WIDE_EYES?160:action==TEETH?130:90;
   if(armed&&action!=NONE&&now-candidateSince>=dwell&&now-lastEvent>=260){armed=false;lastEvent=now;return action;}
   return NONE;

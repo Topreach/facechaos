@@ -24,7 +24,7 @@ final class AnimalPatterns {
  };
  static Entry get(int animal){return ALL[Math.floorMod(animal,ALL.length)];}
  static int cues(int stage){return Math.min(12,4+stage*2);}
- static int at(int stage,int encounter){int start=stage==1?0:stage==2?4:stage==3?8:3;return Math.floorMod(stage==5?11-encounter:start+encounter,ALL.length);}
+ static int at(int stage,int encounter){int start=stage==1?0:stage==2?4:stage==3?8:stage==6?6:stage==7?9:3;return Math.floorMod(stage==5?11-encounter:start+encounter,ALL.length);}
  static String names(){StringBuilder result=new StringBuilder();for(Entry entry:ALL){if(result.length()>0)result.append(", ");result.append(entry.name);}return result.toString();}
  static boolean demoActive(int animal,float seconds){float start=.08f;for(float duration:get(animal).calls){if(seconds>=start&&seconds<start+duration)return true;start+=duration+.27f;}return false;}
 }

@@ -625,12 +625,12 @@ public final class MainActivity extends Activity {
         body.addView(new TutorialArt(this,entry.id,-1,stageGame.stage),new LinearLayout.LayoutParams(-1,dp(160)));
         body.addView(sheetText(GameLanguage.policy(this,stageGame),15,0xFF82544C));
         body.addView(sheetText(stageRules+(AppText.english(this)?" Progress saves after each completed stage.":""),14,0xFF52736B));
-        if(AppText.english(this)&&GameSections.applies(entry.id)){body.addView(sheetText(GameSections.at(entry.id,stageGame.stage).brief,16,0xFF476B64));StringBuilder route=new StringBuilder("Your five sections\n");for(int section=1;section<=5;section++)route.append(section==stageGame.stage?"? ":"").append(section).append(". ").append(GameSections.at(entry.id,section).name).append(section==5?"":"\n");body.addView(sheetText(route.toString(),14,0xFF6B5682));}
+        if(AppText.english(this)&&GameSections.applies(entry.id)){body.addView(sheetText(GameSections.at(entry.id,stageGame.stage).brief,16,0xFF476B64));StringBuilder route=new StringBuilder("Your seven sections\n");for(int section=1;section<=MiniGame.STAGE_COUNT;section++)route.append(section==stageGame.stage?"? ":"").append(section).append(". ").append(GameSections.at(entry.id,section).name).append(section==MiniGame.STAGE_COUNT?"":"\n");body.addView(sheetText(route.toString(),14,0xFF6B5682));}
         if(AppText.english(this)){
         if(entry.id==14){
             tutorialStep(body,"1","See the flag","A country flag arrives below your face. The answer stays hidden. Watch the time bar and name the country in English.",entry.color);
             tutorialStep(body,"2","Say the country name","Wait for Listening, then say one country clearly. A correct answer shows Good job!, earns one coin and brings the next flag. Tap the card to retry speech or type.",0xFFFFE5A4);
-            tutorialStep(body,"3","Travel through five stages","Later stages introduce more countries and shorten the answer time. Wrong answers or timeouts cost a life. The last stage has one life.",0xFFD8D4F6);
+            tutorialStep(body,"3","Travel through seven stages","Later stages introduce more countries and shorten the answer time. Wrong answers or timeouts cost a life. The last stage has one life.",0xFFD8D4F6);
         }else if(entry.id==12){
             tutorialStep(body,"1","Your sound is the accelerator","A soft sound gives less power. A stronger comfortable sound gives more speed. Quiet lets your car coast; no shouting is required.",entry.color);
             tutorialStep(body,"2","Beat the computer","The coral CPU car changes its pace. Watch both progress bars and cross the finish first. You earn a coin at every quarter of the track.",0xFFFFD4BD);
@@ -648,7 +648,7 @@ public final class MainActivity extends Activity {
             tutorialStep(body,"5","Face squeeze","Gently scrunch your face: squeeze both eyes shut and bunch your cheeks or nose for a brief moment, then relax. A normal blink does not count. Keep it comfortable.",0xFFFFDDBC);
             body.addView(new TutorialArt(this,0,4),new LinearLayout.LayoutParams(-1,dp(112)));
         }else if(entry.id==1){
-            body.addView(sheetText("Follow each face popup. Every correct response earns 1 coin. "+(stageGame.stage==5?"Final challenge: one life.":"You have 3 lives."),15,0xFF713E2B));
+            body.addView(sheetText("Follow each face popup. Every correct response earns 1 coin. "+(stageGame.stage>=5?"Final challenge: one life.":"You have 3 lives."),15,0xFF713E2B));
             tutorialStep(body,"1","Sound-powered jumps","Make a short soft sound for low hurdles, a stronger comfortable sound for tall hurdles. Wait for the highlighted window; go quiet between jumps. Without a microphone, tap for low jumps or hold briefly and release for high jumps during the window.",entry.color,0);
             tutorialStep(body,"2","Smile with lips closed","When the smile popup appears, smile with lips together to block the incoming projectiles. Face mode detects this expression; with face mode off, tap when the popup lights up.",0xFFBFE9DF,1);
             tutorialStep(body,"3","Show your teeth","When the teeth popup appears, show your teeth comfortably to bite the biscuit. Face mode detects this expression; with face mode off, tap when the popup lights up.",0xFFE4D4FF,2);

@@ -735,11 +735,11 @@
   "Fase %1$d concluída!"
  ],
  "stage_summary": [
-  "Stage %1$d of 5 · Speed %2$s · Target %3$d",
-  "المرحلة %1$d من ٥ · السرعة %2$s · الهدف %3$d",
-  "Étape %1$d sur 5 · Vitesse %2$s · Objectif %3$d",
-  "Etapa %1$d de 5 · Velocidad %2$s · Objetivo %3$d",
-  "Fase %1$d de 5 · Velocidade %2$s · Meta %3$d"
+  "Stage %1$d of 7 · Speed %2$s · Target %3$d",
+  "المرحلة %1$d من ٧ · السرعة %2$s · الهدف %3$d",
+  "Étape %1$d sur 7 · Vitesse %2$s · Objectif %3$d",
+  "Etapa %1$d de 7 · Velocidad %2$s · Objetivo %3$d",
+  "Fase %1$d de 7 · Velocidade %2$s · Meta %3$d"
  ],
  "progress": [
   "Progress %1$d / %2$d · Relax between actions",
@@ -980,11 +980,11 @@
   "Cantarole suavemente para subir e fique em silêncio para descer. Atravesse as passagens de cinco mundos. Cada obstáculo superado vale uma moeda. Não grite."
  ],
  "brief4": [
-  "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Five difficulty levels increase gradually; no shouting is needed.",
-  "اعبر مسارًا متحركًا من فجوات النار والدرجات والأبراج والمنصات المتحركة. أصدر صوتًا قصيرًا عند الإشارة الذهبية. الصوت الأقوى يرفع القفزة، لكن السقف المنخفض يعاقب القوة الزائدة. السقوط في النار يفقدك حياة. تتدرج الصعوبة عبر خمس مراحل بلا حاجة للصراخ.",
-  "Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Cinq niveaux progressifs, sans crier.",
-  "Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Cinco dificultades progresivas, sin gritar.",
-  "Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Cinco dificuldades progressivas, sem gritar."
+  "Cross a scrolling course of fire gaps, steps, towers and moving ledges. Make a short sound in the gold window. More volume gives a higher jump, but low ceilings punish too much power. Failed jumps fall into fire and cost a life. Seven difficulty levels increase gradually; no shouting is needed.",
+  "اعبر مسارًا متحركًا من فجوات النار والدرجات والأبراج والمنصات المتحركة. أصدر صوتًا قصيرًا عند الإشارة الذهبية. الصوت الأقوى يرفع القفزة، لكن السقف المنخفض يعاقب القوة الزائدة. السقوط في النار يفقدك حياة. تتدرج الصعوبة عبر سبع مراحل بلا حاجة للصراخ.",
+  "Traversez un parcours défilant de feu, marches, tours et plateformes mobiles. Faites un son bref au signal doré. Plus de volume fait sauter plus haut, mais attention aux plafonds bas. Une chute dans le feu coûte une vie. Sept niveaux progressifs, sans crier.",
+  "Cruza un recorrido móvil con fuego, escalones, torres y plataformas móviles. Haz un sonido corto en la ventana dorada. Más volumen da más altura, pero los techos bajos penalizan demasiada fuerza. Caer al fuego cuesta una vida. Siete dificultades progresivas, sin gritar.",
+  "Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Sete dificuldades progressivas, sem gritar."
  ],
  "brief5": [
   "Smile with closed lips to make a spark, then hum gently to light a star. Complete three pairs. Relax between expressions and go quiet between sounds.",
@@ -1302,11 +1302,11 @@
   "Responda a perguntas de história e cultura geral com a sua voz. Leia a pergunta, toque no cartão, escolha Responder por voz e diga A, B ou C - ou diga a resposta completa. Respostas certas ganham moedas e elogios; erros e tempo esgotado custam uma vida."
  ],
  "brief16": [
-  "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; five stages of timeless wisdom.",
-  "أكمل الأمثال والحكم الشهيرة بصوتك. قل A أو B أو C. كل إجابة صحيحة تكسبك عملة ومديحاً؛ خمس مراحل من الحكمة الخالدة.",
-  "Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; cinq étapes de sagesse intemporelle.",
-  "Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; cinco etapas de sabiduría eterna.",
-  "Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; cinco fases de sabedoria eterna."
+  "Complete famous proverbs and sayings with your voice. Say A, B or C. Each correct answer earns a coin and praise; seven stages of timeless wisdom.",
+  "أكمل الأمثال والحكم الشهيرة بصوتك. قل A أو B أو C. كل إجابة صحيحة تكسبك عملة ومديحاً؛ سبع مراحل من الحكمة الخالدة.",
+  "Complétez des proverbes et dictons célèbres avec votre voix. Dites A, B ou C. Chaque bonne réponse rapporte une pièce et des éloges; sept étapes de sagesse intemporelle.",
+  "Completa proverbios y refranes famosos con tu voz. Di A, B o C. Cada respuesta correcta gana una moneda y elogios; siete etapas de sabiduría eterna.",
+  "Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; sete fases de sabedoria eterna."
  ],
  "brief17": [
   "Football and sport trivia for fans. Say A, B or C - or the full answer. Correct answers earn coins and praise; later stages get tougher.",
@@ -1848,11 +1848,11 @@
   "não conectada"
  ],
  "diag_stage": [
-  "Stage %1$d/5 - Coins %2$d - Best %3$d",
-  "المرحلة %1$d/5 - العملات %2$d - الأفضل %3$d",
-  "Étape %1$d/5 - Pièces %2$d - Record %3$d",
-  "Etapa %1$d/5 - Monedas %2$d - Récord %3$d",
-  "Fase %1$d/5 - Moedas %2$d - Recorde %3$d"
+  "Stage %1$d/7 - Coins %2$d - Best %3$d",
+  "المرحلة %1$d/7 - العملات %2$d - الأفضل %3$d",
+  "Étape %1$d/7 - Pièces %2$d - Record %3$d",
+  "Etapa %1$d/7 - Monedas %2$d - Récord %3$d",
+  "Fase %1$d/7 - Moedas %2$d - Recorde %3$d"
  ],
  "diag_sensitivity": [
   "Sensitivity %1$d%%",

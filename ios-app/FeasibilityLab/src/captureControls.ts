@@ -6,7 +6,7 @@ export function primaryIntent(state:CaptureState):CaptureIntent {
   if(state.finalizing)return {action:'none'};
   if(state.mode<0)return {action:'choose'};
   if(state.awaitingStart)return {action:'brief'};
-  if(state.game==='complete'&&state.stage<5)return {action:'next'};
+  if(state.game==='complete'&&state.stage<7)return {action:'next'};
   if(state.game!=='running')return {action:'retry'};
   return {action:'setPaused',value:!state.paused};
 }

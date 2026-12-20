@@ -105,7 +105,7 @@
     <string name="fc_calibration_tip">Relaxe o rosto para a calibração e fique em silêncio um instante para o microfone. Volte ao neutro entre as expressões. Não precisa gritar. As gravações incluem sua voz quando o microfone é permitido.</string>
     <string name="fc_ready">Começa em %1$d</string>
     <string name="fc_stage_complete">Fase %1$d concluída!</string>
-    <string name="fc_stage_summary">Fase %1$d de 5 · Velocidade %2$s · Meta %3$d</string>
+    <string name="fc_stage_summary">Fase %1$d de 7 · Velocidade %2$s · Meta %3$d</string>
     <string name="fc_progress">Progresso %1$d / %2$d · Relaxe entre ações</string>
     <string name="fc_run_best">Rodada: %1$d moedas · Recorde: %2$d</string>
     <string name="fc_calibrating">Calibrando: fique em silêncio</string>
@@ -140,7 +140,7 @@
     <string name="fc_brief1">Siga cada indicação. Um som curto faz saltar; mais volume aumenta a altura. Sorria com lábios fechados para se proteger e mostre os dentes para atacar. Aja na janela dourada e relaxe.</string>
     <string name="fc_brief2">Sorria para plantar e pisque uma vez para florescer. Cultive seis flores e relaxe o rosto entre as ações.</string>
     <string name="fc_brief3">Cantarole suavemente para subir e fique em silêncio para descer. Atravesse as passagens de cinco mundos. Cada obstáculo superado vale uma moeda. Não grite.</string>
-    <string name="fc_brief4">Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Cinco dificuldades progressivas, sem gritar.</string>
+    <string name="fc_brief4">Atravesse um percurso em movimento com fogo, degraus, torres e plataformas móveis. Faça um som curto na janela dourada. Mais volume dá mais altura, mas tetos baixos punem força excessiva. Cair no fogo custa uma vida. Sete dificuldades progressivas, sem gritar.</string>
     <string name="fc_brief5">Sorria com lábios fechados para criar uma faísca e cantarole para acender uma estrela. Complete três pares. Relaxe o rosto e fique em silêncio entre os sons.</string>
     <string name="fc_brief6">Abra a boca quando o morango chegar à área de captura. Mantenha-a fechada para as pimentas. Cada fruta vale uma moeda; uma pimenta custa uma vida.</string>
     <string name="fc_brief7">Espere o bloco chegar à linha dourada e sorria com lábios fechados para soltá-lo. Relaxe antes do próximo. Um encaixe correto vale uma moeda; um erro custa uma vida.</string>
@@ -186,7 +186,7 @@
     <string name="fc_share_subtitle">Compartilhe um pouco de Face Chaos</string>
     <string name="fc_share_note">Escolha um aplicativo para preparar seu vídeo. Você decide se deseja publicar.</string>
     <string name="fc_brief15">Responda a perguntas de história e cultura geral com a sua voz. Leia a pergunta, toque no cartão, escolha Responder por voz e diga A, B ou C - ou diga a resposta completa. Respostas certas ganham moedas e elogios; erros e tempo esgotado custam uma vida.</string>
-    <string name="fc_brief16">Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; cinco fases de sabedoria eterna.</string>
+    <string name="fc_brief16">Complete provérbios e ditados famosos com a sua voz. Diga A, B ou C. Cada resposta certa ganha uma moeda e elogios; sete fases de sabedoria eterna.</string>
     <string name="fc_brief17">Trivia de futebol e desporto para fãs. Diga A, B ou C - ou a resposta completa. Respostas certas ganham moedas e elogios; as fases seguintes ficam mais difíceis.</string>
     <string name="fc_brief18">Perguntas de saúde do dia a dia, primeiros socorros e remédios caseiros. Diga A, B ou C. Respostas certas ganham moedas. Para diversão - não é conselho médico.</string>
     <string name="fc_brief19">Teste o seu jeito para tecnologia: perguntas sobre IA, gadgets, apps e a internet. Diga A, B ou C. Cada resposta certa ganha uma moeda.</string>
@@ -264,7 +264,7 @@
     <string name="fc_diag_frames">Quadros: captura %1$d / render %2$d / exibição %3$d. Prévia %4$s.</string>
     <string name="fc_diag_attached">conectada</string>
     <string name="fc_diag_detached">não conectada</string>
-    <string name="fc_diag_stage">Fase %1$d/5 - Moedas %2$d - Recorde %3$d</string>
+    <string name="fc_diag_stage">Fase %1$d/7 - Moedas %2$d - Recorde %3$d</string>
     <string name="fc_diag_sensitivity">Sensibilidade %1$d%%</string>
     <string name="fc_diag_sens_x">Sensibilidade %1$s×</string>
     <string name="fc_diag_choose">Escolha um controle</string>

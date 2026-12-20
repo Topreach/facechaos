@@ -39,7 +39,7 @@ final class MiniGame {
  }
  int headLane;
  float headGrace;
- static final int STAGE_COUNT=5;
+ static final int STAGE_COUNT=7;
  int score, hearts=3, encounter, coins;
  int coinsBeforeStage,bestRunCoins;
  int runCoins(){return coinsBeforeStage+coins;}
@@ -123,7 +123,7 @@ final class MiniGame {
  MiniGame(int mode){this(mode,0);}
  MiniGame(int mode,int seed){this(mode,seed,1);}
  MiniGame(int mode,int seed,int stage){this.mode=mode;microphoneMode=requiresMicrophone(mode);this.stage=Math.max(1,Math.min(STAGE_COUNT,stage));hearts=GamePolicy.lives(mode,this.stage);memoryRandom=new java.util.Random(seed);makeMemorySequence();racing=mode==12||mode==13?new RacingGame(mode,this.stage,seed):null;flags=mode==14?new FlagQuiz(seed,this.stage):null;quiz=mode>=15?new QuizShow(mode,seed,stage):null;if(quiz!=null)quizStatus="Tap or say A, B or C";}
- int goal(){return mode>=14?4+stage:mode==12?100:mode==13?racing.trafficRequired():mode==9?(stage==5?AnimalPatterns.cues(stage):AnimalPatterns.cues(stage)-1):mode==11?extrasTarget():mode==10?3:mode==6?(stage==5?6:5):mode==7?8:mode==8?6:mode==2?12:mode==1||mode==3||mode==4?8:mode==0?5+stage:6;}
+ int goal(){return mode>=14?4+stage:mode==12?100:mode==13?racing.trafficRequired():mode==9?(stage>=5?AnimalPatterns.cues(stage):AnimalPatterns.cues(stage)-1):mode==11?extrasTarget():mode==10?3:mode==6?(stage>=5?6:5):mode==7?8:mode==8?6:mode==2?12:mode==1||mode==3||mode==4?8:mode==0?5+stage:6;}
  int target(){if(mode==9)return AnimalPatterns.at(stage,encounter);if(mode==10)return memoryAt(memoryIndex);if(mode==0)return GameSections.faceAt(stage,score);if(mode==1)return encounter%3;if(mode==2||mode==5)return score%2;return 0;}
  String[] controls(){if(mode>=15)return new String[]{"Tap or say A, B or C"};switch(mode){
  case 14:return new String[]{"Say or type country"};
@@ -419,14 +419,14 @@ final class MiniGame {
  float escapeContact(){return 2.65f;}
   float windowOpens(){return soundJump()?(microphoneMode?2.05f+(stage-1)*.0125f-.15f*(pace()-1):highJump()?2.05f+(stage-1)*.02f:2.15f+(stage-1)*.01f):(mode==1?1:1.2f)+(stage-1)*.06f;}
  float windowCloses(){return soundJump()?(microphoneMode?2.30f-(stage-1)*.01f-.15f*(pace()-1):2.45f-(stage-1)*.02f):Math.min(mode==1?escapeContact():Float.POSITIVE_INFINITY,(mode==1?3:2.8f)-(stage-1)*.06f);}
- float cueTimeout(){return mode==2?9-(stage-1)*1.4f:mode==9?9-(stage-1)*.6f:7-(stage-1)*.65f;}
+ float cueTimeout(){return mode==2?Math.max(2.6f,9-(stage-1)*1.4f):mode==9?9-(stage-1)*.6f:7-(stage-1)*.65f;}
  float stackSpeed(){return 1.8f+(stage-1)*.1f;}
- float gateApproach(){return 5.5f-(stage-1)*.6f;}
+ float gateApproach(){return Math.max(2.6f,5.5f-(stage-1)*.6f);}
  float voiceApproach(){return 4-(stage-1)*.2f;}
  float glowLow(){return .22f+(stage-1)*.02f;}
  float glowHigh(){return .78f-(stage-1)*.02f;}
  float snackWindowOpens(){return .9f+(stage-1)*.06f;}
- float snackWindowCloses(){return 2.4f-(stage-1)*.06f;}
+ float snackWindowCloses(){return Math.max(snackWindowOpens()+.55f,2.4f-(stage-1)*.06f);}
  float stackTolerance(){return .3f-(stage-1)*.025f;}
  float powerTolerance(){return .12f-(stage-1)*.01f;}
  float voiceTolerance(){return .25f-(stage-1)*.02f;}
@@ -434,11 +434,11 @@ final class MiniGame {
  int voiceTarget(){return 8;}
  float glowRequired(){return 1.5f+(stage-1)*.15f;}
  float pace(){return paceAtStage(stage);}
- static float paceAtStage(int stage){switch(stage){case 2:return 1.25f;case 3:return 1.5f;case 4:return 1.8f;case 5:return 2.1f;default:return 1;}}
- int extrasTarget(){return stage==5?6:5;}
+ static float paceAtStage(int stage){switch(stage){case 2:return 1.25f;case 3:return 1.5f;case 4:return 1.8f;case 5:return 2.1f;case 6:return 2.25f;case 7:return 2.4f;default:return 1;}}
+ int extrasTarget(){return stage>=5?6:5;}
  String paceLabel(){return String.format(java.util.Locale.US,"%.2fx",pace());}
  String nextPaceLabel(){return String.format(java.util.Locale.US,"%.2fx",paceAtStage(nextRunStage()));}
- String stageName(){if(mode==3)return VoiceCourse.world(stage);if(GameSections.applies(mode))return GameSections.at(mode,stage).name;return new String[]{"First steps","Find your rhythm","Growing confidence","Mastery","Grand finale"}[stage-1];}
+ String stageName(){if(mode==3)return VoiceCourse.world(stage);if(GameSections.applies(mode))return GameSections.at(mode,stage).name;return new String[]{"First steps","Find your rhythm","Growing confidence","Mastery","Grand finale","Extreme trial","Legend run"}[stage-1];}
  float corridor(){if(mode==3)return VoiceCourse.target(stage,encounter,phase);return .5f+(float)Math.sin((encounter+stage-1)*1.7)*(.15f+(stage-1)*.02f);}
 
  void stopRound(){if(!finished){finished=true;won=false;stopped=true;feedback="Round stopped";}}

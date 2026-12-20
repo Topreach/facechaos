@@ -10,7 +10,7 @@ final class VoiceCourseArt {
  private void box(Canvas c,float x,float y,float w,float h,int color,float radius){if(h<=0)return;p.setShader(null);p.setColor(color);c.drawRoundRect(x,y,x+w,y+h,radius,radius,p);}
  private void triangle(Canvas c,float x,float y,float w,float h,int color){p.setColor(color);path.reset();path.moveTo(x,y+h);path.lineTo(x+w/2,y);path.lineTo(x+w,y+h);path.close();c.drawPath(path,p);}
  void backdrop(Canvas c,MiniGame g,float top,float bottom){
-  int world=g.stage-1;
+  int world=Math.min(4,g.stage-1);
   p.setShader(new LinearGradient(0,top,0,bottom,SKY[world],FLOOR[world],Shader.TileMode.CLAMP));c.drawRoundRect(10,top-14,380,bottom+45,18,18,p);p.setShader(null);
   c.save();c.clipRect(10,top-14,380,bottom+45);
   for(int i=-1;i<7;i++){
