@@ -27,7 +27,7 @@
     <string name="fc_finishing">Finalisation</string>
     <string name="fc_stop">Arrêter</string>
     <string name="fc_got_it">Compris</string>
-    <string name="fc_record_silent">Enregistrer une vidéo (sans son)</string>
+    <string name="fc_record_silent">Enregistrer une vidéo</string>
     <string name="fc_no_clips">Pas encore de vidéos. Activez l’enregistrement, choisissez un jeu et appuyez sur Démarrer. Vos vidéos terminées apparaîtront ici.</string>
     <string name="fc_instructions">Voir les consignes</string>
     <string name="fc_face_mode">Commandes faciales (bêta)</string>
@@ -43,7 +43,7 @@
     <string name="fc_delete_confirm">Supprimer cette vidéo locale ?</string>
     <string name="fc_delete">Supprimer</string>
     <string name="fc_keep">Garder</string>
-    <string name="fc_review_note">Caméra et jeu dans une vidéo muette, conservée dans Face Chaos. L’enregistrement en galerie crée une copie dans Movies / Face Chaos. Vous décidez de publier dans l’application choisie.</string>
+    <string name="fc_review_note">Caméra, jeu et votre voix dans une vidéo conservée dans Face Chaos. L’enregistrement en galerie crée une copie dans Movies / Face Chaos. Vous décidez de publier dans l’application choisie.</string>
     <string name="fc_rating_thanks">Merci - note enregistrée sur ce téléphone</string>
     <string name="fc_hold_tip">Les réponses vocales restent en anglais</string>
     <string name="fc_language_sub">Choisissez votre langue de jeu</string>
@@ -96,13 +96,13 @@
     <string name="fc_share_video">Partagez votre vidéo de jeu</string>
     <string name="fc_other_apps">Autres applications</string>
     <string name="fc_your_videos">Vos vidéos</string>
-    <string name="fc_storage_info">Les vidéos restent dans Face Chaos. Ouvrez Mes vidéos pour les revoir, partager ou supprimer. Enregistrer en galerie les copie dans Movies / Face Chaos. La désinstallation supprime les originaux, mais pas les copies en galerie. Les vidéos sont muettes et rien n’est envoyé automatiquement.</string>
+    <string name="fc_storage_info">Les vidéos restent dans Face Chaos. Ouvrez Mes vidéos pour les revoir, partager ou supprimer. Enregistrer en galerie les copie dans Movies / Face Chaos. La désinstallation supprime les originaux, mais pas les copies en galerie. Les clips incluent votre voix quand le micro est autorisé et rien n’est envoyé automatiquement.</string>
     <string name="fc_face_controls">Jouer avec les expressions du visage (bêta)</string>
     <string name="fc_head_controls">Jouer avec les mouvements de tête</string>
     <string name="fc_sound_controls">Jouer avec le son (micro facultatif)</string>
     <string name="fc_voice_controls">Utiliser ma voix (micro du téléphone)</string>
-    <string name="fc_record_round">Enregistrer ma manche (sans son)</string>
-    <string name="fc_calibration_tip">Détendez le visage pour le calibrage et restez silencieux un instant pour le micro. Revenez au repos entre les expressions. Inutile de crier. Les vidéos sont muettes.</string>
+    <string name="fc_record_round">Enregistrer ma manche</string>
+    <string name="fc_calibration_tip">Détendez le visage pour le calibrage et restez silencieux un instant pour le micro. Revenez au repos entre les expressions. Inutile de crier. Les enregistrements incluent votre voix quand le micro est autorisé.</string>
     <string name="fc_ready">Départ dans %1$d</string>
     <string name="fc_stage_complete">Étape %1$d terminée !</string>
     <string name="fc_stage_summary">Étape %1$d sur 5 · Vitesse %2$s · Objectif %3$d</string>
@@ -245,7 +245,7 @@
     <string name="fc_stay">Rester</string>
     <string name="fc_speech_unavailable">Reconnaissance vocale indisponible</string>
     <string name="fc_stages_note">Termine les étapes dans l\'ordre. En cas d\'échec, Réessayer reprend à l\'étape 1.</string>
-    <string name="fc_sounds_note">Les effets et la musique se coupent pendant les manches au micro pour ne pas déclencher les contrôles sonores. Les jingles de résultat jouent quand même. Les vidéos restent silencieuses.</string>
+    <string name="fc_sounds_note">Les effets et la musique se coupent pendant les manches au micro pour ne pas déclencher les contrôles sonores. Les jingles de résultat jouent quand même. Les vidéos incluent votre voix quand le micro est autorisé.</string>
     <string name="fc_cat_face">VISAGE</string>
     <string name="fc_cat_sound">SON</string>
     <string name="fc_cat_head">TÊTE</string>
@@ -295,7 +295,7 @@
     <string name="fc_look_neutral">Neutre</string>
     <string name="fc_spoken_quiz">Répondez au quiz (micro)</string>
     <string name="fc_spoken_flag">Dites les noms de pays (micro)</string>
-    <string name="fc_silent_video">vidéo silencieuse</string>
+    <string name="fc_silent_video">avec le son</string>
     <string name="fc_encourage_win">Continue - la prochaine étape t\'attend !</string>
     <string name="fc_encourage_final">Tu as terminé toutes les étapes - un vrai champion !</string>
     <string name="fc_encourage_lost">Presque ! Chaque essai te rend plus fort - réessaie !</string>

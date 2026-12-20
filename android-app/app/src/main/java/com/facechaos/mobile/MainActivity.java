@@ -35,7 +35,7 @@ import android.widget.Toast;
 import android.widget.ScrollView;
 import android.graphics.drawable.GradientDrawable;
 
-/** Camera games with local face, head and sound controls, plus optional silent video recording. */
+/** Camera games with local face, head and sound controls, plus optional video recording with the microphone. */
 public final class MainActivity extends Activity {
     private SelfieCamera camera;
     private GameAudio gameAudio;
@@ -169,8 +169,8 @@ public final class MainActivity extends Activity {
         });
         controls.addView(permission);
         recordSwitch = new Switch(this);
-        recordSwitch.setText(AppText.t(MainActivity.this,"Record video (silent)"));recordSwitch.setTextColor(Color.WHITE);recordSwitch.setTextSize(13);
-        recordSwitch.setOnCheckedChangeListener((button,checked)->updateCaptureControls());
+        recordSwitch.setText(AppText.t(MainActivity.this,"Record video"));recordSwitch.setTextColor(Color.WHITE);recordSwitch.setTextSize(13);
+        recordSwitch.setOnCheckedChangeListener((button,checked)->{if(checked&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},15);updateCaptureControls();});
         controls.addView(recordSwitch,new LinearLayout.LayoutParams(-1,dp(42)));
         recordState = new TextView(this);recordState.setTextColor(Color.WHITE);recordState.setTextSize(13);recordState.setGravity(Gravity.CENTER);
         recordState.setVisibility(View.GONE);controls.addView(recordState);
@@ -486,7 +486,7 @@ public final class MainActivity extends Activity {
         Switch music=new Switch(this);music.setText(AppText.t(MainActivity.this,"Background music"));music.setChecked(gameAudio.music());body.addView(music);
         effects.setOnCheckedChangeListener((button,value)->gameAudio.settings(value,music.isChecked()));music.setOnCheckedChangeListener((button,value)->gameAudio.settings(effects.isChecked(),value));
         Button previewSound=new Button(this);previewSound.setText(AppText.t(MainActivity.this,"Preview game sounds"));previewSound.setOnClickListener(v->gameAudio.preview());body.addView(previewSound);
-        body.addView(sheetText("Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips remain silent.",14,0xFF526765));
+        body.addView(sheetText("Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips include your voice when the microphone is allowed.",14,0xFF526765));
         AlertDialog sound=new AlertDialog.Builder(this,android.R.style.Theme_Material_Light_Dialog_Alert).setTitle(AppText.t(MainActivity.this,"Sounds")).setView(body).setPositiveButton(AppText.t(MainActivity.this,"Done"),null).create();sound.setOnDismissListener(dialog->{if(resumed)setRoundPaused(wasPaused);});sound.show();
     }
     private void showTouchControls(boolean wasPaused) {
@@ -705,10 +705,10 @@ public final class MainActivity extends Activity {
             if(AppText.english(this))if(MiniGame.requiresMicrophone(entry.id)){body.addView(sheetText("Microphone required - sound controls only. Nothing to tap during flight.",14,0xFF52736B));}
         else if(MiniGame.supportsMicrophone(entry.id)){
             Switch soundMode=new Switch(this);soundMode.setText(AppText.t(this,entry.id==3||entry.id==8||entry.id==9||entry.id==12?"Use my voice (phone microphone)":"Play with sound (optional microphone)"));soundMode.setTextColor(0xFF173E42);soundMode.setChecked(soundChoice(entry.id));soundMode.setOnCheckedChangeListener((button,checked)->rememberSoundChoice(entry.id,checked));body.addView(soundMode);
-            if(AppText.english(this))body.addView(sheetText("Stay quiet for the first second to set the sound level. Microphone samples stay on this phone and are discarded. Video clips remain silent. Switch off to play entirely by touch. No external microphone or headset is needed for sound mode; the phone microphone is enough.",13,0xFF52736B));
+            if(AppText.english(this))body.addView(sheetText("Stay quiet for the first second to set the sound level. Microphone samples stay on this phone and are discarded. Recorded clips include your voice when the microphone is allowed. Switch off to play entirely by touch. No external microphone or headset is needed for sound mode; the phone microphone is enough.",13,0xFF52736B));
         }
         if(entry.id==14){Switch spoken=new Switch(this);spoken.setText(AppText.t(MainActivity.this,"Say country names (microphone)"));spoken.setTextColor(0xFF173E42);spoken.setChecked(quizVoice);spoken.setOnCheckedChangeListener((button,checked)->quizVoice=checked);body.addView(spoken);}
-        Switch roundRecording=new Switch(this);roundRecording.setText(AppText.t(MainActivity.this,"Record my round (silent)"));roundRecording.setTextColor(0xFF173E42);roundRecording.setPadding(dp(10),dp(12),dp(10),dp(12));roundRecording.setChecked(recordSwitch.isChecked());
+        Switch roundRecording=new Switch(this);roundRecording.setText(AppText.t(MainActivity.this,"Record my round"));roundRecording.setTextColor(0xFF173E42);roundRecording.setPadding(dp(10),dp(12),dp(10),dp(12));roundRecording.setChecked(recordSwitch.isChecked());
         roundRecording.setOnCheckedChangeListener((button,checked)->recordSwitch.setChecked(checked));body.addView(roundRecording);
         body.addView(sheetText(getString(R.string.fc_record_session_note),12,0xFF52736B));
         scroll.addView(body);shell.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
@@ -839,7 +839,7 @@ public final class MainActivity extends Activity {
             recordState.setVisibility(View.VISIBLE);
             long ms=recordingStart==0?0:SystemClock.elapsedRealtime()-recordingStart-pausedTime-(pauseStart==0?0:SystemClock.elapsedRealtime()-pauseStart);
             String timer=String.format(Locale.US,"%02d:%02d",Math.max(0,ms)/60000,Math.max(0,ms)/1000%60);
-            recordState.setText(preparingVideo?"Preparing video...":finishingVideo?"Finishing clip...":(paused?"Paused ":"REC ")+timer+"  - silent video");
+            recordState.setText(preparingVideo?"Preparing video...":finishingVideo?"Finishing clip...":(paused?"Paused ":"REC ")+timer+"  - "+AppText.t(this,"sound on"));
             recordState.setTextColor(paused?0xFFFFD66D:0xFFFFA9BA);
         }else recordState.setVisibility(View.GONE);
     }
@@ -857,8 +857,9 @@ public final class MainActivity extends Activity {
         recordedWidth=quality.width;recordedHeight=quality.height;
         File file=new File(folder,"facechaos_"+System.currentTimeMillis()+".mp4");
         preparingVideo=true;finishingVideo=false;recordingStart=0;pausedTime=0;pauseStart=0;updateCaptureControls();
+        boolean audio=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED;
         VideoEncoder[] owner=new VideoEncoder[1];
-        encoder=owner[0]=new VideoEncoder(file,recordedWidth,recordedHeight,quality.bitrate,new VideoEncoder.Listener(){
+        encoder=owner[0]=new VideoEncoder(file,recordedWidth,recordedHeight,quality.bitrate,audio,new VideoEncoder.Listener(){
             @Override public void ready(){
                 if(encoder!=owner[0])return;
                 preparingVideo=false;
@@ -1018,6 +1019,7 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy(){if(guidedTour!=null)guidedTour.close();if(tourLibrary!=null)tourLibrary.dismiss();if(faceDialog!=null)faceDialog.dismiss();if(soundPractice!=null)soundPractice.close();if(gameAudio!=null)gameAudio.release();super.onDestroy();}
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] grants) {
         super.onRequestPermissionsResult(request, permissions, grants);
+        if(request==15){updateCaptureControls();return;}
         if(request==14){if(soundPractice!=null&&resumed)soundPractice.resume();return;}
         if(request==10){cameraPermissionPending=false;ui.postDelayed(this::maybeShowGuidedIntro,300);}
         if((request==11||request==12||request==13)&&permissionGeneration!=gameGeneration)return;

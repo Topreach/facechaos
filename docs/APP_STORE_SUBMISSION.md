@@ -69,6 +69,17 @@ EAS Submit for upload, iPad support stays on.
 - [ ] Content rights; support URL (topreach.github.io/facechaos)
 - [ ] Share URL: swap APP_URL to apps.apple.com link once the app is live
 
+## Post-submission (information-needed round)
+
+- Reviewer asked for context + a device screen recording (Guideline 2.1).
+  Answers for items 2-7 are now in the App Review notes field via
+  PATCH /v1/appStoreReviewDetails/a4a964c8. The recording + reply go through
+  Resolution Center (web-only, no API).
+- Recordings now include microphone audio (AAC, both platforms) - clips are
+  TikTok-style shareable takes; privacy page updated to say so.
+- Quiz instruction-banner overlap fixed: InstructionPanel skipped for
+  mode>=14 in GameOverlay.onDraw + AppleRules.render (card is self-contained).
+
 ## Before submitting
 
 - [ ] First iPad screenshot pass (supportsTablet is ON)

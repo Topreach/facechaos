@@ -189,11 +189,11 @@
   "pt": "Entendi"
  },
  "record_silent": {
-  "en": "Record video (silent)",
-  "ar": "تسجيل فيديو (بلا صوت)",
-  "fr": "Enregistrer une vidéo (sans son)",
-  "es": "Grabar vídeo (sin sonido)",
-  "pt": "Gravar vídeo (sem som)"
+  "en": "Record video",
+  "ar": "تسجيل فيديو",
+  "fr": "Enregistrer une vidéo",
+  "es": "Grabar vídeo",
+  "pt": "Gravar vídeo"
  },
  "no_clips": {
   "en": "No clips yet. Turn on Record video, choose a game and press Start. Finished recordings will appear here.",
@@ -301,11 +301,11 @@
   "pt": "Manter"
  },
  "review_note": {
-  "en": "Camera + game - silent video. Saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.",
-  "ar": "الكاميرا واللعبة في فيديو بلا صوت محفوظ داخل Face Chaos. الحفظ في المعرض ينسخه إلى Movies / Face Chaos. المشاركة تفتح التطبيق الذي تختاره وأنت تقرر النشر.",
-  "fr": "Caméra et jeu dans une vidéo muette, conservée dans Face Chaos. L’enregistrement en galerie crée une copie dans Movies / Face Chaos. Vous décidez de publier dans l’application choisie.",
-  "es": "Cámara y juego en un vídeo silencioso guardado en Face Chaos. Guardar en Galería crea una copia en Movies / Face Chaos. Compartir abre la aplicación elegida; tú decides si publicas.",
-  "pt": "Câmera e jogo em vídeo silencioso salvo no Face Chaos. Salvar na Galeria cria uma cópia em Movies / Face Chaos. Compartilhar abre o aplicativo escolhido; você decide se publica."
+  "en": "Camera + game + your voice - saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.",
+  "ar": "الكاميرا واللعبة وصوتك في فيديو محفوظ داخل Face Chaos. الحفظ في المعرض ينسخه إلى Movies / Face Chaos. المشاركة تفتح التطبيق الذي تختاره وأنت تقرر النشر.",
+  "fr": "Caméra, jeu et votre voix dans une vidéo conservée dans Face Chaos. L’enregistrement en galerie crée une copie dans Movies / Face Chaos. Vous décidez de publier dans l’application choisie.",
+  "es": "Cámara, juego y tu voz en un vídeo guardado en Face Chaos. Guardar en Galería crea una copia en Movies / Face Chaos. Compartir abre la aplicación elegida; tú decides si publicas.",
+  "pt": "Câmera, jogo e sua voz em vídeo salvo no Face Chaos. Salvar na Galeria cria uma cópia em Movies / Face Chaos. Compartilhar abre o aplicativo escolhido; você decide se publica."
  },
  "rating_thanks": {
   "en": "Thank you - rating saved on this phone",
@@ -672,11 +672,11 @@
   "pt": "Seus vídeos"
  },
  "storage_info": {
-  "en": "Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Videos are currently silent and nothing is uploaded automatically.",
-  "ar": "تبقى التسجيلات داخل Face Chaos. افتح تسجيلاتي للمشاهدة أو المشاركة أو الحذف. اضغط حفظ في المعرض لنسخ الفيديو إلى Movies / Face Chaos. تُحذف النسخ الأصلية عند إزالة التطبيق، وتبقى نسخ المعرض. الفيديوهات حاليًا بلا صوت ولا تُرفع تلقائيًا.",
-  "fr": "Les vidéos restent dans Face Chaos. Ouvrez Mes vidéos pour les revoir, partager ou supprimer. Enregistrer en galerie les copie dans Movies / Face Chaos. La désinstallation supprime les originaux, mais pas les copies en galerie. Les vidéos sont muettes et rien n’est envoyé automatiquement.",
-  "es": "Las grabaciones permanecen en Face Chaos. Abre Mis grabaciones para verlas, compartirlas o borrarlas. Guardar en Galería crea una copia en Movies / Face Chaos. Al desinstalar se borran los originales, pero se conservan las copias en Galería. Los vídeos son silenciosos y no se suben automáticamente.",
-  "pt": "As gravações ficam no Face Chaos. Abra Minhas gravações para rever, compartilhar ou excluir. Salvar na Galeria cria uma cópia em Movies / Face Chaos. A desinstalação remove os originais, mas mantém as cópias na Galeria. Os vídeos são silenciosos e nada é enviado automaticamente."
+  "en": "Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Clips include your microphone audio when allowed and nothing is uploaded automatically.",
+  "ar": "تبقى التسجيلات داخل Face Chaos. افتح تسجيلاتي للمشاهدة أو المشاركة أو الحذف. اضغط حفظ في المعرض لنسخ الفيديو إلى Movies / Face Chaos. تُحذف النسخ الأصلية عند إزالة التطبيق، وتبقى نسخ المعرض. تتضمن المقاطع صوت الميكروفون عند السماح ولا تُرفع تلقائيًا.",
+  "fr": "Les vidéos restent dans Face Chaos. Ouvrez Mes vidéos pour les revoir, partager ou supprimer. Enregistrer en galerie les copie dans Movies / Face Chaos. La désinstallation supprime les originaux, mais pas les copies en galerie. Les clips incluent votre voix quand le micro est autorisé et rien n’est envoyé automatiquement.",
+  "es": "Las grabaciones permanecen en Face Chaos. Abre Mis grabaciones para verlas, compartirlas o borrarlas. Guardar en Galería crea una copia en Movies / Face Chaos. Al desinstalar se borran los originales, pero se conservan las copias en Galería. Los clips incluyen tu voz cuando el micrófono está permitido y no se suben automáticamente.",
+  "pt": "As gravações ficam no Face Chaos. Abra Minhas gravações para rever, compartilhar ou excluir. Salvar na Galeria cria uma cópia em Movies / Face Chaos. A desinstalação remove os originais, mas mantém as cópias na Galeria. Os clipes incluem sua voz quando o microfone é permitido e nada é enviado automaticamente."
  },
  "face_controls": {
   "en": "Play with facial expressions (beta)",
@@ -707,18 +707,18 @@
   "pt": "Usar minha voz (microfone do celular)"
  },
  "record_round": {
-  "en": "Record my round (silent)",
-  "ar": "تسجيل جولتي (بلا صوت)",
-  "fr": "Enregistrer ma manche (sans son)",
-  "es": "Grabar mi ronda (sin sonido)",
-  "pt": "Gravar minha rodada (sem som)"
+  "en": "Record my round",
+  "ar": "تسجيل جولتي",
+  "fr": "Enregistrer ma manche",
+  "es": "Grabar mi ronda",
+  "pt": "Gravar minha rodada"
  },
  "calibration_tip": {
-  "en": "Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Videos are currently silent.",
-  "ar": "استرخِ لمعايرة الوجه، والتزم الهدوء قليلًا لمعايرة الميكروفون. أعد وجهك للوضع الطبيعي بين التعابير. لا حاجة للصراخ. الفيديوهات حاليًا بلا صوت.",
-  "fr": "Détendez le visage pour le calibrage et restez silencieux un instant pour le micro. Revenez au repos entre les expressions. Inutile de crier. Les vidéos sont muettes.",
-  "es": "Relaja el rostro para calibrarlo y guarda silencio un momento para calibrar el micrófono. Vuelve a una expresión neutra entre gestos. No hace falta gritar. Los vídeos son silenciosos.",
-  "pt": "Relaxe o rosto para calibrar e fique em silêncio por um instante para calibrar o microfone. Volte à expressão neutra entre os gestos. Não é preciso gritar. Os vídeos são silenciosos."
+  "en": "Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Recordings include your voice when the microphone is allowed.",
+  "ar": "استرخِ لمعايرة الوجه، والتزم الهدوء قليلًا لمعايرة الميكروفون. أعد وجهك للوضع الطبيعي بين التعابير. لا حاجة للصراخ. تتضمن التسجيلات صوتك عند السماح بالميكروفون.",
+  "fr": "Détendez le visage pour le calibrage et restez silencieux un instant pour le micro. Revenez au repos entre les expressions. Inutile de crier. Les enregistrements incluent votre voix quand le micro est autorisé.",
+  "es": "Relaja el rostro para calibrarlo y guarda silencio un momento para calibrar el micrófono. Vuelve a una expresión neutra entre gestos. No hace falta gritar. Las grabaciones incluyen tu voz cuando el micrófono está permitido.",
+  "pt": "Relaxe o rosto para a calibração e fique em silêncio um instante para o microfone. Volte ao neutro entre as expressões. Não precisa gritar. As gravações incluem sua voz quando o microfone é permitido."
  },
  "ready": {
   "en": "Ready in %1$d",
@@ -1715,11 +1715,11 @@
   "pt": "Conclua as fases em ordem. Se falhar, Tentar novamente recomeça na fase 1."
  },
  "sounds_note": {
-  "en": "Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips remain silent.",
-  "ar": "تتوقف المؤثرات والموسيقى أثناء جولات الميكروفون لتجنب تفعيل أدوات التحكم الصوتية. تستمر ألحان النتيجة. تبقى المقاطع المسجلة صامتة.",
-  "fr": "Les effets et la musique se coupent pendant les manches au micro pour ne pas déclencher les contrôles sonores. Les jingles de résultat jouent quand même. Les vidéos restent silencieuses.",
-  "es": "Los efectos y la música se pausan en las rondas con micrófono para no activar los controles de sonido. Los jingles de resultado suenan igual. Los clips grabados son silenciosos.",
-  "pt": "Efeitos e música pausam em rodadas com microfone para não acionar os controles de som. Os jingles de resultado tocam normalmente. Os clipes gravados ficam sem som."
+  "en": "Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips include your voice when the microphone is allowed.",
+  "ar": "تتوقف المؤثرات والموسيقى أثناء جولات الميكروفون لتجنب تفعيل أدوات التحكم الصوتية. تستمر ألحان النتيجة. تتضمن المقاطع المسجلة صوتك عند السماح بالميكروفون.",
+  "fr": "Les effets et la musique se coupent pendant les manches au micro pour ne pas déclencher les contrôles sonores. Les jingles de résultat jouent quand même. Les vidéos incluent votre voix quand le micro est autorisé.",
+  "es": "Los efectos y la música se pausan en las rondas con micrófono para no activar los controles de sonido. Los jingles de resultado suenan igual. Los clips grabados incluyen tu voz cuando el micrófono está permitido.",
+  "pt": "Efeitos e música pausam em rodadas com microfone para não acionar os controles de som. Os jingles de resultado tocam normalmente. Os clipes gravados incluem sua voz quando o microfone é permitido."
  },
  "cat_face": {
   "en": "FACE",
@@ -2065,11 +2065,11 @@
   "pt": "Diga nomes de países (microfone)"
  },
  "silent_video": {
-  "en": "silent video",
-  "ar": "فيديو صامت",
-  "fr": "vidéo silencieuse",
-  "es": "vídeo silencioso",
-  "pt": "vídeo silencioso"
+  "en": "sound on",
+  "ar": "بالصوت",
+  "fr": "avec le son",
+  "es": "con sonido",
+  "pt": "com som"
  },
  "encourage_win": {
   "en": "Keep going - the next stage is waiting for you!",
@@ -2338,11 +2338,11 @@
   "pt": "Crie um vídeo de reações"
  },
  "rv_record_help": {
-  "en": "Choose Record my round before Start. The circle pauses/resumes play and an active take; Stop finalizes the take. My recordings lets you replay, save to Gallery or share with another app. Clips are silent. Nothing is posted automatically.",
-  "ar": "اختر تسجيل الجولة قبل البدء. توقف الدائرة اللعب والتسجيل مؤقتاً وتستأنفهما، وينهي زر الإيقاف التسجيل. تتيح تسجيلاتي العرض والحفظ في المعرض والمشاركة. المقاطع صامتة ولا تُنشر تلقائياً.",
-  "fr": "Activez l’enregistrement avant Démarrer. Le cercle met en pause/reprend le jeu et la prise ; Arrêter finalise la vidéo. Mes vidéos permet de revoir, enregistrer dans la galerie ou partager. Les clips sont muets et rien n’est publié automatiquement.",
-  "es": "Activa grabar la ronda antes de empezar. El círculo pausa y reanuda juego y grabación; Detener finaliza el vídeo. Mis grabaciones permite reproducir, guardar o compartir. Los vídeos son silenciosos y no se publican automáticamente.",
-  "pt": "Ative gravar a ronda antes de começar. O círculo pausa e retoma o jogo e a gravação; Parar finaliza o vídeo. As gravações permitem rever, guardar ou partilhar. Os vídeos são silenciosos e nada é publicado automaticamente."
+  "en": "Choose Record my round before Start. The circle pauses/resumes play and an active take; Stop finalizes the take. My recordings lets you replay, save to Gallery or share with another app. Clips include your voice when the microphone is allowed. Nothing is posted automatically.",
+  "ar": "اختر تسجيل الجولة قبل البدء. توقف الدائرة اللعب والتسجيل مؤقتاً وتستأنفهما، وينهي زر الإيقاف التسجيل. تتيح تسجيلاتي العرض والحفظ في المعرض والمشاركة. تتضمن المقاطع صوتك عند السماح بالميكروفون ولا تُنشر تلقائياً.",
+  "fr": "Activez l’enregistrement avant Démarrer. Le cercle met en pause/reprend le jeu et la prise ; Arrêter finalise la vidéo. Mes vidéos permet de revoir, enregistrer dans la galerie ou partager. Les clips incluent votre voix quand le micro est autorisé et rien n’est publié automatiquement.",
+  "es": "Activa grabar la ronda antes de empezar. El círculo pausa y reanuda juego y grabación; Detener finaliza el vídeo. Mis grabaciones permite reproducir, guardar o compartir. Los clips incluyen tu voz cuando el micrófono está permitido y no se publican automáticamente.",
+  "pt": "Ative gravar a ronda antes de começar. O círculo pausa e retoma o jogo e a gravação; Parar finaliza o vídeo. As gravações permitem rever, guardar ou partilhar. Os clipes incluem sua voz quando o microfone é permitido e nada é publicado automaticamente."
  },
  "rv_step": {
   "en": "Step %1$d of %2$d",

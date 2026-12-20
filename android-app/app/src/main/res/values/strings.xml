@@ -27,7 +27,7 @@
     <string name="fc_finishing">Finishing</string>
     <string name="fc_stop">Stop</string>
     <string name="fc_got_it">Got it</string>
-    <string name="fc_record_silent">Record video (silent)</string>
+    <string name="fc_record_silent">Record video</string>
     <string name="fc_no_clips">No clips yet. Turn on Record video, choose a game and press Start. Finished recordings will appear here.</string>
     <string name="fc_instructions">View instructions</string>
     <string name="fc_face_mode">Face controls (beta)</string>
@@ -43,7 +43,7 @@
     <string name="fc_delete_confirm">Delete this local clip?</string>
     <string name="fc_delete">Delete</string>
     <string name="fc_keep">Keep</string>
-    <string name="fc_review_note">Camera + game - silent video. Saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.</string>
+    <string name="fc_review_note">Camera + game + your voice - saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.</string>
     <string name="fc_rating_thanks">Thank you - rating saved on this phone</string>
     <string name="fc_hold_tip">Speech answers remain English</string>
     <string name="fc_language_sub">Choose the language you play in</string>
@@ -96,13 +96,13 @@
     <string name="fc_share_video">Share your game video</string>
     <string name="fc_other_apps">Other apps</string>
     <string name="fc_your_videos">Your videos</string>
-    <string name="fc_storage_info">Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Videos are currently silent and nothing is uploaded automatically.</string>
+    <string name="fc_storage_info">Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Clips include your microphone audio when allowed and nothing is uploaded automatically.</string>
     <string name="fc_face_controls">Play with facial expressions (beta)</string>
     <string name="fc_head_controls">Play with head steering</string>
     <string name="fc_sound_controls">Play with sound (optional microphone)</string>
     <string name="fc_voice_controls">Use my voice (phone microphone)</string>
-    <string name="fc_record_round">Record my round (silent)</string>
-    <string name="fc_calibration_tip">Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Videos are currently silent.</string>
+    <string name="fc_record_round">Record my round</string>
+    <string name="fc_calibration_tip">Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Recordings include your voice when the microphone is allowed.</string>
     <string name="fc_ready">Ready in %1$d</string>
     <string name="fc_stage_complete">Stage %1$d complete!</string>
     <string name="fc_stage_summary">Stage %1$d of 5 · Speed %2$s · Target %3$d</string>
@@ -245,7 +245,7 @@
     <string name="fc_stay">Stay</string>
     <string name="fc_speech_unavailable">Speech unavailable</string>
     <string name="fc_stages_note">Clear stages in order. If a run fails, Try again starts at Stage 1.</string>
-    <string name="fc_sounds_note">Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips remain silent.</string>
+    <string name="fc_sounds_note">Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips include your voice when the microphone is allowed.</string>
     <string name="fc_cat_face">FACE</string>
     <string name="fc_cat_sound">SOUND</string>
     <string name="fc_cat_head">HEAD</string>
@@ -295,7 +295,7 @@
     <string name="fc_look_neutral">Neutral</string>
     <string name="fc_spoken_quiz">Say quiz answers (microphone)</string>
     <string name="fc_spoken_flag">Say country names (microphone)</string>
-    <string name="fc_silent_video">silent video</string>
+    <string name="fc_silent_video">sound on</string>
     <string name="fc_encourage_win">Keep going - the next stage is waiting for you!</string>
     <string name="fc_encourage_final">You cleared every stage - a true champion!</string>
     <string name="fc_encourage_lost">So close! Every try makes you sharper - go again!</string>

@@ -27,7 +27,7 @@
     <string name="fc_finishing">Finalizando</string>
     <string name="fc_stop">Detener</string>
     <string name="fc_got_it">Entendido</string>
-    <string name="fc_record_silent">Grabar vídeo (sin sonido)</string>
+    <string name="fc_record_silent">Grabar vídeo</string>
     <string name="fc_no_clips">Aún no hay vídeos. Activa la grabación, elige un juego y pulsa Empezar. Las grabaciones terminadas aparecerán aquí.</string>
     <string name="fc_instructions">Ver instrucciones</string>
     <string name="fc_face_mode">Controles faciales (beta)</string>
@@ -43,7 +43,7 @@
     <string name="fc_delete_confirm">¿Eliminar este vídeo local?</string>
     <string name="fc_delete">Eliminar</string>
     <string name="fc_keep">Conservar</string>
-    <string name="fc_review_note">Cámara y juego en un vídeo silencioso guardado en Face Chaos. Guardar en Galería crea una copia en Movies / Face Chaos. Compartir abre la aplicación elegida; tú decides si publicas.</string>
+    <string name="fc_review_note">Cámara, juego y tu voz en un vídeo guardado en Face Chaos. Guardar en Galería crea una copia en Movies / Face Chaos. Compartir abre la aplicación elegida; tú decides si publicas.</string>
     <string name="fc_rating_thanks">Gracias: valoración guardada en este teléfono</string>
     <string name="fc_hold_tip">Las respuestas habladas siguen en inglés</string>
     <string name="fc_language_sub">Elige el idioma para jugar</string>
@@ -96,13 +96,13 @@
     <string name="fc_share_video">Comparte tu vídeo de juego</string>
     <string name="fc_other_apps">Otras aplicaciones</string>
     <string name="fc_your_videos">Tus vídeos</string>
-    <string name="fc_storage_info">Las grabaciones permanecen en Face Chaos. Abre Mis grabaciones para verlas, compartirlas o borrarlas. Guardar en Galería crea una copia en Movies / Face Chaos. Al desinstalar se borran los originales, pero se conservan las copias en Galería. Los vídeos son silenciosos y no se suben automáticamente.</string>
+    <string name="fc_storage_info">Las grabaciones permanecen en Face Chaos. Abre Mis grabaciones para verlas, compartirlas o borrarlas. Guardar en Galería crea una copia en Movies / Face Chaos. Al desinstalar se borran los originales, pero se conservan las copias en Galería. Los clips incluyen tu voz cuando el micrófono está permitido y no se suben automáticamente.</string>
     <string name="fc_face_controls">Jugar con expresiones faciales (beta)</string>
     <string name="fc_head_controls">Jugar moviendo la cabeza</string>
     <string name="fc_sound_controls">Jugar con sonido (micrófono opcional)</string>
     <string name="fc_voice_controls">Usar mi voz (micrófono del teléfono)</string>
-    <string name="fc_record_round">Grabar mi ronda (sin sonido)</string>
-    <string name="fc_calibration_tip">Relaja el rostro para calibrarlo y guarda silencio un momento para calibrar el micrófono. Vuelve a una expresión neutra entre gestos. No hace falta gritar. Los vídeos son silenciosos.</string>
+    <string name="fc_record_round">Grabar mi ronda</string>
+    <string name="fc_calibration_tip">Relaja el rostro para calibrarlo y guarda silencio un momento para calibrar el micrófono. Vuelve a una expresión neutra entre gestos. No hace falta gritar. Las grabaciones incluyen tu voz cuando el micrófono está permitido.</string>
     <string name="fc_ready">Empieza en %1$d</string>
     <string name="fc_stage_complete">¡Etapa %1$d completada!</string>
     <string name="fc_stage_summary">Etapa %1$d de 5 · Velocidad %2$s · Objetivo %3$d</string>
@@ -245,7 +245,7 @@
     <string name="fc_stay">Quedarse</string>
     <string name="fc_speech_unavailable">Voz no disponible</string>
     <string name="fc_stages_note">Completa las etapas en orden. Si fallas, Reintentar empieza en la etapa 1.</string>
-    <string name="fc_sounds_note">Los efectos y la música se pausan en las rondas con micrófono para no activar los controles de sonido. Los jingles de resultado suenan igual. Los clips grabados son silenciosos.</string>
+    <string name="fc_sounds_note">Los efectos y la música se pausan en las rondas con micrófono para no activar los controles de sonido. Los jingles de resultado suenan igual. Los clips grabados incluyen tu voz cuando el micrófono está permitido.</string>
     <string name="fc_cat_face">ROSTRO</string>
     <string name="fc_cat_sound">SONIDO</string>
     <string name="fc_cat_head">CABEZA</string>
@@ -295,7 +295,7 @@
     <string name="fc_look_neutral">Neutro</string>
     <string name="fc_spoken_quiz">Responde al quiz (micrófono)</string>
     <string name="fc_spoken_flag">Di nombres de países (micrófono)</string>
-    <string name="fc_silent_video">vídeo silencioso</string>
+    <string name="fc_silent_video">con sonido</string>
     <string name="fc_encourage_win">¡Sigue así - la siguiente etapa te espera!</string>
     <string name="fc_encourage_final">¡Completaste todas las etapas - un verdadero campeón!</string>
     <string name="fc_encourage_lost">¡Casi lo logras! Cada intento te hace mejor - inténtalo de nuevo.</string>

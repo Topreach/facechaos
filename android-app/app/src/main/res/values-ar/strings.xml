@@ -27,7 +27,7 @@
     <string name="fc_finishing">جارٍ الإنهاء</string>
     <string name="fc_stop">إيقاف</string>
     <string name="fc_got_it">فهمت</string>
-    <string name="fc_record_silent">تسجيل فيديو (بلا صوت)</string>
+    <string name="fc_record_silent">تسجيل فيديو</string>
     <string name="fc_no_clips">لا توجد مقاطع بعد. فعّل تسجيل الفيديو واختر لعبة واضغط ابدأ. ستظهر التسجيلات المكتملة هنا.</string>
     <string name="fc_instructions">عرض التعليمات</string>
     <string name="fc_face_mode">تحكم الوجه (تجريبي)</string>
@@ -43,7 +43,7 @@
     <string name="fc_delete_confirm">هل تريد حذف المقطع المحلي؟</string>
     <string name="fc_delete">حذف</string>
     <string name="fc_keep">إبقاء</string>
-    <string name="fc_review_note">الكاميرا واللعبة في فيديو بلا صوت محفوظ داخل Face Chaos. الحفظ في المعرض ينسخه إلى Movies / Face Chaos. المشاركة تفتح التطبيق الذي تختاره وأنت تقرر النشر.</string>
+    <string name="fc_review_note">الكاميرا واللعبة وصوتك في فيديو محفوظ داخل Face Chaos. الحفظ في المعرض ينسخه إلى Movies / Face Chaos. المشاركة تفتح التطبيق الذي تختاره وأنت تقرر النشر.</string>
     <string name="fc_rating_thanks">شكرًا - حُفظ التقييم على هذا الهاتف</string>
     <string name="fc_hold_tip">إجابات الكلام ما زالت بالإنجليزية</string>
     <string name="fc_language_sub">اختر لغة اللعب</string>
@@ -96,13 +96,13 @@
     <string name="fc_share_video">شارك فيديو لعبك</string>
     <string name="fc_other_apps">تطبيقات أخرى</string>
     <string name="fc_your_videos">فيديوهاتك</string>
-    <string name="fc_storage_info">تبقى التسجيلات داخل Face Chaos. افتح تسجيلاتي للمشاهدة أو المشاركة أو الحذف. اضغط حفظ في المعرض لنسخ الفيديو إلى Movies / Face Chaos. تُحذف النسخ الأصلية عند إزالة التطبيق، وتبقى نسخ المعرض. الفيديوهات حاليًا بلا صوت ولا تُرفع تلقائيًا.</string>
+    <string name="fc_storage_info">تبقى التسجيلات داخل Face Chaos. افتح تسجيلاتي للمشاهدة أو المشاركة أو الحذف. اضغط حفظ في المعرض لنسخ الفيديو إلى Movies / Face Chaos. تُحذف النسخ الأصلية عند إزالة التطبيق، وتبقى نسخ المعرض. تتضمن المقاطع صوت الميكروفون عند السماح ولا تُرفع تلقائيًا.</string>
     <string name="fc_face_controls">اللعب بتعابير الوجه (تجريبي)</string>
     <string name="fc_head_controls">اللعب بتحريك الرأس</string>
     <string name="fc_sound_controls">اللعب بالصوت (ميكروفون اختياري)</string>
     <string name="fc_voice_controls">استخدام صوتي (ميكروفون الهاتف)</string>
-    <string name="fc_record_round">تسجيل جولتي (بلا صوت)</string>
-    <string name="fc_calibration_tip">استرخِ لمعايرة الوجه، والتزم الهدوء قليلًا لمعايرة الميكروفون. أعد وجهك للوضع الطبيعي بين التعابير. لا حاجة للصراخ. الفيديوهات حاليًا بلا صوت.</string>
+    <string name="fc_record_round">تسجيل جولتي</string>
+    <string name="fc_calibration_tip">استرخِ لمعايرة الوجه، والتزم الهدوء قليلًا لمعايرة الميكروفون. أعد وجهك للوضع الطبيعي بين التعابير. لا حاجة للصراخ. تتضمن التسجيلات صوتك عند السماح بالميكروفون.</string>
     <string name="fc_ready">البدء خلال %1$d</string>
     <string name="fc_stage_complete">اكتملت المرحلة %1$d!</string>
     <string name="fc_stage_summary">المرحلة %1$d من ٥ · السرعة %2$s · الهدف %3$d</string>
@@ -245,7 +245,7 @@
     <string name="fc_stay">ابقَ</string>
     <string name="fc_speech_unavailable">التعرف على الكلام غير متاح</string>
     <string name="fc_stages_note">أكمل المراحل بالترتيب. إذا فشلت المحاولة، تبدأ إعادة المحاولة من المرحلة 1.</string>
-    <string name="fc_sounds_note">تتوقف المؤثرات والموسيقى أثناء جولات الميكروفون لتجنب تفعيل أدوات التحكم الصوتية. تستمر ألحان النتيجة. تبقى المقاطع المسجلة صامتة.</string>
+    <string name="fc_sounds_note">تتوقف المؤثرات والموسيقى أثناء جولات الميكروفون لتجنب تفعيل أدوات التحكم الصوتية. تستمر ألحان النتيجة. تتضمن المقاطع المسجلة صوتك عند السماح بالميكروفون.</string>
     <string name="fc_cat_face">وجه</string>
     <string name="fc_cat_sound">صوت</string>
     <string name="fc_cat_head">رأس</string>
@@ -295,7 +295,7 @@
     <string name="fc_look_neutral">محايد</string>
     <string name="fc_spoken_quiz">أجب على الأسئلة صوتيًا (الميكروفون)</string>
     <string name="fc_spoken_flag">قل أسماء الدول (الميكروفون)</string>
-    <string name="fc_silent_video">فيديو صامت</string>
+    <string name="fc_silent_video">بالصوت</string>
     <string name="fc_encourage_win">واصل - المرحلة التالية في انتظارك!</string>
     <string name="fc_encourage_final">أكملت كل المراحل - بطل حقيقي!</string>
     <string name="fc_encourage_lost">اقتربت كثيرًا! كل محاولة تجعلك أقوى - حاول مجددًا!</string>

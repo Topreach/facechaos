@@ -27,7 +27,7 @@
     <string name="fc_finishing">Finalizando</string>
     <string name="fc_stop">Parar</string>
     <string name="fc_got_it">Entendi</string>
-    <string name="fc_record_silent">Gravar vídeo (sem som)</string>
+    <string name="fc_record_silent">Gravar vídeo</string>
     <string name="fc_no_clips">Ainda não há vídeos. Ative a gravação, escolha um jogo e toque em Iniciar. As gravações concluídas aparecerão aqui.</string>
     <string name="fc_instructions">Ver instruções</string>
     <string name="fc_face_mode">Controles faciais (beta)</string>
@@ -43,7 +43,7 @@
     <string name="fc_delete_confirm">Excluir este vídeo local?</string>
     <string name="fc_delete">Excluir</string>
     <string name="fc_keep">Manter</string>
-    <string name="fc_review_note">Câmera e jogo em vídeo silencioso salvo no Face Chaos. Salvar na Galeria cria uma cópia em Movies / Face Chaos. Compartilhar abre o aplicativo escolhido; você decide se publica.</string>
+    <string name="fc_review_note">Câmera, jogo e sua voz em vídeo salvo no Face Chaos. Salvar na Galeria cria uma cópia em Movies / Face Chaos. Compartilhar abre o aplicativo escolhido; você decide se publica.</string>
     <string name="fc_rating_thanks">Obrigado: avaliação salva neste celular</string>
     <string name="fc_hold_tip">As respostas faladas continuam em inglês</string>
     <string name="fc_language_sub">Escolha o idioma para jogar</string>
@@ -96,13 +96,13 @@
     <string name="fc_share_video">Compartilhe seu vídeo de jogo</string>
     <string name="fc_other_apps">Outros aplicativos</string>
     <string name="fc_your_videos">Seus vídeos</string>
-    <string name="fc_storage_info">As gravações ficam no Face Chaos. Abra Minhas gravações para rever, compartilhar ou excluir. Salvar na Galeria cria uma cópia em Movies / Face Chaos. A desinstalação remove os originais, mas mantém as cópias na Galeria. Os vídeos são silenciosos e nada é enviado automaticamente.</string>
+    <string name="fc_storage_info">As gravações ficam no Face Chaos. Abra Minhas gravações para rever, compartilhar ou excluir. Salvar na Galeria cria uma cópia em Movies / Face Chaos. A desinstalação remove os originais, mas mantém as cópias na Galeria. Os clipes incluem sua voz quando o microfone é permitido e nada é enviado automaticamente.</string>
     <string name="fc_face_controls">Jogar com expressões faciais (beta)</string>
     <string name="fc_head_controls">Jogar movendo a cabeça</string>
     <string name="fc_sound_controls">Jogar com som (microfone opcional)</string>
     <string name="fc_voice_controls">Usar minha voz (microfone do celular)</string>
-    <string name="fc_record_round">Gravar minha rodada (sem som)</string>
-    <string name="fc_calibration_tip">Relaxe o rosto para calibrar e fique em silêncio por um instante para calibrar o microfone. Volte à expressão neutra entre os gestos. Não é preciso gritar. Os vídeos são silenciosos.</string>
+    <string name="fc_record_round">Gravar minha rodada</string>
+    <string name="fc_calibration_tip">Relaxe o rosto para a calibração e fique em silêncio um instante para o microfone. Volte ao neutro entre as expressões. Não precisa gritar. As gravações incluem sua voz quando o microfone é permitido.</string>
     <string name="fc_ready">Começa em %1$d</string>
     <string name="fc_stage_complete">Fase %1$d concluída!</string>
     <string name="fc_stage_summary">Fase %1$d de 5 · Velocidade %2$s · Meta %3$d</string>
@@ -245,7 +245,7 @@
     <string name="fc_stay">Ficar</string>
     <string name="fc_speech_unavailable">Voz indisponível</string>
     <string name="fc_stages_note">Conclua as fases em ordem. Se falhar, Tentar novamente recomeça na fase 1.</string>
-    <string name="fc_sounds_note">Efeitos e música pausam em rodadas com microfone para não acionar os controles de som. Os jingles de resultado tocam normalmente. Os clipes gravados ficam sem som.</string>
+    <string name="fc_sounds_note">Efeitos e música pausam em rodadas com microfone para não acionar os controles de som. Os jingles de resultado tocam normalmente. Os clipes gravados incluem sua voz quando o microfone é permitido.</string>
     <string name="fc_cat_face">ROSTO</string>
     <string name="fc_cat_sound">SOM</string>
     <string name="fc_cat_head">CABEÇA</string>
@@ -295,7 +295,7 @@
     <string name="fc_look_neutral">Neutro</string>
     <string name="fc_spoken_quiz">Responda ao quiz (microfone)</string>
     <string name="fc_spoken_flag">Diga nomes de países (microfone)</string>
-    <string name="fc_silent_video">vídeo silencioso</string>
+    <string name="fc_silent_video">com som</string>
     <string name="fc_encourage_win">Continue - a próxima fase espera por você!</string>
     <string name="fc_encourage_final">Você concluiu todas as fases - um verdadeiro campeão!</string>
     <string name="fc_encourage_lost">Quase lá! Cada tentativa te deixa melhor - tente de novo!</string>

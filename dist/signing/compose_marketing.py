@@ -37,7 +37,7 @@ def sparkle(d, cx, cy, r, color):
     d.polygon(pts, fill=color)
 
 
-def backdrop(size):
+def backdrop(size, wide=False):
     w, h = size
     top = np.array(TEAL_TOP, np.float32)
     bot = np.array(TEAL_BOT, np.float32)
@@ -45,21 +45,37 @@ def backdrop(size):
     arr = np.repeat(top + (bot - top) * t, w, axis=1).astype(np.uint8)
     img = Image.fromarray(arr, 'RGB').convert('RGBA')
     d = ImageDraw.Draw(img)
-    # swoosh arcs clipped by canvas edges
-    for (cx, cy, rad, wid, col) in [
-        (-w * .18, h * .30, w * .42, w * .045, MINT + (200,)),
-        (w * 1.05, h * .16, w * .34, w * .05, YELLOW + (180,)),
-        (w * 1.08, h * .62, w * .40, w * .06, MINT + (150,)),
-        (-w * .06, h * .82, w * .30, w * .04, YELLOW + (160,)),
-        (w * .5, h * 1.18, w * .75, w * .05, LAV + (120,)),
-    ]:
+    if wide:
+        arcs = [
+            (-w * .02, h * -.55, w * .10, w * .012, YELLOW + (170,)),
+            (w * .30, h * 1.55, w * .35, w * .015, MINT + (140,)),
+            (w * .40, h * 1.60, w * .30, w * .012, LAV + (110,)),
+            (w * .96, h * -.35, w * .18, w * .015, MINT + (170,)),
+            (w * 1.04, h * .45, w * .16, w * .013, YELLOW + (160,)),
+            (w * .92, h * 1.30, w * .22, w * .014, YELLOW + (150,)),
+        ]
+        sparks = [
+            (w * .03, h * .10, w * .008, YELLOW), (w * .42, h * .16, w * .007, WHITE),
+            (w * .50, h * .88, w * .009, YELLOW), (w * .24, h * .92, w * .006, LAV),
+            (w * .58, h * .10, w * .007, WHITE), (w * .97, h * .82, w * .008, MINT),
+        ]
+    else:
+        arcs = [
+            (-w * .18, h * .30, w * .42, w * .045, MINT + (200,)),
+            (w * 1.05, h * .16, w * .34, w * .05, YELLOW + (180,)),
+            (w * 1.08, h * .62, w * .40, w * .06, MINT + (150,)),
+            (-w * .06, h * .82, w * .30, w * .04, YELLOW + (160,)),
+            (w * .5, h * 1.18, w * .75, w * .05, LAV + (120,)),
+        ]
+        sparks = [
+            (w * .08, h * .20, w * .028, YELLOW), (w * .90, h * .12, w * .032, YELLOW),
+            (w * .82, h * .34, w * .02, WHITE), (w * .10, h * .56, w * .022, YELLOW),
+            (w * .94, h * .70, w * .026, WHITE), (w * .06, h * .74, w * .018, LAV),
+            (w * .30, h * .90, w * .02, YELLOW), (w * .70, h * .92, w * .026, MINT),
+        ]
+    for (cx, cy, rad, wid, col) in arcs:
         d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=col, width=int(wid))
-    for (cx, cy, r, col) in [
-        (w * .08, h * .20, w * .028, YELLOW), (w * .90, h * .12, w * .032, YELLOW),
-        (w * .82, h * .34, w * .02, WHITE), (w * .10, h * .56, w * .022, YELLOW),
-        (w * .94, h * .70, w * .026, WHITE), (w * .06, h * .74, w * .018, LAV),
-        (w * .30, h * .90, w * .02, YELLOW), (w * .70, h * .92, w * .026, MINT),
-    ]:
+    for (cx, cy, r, col) in sparks:
         sparkle(d, cx, cy, r, col + (255,))
     return img
 
@@ -192,6 +208,41 @@ def build(name, lines, sub, trim, canvas):
     return img
 
 
+def banner(name, canvas=(3840, 1646)):
+    """Product-page header creative: logo + headline left, phone mockup right."""
+    w, h = canvas
+    img = backdrop(canvas, wide=True)
+    d = ImageDraw.Draw(img)
+    lm = int(w * .07)
+    logo(d, lm + w * .07, h * .17, w * .016)
+    yy = h * .26
+    f = font(ARIBLK, h * .115)
+    d.text((lm, yy), 'MAKE A FACE.', font=f, fill=WHITE,
+           stroke_width=int(h * .005), stroke_fill=(6, 30, 25))
+    d.text((lm, yy + h * .14), 'BEAT THE CHAOS.', font=f, fill=YELLOW,
+           stroke_width=int(h * .005), stroke_fill=(6, 30, 25))
+    d.text((lm, yy + h * .31), '29 hands-free mini-games - play with your face, head and voice.',
+           font=font(SEGB, h * .045), fill=(240, 244, 240))
+    d.text((lm, yy + h * .40), 'No touch needed. Record and share the fun.',
+           font=font(SEGB, h * .045), fill=MINT)
+    # phone mockup, right side, slight bleed off the bottom edge
+    fh = int(h * 1.25)
+    inner = int(fh * .012)
+    ih = fh - 2 * inner
+    iw = int(ih * WORLD_W / WORLD_H)
+    fw = iw + inner * 2
+    fx = int(w * .62)
+    fy = int(h * .09)
+    d.rounded_rectangle((fx, fy, fx + fw, fy + fh), fw * .09, fill=CREAM)
+    d.rounded_rectangle((fx + inner, fy + inner, fx + fw - inner, fy + fh - inner),
+                        fw * .07, fill=(8, 30, 26))
+    content = interior(name, iw, ih, False)
+    mask = Image.new('L', (iw, ih), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, iw, ih), fw * .06, fill=255)
+    img.paste(content, (fx + inner, fy + inner), mask)
+    return img
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for name, lines, sub, trim in SHOTS:
@@ -200,3 +251,7 @@ if __name__ == '__main__':
             p = os.path.join(OUT, f'{prefix}_{name}.png')
             img.convert('RGB').save(p)
             print(p)
+    if len(sys.argv) > 1 and sys.argv[1] == 'banner':
+        p = os.path.join(OUT, 'header_3840x1646.png')
+        banner('gates').convert('RGB').save(p)
+        print(p)

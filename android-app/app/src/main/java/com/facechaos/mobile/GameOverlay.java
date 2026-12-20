@@ -54,7 +54,7 @@ final class GameOverlay extends View {
    if(emojiRenderer==null)emojiRenderer=new EmojiGatesRenderer(getContext());
    OverlayLayout layout=new OverlayLayout(h,bottomReserved/scale,game.mode);
    emojiRenderer.draw(c,game,h,-1000,bottomReserved/scale);
-   emojiRenderer.status(c,game,top/scale);if(!faceCheckOpen)instructions.draw(c,game,layout,detectedFaceBottom<0?-1:detectedFaceBottom*h);
+   emojiRenderer.status(c,game,top/scale);if(!faceCheckOpen&&game.mode<14)instructions.draw(c,game,layout,detectedFaceBottom<0?-1:detectedFaceBottom*h);
    c.restore();if(isShown()&&!game.finished&&!game.paused)postInvalidateOnAnimation();return;
   }
   card(c,14,y,362,87,0xD4172C32);text(c,GameCatalog.ALL[game.mode].name,28,y+29,23,Color.WHITE);text(c,"Score "+game.score+"   |   "+game.hearts+" hearts",28,y+53,14,accent);text(c,"Touch preview",28,y+73,12,0xFFCBD9D3);

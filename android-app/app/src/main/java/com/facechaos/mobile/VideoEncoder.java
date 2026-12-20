@@ -9,7 +9,7 @@ import java.io.File;
 import java.nio.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Encodes only frames supplied by our app. No screen projection, microphone or network. */
+/** Encodes only frames supplied by our app. No screen projection or network. */
 final class VideoEncoder {
     interface Listener { void ready(); void complete(File file, int frames); void failed(String message); }
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -18,6 +18,7 @@ final class VideoEncoder {
     private final Listener listener;
     private final File file;
     private final int width,height,bitrate;
+    private final boolean withAudio;
     private final AtomicBoolean busy=new AtomicBoolean();
     private volatile boolean stopping,started,paused;
     private MediaRecorder recorder;
@@ -29,8 +30,8 @@ final class VideoEncoder {
     private FloatBuffer vertices,coords;
     private boolean allocated,overlayAllocated,terminal;
 
-    VideoEncoder(File file,int width,int height,Listener listener){this(file,width,height,RecordingQuality.bitrate(width,height),listener);}
-    VideoEncoder(File file,int width,int height,int bitrate,Listener listener){this.file=file;this.width=width;this.height=height;this.bitrate=bitrate;this.listener=listener;}
+    VideoEncoder(File file,int width,int height,Listener listener){this(file,width,height,RecordingQuality.bitrate(width,height),false,listener);}
+    VideoEncoder(File file,int width,int height,int bitrate,boolean audio,Listener listener){this.file=file;this.width=width;this.height=height;this.bitrate=bitrate;this.withAudio=audio;this.listener=listener;}
     void start(){thread.start();worker=new Handler(thread.getLooper());worker.post(()->{
         try{prepare();if(!stopping){started=true;main.post(listener::ready);}}catch(Exception error){fail("Video could not start on this device. Play-only mode remains available.");}
     });}
@@ -64,8 +65,10 @@ final class VideoEncoder {
     }
     private void prepare() throws Exception {
         recorder=new MediaRecorder();
+        if(withAudio)recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
         recorder.setVideoSource(MediaRecorder.VideoSource.SURFACE);
         recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+        if(withAudio){recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);recorder.setAudioEncodingBitRate(128000);recorder.setAudioSamplingRate(44100);recorder.setAudioChannels(1);}
         recorder.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
         recorder.setVideoSize(width,height);recorder.setVideoFrameRate(RecordingQuality.FPS);
         recorder.setVideoEncodingBitRate(bitrate);recorder.setOutputFile(file.getAbsolutePath());

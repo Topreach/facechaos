@@ -1,7 +1,8 @@
 package com.facechaos.mobile;
 import android.graphics.*;
 
-/** All player-facing reaction cues sit immediately above the game, never over the selfie. */
+/** All player-facing reaction cues sit immediately above the game, never over the selfie.
+ *  Quiz modes (14+) skip this panel: their question card already carries status and hints. */
 final class InstructionPanel {
  private final android.content.Context context;
  InstructionPanel(android.content.Context context){this.context=context;}

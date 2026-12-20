@@ -46,7 +46,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var previewFrames = 0, previewFPS = 0
   private var capturedTotal = 0, renderedTotal = 0, displayedTotal = 0, previewAttached = false
   private var hero = 0.0, velocity = 0.0, obstacle = 700.0, accepted = 0
-  private var writer: AVAssetWriter?, input: AVAssetWriterInput?, adaptor: AVAssetWriterInputPixelBufferAdaptor?
+  private var writer: AVAssetWriter?, input: AVAssetWriterInput?, audioTrack: AVAssetWriterInput?, adaptor: AVAssetWriterInputPixelBufferAdaptor?
+  private var audioTime = 0.0
   private var stage = 1, coins = 0, best = UserDefaults.standard.integer(forKey: "courseBest")
   private var lookMode = UserDefaults.standard.integer(forKey: "lookMode")
   private var lookIntensity = UserDefaults.standard.object(forKey: "lookIntensity") as? Double ?? 0.55
@@ -316,7 +317,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     return engine
   }
   private func removeMicrophone() {
-    guard microphone else {return}
+    // The mic also feeds an in-progress clip; keep it attached until the take ends.
+    guard microphone, writer == nil else {return}
     session.beginConfiguration()
     for input in session.inputs where (input as? AVCaptureDeviceInput)?.device.hasMediaType(.audio)==true {session.removeInput(input)}
     for output in session.outputs where output is AVCaptureAudioDataOutput {session.removeOutput(output)}
@@ -496,7 +498,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     queue.async { [weak self] in self?.androidAudio?.stop(); self?.finishRecording(); self?.session.stopRunning(); self?.previousTime = nil }
   }
   func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-    if output is AVCaptureAudioDataOutput { speech.append(sampleBuffer); measureSound(sampleBuffer); return }
+    if output is AVCaptureAudioDataOutput { recordAudio(sampleBuffer); speech.append(sampleBuffer); measureSound(sampleBuffer); return }
     guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
     lastBufferW = CVPixelBufferGetWidth(buffer); lastBufferH = CVPixelBufferGetHeight(buffer)
     let now = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
@@ -720,12 +722,30 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       track.expectsMediaDataInRealTime = true
       guard asset.canAdd(track) else { throw problem("Video encoder cannot attach output") }
       asset.add(track)
+      // Voice track: mic samples are retimed onto a contiguous timeline matching the
+      // video's active-time base, so pauses drop audio the same way they drop frames.
+      let audio = AVAssetWriterInput(mediaType: .audio, outputSettings: [AVFormatIDKey: kAudioFormatMPEG4AAC,AVSampleRateKey: 44100,AVNumberOfChannelsKey: 1,AVEncoderBitRateKey: 96000])
+      audio.expectsMediaDataInRealTime = true
+      if asset.canAdd(audio) { asset.add(audio); audioTrack = audio }
+      if !microphone { Task { try? await self.enableSound() } }
       let pixels = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: track, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,kCVPixelBufferWidthKey as String: 720,kCVPixelBufferHeightKey as String: Int(size.height),kCVPixelBufferIOSurfacePropertiesKey as String: [:]])
       guard asset.startWriting() else { throw asset.error ?? problem("Encoder could not start") }
       asset.startSession(atSourceTime: .zero)
       writer = asset; input = track; adaptor = pixels; recordingURL = url
-      recordingBase = activeTime; lastPTS = .invalid; written = 0; dropped = 0; errorMessage = ""
+      recordingBase = activeTime; lastPTS = .invalid; written = 0; dropped = 0; audioTime = 0; errorMessage = ""
     } catch { fail(error.localizedDescription) }
+  }
+  private func recordAudio(_ buffer: CMSampleBuffer) {
+    guard audioTrack != nil, !paused else { return }
+    recordQueue.async { [weak self] in
+      guard let self, let track = self.audioTrack, track.isReadyForMoreMediaData else { return }
+      let duration = CMSampleBufferGetDuration(buffer)
+      let seconds = duration.isValid && duration.seconds.isFinite ? duration.seconds : 0.023
+      var timing = CMSampleTimingInfo(duration: CMTime(seconds: seconds, preferredTimescale: 44100), presentationTimeStamp: CMTime(seconds: self.audioTime, preferredTimescale: 44100), decodeTimeStamp: .invalid)
+      var copy: CMSampleBuffer?
+      guard CMSampleBufferCreateCopyWithNewTiming(allocator: kCFAllocatorDefault, sampleBuffer: buffer, sampleTimingEntryCount: 1, sampleTimingArray: &timing, sampleBufferOut: &copy) == noErr, let copy else { return }
+      if track.append(copy) { self.audioTime += seconds }
+    }
   }
   /// Runs on recordQueue — never block the capture queue with composite/encode work.
   private func writeFrame(_ photo:CGImage,_ overlay:UIImage,seconds:Double) {
@@ -744,8 +764,9 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   }
   private func finishRecording() {
     guard let asset = writer, let track = input, let url = recordingURL else { return }
-    writer = nil; input = nil; adaptor = nil; recordingURL = nil; finalizing = true
-    if written > 0 && asset.status == .writing { asset.endSession(atSourceTime: CMTimeAdd(lastPTS,CMTime(value: 1,timescale: 30))) }
+    let audio = audioTrack
+    writer = nil; input = nil; audioTrack = nil; adaptor = nil; recordingURL = nil; finalizing = true
+    if written > 0 && asset.status == .writing { asset.endSession(atSourceTime: CMTimeMaximum(CMTimeAdd(lastPTS,CMTime(value: 1,timescale: 30)),CMTime(seconds: audioTime + 0.05,preferredTimescale: 600))) }
     let completed: () -> Void = { [weak self] in
       guard let self else { return }
       self.queue.async {
@@ -761,7 +782,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         self.emit()
       }
     }
-    if asset.status == .writing { track.markAsFinished(); asset.finishWriting(completionHandler: completed) }
+    if asset.status == .writing { track.markAsFinished(); audio?.markAsFinished(); asset.finishWriting(completionHandler: completed) }
     else { completed() }
   }
   private func savePhotos() {

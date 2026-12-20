@@ -69,7 +69,7 @@ public final class AppleRules {
   android.graphics.Canvas c=new android.graphics.Canvas();
   renderer.draw(c,game,(float)height,-1000,(float)controls);
   renderer.status(c,game,(float)safeTop);
-  instructions.draw(c,game,new OverlayLayout((float)height,(float)controls,game.mode),(float)faceBottom);
+  if(game.mode<14)instructions.draw(c,game,new OverlayLayout((float)height,(float)controls,game.mode),(float)faceBottom);
   return c.json();
  }
  @JSExport public static int create(int mode,int seed,int stage,int carriedCoins){

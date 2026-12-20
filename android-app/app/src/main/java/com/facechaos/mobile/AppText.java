@@ -31,7 +31,7 @@ final class AppText {
   case "Finishing":return c.getString(R.string.fc_finishing);
   case "Stop":return c.getString(R.string.fc_stop);
   case "Got it":return c.getString(R.string.fc_got_it);
-  case "Record video (silent)":return c.getString(R.string.fc_record_silent);
+  case "Record video":return c.getString(R.string.fc_record_silent);
   case "No clips yet. Turn on Record video, choose a game and press Start. Finished recordings will appear here.":return c.getString(R.string.fc_no_clips);
   case "View instructions":return c.getString(R.string.fc_instructions);
   case "Face controls (beta)":return c.getString(R.string.fc_face_mode);
@@ -47,7 +47,7 @@ final class AppText {
   case "Delete this local clip?":return c.getString(R.string.fc_delete_confirm);
   case "Delete":return c.getString(R.string.fc_delete);
   case "Keep":return c.getString(R.string.fc_keep);
-  case "Camera + game - silent video. Saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.":return c.getString(R.string.fc_review_note);
+  case "Camera + game + your voice - saved inside Face Chaos. Save to Gallery copies it to Movies / Face Chaos. Share opens your chosen app; you decide whether to post.":return c.getString(R.string.fc_review_note);
   case "Thank you - rating saved on this phone":return c.getString(R.string.fc_rating_thanks);
   case "Speech answers remain English":return c.getString(R.string.fc_hold_tip);
   case "Choose the language you play in":return c.getString(R.string.fc_language_sub);
@@ -100,13 +100,13 @@ final class AppText {
   case "Share your game video":return c.getString(R.string.fc_share_video);
   case "Other apps":return c.getString(R.string.fc_other_apps);
   case "Your videos":return c.getString(R.string.fc_your_videos);
-  case "Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Videos are currently silent and nothing is uploaded automatically.":return c.getString(R.string.fc_storage_info);
+  case "Recordings stay inside Face Chaos. Open My recordings to replay, share or delete them. Tap Save to Gallery to copy a video to Movies / Face Chaos. Local originals are removed if the app is uninstalled; Gallery copies remain. Clips include your microphone audio when allowed and nothing is uploaded automatically.":return c.getString(R.string.fc_storage_info);
   case "Play with facial expressions (beta)":return c.getString(R.string.fc_face_controls);
   case "Play with head steering":return c.getString(R.string.fc_head_controls);
   case "Play with sound (optional microphone)":return c.getString(R.string.fc_sound_controls);
   case "Use my voice (phone microphone)":return c.getString(R.string.fc_voice_controls);
-  case "Record my round (silent)":return c.getString(R.string.fc_record_round);
-  case "Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Videos are currently silent.":return c.getString(R.string.fc_calibration_tip);
+  case "Record my round":return c.getString(R.string.fc_record_round);
+  case "Relax for face calibration. Stay quiet briefly for microphone calibration. Return to neutral between expressions. No shouting is needed. Recordings include your voice when the microphone is allowed.":return c.getString(R.string.fc_calibration_tip);
   case "Ready in %1$d":return c.getString(R.string.fc_ready);
   case "Stage %1$d complete!":return c.getString(R.string.fc_stage_complete);
   case "Stage %1$d of 5 \u00b7 Speed %2$s \u00b7 Target %3$d":return c.getString(R.string.fc_stage_summary);
@@ -249,7 +249,7 @@ final class AppText {
   case "Stay":return c.getString(R.string.fc_stay);
   case "Speech unavailable":return c.getString(R.string.fc_speech_unavailable);
   case "Clear stages in order. If a run fails, Try again starts at Stage 1.":return c.getString(R.string.fc_stages_note);
-  case "Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips remain silent.":return c.getString(R.string.fc_sounds_note);
+  case "Speaker effects and music pause during live microphone rounds to avoid triggering sound controls. Result jingles still play. Recorded clips include your voice when the microphone is allowed.":return c.getString(R.string.fc_sounds_note);
   case "FACE":return c.getString(R.string.fc_cat_face);
   case "SOUND":return c.getString(R.string.fc_cat_sound);
   case "HEAD":return c.getString(R.string.fc_cat_head);
@@ -299,7 +299,7 @@ final class AppText {
   case "Neutral":return c.getString(R.string.fc_look_neutral);
   case "Say quiz answers (microphone)":return c.getString(R.string.fc_spoken_quiz);
   case "Say country names (microphone)":return c.getString(R.string.fc_spoken_flag);
-  case "silent video":return c.getString(R.string.fc_silent_video);
+  case "sound on":return c.getString(R.string.fc_silent_video);
   case "Keep going - the next stage is waiting for you!":return c.getString(R.string.fc_encourage_win);
   case "You cleared every stage - a true champion!":return c.getString(R.string.fc_encourage_final);
   case "So close! Every try makes you sharper - go again!":return c.getString(R.string.fc_encourage_lost);
