@@ -79,6 +79,15 @@ EAS Submit for upload, iPad support stays on.
   TikTok-style shareable takes; privacy page updated to say so.
 - Quiz instruction-banner overlap fixed: InstructionPanel skipped for
   mode>=14 in GameOverlay.onDraw + AppleRules.render (card is self-contained).
+- Face cue: floating "make this face" bubble anchored above the player's
+  head (EmojiGatesRenderer.faceCue) - full face box plumbed via
+  GameOverlay.setFaceBox / LabEngine faceX+faceTop; render() signature is
+  now (height,safeTop,controls,faceBottom,faceX,faceTop,best).
+- Build 19 (commit c81513e: voice clips + face cue) uploaded via eas submit
+  2026-12-20, VALID as a442c891-ba78-4ce4-a390-011e08a3a42c, swapped into
+  the version-1.0 slot via PATCH appStoreVersions/relationships/build.
+  Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
+  UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
 ## Before submitting
 
