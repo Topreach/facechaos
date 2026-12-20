@@ -99,6 +99,11 @@ EAS Submit for upload, iPad support stays on.
   hardening) uploaded via eas submit 2026-12-20, VALID as
   be463cb1-af81-4366-a0a3-4f2278a62f7f, swapped into the version-1.0
   slot the same way (supersedes build 19).
+- Build 21 (commit 3cd11f5: widened closed-lip smile gate - MediaPipe
+  jawOpen lifts to ~.22 during a big grin, which sat between the old
+  .20 smile cap and the .28 mouth threshold in an unfireable dead zone)
+  uploaded via eas submit 2026-12-20, VALID as
+  ee1e0010-5989-470c-a6dc-66bc5bb1df56, swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
