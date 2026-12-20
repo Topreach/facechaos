@@ -538,7 +538,7 @@ public final class MainActivity extends Activity {
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){if(faceCheckText!=null)faceCheckText.setText(AppText.t(MainActivity.this,"Enable the camera to test facial controls. Touch play remains available."));overlay.game.faceMode=false;return;}
         final int generation=++faceGeneration;lastFaceResult=SystemClock.uptimeMillis();overlay.game.faceReady=false;overlay.game.faceStatus="Relax your face to calibrate";
         faceRecognition=new FaceRecognition(this,new FaceRecognition.Listener(){
-            public void bounds(float left,float top,float right,float bottom){ui.post(()->{if(generation==faceGeneration&&resumed&&(faceLab||!overlay.game.finished))overlay.setFaceBottom(bottom);});}
+            public void bounds(float left,float top,float right,float bottom){ui.post(()->{if(generation==faceGeneration&&resumed&&(faceLab||!overlay.game.finished))overlay.setFaceBox(left,top,right,bottom);});}
             public void result(boolean ready,String state,int action,String measurements){ui.post(()->{
                 if(generation!=faceGeneration||!resumed||!faceLab&&overlay.game.finished)return;lastFaceResult=SystemClock.uptimeMillis();if((overlay.game.mode==13&&!guidedFace))return;
                 if(faceLab&&action>=0&&action<faceTrialCounts.length)faceTrialCounts[action]++;
@@ -559,7 +559,7 @@ public final class MainActivity extends Activity {
         },(overlay.game.mode==13&&!guidedFace));faceRecognition.sensitivity=faceSensitivity;ui.removeCallbacks(faceFrame);ui.post(faceFrame);
     }
     private void readyHeadLost(){overlay.game.faceReady=false;overlay.game.faceStatus="Head camera interrupted - reconnect or use touch";overlay.invalidate();}
-    private void stopFaceRecognition(){faceGeneration++;ui.removeCallbacks(faceFrame);if(faceRecognition!=null){faceRecognition.close();faceRecognition=null;}if(overlay!=null){overlay.game.faceReady=false;overlay.setFaceBottom(-1);}}
+    private void stopFaceRecognition(){faceGeneration++;ui.removeCallbacks(faceFrame);if(faceRecognition!=null){faceRecognition.close();faceRecognition=null;}if(overlay!=null){overlay.game.faceReady=false;overlay.setFaceBox(-1,-1,-1,-1);}}
     private void applyInputMode(boolean microphoneMode,boolean stayPaused){
         if(MiniGame.requiresMicrophone(overlay.game.mode))microphoneMode=true;
         stopMicrophone();overlay.game.cancelTouch();

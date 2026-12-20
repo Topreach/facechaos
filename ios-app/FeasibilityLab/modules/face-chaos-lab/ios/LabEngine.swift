@@ -27,7 +27,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var soundInput = UserDefaults.standard.object(forKey:"soundInput") as? Bool ?? true
   private var reverseHead = UserDefaults.standard.bool(forKey:"reverseHead")
   private var guideGeneration = 0, guidePlaying = false
-  private var faceBottom = -1.0
+  private var faceBottom = -1.0, faceTop = -1.0, faceX = -1.0
   private var worldHeight = 844.0, safeTop = 59.0, controlsHeight = 145.0
   private var rules: SharedGameEngine?
   private var round: [String: Any] = [:]
@@ -592,6 +592,8 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       faceSamples=(result["samples"] as? NSNumber)?.intValue ?? 0
       faceStatus=result[mode==13 ? "headStatus":"status"] as? String ?? "Move into view"
       faceBottom=(reading["bottom"] as? NSNumber)?.doubleValue ?? -1
+      faceTop=(reading["top"] as? NSNumber)?.doubleValue ?? -1
+      faceX=(reading["noseX"] as? NSNumber)?.doubleValue ?? -1
       mouth=(reading["jawOpen"] as? NSNumber)?.doubleValue ?? 0
       width=((reading["mouthSmileLeft"] as? NSNumber)?.doubleValue ?? 0)+((reading["mouthSmileRight"] as? NSNumber)?.doubleValue ?? 0);width/=2
       teeth=(result["teeth"] as? NSNumber)?.doubleValue ?? 0;teethThreshold=(result["threshold"] as? NSNumber)?.doubleValue ?? 0.6
@@ -682,7 +684,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
     return UIGraphicsImageRenderer(size:size,format:format).image { drawing in
       guard game != "idle",let rules,let androidCanvas,mode>=0 else {return}
       do {
-        let commands=try rules.render(height:worldHeight,safeTop:safeTop,controls:controlsHeight,faceBottom:face ? faceBottom*worldHeight : -1,best:best)
+        let commands=try rules.render(height:worldHeight,safeTop:safeTop,controls:controlsHeight,faceBottom:face ? faceBottom*worldHeight : -1,faceX:face ? (1-faceX)*390 : -1,faceTop:face ? faceTop*worldHeight : -1,best:best)
         drawing.cgContext.saveGState();defer {drawing.cgContext.restoreGState()}
         drawing.cgContext.scaleBy(x:size.width/390,y:size.width/390)
         try androidCanvas.draw(commands,in:drawing.cgContext)

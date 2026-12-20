@@ -29,7 +29,7 @@ function draw(c,commands,images){for(const a of commands){const op=a[0];
  const sheet=createCanvas(1170,1800),sc=sheet.getContext('2d');sc.fillStyle='#eaf4ee';sc.fillRect(0,0,1170,1800);
  for(let mode=0;mode<15;mode++){
   const owner=rules.create(mode,321,1,0);rules.face(owner,true,true);rules.sound(owner,0,true);for(let i=0;i<65;i++)rules.step(owner,.05);
-  const commands=JSON.parse(rules.render(844,59,145,-1,0));
+  const commands=JSON.parse(rules.render(844,59,145,-1,-1,-1,0));
   const overlay=createCanvas(390,844),oc=overlay.getContext('2d');draw(oc,commands,images);
   if(oc.getImageData(195,200,1,1).data[3]!==0)throw new Error(`Mode ${mode} hides the player's central camera area`);
   const canvas=createCanvas(390,844),c=canvas.getContext('2d');c.fillStyle='#bdd6ce';c.fillRect(0,0,390,844);c.drawImage(overlay,0,0);

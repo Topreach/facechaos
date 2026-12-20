@@ -53,7 +53,7 @@ final class RecordingPlaybackCheck {
   File file=File.createTempFile("recording-check-",".mp4",check.getTargetContext().getCacheDir());
   CountDownLatch ready=new CountDownLatch(1),done=new CountDownLatch(1);
   AtomicReference<String> failure=new AtomicReference<>();
-  VideoEncoder encoder=new VideoEncoder(file,480,640,4_000_000,new VideoEncoder.Listener(){
+  VideoEncoder encoder=new VideoEncoder(file,480,640,4_000_000,false,new VideoEncoder.Listener(){
    public void ready(){ready.countDown();}
    public void complete(File clip,int frames){if(frames<20)failure.set("Too few encoded frames");done.countDown();}
    public void failed(String message){failure.set(message);ready.countDown();done.countDown();}

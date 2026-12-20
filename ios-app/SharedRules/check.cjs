@@ -81,7 +81,7 @@ for(let mode=0;mode<29;mode++)for(let stage=1;stage<=5;stage++){
  const owner=rules.create(mode,321,stage,0);rules.face(owner,true,true);rules.sound(owner,0,true);
  for(const seconds of [0,2.5,1]){
   tick(owner,seconds);
-  const before=snapshot(),commands=JSON.parse(rules.render(844,59,145,-1,0));
+  const before=snapshot(),commands=JSON.parse(rules.render(844,59,145,-1,-1,-1,0));
   assert(commands.length>20,`Missing original artwork for ${mode}/${stage}`);
   let depth=0;
   for(const c of commands){assert(c[0]>=0&&c[0]<=13);if(c[0]===0)depth++;if(c[0]===1)assert(--depth>=0);}

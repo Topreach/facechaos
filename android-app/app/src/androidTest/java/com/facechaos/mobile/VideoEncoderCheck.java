@@ -14,7 +14,7 @@ final class VideoEncoderCheck {
         RecordingQuality quality=RecordingQuality.choose(1080,2340);
         CountDownLatch ready=new CountDownLatch(1),done=new CountDownLatch(1);
         AtomicReference<String> error=new AtomicReference<>();
-        VideoEncoder encoder=new VideoEncoder(file,quality.width,quality.height,quality.bitrate,new VideoEncoder.Listener(){
+        VideoEncoder encoder=new VideoEncoder(file,quality.width,quality.height,quality.bitrate,false,new VideoEncoder.Listener(){
             public void ready(){ready.countDown();}
             public void complete(File output,int frames){if(frames<30)error.set("Too few encoded frames: "+frames);done.countDown();}
             public void failed(String message){error.set(message);ready.countDown();done.countDown();}

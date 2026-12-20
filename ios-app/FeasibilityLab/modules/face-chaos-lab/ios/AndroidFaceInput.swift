@@ -47,7 +47,7 @@ final class AndroidFaceInput {
     let image=try analysisImage(buffer)
     let result=try detector.detect(videoFrame:MPImage(pixelBuffer:image),timestampInMilliseconds:lastStamp)
     guard let points=result.faceLandmarks.first,points.count>454,let shapes=result.faceBlendshapes.first else {return ["present":0]}
-    var data:[String:Any]=["present":1,"noseX":points[1].x,"faceWidth":abs(points[454].x-points[234].x),"bottom":points.map{$0.y}.max() ?? 1]
+    var data:[String:Any]=["present":1,"noseX":points[1].x,"faceWidth":abs(points[454].x-points[234].x),"top":points.map{$0.y}.min() ?? 0,"bottom":points.map{$0.y}.max() ?? 1]
     for category in shapes.categories {if let name=category.categoryName {data[name]=category.score}}
     let width=CVPixelBufferGetWidth(image),height=CVPixelBufferGetHeight(image)
     let xs=inner.map{Double(points[$0].x)*Double(width)},ys=inner.map{Double(points[$0].y)*Double(height)}

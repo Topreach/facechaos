@@ -73,8 +73,8 @@ final class SharedGameEngine {
     }
     return result
   }
-  func render(height:Double,safeTop:Double,controls:Double,faceBottom:Double,best:Int) throws -> [[Any]] {
-    guard let text=try call("render",[height,safeTop,controls,faceBottom,best])?.toString(),let data=text.data(using:.utf8),let commands=try JSONSerialization.jsonObject(with:data) as? [[Any]] else {throw Self.error("Invalid Android drawing output")}
+  func render(height:Double,safeTop:Double,controls:Double,faceBottom:Double,faceX:Double,faceTop:Double,best:Int) throws -> [[Any]] {
+    guard let text=try call("render",[height,safeTop,controls,faceBottom,faceX,faceTop,best])?.toString(),let data=text.data(using:.utf8),let commands=try JSONSerialization.jsonObject(with:data) as? [[Any]] else {throw Self.error("Invalid Android drawing output")}
     return commands
   }
   func tutorial(mode:Int,stage:Int=1,action:Int = -1) throws -> [[Any]] {

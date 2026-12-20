@@ -10,7 +10,7 @@ const SFX = process.env.SFX || '';
 let owner = 0;
 function snap(){ return JSON.parse(rules.snapshot()); }
 function tick(n){ for (let i = 0; i < n; i++) rules.step(owner, .05); }
-function render(){ return rules.render(H, 59, 145, -1, 0); }
+function render(){ return rules.render(H, 59, 145, -1, -1, -1, 0); }
 function save(name, raw){
   const clean = raw.replace(/[\x00-\x1f]/g, ' ');
   fs.writeFileSync(path.join(outDir, name + SFX + '.json'), clean);

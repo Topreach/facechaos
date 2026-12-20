@@ -7,9 +7,15 @@ import android.view.View;
 final class GameOverlay extends View {
  private final Paint p=new Paint(3);
  private int top,bottomReserved;
- private float detectedFaceBottom=-1;
+ private float detectedFaceBottom=-1,detectedFaceTop=-1,detectedFaceCx=-1;
  private boolean faceCheckOpen;
- void setFaceBottom(float bottom){detectedFaceBottom=bottom;invalidate();}
+ void setFaceBox(float left,float top,float right,float bottom){
+  detectedFaceBottom=bottom;
+  detectedFaceTop=top;
+  // Camera preview is mirrored; image-space x maps to 1-x on screen.
+  detectedFaceCx=left>=0?1f-(left+right)/2f:-1;
+  invalidate();
+ }
  void setFaceCheckOpen(boolean open){faceCheckOpen=open;invalidate();}
  private long last;
  MiniGame game=new MiniGame(0);
@@ -55,6 +61,7 @@ final class GameOverlay extends View {
    OverlayLayout layout=new OverlayLayout(h,bottomReserved/scale,game.mode);
    emojiRenderer.draw(c,game,h,-1000,bottomReserved/scale);
    emojiRenderer.status(c,game,top/scale);if(!faceCheckOpen&&game.mode<14)instructions.draw(c,game,layout,detectedFaceBottom<0?-1:detectedFaceBottom*h);
+   if(game.mode<14)emojiRenderer.faceCue(c,game,detectedFaceCx*390,detectedFaceTop<0?-1:detectedFaceTop*h,top/scale);
    c.restore();if(isShown()&&!game.finished&&!game.paused)postInvalidateOnAnimation();return;
   }
   card(c,14,y,362,87,0xD4172C32);text(c,GameCatalog.ALL[game.mode].name,28,y+29,23,Color.WHITE);text(c,"Score "+game.score+"   |   "+game.hearts+" hearts",28,y+53,14,accent);text(c,"Touch preview",28,y+73,12,0xFFCBD9D3);

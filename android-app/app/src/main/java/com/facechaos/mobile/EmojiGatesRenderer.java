@@ -249,6 +249,31 @@ final class EmojiGatesRenderer {
         }
     }
 
+    /** Floating "make this face" bubble anchored above the player's head, filter-style. */
+    void faceCue(Canvas c, MiniGame game, float cx, float faceTop, float safeTop) {
+        if(!game.faceMode||!game.faceReady||game.paused||game.finished||game.countdown>0||!(cx>0)||faceTop<=8)return;
+        int pose=-1;String glyph=null;
+        switch(game.mode) {
+            case 0: if(game.gateMatched)glyph="😌";else pose=game.target();break;
+            case 2: if(game.target()==0)pose=1;else glyph="😉";break;
+            case 5: if(game.target()==0)pose=1;break;
+            case 6: if(game.snackIsTreat())pose=0;else glyph="🤫";break;
+            case 7: pose=1;break;
+            case 10: pose=game.target();break;
+            case 13: glyph=game.racing.safeLane()<0?"⬅️":game.racing.safeLane()>0?"➡️":"↕️";break;
+            default:return;
+        }
+        float bob=(float)Math.sin(game.elapsed*3.1f)*4;
+        float cy=Math.max(safeTop+70,faceTop-56+bob);
+        paint.setShader(null);paint.setStyle(Paint.Style.FILL);paint.setColor(0xF2FFFFFF);
+        path.reset();path.moveTo(cx-8,cy+19);path.lineTo(cx+8,cy+19);path.lineTo(cx,cy+32);path.close();c.drawPath(path,paint);
+        c.drawCircle(cx,cy,25,paint);
+        paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(2.5f);paint.setColor(0xFFFFD36B);c.drawCircle(cx,cy,25,paint);paint.setStyle(Paint.Style.FILL);
+        if(glyph!=null){label(c,glyph,cx,cy+9,22,0xFF173E42,true);}
+        else {destination.set(cx-15,cy-15,cx+15,cy+15);paint.setAlpha(255);if(pose>=3)extraGates.actor(c,pose,destination,paint);else c.drawBitmap(atlas,actors[pose],destination,paint);}
+        drawStar(c,cx-23,cy-19+bob*.5f,4,0xFFFFD86D);drawStar(c,cx+24,cy+15-bob*.5f,3,0xFFFFB9CF);
+    }
+
     private void sprite(Canvas c,Bitmap bitmap,Rect source,float center,float bottom,float width) {
         float height=width*source.height()/source.width();
         destination.set(center-width/2,bottom-height,center+width/2,bottom);

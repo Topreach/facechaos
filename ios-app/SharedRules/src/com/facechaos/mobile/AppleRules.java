@@ -62,14 +62,14 @@ public final class AppleRules {
  @JSExport public static String tutorial(int mode,int stage,int action){
   android.content.Context context=new android.content.Context();TutorialArt art=new TutorialArt(context,mode,action,stage);art.layout(0,0,390,220);android.graphics.Canvas c=new android.graphics.Canvas();art.onDraw(c);return c.json();
  }
- @JSExport public static String render(double height,double safeTop,double controls,double faceBottom,int best){
+ @JSExport public static String render(double height,double safeTop,double controls,double faceBottom,double faceX,double faceTop,int best){
   if(game==null)return "[]";
   if(renderer==null){android.content.Context context=new android.content.Context();renderer=new EmojiGatesRenderer(context);instructions=new InstructionPanel(context);}
   game.bestRunCoins=best;
   android.graphics.Canvas c=new android.graphics.Canvas();
   renderer.draw(c,game,(float)height,-1000,(float)controls);
   renderer.status(c,game,(float)safeTop);
-  if(game.mode<14)instructions.draw(c,game,new OverlayLayout((float)height,(float)controls,game.mode),(float)faceBottom);
+  if(game.mode<14){instructions.draw(c,game,new OverlayLayout((float)height,(float)controls,game.mode),(float)faceBottom);renderer.faceCue(c,game,(float)faceX,(float)faceTop,(float)safeTop);}
   return c.json();
  }
  @JSExport public static int create(int mode,int seed,int stage,int carriedCoins){
