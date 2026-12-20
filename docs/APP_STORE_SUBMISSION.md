@@ -104,6 +104,11 @@ EAS Submit for upload, iPad support stays on.
   .20 smile cap and the .28 mouth threshold in an unfireable dead zone)
   uploaded via eas submit 2026-12-20, VALID as
   ee1e0010-5989-470c-a6dc-66bc5bb1df56, swapped into the version-1.0 slot.
+- Build 22 (commit 8312a1a: closed-lip smile removed from the Emoji Gates
+  rotation/catalog/tutorials; smile detection is now grin-dominant -
+  smile>jaw beats the open-mouth dead zone on real cameras) uploaded via
+  eas submit 2026-12-20, VALID as ac7f64dc-09eb-42e0-b6f6-b105534ec3de,
+  swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
