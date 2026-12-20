@@ -1,0 +1,185 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 156236424962,
+      "run_id": 50633177938,
+      "workflow_name": "iOS device build (signed, no EAS)",
+      "head_branch": "fix/play-console-quality",
+      "run_url": "https://api.github.com/repos/Topreach/facechaos/actions/runs/50633177938",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVXJaNM8AAAAkYGqnAg",
+      "head_sha": "48c8a6b8383019588fea3d5c2e7630ed8f50c086",
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/jobs/156236424962",
+      "html_url": "https://github.com/Topreach/facechaos/actions/runs/50633177938/job/156236424962",
+      "status": "in_progress",
+      "conclusion": null,
+      "created_at": "2026-12-20T13:46:46Z",
+      "started_at": "2026-12-20T13:46:48Z",
+      "completed_at": null,
+      "name": "device-build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-20T13:46:49Z",
+          "completed_at": "2026-12-20T13:46:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-20T13:46:51Z",
+          "completed_at": "2026-12-20T13:46:53Z"
+        },
+        {
+          "name": "Select newest Xcode",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-20T13:46:53Z",
+          "completed_at": "2026-12-20T13:46:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-20T13:46:56Z",
+          "completed_at": "2026-12-20T13:47:01Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-20T13:47:01Z",
+          "completed_at": "2026-12-20T13:47:16Z"
+        },
+        {
+          "name": "Patch expo-modules-jsi Swift 6 sending error",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-20T13:47:16Z",
+          "completed_at": "2026-12-20T13:47:16Z"
+        },
+        {
+          "name": "Run npm test && npm run typecheck && npm run lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-20T13:47:16Z",
+          "completed_at": "2026-12-20T13:47:26Z"
+        },
+        {
+          "name": "Run npx expo prebuild --platform ios --no-install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-20T13:47:26Z",
+          "completed_at": "2026-12-20T13:47:28Z"
+        },
+        {
+          "name": "Run pod install --project-directory=ios",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-20T13:47:28Z",
+          "completed_at": "2026-12-20T13:49:29Z"
+        },
+        {
+          "name": "Import distribution certificate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-20T13:49:29Z",
+          "completed_at": "2026-12-20T13:49:29Z"
+        },
+        {
+          "name": "Install provisioning profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-20T13:49:29Z",
+          "completed_at": "2026-12-20T13:49:30Z"
+        },
+        {
+          "name": "Archive for device",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 12,
+          "started_at": "2026-12-20T13:49:30Z",
+          "completed_at": null
+        },
+        {
+          "name": "Export signed IPA",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Export App Store IPA",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "pending",
+          "conclusion": null,
+          "number": 15,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "pending",
+          "conclusion": null,
+          "number": 16,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "pending",
+          "conclusion": null,
+          "number": 17,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "pending",
+          "conclusion": null,
+          "number": 33,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "pending",
+          "conclusion": null,
+          "number": 34,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Topreach/facechaos/check-runs/156236424962",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1000002319,
+      "runner_name": "GitHub Actions 1000002319",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

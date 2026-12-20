@@ -89,3 +89,9 @@ const h1 = feed(owner, EXPR.SMILE, 20, 1);
 const h2 = feed(owner, NEUTRAL, 6, 1);
 const h3 = feed(owner, EXPR.SMILE, 20, 1);
 console.log('first fire at', h1.length ? h1[0].at : 'never', '| second fire at', h3.length ? h3[0].at : 'never');
+
+console.log('== Realistic closed-lip smile profiles (expected SMILE) ==');
+run('smile jaw .22 (big grin lifts jaw)', {jaw:.22,smile:.62,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
+run('smile jaw .26', {jaw:.26,smile:.62,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
+run('smile modest .40 jaw .10', {jaw:.10,smile:.40,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
+run('smile .55 jaw .19 + jaw-flicker', {jaw:.19,smile:.55,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1, {flick:0});

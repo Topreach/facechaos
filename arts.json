@@ -1,0 +1,65 @@
+{
+  "total_count": 3,
+  "artifacts": [
+    {
+      "id": 17369980372,
+      "node_id": "MDg6QXJ0aWZhY3QxNzM2OTk4MDM3Mg==",
+      "name": "FaceChaos-iOS-appstore.ipa",
+      "size_in_bytes": 43644470,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369980372",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369980372/zip",
+      "expired": false,
+      "digest": "sha256:74f2a8d3066d089283f88ffb7f3d21983107820e7ba77a50c125e4e66eee7a03",
+      "created_at": "2026-12-20T14:03:23Z",
+      "updated_at": "2026-12-20T14:03:23Z",
+      "expires_at": "2027-03-20T13:46:46Z",
+      "workflow_run": {
+        "id": 50633177938,
+        "repository_id": 1433557556,
+        "head_repository_id": 1433557556,
+        "head_branch": "fix/play-console-quality",
+        "head_sha": "48c8a6b8383019588fea3d5c2e7630ed8f50c086"
+      }
+    },
+    {
+      "id": 17369691882,
+      "node_id": "MDg6QXJ0aWZhY3QxNzM2OTY5MTg4Mg==",
+      "name": "FaceChaos-iOS-adhoc.ipa",
+      "size_in_bytes": 35856638,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369691882",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369691882/zip",
+      "expired": false,
+      "digest": "sha256:8973e2b3a787356fc14582d010a5f536e1c07a2635c44bed77d0e3e75344abce",
+      "created_at": "2026-12-20T14:03:20Z",
+      "updated_at": "2026-12-20T14:03:20Z",
+      "expires_at": "2027-03-20T13:46:46Z",
+      "workflow_run": {
+        "id": 50633177938,
+        "repository_id": 1433557556,
+        "head_repository_id": 1433557556,
+        "head_branch": "fix/play-console-quality",
+        "head_sha": "48c8a6b8383019588fea3d5c2e7630ed8f50c086"
+      }
+    },
+    {
+      "id": 17369637185,
+      "node_id": "MDg6QXJ0aWZhY3QxNzM2OTYzNzE4NQ==",
+      "name": "ios-device-build-logs",
+      "size_in_bytes": 653822,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369637185",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17369637185/zip",
+      "expired": false,
+      "digest": "sha256:bd17d52a9d468e7353dac240e69d24fc8e0e6e88ff8c5c672f322ab40c3148ba",
+      "created_at": "2026-12-20T14:03:24Z",
+      "updated_at": "2026-12-20T14:03:24Z",
+      "expires_at": "2027-03-20T13:46:46Z",
+      "workflow_run": {
+        "id": 50633177938,
+        "repository_id": 1433557556,
+        "head_repository_id": 1433557556,
+        "head_branch": "fix/play-console-quality",
+        "head_sha": "48c8a6b8383019588fea3d5c2e7630ed8f50c086"
+      }
+    }
+  ]
+}

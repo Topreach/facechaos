@@ -2977,7 +2977,7 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
             $scale = (isFinite($sensitivity) ? 1 : 0) ? jl_Math_max(0.699999988079071, jl_Math_min(1.2999999523162842, $sensitivity)) : 1.0;
             $jawThreshold = jl_Math_max(0.2800000011920929, $this.$jawBase + 0.18000000715255737) * $scale;
             $smileThreshold = jl_Math_max(0.3799999952316284, $this.$smileBase + 0.20000000298023224) * $scale;
-            $action = !($teeth >= cfm_FaceSignals_teethThreshold($sensitivity)) ? ($jaw >= $jawThreshold && $teeth < 0.44999998807907104 ? 0 : $smile >= $smileThreshold && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $teeth < 0.30000001192092896 ? 1 : $blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 2;
+            $action = !($teeth >= cfm_FaceSignals_teethThreshold($sensitivity)) ? ($jaw >= $jawThreshold && $teeth < 0.44999998807907104 ? 0 : $smile >= $smileThreshold && $jaw < jl_Math_max(0.25999999046325684, $this.$jawBase + 0.11999999731779099) && $teeth < 0.4000000059604645 ? 1 : $blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 2;
             $relaxedMouth = $jaw < jl_Math_max(0.2199999988079071, $this.$jawBase + 0.10000000149011612) && $teeth < 0.30000001192092896 ? 1 : 0;
             if ($extended && $relaxedMouth) {
                 if ($blink >= 0.6000000238418579 && $squeeze >= 0.44999998807907104 * $scale)
