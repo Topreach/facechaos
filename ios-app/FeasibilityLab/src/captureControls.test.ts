@@ -11,6 +11,6 @@ test('native round controls work without a separate UI-start flag',()=>{
 test('result controls distinguish retry, next stage and final completion',()=>{
  assert.deepEqual(primaryIntent({...round,game:'failed'}),{action:'retry'});
  assert.deepEqual(primaryIntent({...round,game:'complete'}),{action:'next'});
- assert.deepEqual(primaryIntent({...round,game:'complete',stage:5}),{action:'retry'});
+ assert.deepEqual(primaryIntent({...round,game:'complete',stage:7}),{action:'retry'});
  assert.deepEqual(primaryIntent({...round,finalizing:true}),{action:'none'});
 });
