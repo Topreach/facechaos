@@ -14,7 +14,7 @@ final class GameCatalog {
     case 14:return "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time.";
     case 12:return "Sound volume sets your car speed.\nSoft sound: slower; stronger comfortable sound: faster.\nQuiet lets the car coast. Beat the CPU to the finish.\nWithout a microphone: hold to accelerate, release to coast.";
     case 13:return "Look centred to calibrate head steering.\nMove your head left or right toward a clear lane.\nReturn to centre for the middle lane.\nWith head mode off: tap the left, middle or right of the screen.";
-    case 0:return "Jaw drop: open your mouth.\nClosed-lip smile: smile with lips together.\nShow teeth: make your front teeth visible comfortably.\nEyes wide open: widen both eyes with a relaxed mouth.\nFace squeeze: gently scrunch both eyes shut with your cheeks or nose for a brief moment. Relax between expressions.";
+    case 0:return "Jaw drop: open your mouth.\nShow teeth: make your front teeth visible comfortably.\nEyes wide open: widen both eyes with a relaxed mouth.\nFace squeeze: gently scrunch both eyes shut with your cheeks or nose for a brief moment. Relax between expressions.";
     case 1:return "Soft sound: low jump. Stronger sound: higher jump.\nSmile with lips together to shield against stars.\nBare teeth to chomp biscuits.";
     case 2:return "Smile to plant a seed.\nBlink once to make it blossom.\nRepeat for six flowers.";
     case 3:return "A gentle mmm lifts the aviator.\nQuiet lets it drift down.\nMatch the safe gap as each obstacle arrives.";

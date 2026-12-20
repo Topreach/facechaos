@@ -32,7 +32,7 @@ public final class ReactionSequenceCheck {
    int before=gates.score;for(int i=0;i<600&&gates.score==before&&!gates.finished;i++)gates.step(.02f);
    require(gates.score==before+1,"Gate awards exactly one success");
   }
-  require(gates.won&&gates.coins==6&&seen[0]>0&&seen[1]>0&&seen[2]>0&&seen[3]>0&&seen[4]>0,"All five expressions complete Emoji Gates with six coins");
+  require(gates.won&&gates.coins==6&&seen[0]>0&&seen[1]==0&&seen[2]>0&&seen[3]>0&&seen[4]>0,"All four expressions complete Emoji Gates with six coins");
   System.out.println("PASS: mouth-to-teeth transitions at four cadences and three sensitivities, held-input rejection, negative tooth evidence, sensitivity and full Emoji Gates detector-to-coins playthrough");
  }
 }

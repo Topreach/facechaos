@@ -641,11 +641,10 @@ public final class MainActivity extends Activity {
             tutorialStep(body,"3","Survive the traffic","Later stages bring faster cars and two blocked lanes. Camera tracking loss freezes traffic; a short recovery pause lets you steer when tracking returns. Turn head mode off for touch steering.",0xFFFFDDBC);
         }else if(entry.id==0){
             tutorialStep(body,"1","Open mouth","Open your mouth comfortably without showing teeth, then relax.",entry.color);
-            tutorialStep(body,"2","Closed-lip smile","Smile with your lips together, then return to neutral.",0xFFBFE9DF);
-            tutorialStep(body,"3","Show teeth","Make your front teeth visible. Either tooth row counts. Relax afterwards.",0xFFE4D4FF);
-            tutorialStep(body,"4","Eyes wide open","Open both eyes wide while keeping your mouth relaxed. Hold briefly, then relax.",0xFFBFE9DF);
+            tutorialStep(body,"2","Show teeth","Make your front teeth visible. Either tooth row counts. Relax afterwards.",0xFFE4D4FF);
+            tutorialStep(body,"3","Eyes wide open","Open both eyes wide while keeping your mouth relaxed. Hold briefly, then relax.",0xFFBFE9DF);
             body.addView(new TutorialArt(this,0,3),new LinearLayout.LayoutParams(-1,dp(112)));
-            tutorialStep(body,"5","Face squeeze","Gently scrunch your face: squeeze both eyes shut and bunch your cheeks or nose for a brief moment, then relax. A normal blink does not count. Keep it comfortable.",0xFFFFDDBC);
+            tutorialStep(body,"4","Face squeeze","Gently scrunch your face: squeeze both eyes shut and bunch your cheeks or nose for a brief moment, then relax. A normal blink does not count. Keep it comfortable.",0xFFFFDDBC);
             body.addView(new TutorialArt(this,0,4),new LinearLayout.LayoutParams(-1,dp(112)));
         }else if(entry.id==1){
             body.addView(sheetText("Follow each face popup. Every correct response earns 1 coin. "+(stageGame.stage>=5?"Final challenge: one life.":"You have 3 lives."),15,0xFF713E2B));

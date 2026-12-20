@@ -95,3 +95,9 @@ run('smile jaw .22 (big grin lifts jaw)', {jaw:.22,smile:.62,blink:.04,teeth:0,w
 run('smile jaw .26', {jaw:.26,smile:.62,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
 run('smile modest .40 jaw .10', {jaw:.10,smile:.40,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
 run('smile .55 jaw .19 + jaw-flicker', {jaw:.19,smile:.55,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1, {flick:0});
+
+console.log('== Dominance smile gate (any grin counts) ==');
+run('grin jaw .30 smile .55', {jaw:.30,smile:.55,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
+run('laugh jaw .45 smile .60', {jaw:.45,smile:.60,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
+run('jaw-dominant laugh jaw .6 smile .35 (mouth cue)', {jaw:.6,smile:.35,blink:.04,teeth:0,wide:.05,squeeze:.05}, 0);
+run('jaw-dominant laugh jaw .5 smile .45 (mouth cue)', {jaw:.5,smile:.45,blink:.04,teeth:0,wide:.05,squeeze:.05}, 0);

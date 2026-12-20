@@ -2908,128 +2908,128 @@ cfm_FaceSignals_squeezeScore = ($blink, $squint, $cheek, $brow, $nose) => {
     return jl_Math_min($blink, jl_Math_max(jl_Math_max($squint, $cheek), jl_Math_max($brow, $nose)));
 },
 cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, $now, $sensitivity, $expected) => {
-    let var$10, $toleratedGap, $extended, $neutral, $scale, $jawThreshold, $smileThreshold, $action, $relaxedMouth, var$19, var$20, $dwell;
+    let $toleratedGap, $extended, $neutral, $scale, $jawThreshold, $smileThreshold, $action, $relaxedMouth, var$18, var$19, var$20, $dwell;
     if ((isFinite($jaw) ? 1 : 0) && (isFinite($smile) ? 1 : 0) && (isFinite($blink) ? 1 : 0) && (isFinite($teeth) ? 1 : 0) && (isFinite($wide) ? 1 : 0) && (isFinite($squeeze) ? 1 : 0)) {
         $this.$lastSample = $now;
-        if (!$this.$ready0) {
-            if ($blink >= 0.3499999940395355 && $jaw < 0.23999999463558197 && $smile < 0.44999998807907104 && $teeth < 0.3499999940395355) {
-                $this.$status = $rt_s(146);
-                return (-1);
-            }
-            if (!($jaw >= 0.23999999463558197) && !($smile >= 0.44999998807907104) && !($teeth >= 0.3499999940395355) && !($wide >= 0.699999988079071) && !($squeeze >= 0.3499999940395355)) {
-                $expected = $this.$neutralFrames;
-                if ($expected > 0 && !(!(Math.abs($jaw - $this.$jawBase / $expected) > 0.07000000029802322) && !(Math.abs($smile - $this.$smileBase / $this.$neutralFrames) > 0.10000000149011612))) {
-                    $this.$neutralFrames = 0;
-                    $this.$neutralSince = (-1n);
-                    $this.$wideBase = 0.0;
-                    $this.$smileBase = 0.0;
-                    $this.$jawBase = 0.0;
+        if ($this.$ready0) {
+            $toleratedGap = $rt_compare($expected, (-1));
+            $extended = $toleratedGap && $expected != 4 && $expected != 5 ? 0 : 1;
+            a: {
+                b: {
+                    if ($jaw < jl_Math_max(0.18000000715255737, $this.$jawBase + 0.07999999821186066) && $smile < jl_Math_max(0.2800000011920929, $this.$smileBase + 0.10000000149011612) && $blink < 0.2800000011920929 && $teeth < 0.3499999940395355) {
+                        if (!$extended)
+                            break b;
+                        if ($wide < jl_Math_max(0.2800000011920929, $this.$wideBase + 0.10000000149011612) && $squeeze < 0.25)
+                            break b;
+                    }
+                    $neutral = 0;
+                    break a;
                 }
-                if ($this.$neutralSince < 0n)
-                    $this.$neutralSince = $now;
-                $this.$jawBase = $this.$jawBase + $jaw;
-                $this.$smileBase = $this.$smileBase + $smile;
-                $this.$wideBase = $this.$wideBase + $wide;
-                $this.$neutralFrames = $this.$neutralFrames + 1 | 0;
-                $expected = jl_Math_min0(99, Long_lo(Long_asIntN(64, Long_asIntN(64, Long_asIntN(64, $now - $this.$neutralSince) * 100n) / 650n)));
-                var$10 = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$10, $rt_s(147)), $expected), $rt_s(148));
-                $this.$status = jl_StringBuilder_toString(var$10);
-                $expected = $this.$neutralFrames;
-                if ($expected >= 6 && Long_asIntN(64, $now - $this.$neutralSince) >= 650n) {
-                    $jaw = $this.$jawBase;
-                    $smile = $expected;
-                    $this.$jawBase = $jaw / $smile;
-                    $this.$smileBase = $this.$smileBase / $smile;
-                    $this.$wideBase = $this.$wideBase / $smile;
-                    $this.$ready0 = 1;
-                    $this.$armed = 1;
-                    $this.$status = $rt_s(136);
+                $neutral = 1;
+            }
+            if (!$neutral) {
+                $this.$releaseFrames = 0;
+                $this.$releaseSince = (-1n);
+                $scale = (isFinite($sensitivity) ? 1 : 0) ? jl_Math_max(0.699999988079071, jl_Math_min(1.2999999523162842, $sensitivity)) : 1.0;
+                $jawThreshold = jl_Math_max(0.2800000011920929, $this.$jawBase + 0.18000000715255737) * $scale;
+                $smileThreshold = jl_Math_max(0.3799999952316284, $this.$smileBase + 0.20000000298023224) * $scale;
+                $action = !($teeth >= cfm_FaceSignals_teethThreshold($sensitivity)) ? ($jaw >= $jawThreshold && $teeth < 0.44999998807907104 && $smile <= $jaw ? 0 : !($smile >= $smileThreshold) ? ($blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 1) : 2;
+                $relaxedMouth = $jaw < jl_Math_max(0.2199999988079071, $this.$jawBase + 0.10000000149011612) && $teeth < 0.30000001192092896 ? 1 : 0;
+                if ($extended && $relaxedMouth) {
+                    if ($blink >= 0.6000000238418579 && $squeeze >= 0.44999998807907104 * $scale)
+                        $action = 5;
+                    else if ($wide >= jl_Math_max(0.44999998807907104, $this.$wideBase + 0.2199999988079071) * $scale && $blink < 0.20000000298023224 && $squeeze < 0.25 && $smile < $smileThreshold)
+                        $action = 4;
                 }
-                return (-1);
-            }
-            $this.$neutralFrames = 0;
-            $this.$neutralSince = (-1n);
-            $this.$wideBase = 0.0;
-            $this.$smileBase = 0.0;
-            $this.$jawBase = 0.0;
-            $this.$status = $rt_s(149);
-            return (-1);
-        }
-        $toleratedGap = $rt_compare($expected, (-1));
-        $extended = $toleratedGap && $expected != 4 && $expected != 5 ? 0 : 1;
-        a: {
-            b: {
-                if ($jaw < jl_Math_max(0.18000000715255737, $this.$jawBase + 0.07999999821186066) && $smile < jl_Math_max(0.2800000011920929, $this.$smileBase + 0.10000000149011612) && $blink < 0.2800000011920929 && $teeth < 0.3499999940395355) {
-                    if (!$extended)
-                        break b;
-                    if ($wide < jl_Math_max(0.2800000011920929, $this.$wideBase + 0.10000000149011612) && $squeeze < 0.25)
-                        break b;
-                }
-                $neutral = 0;
-                break a;
-            }
-            $neutral = 1;
-        }
-        if (!$neutral) {
-            $this.$releaseFrames = 0;
-            $this.$releaseSince = (-1n);
-            $scale = (isFinite($sensitivity) ? 1 : 0) ? jl_Math_max(0.699999988079071, jl_Math_min(1.2999999523162842, $sensitivity)) : 1.0;
-            $jawThreshold = jl_Math_max(0.2800000011920929, $this.$jawBase + 0.18000000715255737) * $scale;
-            $smileThreshold = jl_Math_max(0.3799999952316284, $this.$smileBase + 0.20000000298023224) * $scale;
-            $action = !($teeth >= cfm_FaceSignals_teethThreshold($sensitivity)) ? ($jaw >= $jawThreshold && $teeth < 0.44999998807907104 ? 0 : $smile >= $smileThreshold && $jaw < jl_Math_max(0.25999999046325684, $this.$jawBase + 0.11999999731779099) && $teeth < 0.4000000059604645 ? 1 : $blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 2;
-            $relaxedMouth = $jaw < jl_Math_max(0.2199999988079071, $this.$jawBase + 0.10000000149011612) && $teeth < 0.30000001192092896 ? 1 : 0;
-            if ($extended && $relaxedMouth) {
-                if ($blink >= 0.6000000238418579 && $squeeze >= 0.44999998807907104 * $scale)
-                    $action = 5;
-                else if ($wide >= jl_Math_max(0.44999998807907104, $this.$wideBase + 0.2199999988079071) * $scale && $blink < 0.20000000298023224 && $squeeze < 0.25 && $smile < $smileThreshold)
-                    $action = 4;
-            }
-            if ($toleratedGap && $action != $expected)
-                $action = (-1);
-            $expected = $rt_compare($action, (-1));
-            if ($expected) {
-                var$19 = cfm_FaceSignals_name($action);
-                var$20 = $this.$armed ? $rt_s(150) : $rt_s(151);
-                var$10 = jl_StringBuilder__init_();
-                jl_StringBuilder_append(jl_StringBuilder_append(var$10, var$19), var$20);
-                var$10 = jl_StringBuilder_toString(var$10);
-            } else
-                var$10 = $rt_s(152);
-            $this.$status = var$10;
-            $relaxedMouth = $this.$candidate;
-            if ($action == $relaxedMouth && $expected)
-                $this.$candidateSeen = $now;
-            else if (!(!$expected && $relaxedMouth != (-1) && Long_asIntN(64, $now - $this.$candidateSeen) <= 200n ? 1 : 0)) {
-                $this.$candidate = $action;
-                $this.$candidateSince = $now;
-                if ($expected)
+                if ($toleratedGap && $action != $expected)
+                    $action = (-1);
+                $expected = $rt_compare($action, (-1));
+                if ($expected) {
+                    var$18 = cfm_FaceSignals_name($action);
+                    var$19 = $this.$armed ? $rt_s(146) : $rt_s(147);
+                    var$20 = jl_StringBuilder__init_();
+                    jl_StringBuilder_append(jl_StringBuilder_append(var$20, var$18), var$19);
+                    var$18 = jl_StringBuilder_toString(var$20);
+                } else
+                    var$18 = $rt_s(148);
+                $this.$status = var$18;
+                $relaxedMouth = $this.$candidate;
+                if ($action == $relaxedMouth && $expected)
                     $this.$candidateSeen = $now;
+                else if (!(!$expected && $relaxedMouth != (-1) && Long_asIntN(64, $now - $this.$candidateSeen) <= 200n ? 1 : 0)) {
+                    $this.$candidate = $action;
+                    $this.$candidateSince = $now;
+                    if ($expected)
+                        $this.$candidateSeen = $now;
+                }
+                $dwell = $action != 3 ? ($action != 5 ? ($action != 4 ? ($action == 2 ? 130n : 90n) : 160n) : 350n) : 0n;
+                if ($this.$armed && $expected && Long_asIntN(64, $now - $this.$candidateSince) >= $dwell && Long_asIntN(64, $now - $this.$lastEvent) >= 260n) {
+                    $this.$armed = 0;
+                    $this.$lastEvent = $now;
+                    return $action;
+                }
+                return (-1);
             }
-            $dwell = $action != 3 ? ($action != 5 ? ($action != 4 ? ($action == 2 ? 130n : 90n) : 160n) : 350n) : 0n;
-            if ($this.$armed && $expected && Long_asIntN(64, $now - $this.$candidateSince) >= $dwell && Long_asIntN(64, $now - $this.$lastEvent) >= 260n) {
-                $this.$armed = 0;
-                $this.$lastEvent = $now;
-                return $action;
+            if ($this.$releaseSince < 0n)
+                $this.$releaseSince = $now;
+            $expected = $this.$releaseFrames + 1 | 0;
+            $this.$releaseFrames = $expected;
+            if ($expected >= 3 && Long_asIntN(64, $now - $this.$releaseSince) >= 90n) {
+                $this.$armed = 1;
+                $this.$recovering = 0;
+            }
+            if ($expected >= 4) {
+                $this.$jawBase = $this.$jawBase * 0.9900000095367432 + $jaw * 0.009999999776482582;
+                $this.$smileBase = $this.$smileBase * 0.9900000095367432 + $smile * 0.009999999776482582;
+                $this.$wideBase = $this.$wideBase * 0.9900000095367432 + $wide * 0.009999999776482582;
+            }
+            if ($this.$candidate != (-1) && Long_asIntN(64, $now - $this.$candidateSeen) > 200n)
+                $this.$candidate = (-1);
+            $this.$status = $this.$armed ? $rt_s(149) : $rt_s(150);
+            return (-1);
+        }
+        if ($blink >= 0.3499999940395355 && $jaw < 0.23999999463558197 && $smile < 0.44999998807907104 && $teeth < 0.3499999940395355) {
+            $this.$status = $rt_s(151);
+            return (-1);
+        }
+        if (!($jaw >= 0.23999999463558197) && !($smile >= 0.44999998807907104) && !($teeth >= 0.3499999940395355) && !($wide >= 0.699999988079071) && !($squeeze >= 0.3499999940395355)) {
+            $expected = $this.$neutralFrames;
+            if ($expected > 0 && !(!(Math.abs($jaw - $this.$jawBase / $expected) > 0.07000000029802322) && !(Math.abs($smile - $this.$smileBase / $this.$neutralFrames) > 0.10000000149011612))) {
+                $this.$neutralFrames = 0;
+                $this.$neutralSince = (-1n);
+                $this.$wideBase = 0.0;
+                $this.$smileBase = 0.0;
+                $this.$jawBase = 0.0;
+            }
+            if ($this.$neutralSince < 0n)
+                $this.$neutralSince = $now;
+            $this.$jawBase = $this.$jawBase + $jaw;
+            $this.$smileBase = $this.$smileBase + $smile;
+            $this.$wideBase = $this.$wideBase + $wide;
+            $this.$neutralFrames = $this.$neutralFrames + 1 | 0;
+            $expected = jl_Math_min0(99, Long_lo(Long_asIntN(64, Long_asIntN(64, Long_asIntN(64, $now - $this.$neutralSince) * 100n) / 650n)));
+            var$18 = jl_StringBuilder__init_();
+            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$18, $rt_s(152)), $expected), $rt_s(153));
+            $this.$status = jl_StringBuilder_toString(var$18);
+            $expected = $this.$neutralFrames;
+            if ($expected >= 6 && Long_asIntN(64, $now - $this.$neutralSince) >= 650n) {
+                $jaw = $this.$jawBase;
+                $smile = $expected;
+                $this.$jawBase = $jaw / $smile;
+                $this.$smileBase = $this.$smileBase / $smile;
+                $this.$wideBase = $this.$wideBase / $smile;
+                $this.$ready0 = 1;
+                $this.$armed = 1;
+                $this.$status = $rt_s(136);
             }
             return (-1);
         }
-        if ($this.$releaseSince < 0n)
-            $this.$releaseSince = $now;
-        $expected = $this.$releaseFrames + 1 | 0;
-        $this.$releaseFrames = $expected;
-        if ($expected >= 3 && Long_asIntN(64, $now - $this.$releaseSince) >= 90n) {
-            $this.$armed = 1;
-            $this.$recovering = 0;
-        }
-        if ($expected >= 4) {
-            $this.$jawBase = $this.$jawBase * 0.9900000095367432 + $jaw * 0.009999999776482582;
-            $this.$smileBase = $this.$smileBase * 0.9900000095367432 + $smile * 0.009999999776482582;
-            $this.$wideBase = $this.$wideBase * 0.9900000095367432 + $wide * 0.009999999776482582;
-        }
-        if ($this.$candidate != (-1) && Long_asIntN(64, $now - $this.$candidateSeen) > 200n)
-            $this.$candidate = (-1);
-        $this.$status = $this.$armed ? $rt_s(153) : $rt_s(154);
+        $this.$neutralFrames = 0;
+        $this.$neutralSince = (-1n);
+        $this.$wideBase = 0.0;
+        $this.$smileBase = 0.0;
+        $this.$jawBase = 0.0;
+        $this.$status = $rt_s(154);
         return (-1);
     }
     cfm_FaceSignals_lost($this);
@@ -7617,7 +7617,7 @@ cfm_InstructionPanel_hint = ($this, $g) => {
                                 var$4 = jl_Math_min0(cfm_MiniGame_goal($g), $g.$score + 1 | 0);
                                 var$5 = cfm_MiniGame_goal($g);
                                 $g = jl_StringBuilder__init_();
-                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1744)), var$4), $rt_s(1831)), var$5), $rt_s(151));
+                                jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append($g, $rt_s(1744)), var$4), $rt_s(1831)), var$5), $rt_s(147));
                                 return jl_StringBuilder_toString($g);
                             case 1:
                                 return $g.$faceMode ? $rt_s(2009) : $rt_s(2010);
@@ -8186,13 +8186,13 @@ cfm_GameSections__clinit_ = () => {
     var$2[13] = var$1;
     var$1 = $rt_createArray($rt_arraycls($rt_intcls), 7);
     var$4 = var$1.data;
-    var$4[0] = $rt_createIntArrayFromData([0, 1, 2, 3, 4]);
-    var$4[1] = $rt_createIntArrayFromData([1, 3, 0, 4, 2]);
-    var$4[2] = $rt_createIntArrayFromData([2, 4, 1, 0, 3]);
-    var$4[3] = $rt_createIntArrayFromData([3, 0, 4, 2, 1]);
-    var$4[4] = $rt_createIntArrayFromData([4, 2, 3, 1, 0]);
-    var$4[5] = $rt_createIntArrayFromData([2, 0, 4, 1, 3]);
-    var$4[6] = $rt_createIntArrayFromData([4, 1, 3, 2, 0]);
+    var$4[0] = $rt_createIntArrayFromData([0, 2, 3, 4, 0]);
+    var$4[1] = $rt_createIntArrayFromData([2, 3, 0, 4, 2]);
+    var$4[2] = $rt_createIntArrayFromData([3, 4, 0, 2, 3]);
+    var$4[3] = $rt_createIntArrayFromData([4, 0, 3, 2, 4]);
+    var$4[4] = $rt_createIntArrayFromData([0, 3, 4, 2, 0]);
+    var$4[5] = $rt_createIntArrayFromData([2, 4, 0, 3, 2]);
+    var$4[6] = $rt_createIntArrayFromData([3, 0, 2, 4, 3]);
     cfm_GameSections_FACE_ORDER = var$1;
     cfm_GameSections_HOP_PATTERN = $rt_createIntArrayFromData([170, 204, 180, 210, 172, 212, 186]);
     cfm_GameSections_PEPPERS = $rt_createIntArrayFromData([292, 148, 276, 164, 276, 140, 290]);
@@ -22567,7 +22567,7 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "Stage speed: ", "{\"owner\":", ",\"mode\":", ",\"stage\":", ",\"coins\":", ",\"score\":", ",\"goal\":", ",\"target\":", ",\"hearts\":", ",\"finished\":", ",\"won\":", ",\"paused\":", ",\"phase\":", ",\"countdown\":", ",\"height\":", ",\"jumpHeight\":", ",\"encounter\":", ",\"prompt\":", ",\"feedback\":", ",\"instructions\":", "{}", ",\"", "\":", "gateProgress", "gateAnimation", "windowOpen", "windowClose", "corridor", "voiceProgress", "stackOffset", "stackDropOffset", "stackDrop", "charge", "powerTarget", "powerTolerance",
 "cometProgress", "cometX", "cometBottom", "glowProgress", "glowX", "glowY", "melodyLandingX", "melodyFeet", "melodyGap", ",\"section\":", ",\"hint\":", ",\"failure\":", ",\"resolved\":", ",\"gateMatched\":", ",\"gateState\":", ",\"stackDropping\":", ",\"memoryShowing\":", ",\"memoryIndex\":", ",\"memoryLength\":", ",\"memoryVisible\":", ",\"watchFace\":", ",\"snackTreat\":", ",\"animal\":", ",\"pulses\":", ",\"flag\":", "\"", "\\\"", ",\"quiz\":", ",\"quizOptions\":[\"", "\",\"", "\"],\"quizAnswerIndex\":",
 ",\"quizPick\":", "playerDistance", "rivalDistance", "speed", "steer", "trafficProgress", ",\"trafficMask\":", ",\"stack\":[", ",", "\\", "\\\\", "\n", "\\n", "\r", "\\r", "Relax your face to calibrate", "Centre your head and hold still", "ar", "fr", "es", "pt", "{\"level\":", ",\"strength\":", ",\"active\":", ",\"ready\":", "Round stopped", "[", "{\"id\":", ",\"name\":", ",\"description\":", ",\"controlBrief\":", "[]", "Unknown game", "Relax your lips and eyes to calibrate", "No face - hold the front camera toward you",
-"Face ready - follow the cue", "Good job! ", " +1 coin", "Try again - that is not this country", "Try again. Heard: ", "B", "C", "A", "0", "No face - move into view", "Open your eyes, keep relaxed", "Calibrating ", "% - stay relaxed", "Relax lips and eyes to calibrate", " detected", " - return to neutral", "Relax, then try one expression", "Neutral - ready", "Relax briefly", "Face squeeze", "None", "Eyes wide open", "Blink", "Show teeth", "Closed-lip smile", "Open mouth", "No head tracked - move into view",
+"Face ready - follow the cue", "Good job! ", " +1 coin", "Try again - that is not this country", "Try again. Heard: ", "B", "C", "A", "0", "No face - move into view", " detected", " - return to neutral", "Relax, then try one expression", "Neutral - ready", "Relax briefly", "Open your eyes, keep relaxed", "Calibrating ", "% - stay relaxed", "Relax lips and eyes to calibrate", "Face squeeze", "None", "Eyes wide open", "Blink", "Show teeth", "Closed-lip smile", "Open mouth", "No head tracked - move into view",
 "Head calibration ", " / 8 - look centred", "Head ready - centre lane", "Move your head toward the middle of the selfie", "Head right - right lane", "Head centred - middle lane", "Head left - left lane", "stage", "complete", "fail", "pause", "start", "correct", "go", "countdown", "coin", "miss", "The round also ends if the remaining cues cannot reach the target.", "One life: the first collision or failed obstacle ends the round.", "Eating a pepper ends the round. Missed treats cost a life; an unreachable target also ends the round.",
 "You have %1$d lives. Each missed cue costs a life; losing all lives ends the round.", "Beat the computer to the finish. If the computer finishes first, the mission fails.", "Missed! %1$d lives left", "Choose your language, then tap Apply. Device language follows your phone settings.", "Your best moments, ready to replay", "Play in your own words", "Apply language", "Your first clip starts here", "Recording %1$d", "Play recording", "Language", "Privacy policy", "How your camera, voice and clips are used", "\ud83c\udfae  Games",
 "Restart from Stage 1", "Input method", "Stages", "Sounds", "Choose another game", "Face / head check", "Preparing", "Finishing", "Stop", "Got it", "Record video", "No clips yet. Turn on Record video, choose a game and press Start. Finished recordings will appear here.", "View instructions", "Face controls (beta)", "Head steering", "Sound controls (optional microphone)", "Microphone required - sound controls only", "Reverse head steering", "Game sound effects", "Background music", "Preview game sounds", "Review your clip",
@@ -22718,7 +22718,7 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "Smile to plant a seed.\nBlink once to make it blossom.\nRepeat for six flowers.", "A gentle mmm lifts the aviator.\nQuiet lets it drift down.\nMatch the safe gap as each obstacle arrives.", "Make a short sound in the highlighted window.\nSoft sound: low hop. Stronger volume: higher hop.\nGo quiet between jumps; no shouting.", "Open mouth for strawberries.\nKeep your mouth closed for peppers.\nFace mode: open for treats; relax for peppers. Touch mode: tap for treats.", "Smile with lips together when the block overlaps the gold centre mark.\nFace mode: smile to place. Touch mode: tap at the right moment.",
 "Hum gently to fill the power meter.\nGo quiet inside the gold zone to launch. Watch the rocket fly and land.\nToo little power falls short; too much flies past. Each successful landing earns a coin.\nSound only: the phone microphone controls this game. Nothing to hold on screen.", "Twelve animals: dog, cat, bird, cow, sheep, duck, owl, frog, rooster, lion, monkey and elephant.\nTap Hear pattern to listen with the round and microphone paused.\nCopy the rhythm and watch each beat marker light up. This checks timing, not animal identity.",
 "Watch, then repeat each expression and return to neutral.\nWith face mode off, tap the illustrated answer cards.\nTeeth detection is experimental.", "Hum gently to fly toward each lantern.\nKeep the sound meter in gold to move forward and light it.\nQuiet lets the firefly drift back. Microphone required; no touch controls.", "Sound volume sets your car speed.\nSoft sound: slower; stronger comfortable sound: faster.\nQuiet lets the car coast. Beat the CPU to the finish.\nWithout a microphone: hold to accelerate, release to coast.",
-"Look centred to calibrate head steering.\nMove your head left or right toward a clear lane.\nReturn to centre for the middle lane.\nWith head mode off: tap the left, middle or right of the screen.", "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time.", "Jaw drop: open your mouth.\nClosed-lip smile: smile with lips together.\nShow teeth: make your front teeth visible comfortably.\nEyes wide open: widen both eyes with a relaxed mouth.\nFace squeeze: gently scrunch both eyes shut with your cheeks or nose for a brief moment. Relax between expressions.",
+"Look centred to calibrate head steering.\nMove your head left or right toward a clear lane.\nReturn to centre for the middle lane.\nWith head mode off: tap the left, middle or right of the screen.", "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time.", "Jaw drop: open your mouth.\nShow teeth: make your front teeth visible comfortably.\nEyes wide open: widen both eyes with a relaxed mouth.\nFace squeeze: gently scrunch both eyes shut with your cheeks or nose for a brief moment. Relax between expressions.",
 "Smile with lips closed to create a spark.\nThen hum gently to light a star.\nComplete three smile/sound pairs, one cue at a time.", "Read or hear each question.\nSay A, B or C - or speak the full answer.\nA correct answer earns one coin and praise.\nTap the card to retry speech or type an answer.\nLater stages bring harder questions and tighter timing.", "Voice Runner, ", ": hum to rise, stay quiet to descend, and clear each obstacle gap", "JP", "Unbalanced Canvas state", "[0]", "[1]", "Canvas restore without save",
 "[2,", "[3,", "[4,", "[5,", "[6,", "[11,", "\t", "\\t", "[12,", "[13,", "Game artwork could not load", "1st", "2nd", "\ud83d\ude0c", "\ud83d\ude09", "\ud83e\udd2b", "➡️", "↕️", "⬅️", " from Stage 1", " - tap the circle", "Animal Choir - ", "Centre your head - calibrating", "Example only - no coins until your turn", " | ", " | Power target ~", "Match the face, then relax", "Tap during the action window", " / 6 - plant, then bloom", "VOICE: hum up / quiet down", "TOUCH: hold up / release down", "Duet ", " / 3 - smile, then sound",
 "Item ", " / 9 - berries yes, peppers no", "Relax before the next block", "Smile once, then relax", "Block ", " / 8 - ", "SOUND ONLY | Power ", "% | Gold ", "Landed! +1 coin", "In flight - landing decides the reward", "MIC ON", "TOUCH PRACTICE", "Pause between calls", "Briefly quiet, then copy", " calls | ", "Listening paused - copy it after the example", "Tap the illustrated face cards", "Watch the full sequence", "% | Hum in gold | Sound only", "MIC ON | Power ", "% | ", " km/h", "TOUCH MODE | Hold to accelerate / release to coast",
@@ -22728,8 +22728,8 @@ $rt_stringPool(["null", "und", "", "class ", "interface ", "[L", "String contain
 "Land all ", " rockets. Hum gently to charge, then go quiet in the gold power zone. Sound only; screen touches do not control the rocket. Later stages narrow the zone without asking for louder sound.", "Match ", " animal rhythm patterns from a choir of twelve animals. Later stages allow a little less response time; animal identity is not classified.", "Repeat three sequences of ", ", ", " faces. Return to neutral between faces in face mode. A mistake replays the sequence and costs a heart.", "Beat the CPU across 450 metres. Sound volume sets speed; quiet coasts. Touch mode: hold to accelerate. The CPU gets stronger each stage.",
 " traffic waves. Move your head left/right; centre for the middle lane. Later stages bring two blocked lanes. Touch mode: tap a screen third.", "Name ", " flags to finish. Each correct country earns one coin. You have ", " seconds per flag. Speech setup and processing pause the timer; each request is limited to 13 seconds. Wrong countries or timeouts cost a life. English spoken or typed answers.", "Grow six flowers: smile to plant, then blink to bloom. Later stages give a little less time per action.", "Guide your firefly to ",
 " of 6 lanterns using sound only. Hum in gold for ", " seconds per lantern. Quiet makes the firefly drift back; touching cannot move it.", "Answer ", " questions to finish. Say A, B or C, or speak the full answer. Each correct answer earns one coin and praise. You have ", " seconds per question. Wrong answers or timeouts cost a life.", "Dog", "WOOF - WOOF", "Cat", "MEE-OW", "Bird", "TWEET - TWEET - TWEET", "Cow", "MOOO - MOOO", "Sheep", "BAAA - BA", "Duck", "QUACK - QUACK - QUACK", "Owl", "HOO - HOO", "Frog",
-"RIB - RIBBIIIT - RIB", "Rooster", "COCK - A - DOODLE - DOOO", "Lion", "ROAAR - RA - RA", "Monkey", "OO - OO - OO - OO", "Elephant", "PAAA - PA - PAAA", "No journey for game ", "Petal Parade", "Learn five expressions: mouth, smile, teeth, wide eyes and face squeeze.", "Dune Doorways", "Read a different face order as the gates arrive faster.", "Crystal Crossing", "Watch the gate carefully; the order changes again.", "Neon Portals", "Faster portals leave less time to match and relax.", "Ember Arches", "One life: match every gate in the final parade.",
-"Cosmic Carnival", "A remixed parade of all five faces at master speed.", "Legend Lane", "The last gates fly in fastest - keep every expression sharp.", "Cookie Trail", "Learn low and high jumps, smile shields and cookie chomps.", "Bramble Bakery", "Jump the thorn bundles, shield the seeds and chomp cookies.", "Frosted Citadel", "Ice hurdles and snow crystals arrive in tighter action windows.", "Clockwork Kitchen", "Jump gear hurdles and block cog projectiles at a faster pace.", "Dragon Oven", "Clear ember hurdles and fire sparks with one life.",
+"RIB - RIBBIIIT - RIB", "Rooster", "COCK - A - DOODLE - DOOO", "Lion", "ROAAR - RA - RA", "Monkey", "OO - OO - OO - OO", "Elephant", "PAAA - PA - PAAA", "No journey for game ", "Petal Parade", "Learn four expressions: mouth, teeth, wide eyes and face squeeze.", "Dune Doorways", "Read a different face order as the gates arrive faster.", "Crystal Crossing", "Watch the gate carefully; the order changes again.", "Neon Portals", "Faster portals leave less time to match and relax.", "Ember Arches", "One life: match every gate in the final parade.",
+"Cosmic Carnival", "A remixed parade of all four faces at master speed.", "Legend Lane", "The last gates fly in fastest - keep every expression sharp.", "Cookie Trail", "Learn low and high jumps, smile shields and cookie chomps.", "Bramble Bakery", "Jump the thorn bundles, shield the seeds and chomp cookies.", "Frosted Citadel", "Ice hurdles and snow crystals arrive in tighter action windows.", "Clockwork Kitchen", "Jump gear hurdles and block cog projectiles at a faster pace.", "Dragon Oven", "Clear ember hurdles and fire sparks with one life.",
 "Candy Volcano", "Sugar-rush hurdles with the tightest action windows yet.", "Sky Bakery", "The last batch of cookies flies past at legend speed.", "Daisy Courtyard", "Smile to plant, blink to bloom: grow six flowers.", "Rainforest Nursery", "Plant a lush garden with a shorter response window.", "Oasis Conservatory", "Grow an oasis using the same comfortable smile and blink.", "Snowdrop Glasshouse", "Bring colour to the winter garden before each cue expires.", "Moonflower Terrace", "Complete the final garden with one life.",
 "Aurora Greenhouse", "Polar blooms ask for faster smiles and blinks.", "Starlight Botanical", "The last beds bloom only for legend gardeners.", "Simple - Ember Trail", "Gentle short sounds cross the first scrolling gaps and small steps.", "Difficult - Fire River", "Higher ledges and twin fire pits require more sound power.", "Hard - Furnace Canyon", "Tall towers mix with changing heights and faster approaching gaps.", "Extreme - Inferno Waltz", "Drifting ledges, narrow towers and fast fire pits demand precise short sounds.",
 "Finale - Neon Volcano", "The fastest mixed course: clear all eight obstacles with one life.", "Master - Magma Spiral", "Taller towers and hotter pits for master-level sound control.", "Legend - Ember Crown", "The legend course: the tallest course with one life.", "Moonlight Duet", "Smile, then hum to light three star pairs.", "Aurora Dance", "Light a different constellation before each cue expires.", "Sunset Serenade", "Smile and sound remain separate turns at a faster pace.", "Nebula Waltz", "Follow the new constellation through shorter cue windows.",
