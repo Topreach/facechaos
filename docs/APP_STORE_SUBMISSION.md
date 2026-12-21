@@ -109,6 +109,11 @@ EAS Submit for upload, iPad support stays on.
   smile>jaw beats the open-mouth dead zone on real cameras) uploaded via
   eas submit 2026-12-20, VALID as ac7f64dc-09eb-42e0-b6f6-b105534ec3de,
   swapped into the version-1.0 slot.
+- Build 23 (commit 2d054b9: teeth detection moved to lip-retraction
+  blendshapes mouthUpperUp/mouthLowerDown, pixel evidence kept only as
+  supporting signal; jaw-dominant open mouths still classify as mouth)
+  uploaded via eas submit 2026-12-21, VALID as
+  991a66a8-58bc-420b-8203-6c0200ddd408, swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 

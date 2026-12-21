@@ -2,63 +2,63 @@
   "total_count": 3,
   "artifacts": [
     {
-      "id": 17384131350,
-      "node_id": "MDg6QXJ0aWZhY3QxNzM4NDEzMTM1MA==",
+      "id": 17419662274,
+      "node_id": "MDg6QXJ0aWZhY3QxNzQxOTY2MjI3NA==",
       "name": "ios-device-build-logs",
-      "size_in_bytes": 653634,
-      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17384131350",
-      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17384131350/zip",
+      "size_in_bytes": 640443,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17419662274",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17419662274/zip",
       "expired": false,
-      "digest": "sha256:28664c91e3f10154bfb8bba8305daac962dc27e6ef49f6eb7212a19aac20b51a",
-      "created_at": "2026-12-20T19:34:38Z",
-      "updated_at": "2026-12-20T19:34:38Z",
-      "expires_at": "2027-03-20T19:17:41Z",
+      "digest": "sha256:ed615828f491171fc958db45eff8a0462c44cb44b3867d1e3cfd2f5f742e97a3",
+      "created_at": "2026-12-21T08:24:18Z",
+      "updated_at": "2026-12-21T08:24:18Z",
+      "expires_at": "2027-03-21T08:04:12Z",
       "workflow_run": {
-        "id": 50668537298,
+        "id": 50756601342,
         "repository_id": 1433557556,
         "head_repository_id": 1433557556,
         "head_branch": "fix/play-console-quality",
-        "head_sha": "8312a1a826c2cb5bcf6c5d2c77b3b25a8032da5c"
+        "head_sha": "2d054b9f22e91e9dad0bf0ecaf8e75ffc9b334d5"
       }
     },
     {
-      "id": 17383912164,
-      "node_id": "MDg6QXJ0aWZhY3QxNzM4MzkxMjE2NA==",
+      "id": 17419637232,
+      "node_id": "MDg6QXJ0aWZhY3QxNzQxOTYzNzIzMg==",
       "name": "FaceChaos-iOS-adhoc.ipa",
-      "size_in_bytes": 35856627,
-      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17383912164",
-      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17383912164/zip",
+      "size_in_bytes": 35856509,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17419637232",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17419637232/zip",
       "expired": false,
-      "digest": "sha256:03da5dc46ef0c119cf3c6e55533d5322537ba5476a6690604b6efa6557565555",
-      "created_at": "2026-12-20T19:34:33Z",
-      "updated_at": "2026-12-20T19:34:33Z",
-      "expires_at": "2027-03-20T19:17:41Z",
+      "digest": "sha256:b99bfe2ce38e5aed7c51766a4bbf789a0d4315b04710009e1f94d4bade6c0b18",
+      "created_at": "2026-12-21T08:24:12Z",
+      "updated_at": "2026-12-21T08:24:12Z",
+      "expires_at": "2027-03-21T08:04:12Z",
       "workflow_run": {
-        "id": 50668537298,
+        "id": 50756601342,
         "repository_id": 1433557556,
         "head_repository_id": 1433557556,
         "head_branch": "fix/play-console-quality",
-        "head_sha": "8312a1a826c2cb5bcf6c5d2c77b3b25a8032da5c"
+        "head_sha": "2d054b9f22e91e9dad0bf0ecaf8e75ffc9b334d5"
       }
     },
     {
-      "id": 17383209704,
-      "node_id": "MDg6QXJ0aWZhY3QxNzM4MzIwOTcwNA==",
+      "id": 17418899463,
+      "node_id": "MDg6QXJ0aWZhY3QxNzQxODg5OTQ2Mw==",
       "name": "FaceChaos-iOS-appstore.ipa",
-      "size_in_bytes": 43644249,
-      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17383209704",
-      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17383209704/zip",
+      "size_in_bytes": 43644311,
+      "url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17418899463",
+      "archive_download_url": "https://api.github.com/repos/Topreach/facechaos/actions/artifacts/17418899463/zip",
       "expired": false,
-      "digest": "sha256:682d5c72652f112fd34e75887efa57d615e1f04979732a275df9ab19e0944ee4",
-      "created_at": "2026-12-20T19:34:36Z",
-      "updated_at": "2026-12-20T19:34:36Z",
-      "expires_at": "2027-03-20T19:17:41Z",
+      "digest": "sha256:b1f958c96145b6b49f90ccb2dd9bb76a74e720caee1f104d75683c6f2cf9dc53",
+      "created_at": "2026-12-21T08:24:16Z",
+      "updated_at": "2026-12-21T08:24:16Z",
+      "expires_at": "2027-03-21T08:04:12Z",
       "workflow_run": {
-        "id": 50668537298,
+        "id": 50756601342,
         "repository_id": 1433557556,
         "head_repository_id": 1433557556,
         "head_branch": "fix/play-console-quality",
-        "head_sha": "8312a1a826c2cb5bcf6c5d2c77b3b25a8032da5c"
+        "head_sha": "2d054b9f22e91e9dad0bf0ecaf8e75ffc9b334d5"
       }
     }
   ]
