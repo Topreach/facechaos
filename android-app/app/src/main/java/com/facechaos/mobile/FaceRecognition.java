@@ -49,22 +49,26 @@ final class FaceRecognition {
    float[] xs=new float[INNER.length],ys=new float[INNER.length];for(int i=0;i<INNER.length;i++){xs[i]=landmarks.get(INNER[i]).x()*bitmap.getWidth();ys[i]=landmarks.get(INNER[i]).y()*bitmap.getHeight();}
    float teeth=mouthEvidence(bitmap,xs,ys);
    boolean teethVisible=Float.isFinite(teeth);if(!teethVisible)teeth=0;
-   float jaw=0,leftSmile=0,rightSmile=0,leftBlink=0,rightBlink=0,wideLeft=0,wideRight=0,squintLeft=0,squintRight=0,cheekLeft=0,cheekRight=0,browLeft=0,browRight=0,noseLeft=0,noseRight=0;
+   float jaw=0,leftSmile=0,rightSmile=0,leftBlink=0,rightBlink=0,wideLeft=0,wideRight=0,squintLeft=0,squintRight=0,cheekLeft=0,cheekRight=0,browLeft=0,browRight=0,noseLeft=0,noseRight=0,upperLeft=0,upperRight=0,lowerLeft=0,lowerRight=0;
    for(Category category:result.faceBlendshapes().get().get(0))switch(category.categoryName()){
     case "jawOpen":jaw=category.score();break;case "mouthSmileLeft":leftSmile=category.score();break;case "mouthSmileRight":rightSmile=category.score();break;case "eyeBlinkLeft":leftBlink=category.score();break;case "eyeBlinkRight":rightBlink=category.score();break;
     case "eyeWideLeft":wideLeft=category.score();break;case "eyeWideRight":wideRight=category.score();break;
     case "eyeSquintLeft":squintLeft=category.score();break;case "eyeSquintRight":squintRight=category.score();break;
     case "cheekSquintLeft":cheekLeft=category.score();break;case "cheekSquintRight":cheekRight=category.score();break;
     case "browDownLeft":browLeft=category.score();break;case "browDownRight":browRight=category.score();break;
-    case "noseSneerLeft":noseLeft=category.score();break;case "noseSneerRight":noseRight=category.score();break;default:break;
+    case "noseSneerLeft":noseLeft=category.score();break;case "noseSneerRight":noseRight=category.score();break;
+    case "mouthUpperUpLeft":upperLeft=category.score();break;case "mouthUpperUpRight":upperRight=category.score();break;
+    case "mouthLowerDownLeft":lowerLeft=category.score();break;case "mouthLowerDownRight":lowerRight=category.score();break;default:break;
    }
    float smile=(leftSmile+rightSmile)/2,blink=Math.min(leftBlink,rightBlink);
+   // Lip retraction blendshapes evidence a teeth display on their own; keep the
+   // pixel measurement as supporting evidence so lighting cannot veto a clear grin.
+   teeth=Math.max(teeth,Math.max((upperLeft+upperRight)/2,(lowerLeft+lowerRight)/2));
    float wide=Math.min(wideLeft,wideRight),squeeze=FaceSignals.squeezeScore(blink,Math.min(squintLeft,squintRight),Math.min(cheekLeft,cheekRight),(browLeft+browRight)/2,(noseLeft+noseRight)/2);
    int action=signals.accept(jaw,smile,blink,teeth,wide,squeeze,time,sensitivity,expectedAction);
    String values=(teethVisible?"":"Teeth image too small - move a little closer.\n")+String.format(java.util.Locale.US,"Mouth %.2f   Smile %.2f\nBlink %.2f\nTeeth evidence %.2f / threshold %.2f\nTeeth detection is experimental; test it against smiles and open mouth.",jaw,smile,blink,teeth,FaceSignals.teethThreshold(sensitivity))+String.format(java.util.Locale.US,"\nHead offset %.2f - %s",headSignals.offset,headSignals.status);
    values+=String.format(java.util.Locale.US,"\nEyes wide %.2f   Face squeeze %.2f",wide,squeeze);
-   boolean detailReady=expectedAction!=FaceSignals.TEETH||teethVisible;
-   if(!closed)listener.result(signals.ready&&!signals.recovering&&detailReady,detailReady?signals.status:"Move a little closer for teeth detection",detailReady?action:FaceSignals.NONE,values);
+   if(!closed)listener.result(signals.ready&&!signals.recovering,signals.status,action,values);
   }catch(RuntimeException error){if(!closed)listener.failed();}finally{bitmap.recycle();busy=false;}});return true;
  }
  private static float mouthEvidence(Bitmap bitmap,float[] xs,float[] ys){

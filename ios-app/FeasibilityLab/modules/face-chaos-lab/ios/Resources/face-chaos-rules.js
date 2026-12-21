@@ -1862,7 +1862,7 @@ cfm_AppleRules_$callClinit = () => {
     cfm_AppleRules__clinit_();
 },
 cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) => {
-    let $action, var$7, $teeth, $detail, var$10, $squeeze, var$12, var$13, $pixels, var$15, $xs, $ys, $i, var$19, $blink, $ready;
+    let $action, var$7, $teeth, $detail, var$10, $squeeze, var$12, var$13, $pixels, var$15, $xs, $ys, $i, $blink, $ready;
     cfm_AppleRules_$callClinit();
     $action = (-1);
     if ($expected < 0) {
@@ -1882,29 +1882,30 @@ cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) =>
         $xs = $rt_createFloatArray(cfm_AppleRules_length$js_body$_2(var$1, "xs"));
         $ys = $rt_createFloatArray(cfm_AppleRules_length$js_body$_2(var$1, "ys"));
         $i = 0;
-        var$19 = var$15.length;
-        while ($i < var$19) {
+        $detail = var$15.length;
+        while ($i < $detail) {
             var$15[$i] = $rt_doubleToInt(Number(var$1["pixels"][$i]));
             $i = $i + 1 | 0;
         }
         var$15 = $xs.data;
         $i = 0;
-        var$19 = var$15.length;
-        while ($i < var$19) {
+        $detail = var$15.length;
+        while ($i < $detail) {
             var$15[$i] = Number(var$1["xs"][$i]);
             $i = $i + 1 | 0;
         }
         var$15 = $ys.data;
         $i = 0;
-        var$19 = var$15.length;
-        while ($i < var$19) {
+        $detail = var$15.length;
+        while ($i < $detail) {
             var$15[$i] = Number(var$1["ys"][$i]);
             $i = $i + 1 | 0;
         }
-        $teeth = cfm_TeethEvidence_measure($pixels, $rt_doubleToInt(Number(var$1["cropWidth"] || 0)), $rt_doubleToInt(Number(var$1["cropHeight"] || 0)), $xs, $ys);
-        $detail = isFinite($teeth) ? 1 : 0;
-        if (!$detail)
-            $teeth = 0.0;
+        $squeeze = cfm_TeethEvidence_measure($pixels, $rt_doubleToInt(Number(var$1["cropWidth"] || 0)), $rt_doubleToInt(Number(var$1["cropHeight"] || 0)), $xs, $ys);
+        if (!(isFinite($squeeze) ? 1 : 0))
+            $squeeze = 0.0;
+        $teeth = jl_Math_max($squeeze, jl_Math_max((Number(var$1["mouthUpperUpLeft"] || 0) + Number(var$1["mouthUpperUpRight"] || 0)) / 2.0, (Number(var$1["mouthLowerDownLeft"] || 0) + Number(var$1["mouthLowerDownRight"] || 0)) / 2.0));
+        $detail = 1;
         $blink = jl_Math_min(Number(var$1["eyeBlinkLeft"] || 0), Number(var$1["eyeBlinkRight"] || 0));
         $squeeze = cfm_FaceSignals_squeezeScore($blink, jl_Math_min(Number(var$1["eyeSquintLeft"] || 0), Number(var$1["eyeSquintRight"] || 0)), jl_Math_min(Number(var$1["cheekSquintLeft"] || 0), Number(var$1["cheekSquintRight"] || 0)), (Number(var$1["browDownLeft"] || 0) + Number(var$1["browDownRight"] || 0)) / 2.0, (Number(var$1["noseSneerLeft"] || 0) + Number(var$1["noseSneerRight"] || 0)) / 2.0);
         $action = cfm_FaceSignals_accept(cfm_AppleRules_faceSignals, Number(var$1["jawOpen"] || 0), (Number(var$1["mouthSmileLeft"] || 0) + Number(var$1["mouthSmileRight"] || 0)) / 2.0, $blink, $teeth, jl_Math_min(Number(var$1["eyeWideLeft"] || 0), Number(var$1["eyeWideRight"] || 0)), $squeeze, Long_fromNumber($time), var$13, $expected);
@@ -1942,12 +1943,12 @@ cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) =>
     $squeeze = cfm_FaceSignals_teethThreshold($sensitivity);
     var$7 = cfm_AppleRules_headSignals;
     $expected = var$7.$ready1;
-    $i = var$7.$lane;
+    $detail = var$7.$lane;
     var$7 = cfm_AppleRules_quote(var$7.$status0);
     var$12 = cfm_AppleRules_headSignals.$offset;
     var$10 = jl_StringBuilder__init_();
     jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(var$10,
-    $rt_s(17)), $ready), $rt_s(18)), $reverse), $rt_s(19)), var$1), $rt_s(20)), $action), $rt_s(21)), $teeth), $rt_s(22)), $squeeze), $rt_s(23)), $expected), $rt_s(24)), $i), $rt_s(25)), var$7), $rt_s(26)), var$12), 125);
+    $rt_s(17)), $ready), $rt_s(18)), $reverse), $rt_s(19)), var$1), $rt_s(20)), $action), $rt_s(21)), $teeth), $rt_s(22)), $squeeze), $rt_s(23)), $expected), $rt_s(24)), $detail), $rt_s(25)), var$7), $rt_s(26)), var$12), 125);
     return jl_StringBuilder_toString(var$10);
 },
 cfm_AppleRules_snapshot = () => {
@@ -2908,7 +2909,7 @@ cfm_FaceSignals_squeezeScore = ($blink, $squint, $cheek, $brow, $nose) => {
     return jl_Math_min($blink, jl_Math_max(jl_Math_max($squint, $cheek), jl_Math_max($brow, $nose)));
 },
 cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, $now, $sensitivity, $expected) => {
-    let $toleratedGap, $extended, $neutral, $scale, $jawThreshold, $smileThreshold, $action, $relaxedMouth, var$18, var$19, var$20, $dwell;
+    let $toleratedGap, $extended, $neutral, $scale, $jawThreshold, $smileThreshold, $teethThreshold, $action, $relaxedMouth, var$19, var$20, var$21, $dwell;
     if ((isFinite($jaw) ? 1 : 0) && (isFinite($smile) ? 1 : 0) && (isFinite($blink) ? 1 : 0) && (isFinite($teeth) ? 1 : 0) && (isFinite($wide) ? 1 : 0) && (isFinite($squeeze) ? 1 : 0)) {
         $this.$lastSample = $now;
         if ($this.$ready0) {
@@ -2933,7 +2934,8 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
                 $scale = (isFinite($sensitivity) ? 1 : 0) ? jl_Math_max(0.699999988079071, jl_Math_min(1.2999999523162842, $sensitivity)) : 1.0;
                 $jawThreshold = jl_Math_max(0.2800000011920929, $this.$jawBase + 0.18000000715255737) * $scale;
                 $smileThreshold = jl_Math_max(0.3799999952316284, $this.$smileBase + 0.20000000298023224) * $scale;
-                $action = !($teeth >= cfm_FaceSignals_teethThreshold($sensitivity)) ? ($jaw >= $jawThreshold && $teeth < 0.44999998807907104 && $smile <= $jaw ? 0 : !($smile >= $smileThreshold) ? ($blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 1) : 2;
+                $teethThreshold = cfm_FaceSignals_teethThreshold($sensitivity);
+                $action = !($teeth >= $teethThreshold) ? ($jaw >= $jawThreshold && $teeth < $teethThreshold && $smile <= $jaw ? 0 : !($smile >= $smileThreshold) ? ($blink >= 0.550000011920929 && $jaw < jl_Math_max(0.20000000298023224, $this.$jawBase + 0.07000000029802322) && $smile < $smileThreshold ? 3 : (-1)) : 1) : 2;
                 $relaxedMouth = $jaw < jl_Math_max(0.2199999988079071, $this.$jawBase + 0.10000000149011612) && $teeth < 0.30000001192092896 ? 1 : 0;
                 if ($extended && $relaxedMouth) {
                     if ($blink >= 0.6000000238418579 && $squeeze >= 0.44999998807907104 * $scale)
@@ -2945,14 +2947,14 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
                     $action = (-1);
                 $expected = $rt_compare($action, (-1));
                 if ($expected) {
-                    var$18 = cfm_FaceSignals_name($action);
-                    var$19 = $this.$armed ? $rt_s(146) : $rt_s(147);
-                    var$20 = jl_StringBuilder__init_();
-                    jl_StringBuilder_append(jl_StringBuilder_append(var$20, var$18), var$19);
-                    var$18 = jl_StringBuilder_toString(var$20);
+                    var$19 = cfm_FaceSignals_name($action);
+                    var$20 = $this.$armed ? $rt_s(146) : $rt_s(147);
+                    var$21 = jl_StringBuilder__init_();
+                    jl_StringBuilder_append(jl_StringBuilder_append(var$21, var$19), var$20);
+                    var$19 = jl_StringBuilder_toString(var$21);
                 } else
-                    var$18 = $rt_s(148);
-                $this.$status = var$18;
+                    var$19 = $rt_s(148);
+                $this.$status = var$19;
                 $relaxedMouth = $this.$candidate;
                 if ($action == $relaxedMouth && $expected)
                     $this.$candidateSeen = $now;
@@ -3008,9 +3010,9 @@ cfm_FaceSignals_accept = ($this, $jaw, $smile, $blink, $teeth, $wide, $squeeze, 
             $this.$wideBase = $this.$wideBase + $wide;
             $this.$neutralFrames = $this.$neutralFrames + 1 | 0;
             $expected = jl_Math_min0(99, Long_lo(Long_asIntN(64, Long_asIntN(64, Long_asIntN(64, $now - $this.$neutralSince) * 100n) / 650n)));
-            var$18 = jl_StringBuilder__init_();
-            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$18, $rt_s(152)), $expected), $rt_s(153));
-            $this.$status = jl_StringBuilder_toString(var$18);
+            var$19 = jl_StringBuilder__init_();
+            jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(var$19, $rt_s(152)), $expected), $rt_s(153));
+            $this.$status = jl_StringBuilder_toString(var$19);
             $expected = $this.$neutralFrames;
             if ($expected >= 6 && Long_asIntN(64, $now - $this.$neutralSince) >= 650n) {
                 $jaw = $this.$jawBase;

@@ -31,7 +31,10 @@ public final class AppleRules {
    for(int i=0;i<pixels.length;i++)pixels[i]=(int)item(data,"pixels",i);
    for(int i=0;i<xs.length;i++)xs[i]=(float)item(data,"xs",i);
    for(int i=0;i<ys.length;i++)ys[i]=(float)item(data,"ys",i);
-   teeth=TeethEvidence.measure(pixels,(int)value(data,"cropWidth"),(int)value(data,"cropHeight"),xs,ys);detail=Float.isFinite(teeth);if(!detail)teeth=0;
+   teeth=TeethEvidence.measure(pixels,(int)value(data,"cropWidth"),(int)value(data,"cropHeight"),xs,ys);
+   // Lip retraction blendshapes evidence a teeth display on their own; keep the
+   // pixel measurement as supporting evidence so lighting cannot veto a clear grin.
+   teeth=Math.max(Float.isFinite(teeth)?teeth:0,Math.max(((float)value(data,"mouthUpperUpLeft")+(float)value(data,"mouthUpperUpRight"))/2,((float)value(data,"mouthLowerDownLeft")+(float)value(data,"mouthLowerDownRight"))/2));detail=true;
    float blink=Math.min((float)value(data,"eyeBlinkLeft"),(float)value(data,"eyeBlinkRight"));
    float squeeze=FaceSignals.squeezeScore(blink,Math.min((float)value(data,"eyeSquintLeft"),(float)value(data,"eyeSquintRight")),Math.min((float)value(data,"cheekSquintLeft"),(float)value(data,"cheekSquintRight")),((float)value(data,"browDownLeft")+(float)value(data,"browDownRight"))/2,((float)value(data,"noseSneerLeft")+(float)value(data,"noseSneerRight"))/2);
    action=faceSignals.accept((float)value(data,"jawOpen"),((float)value(data,"mouthSmileLeft")+(float)value(data,"mouthSmileRight"))/2,blink,teeth,Math.min((float)value(data,"eyeWideLeft"),(float)value(data,"eyeWideRight")),squeeze,(long)time,(float)sensitivity,expected);

@@ -47,7 +47,7 @@ final class FaceSignals {
   float scale=Float.isFinite(sensitivity)?Math.max(.7f,Math.min(1.3f,sensitivity)):1;
   float jawThreshold=Math.max(.28f,jawBase+.18f)*scale,smileThreshold=Math.max(.38f,smileBase+.20f)*scale;
   float teethThreshold=teethThreshold(sensitivity);
-  int action=teeth>=teethThreshold?TEETH:jaw>=jawThreshold&&teeth<.45f&&smile<=jaw?MOUTH:smile>=smileThreshold?SMILE:blink>=.55f&&jaw<Math.max(.20f,jawBase+.07f)&&smile<smileThreshold?BLINK:NONE;
+  int action=teeth>=teethThreshold?TEETH:jaw>=jawThreshold&&teeth<teethThreshold&&smile<=jaw?MOUTH:smile>=smileThreshold?SMILE:blink>=.55f&&jaw<Math.max(.20f,jawBase+.07f)&&smile<smileThreshold?BLINK:NONE;
   boolean relaxedMouth=jaw<Math.max(.22f,jawBase+.10f)&&teeth<.30f;
   if(extended&&relaxedMouth){
    if(blink>=.60f&&squeeze>=.45f*scale)action=FACE_SQUEEZE;

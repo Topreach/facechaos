@@ -10,7 +10,7 @@
       "appleTeamId": "CRZ3NRC49Q",
       "supportsTablet": true,
       "bundleIdentifier": "com.facechaos.mobile.lab",
-      "buildNumber": "22",
+      "buildNumber": "23",
       "infoPlist": {
         "NSCameraUsageDescription": "Use the front camera to test facial controls and optional camera/game recordings.",
         "NSMicrophoneUsageDescription": "Measure sound level on-device to test sound-controlled jumps. Test videos are silent.",

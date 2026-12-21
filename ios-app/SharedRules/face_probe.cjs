@@ -9,6 +9,7 @@ const EXPR = {
   BLINK:  { jaw: .05, smile: .06, blink: .85, teeth: 0, wide: .05, squeeze: .05 },
   WIDE:   { jaw: .05, smile: .06, blink: .05, teeth: 0, wide: .80, squeeze: .05 },
   SQUEEZE:{ jaw: .05, smile: .06, blink: .75, teeth: 0, wide: .05, squeeze: .60 },
+  TEETH:  { jaw: .30, smile: .30, blink: .04, teeth: 0, wide: .05, squeeze: .05, upperUp: .65, lowerDown: .40 },
 };
 
 function reading(e) {
@@ -21,6 +22,8 @@ function reading(e) {
     cheekSquintLeft: e.squeeze * .8, cheekSquintRight: e.squeeze * .8,
     browDownLeft: e.squeeze * .7, browDownRight: e.squeeze * .7,
     noseSneerLeft: e.squeeze * .7, noseSneerRight: e.squeeze * .7,
+    mouthUpperUpLeft: e.upperUp || .05, mouthUpperUpRight: e.upperUp || .05,
+    mouthLowerDownLeft: e.lowerDown || .05, mouthLowerDownRight: e.lowerDown || .05,
     pixels: [], xs: [], ys: [], cropWidth: 0, cropHeight: 0,
   };
 }
@@ -101,3 +104,8 @@ run('grin jaw .30 smile .55', {jaw:.30,smile:.55,blink:.04,teeth:0,wide:.05,sque
 run('laugh jaw .45 smile .60', {jaw:.45,smile:.60,blink:.04,teeth:0,wide:.05,squeeze:.05}, 1);
 run('jaw-dominant laugh jaw .6 smile .35 (mouth cue)', {jaw:.6,smile:.35,blink:.04,teeth:0,wide:.05,squeeze:.05}, 0);
 run('jaw-dominant laugh jaw .5 smile .45 (mouth cue)', {jaw:.5,smile:.45,blink:.04,teeth:0,wide:.05,squeeze:.05}, 0);
+
+console.log('== Blendshape teeth channel (lip retraction) ==');
+run('teeth grin upperUp .65 (target TEETH)', {jaw:.30,smile:.30,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.65,lowerDown:.40}, 2);
+run('teeth faint upperUp .45 (below threshold)', {jaw:.30,smile:.30,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.45,lowerDown:.25}, 2);
+run('open-mouth lowerDown .40 upperUp .05 (mouth cue)', {jaw:.55,smile:.06,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.05,lowerDown:.40}, 0);
