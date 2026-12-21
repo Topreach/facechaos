@@ -1862,7 +1862,7 @@ cfm_AppleRules_$callClinit = () => {
     cfm_AppleRules__clinit_();
 },
 cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) => {
-    let $action, var$7, $teeth, $detail, var$10, $squeeze, var$12, var$13, $pixels, var$15, $xs, $ys, $i, $blink, $ready;
+    let $action, var$7, $teeth, $detail, var$10, var$11, var$12, var$13, $pixels, var$15, $xs, $ys, $i, $blink, $squeeze, $ready;
     cfm_AppleRules_$callClinit();
     $action = (-1);
     if ($expected < 0) {
@@ -1873,38 +1873,38 @@ cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) =>
     $detail = 0;
     if (!(Number(var$1["present"] || 0) < 1.0)) {
         var$10 = cfm_AppleRules_headSignals;
-        $squeeze = Number(var$1["noseX"] || 0);
+        var$11 = Number(var$1["noseX"] || 0);
         var$12 = Number(var$1["faceWidth"] || 0);
         var$13 = $sensitivity;
-        cfm_HeadSignals_accept(var$10, $squeeze, var$12, var$13);
+        cfm_HeadSignals_accept(var$10, var$11, var$12, var$13);
         $pixels = $rt_createIntArray(cfm_AppleRules_length$js_body$_2(var$1, "pixels"));
         var$15 = $pixels.data;
         $xs = $rt_createFloatArray(cfm_AppleRules_length$js_body$_2(var$1, "xs"));
         $ys = $rt_createFloatArray(cfm_AppleRules_length$js_body$_2(var$1, "ys"));
         $i = 0;
-        $detail = var$15.length;
-        while ($i < $detail) {
+        $action = var$15.length;
+        while ($i < $action) {
             var$15[$i] = $rt_doubleToInt(Number(var$1["pixels"][$i]));
             $i = $i + 1 | 0;
         }
         var$15 = $xs.data;
         $i = 0;
-        $detail = var$15.length;
-        while ($i < $detail) {
+        $action = var$15.length;
+        while ($i < $action) {
             var$15[$i] = Number(var$1["xs"][$i]);
             $i = $i + 1 | 0;
         }
         var$15 = $ys.data;
         $i = 0;
-        $detail = var$15.length;
-        while ($i < $detail) {
+        $action = var$15.length;
+        while ($i < $action) {
             var$15[$i] = Number(var$1["ys"][$i]);
             $i = $i + 1 | 0;
         }
-        $squeeze = cfm_TeethEvidence_measure($pixels, $rt_doubleToInt(Number(var$1["cropWidth"] || 0)), $rt_doubleToInt(Number(var$1["cropHeight"] || 0)), $xs, $ys);
-        if (!(isFinite($squeeze) ? 1 : 0))
-            $squeeze = 0.0;
-        $teeth = jl_Math_max($squeeze, jl_Math_max((Number(var$1["mouthUpperUpLeft"] || 0) + Number(var$1["mouthUpperUpRight"] || 0)) / 2.0, (Number(var$1["mouthLowerDownLeft"] || 0) + Number(var$1["mouthLowerDownRight"] || 0)) / 2.0));
+        var$11 = cfm_TeethEvidence_measure($pixels, $rt_doubleToInt(Number(var$1["cropWidth"] || 0)), $rt_doubleToInt(Number(var$1["cropHeight"] || 0)), $xs, $ys);
+        if (!(isFinite(var$11) ? 1 : 0))
+            var$11 = 0.0;
+        $teeth = jl_Math_max(var$11, (Number(var$1["mouthUpperUpLeft"] || 0) + Number(var$1["mouthUpperUpRight"] || 0)) / 2.0);
         $detail = 1;
         $blink = jl_Math_min(Number(var$1["eyeBlinkLeft"] || 0), Number(var$1["eyeBlinkRight"] || 0));
         $squeeze = cfm_FaceSignals_squeezeScore($blink, jl_Math_min(Number(var$1["eyeSquintLeft"] || 0), Number(var$1["eyeSquintRight"] || 0)), jl_Math_min(Number(var$1["cheekSquintLeft"] || 0), Number(var$1["cheekSquintRight"] || 0)), (Number(var$1["browDownLeft"] || 0) + Number(var$1["browDownRight"] || 0)) / 2.0, (Number(var$1["noseSneerLeft"] || 0) + Number(var$1["noseSneerRight"] || 0)) / 2.0);
@@ -1940,7 +1940,7 @@ cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) =>
     var$1 = cfm_AppleRules_faceSignals;
     $reverse = var$1.$neutralFrames;
     var$1 = cfm_AppleRules_quote(var$1.$status);
-    $squeeze = cfm_FaceSignals_teethThreshold($sensitivity);
+    var$11 = cfm_FaceSignals_teethThreshold($sensitivity);
     var$7 = cfm_AppleRules_headSignals;
     $expected = var$7.$ready1;
     $detail = var$7.$lane;
@@ -1948,7 +1948,7 @@ cfm_AppleRules_acceptFace = (var$1, $time, $sensitivity, $reverse, $expected) =>
     var$12 = cfm_AppleRules_headSignals.$offset;
     var$10 = jl_StringBuilder__init_();
     jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append1(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append(jl_StringBuilder_append0(jl_StringBuilder_append(jl_StringBuilder_append2(jl_StringBuilder_append(var$10,
-    $rt_s(17)), $ready), $rt_s(18)), $reverse), $rt_s(19)), var$1), $rt_s(20)), $action), $rt_s(21)), $teeth), $rt_s(22)), $squeeze), $rt_s(23)), $expected), $rt_s(24)), $detail), $rt_s(25)), var$7), $rt_s(26)), var$12), 125);
+    $rt_s(17)), $ready), $rt_s(18)), $reverse), $rt_s(19)), var$1), $rt_s(20)), $action), $rt_s(21)), $teeth), $rt_s(22)), var$11), $rt_s(23)), $expected), $rt_s(24)), $detail), $rt_s(25)), var$7), $rt_s(26)), var$12), 125);
     return jl_StringBuilder_toString(var$10);
 },
 cfm_AppleRules_snapshot = () => {

@@ -109,3 +109,5 @@ console.log('== Blendshape teeth channel (lip retraction) ==');
 run('teeth grin upperUp .65 (target TEETH)', {jaw:.30,smile:.30,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.65,lowerDown:.40}, 2);
 run('teeth faint upperUp .45 (below threshold)', {jaw:.30,smile:.30,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.45,lowerDown:.25}, 2);
 run('open-mouth lowerDown .40 upperUp .05 (mouth cue)', {jaw:.55,smile:.06,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.05,lowerDown:.40}, 0);
+run('big jaw-drop lowerDown .75 upperUp .10 (mouth cue)', {jaw:.70,smile:.10,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.10,lowerDown:.75}, 0);
+run('open-mouth at teeth gate (must suppress)', {jaw:.55,smile:.06,blink:.04,teeth:0,wide:.05,squeeze:.05,upperUp:.05,lowerDown:.40}, 2);

@@ -61,9 +61,10 @@ final class FaceRecognition {
     case "mouthLowerDownLeft":lowerLeft=category.score();break;case "mouthLowerDownRight":lowerRight=category.score();break;default:break;
    }
    float smile=(leftSmile+rightSmile)/2,blink=Math.min(leftBlink,rightBlink);
-   // Lip retraction blendshapes evidence a teeth display on their own; keep the
-   // pixel measurement as supporting evidence so lighting cannot veto a clear grin.
-   teeth=Math.max(teeth,Math.max((upperLeft+upperRight)/2,(lowerLeft+lowerRight)/2));
+   // Upper-lip retraction is the teeth-display signature: a bare jaw drop moves
+   // the lower lip but leaves mouthUpperUp near zero, so it cannot impersonate
+   // teeth. The pixel measurement stays as supporting evidence.
+   teeth=Math.max(teeth,(upperLeft+upperRight)/2);
    float wide=Math.min(wideLeft,wideRight),squeeze=FaceSignals.squeezeScore(blink,Math.min(squintLeft,squintRight),Math.min(cheekLeft,cheekRight),(browLeft+browRight)/2,(noseLeft+noseRight)/2);
    int action=signals.accept(jaw,smile,blink,teeth,wide,squeeze,time,sensitivity,expectedAction);
    String values=(teethVisible?"":"Teeth image too small - move a little closer.\n")+String.format(java.util.Locale.US,"Mouth %.2f   Smile %.2f\nBlink %.2f\nTeeth evidence %.2f / threshold %.2f\nTeeth detection is experimental; test it against smiles and open mouth.",jaw,smile,blink,teeth,FaceSignals.teethThreshold(sensitivity))+String.format(java.util.Locale.US,"\nHead offset %.2f - %s",headSignals.offset,headSignals.status);
