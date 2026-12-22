@@ -120,6 +120,12 @@ EAS Submit for upload, iPad support stays on.
   MOUTH gate; probe-verified big jaw-drop now fires MOUTH at 132ms)
   uploaded via eas submit 2026-12-21, VALID as
   0e914a4c-a616-4c64-8905-181da1e8f5c9, swapped into the version-1.0 slot.
+- Build 25 (commit 1d68eb6: per-clip Save to Photos / Share buttons in
+  the iOS videos library - previously those actions only operated on
+  the last opened clip) uploaded via eas submit 2026-12-22, VALID as
+  cbcbebc1-a360-4692-b84d-991dd2ff8e08, swapped into the version-1.0 slot.
+  Note: this CI run queued ~5h through the GitHub macOS arm64 runner
+  capacity incident before acquiring a runner.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
