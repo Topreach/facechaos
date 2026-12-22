@@ -270,14 +270,16 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
       } else if action.hasPrefix("answer:") {
         self.cancelSpeech()
         if self.mode >= 14 && !self.paused { do { try self.rules?.answer(String(action.dropFirst(7))); try self.updateRound() } catch { self.ruleError(error) } }
-      } else if action.hasPrefix("clip:") || action.hasPrefix("delete:") {
+      } else if action.hasPrefix("clip:") || action.hasPrefix("delete:") || action.hasPrefix("saveclip:") || action.hasPrefix("shareclip:") {
         guard self.writer == nil, !self.finalizing else { break }
-        let name = String(action.dropFirst(action.hasPrefix("clip:") ? 5 : 7))
+        let name = String(action.dropFirst(action.hasPrefix("clip:") ? 5 : action.hasPrefix("delete:") ? 7 : action.hasPrefix("saveclip:") ? 9 : 10))
         guard let url = self.clips().first(where: { $0.lastPathComponent == name }) else { break }
         if action.hasPrefix("delete:") {
           do { try FileManager.default.removeItem(at: url); if self.lastClip == url { self.lastClip = self.clips().first } }
           catch { self.fail("Could not delete recording: " + error.localizedDescription) }
-        } else { self.lastClip = url; self.setPaused(true); self.presentReview() }
+        } else if action.hasPrefix("saveclip:") { self.lastClip = url; self.savePhotos() }
+        else if action.hasPrefix("shareclip:") { self.lastClip = url; self.setPaused(true); self.presentShare() }
+        else { self.lastClip = url; self.setPaused(true); self.presentReview() }
       } else if action.hasPrefix("guide:") {
         // Brief-time pattern preview, like Android's playAnimalGuide buttons.
         if let animal=Int(action.dropFirst(6)),(0..<12).contains(animal) {
