@@ -114,6 +114,12 @@ EAS Submit for upload, iPad support stays on.
   supporting signal; jaw-dominant open mouths still classify as mouth)
   uploaded via eas submit 2026-12-21, VALID as
   991a66a8-58bc-420b-8203-6c0200ddd408, swapped into the version-1.0 slot.
+- Build 24 (commit 34a4070: teeth blendshape narrowed to mouthUpperUp
+  only - mouthLowerDown rises on any jaw opening, so merging it made
+  plain open-mouth poses classify as TEETH and get suppressed at the
+  MOUTH gate; probe-verified big jaw-drop now fires MOUTH at 132ms)
+  uploaded via eas submit 2026-12-21, VALID as
+  0e914a4c-a616-4c64-8905-181da1e8f5c9, swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
