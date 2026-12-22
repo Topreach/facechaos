@@ -39,3 +39,6 @@ android-app/checks/out/
 .env
 .env.*
 /ios-app/SharedRules/build/
+
+# Local submit artifacts - never commit IPA binaries
+*.ipa
