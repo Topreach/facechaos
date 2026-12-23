@@ -218,7 +218,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
         guard self.writer == nil, !self.finalizing else { break }
         self.androidAudio?.stop(); try? self.rules?.stopRound(); self.round = [:]; self.mode = -1; self.awaitingStart=true;self.game = "idle"; self.paused = true; self.worldTime = 0; self.hero = 0; self.velocity = 0; self.stage = 1; self.coins = 0; self.accepted = 0; self.obstacle = 700; self.ratingPrompt = false
       case "next":
-        guard self.game == "complete", self.stage < 5 else { break }
+        guard self.game == "complete", self.stage < 7 else { break }
         self.stage += 1; if self.mode >= 0 { self.startRound(); break }; self.game = "running"; self.worldTime = 0; self.hero = 0; self.velocity = 0; self.obstacle = 700; self.paused = false
       case "faceInput":
         self.faceInput = amount > 0; UserDefaults.standard.set(self.faceInput,forKey:"faceInput")
@@ -437,7 +437,7 @@ final class LabEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, A
   private var starsCache: [String: Int] = [:]
   private func stageStars() -> [String: Int] {
     var stars: [String: Int] = [:]
-    for m in 0...28 { for s in 1...5 { let v = UserDefaults.standard.integer(forKey: "stars\(m)_\(s)"); if v > 0 { stars["\(m)_\(s)"] = v } } }
+    for m in 0...28 { for s in 1...7 { let v = UserDefaults.standard.integer(forKey: "stars\(m)_\(s)"); if v > 0 { stars["\(m)_\(s)"] = v } } }
     return stars
   }
   private func updateRound() throws {

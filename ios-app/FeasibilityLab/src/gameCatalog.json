@@ -40,6 +40,18 @@
         "goal": 10,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 12,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Jaw drop: open your mouth.\nShow teeth: make your front teeth visible comfortably.\nEyes wide open: widen both eyes with a relaxed mouth.\nFace squeeze: gently scrunch both eyes shut with your cheeks or nose for a brief moment. Relax between expressions."
@@ -85,6 +97,18 @@
         "goal": 8,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Soft sound: low jump. Stronger sound: higher jump.\nSmile with lips together to shield against stars.\nBare teeth to chomp biscuits."
@@ -130,6 +154,18 @@
         "goal": 12,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 12,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 12,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Smile to plant a seed.\nBlink once to make it blossom.\nRepeat for six flowers."
@@ -175,6 +211,18 @@
         "goal": 8,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "A gentle mmm lifts the aviator.\nQuiet lets it drift down.\nMatch the safe gap as each obstacle arrives."
@@ -220,6 +268,18 @@
         "goal": 8,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Make a short sound in the highlighted window.\nSoft sound: low hop. Stronger volume: higher hop.\nGo quiet between jumps; no shouting."
@@ -265,6 +325,18 @@
         "goal": 6,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Smile with lips closed to create a spark.\nThen hum gently to light a star.\nComplete three smile/sound pairs, one cue at a time."
@@ -310,6 +382,18 @@
         "goal": 6,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Open mouth for strawberries.\nKeep your mouth closed for peppers.\nFace mode: open for treats; relax for peppers. Touch mode: tap for treats."
@@ -355,6 +439,18 @@
         "goal": 8,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 8,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Smile with lips together when the block overlaps the gold centre mark.\nFace mode: smile to place. Touch mode: tap at the right moment."
@@ -400,6 +496,18 @@
         "goal": 6,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Hum gently to fill the power meter.\nGo quiet inside the gold zone to launch. Watch the rocket fly and land.\nToo little power falls short; too much flies past. Each successful landing earns a coin.\nSound only: the phone microphone controls this game. Nothing to hold on screen."
@@ -445,6 +553,18 @@
         "goal": 12,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 12,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 12,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Twelve animals: dog, cat, bird, cow, sheep, duck, owl, frog, rooster, lion, monkey and elephant.\nTap Hear pattern to listen with the round and microphone paused.\nCopy the rhythm and watch each beat marker light up. This checks timing, not animal identity."
@@ -490,6 +610,18 @@
         "goal": 3,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 3,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 3,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Watch, then repeat each expression and return to neutral.\nWith face mode off, tap the illustrated answer cards.\nTeeth detection is experimental."
@@ -535,6 +667,18 @@
         "goal": 6,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 6,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Hum gently to fly toward each lantern.\nKeep the sound meter in gold to move forward and light it.\nQuiet lets the firefly drift back. Microphone required; no touch controls."
@@ -580,6 +724,18 @@
         "goal": 100,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 100,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 100,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Sound volume sets your car speed.\nSoft sound: slower; stronger comfortable sound: faster.\nQuiet lets the car coast. Beat the CPU to the finish.\nWithout a microphone: hold to accelerate, release to coast."
@@ -625,6 +781,18 @@
         "goal": 20,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 22,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 24,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "Look centred to calibrate head steering.\nMove your head left or right toward a clear lane.\nReturn to centre for the middle lane.\nWith head mode off: tap the left, middle or right of the screen."
@@ -670,6 +838,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ],
     "controlBrief": "See the flag, then say its country in English.\nA correct country earns one coin and reveals the next flag.\nTap the card to retry speech or type an answer.\nLater stages have more flags and less time."
@@ -716,6 +896,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -761,6 +953,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -806,6 +1010,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -851,6 +1067,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -896,6 +1124,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -941,6 +1181,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -986,6 +1238,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1031,6 +1295,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1076,6 +1352,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1121,6 +1409,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1166,6 +1466,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1211,6 +1523,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1256,6 +1580,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   },
@@ -1301,6 +1637,18 @@
         "goal": 9,
         "lives": 1,
         "speed": 2.1
+      },
+      {
+        "stage": 6,
+        "goal": 10,
+        "lives": 1,
+        "speed": 2.25
+      },
+      {
+        "stage": 7,
+        "goal": 11,
+        "lives": 1,
+        "speed": 2.4
       }
     ]
   }
