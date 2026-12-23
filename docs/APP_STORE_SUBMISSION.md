@@ -126,6 +126,12 @@ EAS Submit for upload, iPad support stays on.
   cbcbebc1-a360-4692-b84d-991dd2ff8e08, swapped into the version-1.0 slot.
   Note: this CI run queued ~5h through the GitHub macOS arm64 runner
   capacity incident before acquiring a runner.
+- Build 26 (commit 824d86d: stages 6-7 unlocked end-to-end on iOS -
+  LabEngine progression/stars still capped at 5 and gameCatalog.json
+  lacked stages 6-7 rows for all 29 games; stage tables now match
+  MiniGame pacing through stage 7) uploaded via eas submit 2026-12-23,
+  VALID as dd8732bb-dfe1-4ce3-82fc-b19e81fb88d4, swapped into the
+  version-1.0 slot. Same runner-capacity queue; attempt 5 succeeded.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
