@@ -132,6 +132,18 @@ EAS Submit for upload, iPad support stays on.
   MiniGame pacing through stage 7) uploaded via eas submit 2026-12-23,
   VALID as dd8732bb-dfe1-4ce3-82fc-b19e81fb88d4, swapped into the
   version-1.0 slot. Same runner-capacity queue; attempt 5 succeeded.
+- Build 27 (commits 76aed19+672cc9d, authored by Topreach: camera-first
+  game controls - compact toolbar, distinct Play/Record controls, footer
+  status distinguishing camera/face/calibration/ready/paused/listening
+  states, i18n for 5 languages, corrected tutorial copy) uploaded via
+  eas submit 2026-12-25, VALID as 3674b5e3-3140-48e3-8b1f-399062e1a204.
+  Never linked - superseded by build 28 before the swap.
+- Build 28 (commits a427500+41b33df: quiz card redesigned for
+  readability - 50px option rows with circular A/B/C badges and 18px
+  text, question at 19px, icon moved beside the question and enlarged
+  to 64px to fix icon/text overlap, card sizes to content up to 70% of
+  height) uploaded via eas submit 2026-12-25, VALID as
+  04934685-1e4c-45d4-8629-19bc376c8b98, swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
