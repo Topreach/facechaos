@@ -10387,16 +10387,19 @@ cfm_QuizArt_wrap = ($this, $s, $max, $size) => {
     return $lines;
 },
 cfm_QuizArt_scene = ($this, $ctx, $c, $g, $height, $safe, $reserved) => {
-    let $item, $bottom, $enter, $qlines, $i, $top, $line, $letters, $y, var$16, var$17, $wrongPick, $correct, $bg, $badge, $ink;
+    let $item, $bottom, $enter, $hasIcon, $qlines, var$12, $block, $top, $line, $letters, $y, $qy, var$19, var$20, $i, $wrongPick, $correct, $bg, $badge, $ink;
     $item = cfm_QuizShow_question($g.$quiz, $g.$encounter);
     cfm_QuizArt_panel($this, $c, 18.0, $safe + 82.0, 354.0, 53.0, (-317243838));
     cfm_QuizArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? ac_Context_getString($ctx, 202, $rt_createArray(jl_Object, 0)) : ac_Context_getString($ctx, 199, $rt_createArray(jl_Object, 0))) : ac_Context_getString($ctx, 69, $rt_createArray(jl_Object, 0)), 32.0, $safe + 106.0, 17.0, (-1));
     cfm_QuizArt_text($this, $c, ac_Context_getString($ctx, 200, $rt_createArray(jl_Object, 0)), 32.0, $safe + 125.0, 12.0, (-8321));
     $bottom = $height - jl_Math_max(110.0, $reserved) + 2.0;
     $enter = !$g.$resolved ? jl_Math_max(0.0, 1.0 - $g.$phase / 0.550000011920929) * 40.0 : 0.0;
-    $qlines = cfm_QuizArt_wrap($this, $item.$q1, 318.0, 19.0);
-    $i = jl_String_length($item.$icon) > 0 ? 50 : 0;
-    $top = jl_Math_max($height * 0.30000001192092896, $bottom - ((66 + $i | 0) + ju_ArrayList_size($qlines) * 27.0 + 14.0 + $item.$o.data.length * 62.0 + 110.0));
+    $hasIcon = jl_String_length($item.$icon) > 0 ? 1 : 0;
+    $qlines = cfm_QuizArt_wrap($this, $item.$q1, $hasIcon ? 224.0 : 318.0, 19.0);
+    $safe = $hasIcon ? 74.0 : 0.0;
+    var$12 = $qlines;
+    $block = jl_Math_max($safe, ju_ArrayList_size(var$12) * 27.0 + 4.0);
+    $top = jl_Math_max($height * 0.30000001192092896, $bottom - (66.0 + $block + 18.0 + $item.$o.data.length * 62.0 + 110.0));
     cfm_QuizArt_panel($this, $c, 14.0, $top, 362.0, $bottom - $top, (-167773719));
     $line = cfm_QuizShow_label($g.$mode);
     $safe = $top + 27.0;
@@ -10407,23 +10410,23 @@ cfm_QuizArt_scene = ($this, $ctx, $c, $g, $height, $safe, $reserved) => {
     $safe = $top + 38.0;
     cfm_QuizArt_panel($this, $c, 34.0, $safe, 322.0, 6.0, (-2234662));
     cfm_QuizArt_panel($this, $c, 34.0, $safe, 322.0 * jl_Math_max(0.0, 1.0 - $g.$phase / cfm_MiniGame_flagLimit($g)), 6.0, (-2183363));
-    $y = $top + 66.0;
-    if (jl_String_length($item.$icon) > 0) {
-        ag_Paint_setTextSize($this.$p7, 46.0);
+    $y = $top + 64.0;
+    if ($hasIcon) {
+        ag_Paint_setTextSize($this.$p7, 64.0);
         $line = $item.$icon;
-        cfm_QuizArt_text($this, $c, $line, 195.0 - ag_Paint_measureText($this.$p7, $line) / 2.0, $y + 36.0, 46.0, (-15253950));
-        $y = $y + 50.0;
+        cfm_QuizArt_text($this, $c, $line, 318.0 - ag_Paint_measureText($this.$p7, $line) / 2.0, $y + $block / 2.0 + 20.0, 64.0, (-15253950));
     }
-    var$16 = ju_AbstractList_iterator($qlines);
-    while (ju_AbstractList$1_hasNext(var$16)) {
-        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$16), 34.0 + $enter, $y, 19.0, (-15253950));
-        $y = $y + 27.0;
+    $qy = $y + ($block - ju_ArrayList_size(var$12) * 27.0) / 2.0 + 21.0;
+    var$19 = ju_AbstractList_iterator($qlines);
+    while (ju_AbstractList$1_hasNext(var$19)) {
+        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$19), 34.0 + $enter, $qy, 19.0, (-15253950));
+        $qy = $qy + 27.0;
     }
-    var$17 = $rt_createArray(jl_String, 3).data;
-    var$17[0] = $rt_s(143);
-    var$17[1] = $rt_s(141);
-    var$17[2] = $rt_s(142);
-    $reserved = $y + 12.0;
+    $reserved = $y + $block + 16.0;
+    var$20 = $rt_createArray(jl_String, 3).data;
+    var$20[0] = $rt_s(143);
+    var$20[1] = $rt_s(141);
+    var$20[2] = $rt_s(142);
     ag_Paint_setTextSize($this.$p7, 18.0);
     $i = 0;
     $enter = $bottom - 104.0;
@@ -10438,11 +10441,11 @@ cfm_QuizArt_scene = ($this, $ctx, $c, $g, $height, $safe, $reserved) => {
         $ink = !$correct && !$wrongPick ? (-15253950) : (-655367);
         ag_Paint_setColor($this.$p7, $badge);
         ag_Canvas_drawCircle($c, 57.0, $reserved + 25.0, 17.0, $this.$p7);
-        $line = var$17[$i];
-        $height = 57.0 - ag_Paint_measureText($this.$p7, var$17[$i]) / 2.0;
-        $y = $reserved + 32.0;
-        cfm_QuizArt_text($this, $c, $line, $height, $y, 18.0, $ink);
-        cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $item.$o.data[$i], 252.0, 18.0), 88.0, $y, 18.0, !$correct && !$wrongPick ? (-1) : (-15253950));
+        $line = var$20[$i];
+        $safe = 57.0 - ag_Paint_measureText($this.$p7, var$20[$i]) / 2.0;
+        $block = $reserved + 32.0;
+        cfm_QuizArt_text($this, $c, $line, $safe, $block, 18.0, $ink);
+        cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $item.$o.data[$i], 252.0, 18.0), 88.0, $block, 18.0, !$correct && !$wrongPick ? (-1) : (-15253950));
         $g.$quizRowTop.data[$i] = $reserved;
         $g.$quizRowBottom.data[$i] = $reserved + 50.0;
         $i = $i + 1 | 0;
