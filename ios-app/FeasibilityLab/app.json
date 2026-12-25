@@ -10,7 +10,7 @@
       "appleTeamId": "CRZ3NRC49Q",
       "supportsTablet": true,
       "bundleIdentifier": "com.facechaos.mobile.lab",
-      "buildNumber": "27",
+      "buildNumber": "28",
       "infoPlist": {
         "NSCameraUsageDescription": "Use the front camera for facial and head controls, your live selfie, and optional game recordings.",
         "NSMicrophoneUsageDescription": "Use the microphone for sound-controlled games and spoken answers. Microphone audio can be included when you record a video.",

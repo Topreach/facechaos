@@ -9800,10 +9800,10 @@ ag_BitmapFactory_decodeResource = ($resources, $id, $options) => {
 };
 function cfm_FlagArt() {
     jl_Object.call(this);
-    this.$p7 = null;
+    this.$p8 = null;
 }
 let cfm_FlagArt__init_0 = $this => {
-    $this.$p7 = ag_Paint__init_(3);
+    $this.$p8 = ag_Paint__init_(3);
 },
 cfm_FlagArt__init_ = () => {
     let var_0 = new cfm_FlagArt();
@@ -9812,21 +9812,21 @@ cfm_FlagArt__init_ = () => {
 },
 cfm_FlagArt_rect = ($this, $c, $x, $y, $w, $h, $color) => {
     let var$7;
-    var$7 = $this.$p7;
+    var$7 = $this.$p8;
     var$7.$color = $color;
     ag_Canvas_drawRect($c, $x, $y, $x + $w, $y + $h, var$7);
 },
 cfm_FlagArt_text = ($this, $c, $text, $x, $y, $size, $color) => {
     let var$7;
-    var$7 = $this.$p7;
+    var$7 = $this.$p8;
     var$7.$color = $color;
     var$7.$textSize = $size;
     ag_Typeface_create($rt_s(1867), 0);
-    ag_Canvas_drawText($c, $text, $x, $y, $this.$p7);
+    ag_Canvas_drawText($c, $text, $x, $y, $this.$p8);
 },
 cfm_FlagArt_panel = ($this, $c, $x, $y, $w, $h, $color) => {
     let var$7;
-    var$7 = $this.$p7;
+    var$7 = $this.$p8;
     var$7.$color = $color;
     ag_Canvas_drawRoundRect($c, $x, $y, $x + $w, $y + $h, 18.0, 18.0, var$7);
 },
@@ -9850,8 +9850,8 @@ cfm_FlagArt_scene = ($this, $ctx, $c, $g, $height, $safe, $reserved) => {
     $flagHeight = jl_Math_min(100.0, jl_Math_max(60.0, $height - 109.0));
     cfm_FlagArt_flag($this, $c, (cfm_FlagQuiz_country($g.$flags0, $g.$encounter)).$code, 195.0 + $enter, $top + 36.0 + $flagHeight / 2.0, 172.0, $flagHeight);
     $line = cfm_QuizShow_local($ctx, $g.$resolved ? $g.$feedback : $g.$quizStatus);
-    $this.$p7.$textSize = 14.0;
-    while ($line.$nativeString.length > 1 && ag_Paint_measureText($this.$p7, $line) > 320.0) {
+    $this.$p8.$textSize = 14.0;
+    while ($line.$nativeString.length > 1 && ag_Paint_measureText($this.$p8, $line) > 320.0) {
         var$11 = jl_String_substring($line, 0, $line.$nativeString.length - 2 | 0);
         $line = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_($line);
@@ -10217,18 +10217,18 @@ cfm_FlagArt_flag = ($this, $c, $code, $cx, $cy, $maxW, $maxH) => {
                 cfm_FlagArt_rect($this, $c, 0.0, 0.0, 300.0, 100.0, (-65536));
                 break d;
             case 15:
-                ag_Paint_setColor($this.$p7, (-4456403));
-                ag_Canvas_drawCircle($c, 150.0, 100.0, 60.0, $this.$p7);
+                ag_Paint_setColor($this.$p8, (-4456403));
+                ag_Canvas_drawCircle($c, 150.0, 100.0, 60.0, $this.$p8);
                 break d;
             case 16:
                 cfm_FlagArt_rect($this, $c, 0.0, 0.0, 300.0, 200.0, (-16750002));
-                ag_Paint_setColor($this.$p7, (-775615));
-                ag_Canvas_drawCircle($c, 135.0, 100.0, 60.0, $this.$p7);
+                ag_Paint_setColor($this.$p8, (-775615));
+                ag_Canvas_drawCircle($c, 135.0, 100.0, 60.0, $this.$p8);
                 break d;
             case 17:
                 cfm_FlagArt_rect($this, $c, 0.0, 0.0, 300.0, 200.0, (-11883050));
-                ag_Paint_setColor($this.$p7, (-8704));
-                ag_Canvas_drawCircle($c, 131.25, 100.0, 60.0, $this.$p7);
+                ag_Paint_setColor($this.$p8, (-8704));
+                ag_Canvas_drawCircle($c, 131.25, 100.0, 60.0, $this.$p8);
                 break d;
             case 18:
                 cfm_FlagArt_rect($this, $c, 0.0, 0.0, 300.0, 200.0, (-65536));
@@ -10283,40 +10283,34 @@ cfm_FlagArt_nordic = ($this, $c, $bg, $fg, $left, $bar, $right, $top, $middle, $
 };
 function cfm_QuizArt() {
     jl_Object.call(this);
-    this.$p8 = null;
+    this.$p7 = null;
 }
 let cfm_QuizArt__init_0 = $this => {
-    $this.$p8 = ag_Paint__init_(3);
+    $this.$p7 = ag_Paint__init_(3);
 },
 cfm_QuizArt__init_ = () => {
     let var_0 = new cfm_QuizArt();
     cfm_QuizArt__init_0(var_0);
     return var_0;
 },
-cfm_QuizArt_rect = ($this, $c, $x, $y, $w, $h, $color) => {
-    let var$7;
-    var$7 = $this.$p8;
-    var$7.$color = $color;
-    ag_Canvas_drawRect($c, $x, $y, $x + $w, $y + $h, var$7);
-},
 cfm_QuizArt_text = ($this, $c, $text, $x, $y, $size, $color) => {
     let var$7;
-    var$7 = $this.$p8;
+    var$7 = $this.$p7;
     var$7.$color = $color;
     var$7.$textSize = $size;
     ag_Typeface_create($rt_s(1867), 0);
-    ag_Canvas_drawText($c, $text, $x, $y, $this.$p8);
+    ag_Canvas_drawText($c, $text, $x, $y, $this.$p7);
 },
 cfm_QuizArt_panel = ($this, $c, $x, $y, $w, $h, $color) => {
     let var$7;
-    var$7 = $this.$p8;
+    var$7 = $this.$p7;
     var$7.$color = $color;
     ag_Canvas_drawRoundRect($c, $x, $y, $x + $w, $y + $h, 18.0, 18.0, var$7);
 },
 cfm_QuizArt_fit = ($this, $s, $max, $size) => {
     let var$4;
-    $this.$p8.$textSize = $size;
-    while ($s.$nativeString.length > 1 && ag_Paint_measureText($this.$p8, $s) > $max) {
+    $this.$p7.$textSize = $size;
+    while ($s.$nativeString.length > 1 && ag_Paint_measureText($this.$p7, $s) > $max) {
         $s = jl_String_substring($s, 0, $s.$nativeString.length - 2 | 0);
         var$4 = new jl_StringBuilder;
         jl_AbstractStringBuilder__init_(var$4);
@@ -10327,7 +10321,7 @@ cfm_QuizArt_fit = ($this, $s, $max, $size) => {
 },
 cfm_QuizArt_wrap = ($this, $s, $max, $size) => {
     let $lines, $line, var$6, var$7, var$8, var$9, var$10, var$11, var$12, var$13, $word, $test;
-    $this.$p8.$textSize = $size;
+    $this.$p7.$textSize = $size;
     $lines = ju_ArrayList__init_();
     $line = new jl_StringBuilder;
     jl_AbstractStringBuilder__init_($line);
@@ -10378,7 +10372,7 @@ cfm_QuizArt_wrap = ($this, $s, $max, $size) => {
             $test = jl_AbstractStringBuilder_toString($test);
         } else
             $test = $word;
-        if (ag_Paint_measureText($this.$p8, $test) > $max && $line.$length0 > 0) {
+        if (ag_Paint_measureText($this.$p7, $test) > $max && $line.$length0 > 0) {
             $line = jl_AbstractStringBuilder_toString($line);
             ju_ArrayList_add($lines, $line);
             $line = jl_StringBuilder__init_0($word);
@@ -10393,62 +10387,72 @@ cfm_QuizArt_wrap = ($this, $s, $max, $size) => {
     return $lines;
 },
 cfm_QuizArt_scene = ($this, $ctx, $c, $g, $height, $safe, $reserved) => {
-    let $item, $bottom, $top, $enter, $line, $letters, $y, var$14, $i, $wrongPick, $correct;
+    let $item, $bottom, $enter, $qlines, $i, $top, $line, $letters, $y, var$16, var$17, $wrongPick, $correct, $bg, $badge, $ink;
     $item = cfm_QuizShow_question($g.$quiz, $g.$encounter);
     cfm_QuizArt_panel($this, $c, 18.0, $safe + 82.0, 354.0, 53.0, (-317243838));
     cfm_QuizArt_text($this, $c, !$g.$paused ? ($g.$countdown > 0.0 ? ac_Context_getString($ctx, 202, $rt_createArray(jl_Object, 0)) : ac_Context_getString($ctx, 199, $rt_createArray(jl_Object, 0))) : ac_Context_getString($ctx, 69, $rt_createArray(jl_Object, 0)), 32.0, $safe + 106.0, 17.0, (-1));
     cfm_QuizArt_text($this, $c, ac_Context_getString($ctx, 200, $rt_createArray(jl_Object, 0)), 32.0, $safe + 125.0, 12.0, (-8321));
     $bottom = $height - jl_Math_max(110.0, $reserved) + 2.0;
-    $top = jl_Math_max($height * 0.47999998927116394, $bottom - 330.0) - (jl_String_length($item.$icon) > 0 ? 38 : 0);
     $enter = !$g.$resolved ? jl_Math_max(0.0, 1.0 - $g.$phase / 0.550000011920929) * 40.0 : 0.0;
-    cfm_QuizArt_panel($this, $c, 18.0, $top, 354.0, $bottom - $top, (-167773719));
+    $qlines = cfm_QuizArt_wrap($this, $item.$q1, 318.0, 19.0);
+    $i = jl_String_length($item.$icon) > 0 ? 50 : 0;
+    $top = jl_Math_max($height * 0.30000001192092896, $bottom - ((66 + $i | 0) + ju_ArrayList_size($qlines) * 27.0 + 14.0 + $item.$o.data.length * 62.0 + 110.0));
+    cfm_QuizArt_panel($this, $c, 14.0, $top, 362.0, $bottom - $top, (-167773719));
     $line = cfm_QuizShow_label($g.$mode);
-    $safe = $top + 25.0;
-    cfm_QuizArt_text($this, $c, $line, 34.0, $safe, 12.0, (-12093586));
+    $safe = $top + 27.0;
+    cfm_QuizArt_text($this, $c, $line, 34.0, $safe, 13.0, (-12093586));
     $letters = $rt_createArray(jl_Object, 1);
     $letters.data[0] = jl_Integer_valueOf($g.$encounter + 1 | 0);
-    cfm_QuizArt_text($this, $c, ac_Context_getString($ctx, 201, $letters), 270.0, $safe, 12.0, (-12093586));
-    $safe = $top + 33.0;
-    cfm_QuizArt_rect($this, $c, 34.0, $safe, 322.0, 3.0, (-2234662));
-    cfm_QuizArt_rect($this, $c, 34.0, $safe, 322.0 * jl_Math_max(0.0, 1.0 - $g.$phase / cfm_MiniGame_flagLimit($g)), 3.0, (-2183363));
-    $y = $top + 58.0;
+    cfm_QuizArt_text($this, $c, ac_Context_getString($ctx, 201, $letters), 276.0, $safe, 13.0, (-12093586));
+    $safe = $top + 38.0;
+    cfm_QuizArt_panel($this, $c, 34.0, $safe, 322.0, 6.0, (-2234662));
+    cfm_QuizArt_panel($this, $c, 34.0, $safe, 322.0 * jl_Math_max(0.0, 1.0 - $g.$phase / cfm_MiniGame_flagLimit($g)), 6.0, (-2183363));
+    $y = $top + 66.0;
     if (jl_String_length($item.$icon) > 0) {
-        ag_Paint_setTextSize($this.$p8, 34.0);
+        ag_Paint_setTextSize($this.$p7, 46.0);
         $line = $item.$icon;
-        cfm_QuizArt_text($this, $c, $line, 195.0 - ag_Paint_measureText($this.$p8, $line) / 2.0, $y + 26.0, 34.0, (-15253950));
-        $y = $y + 38.0;
+        cfm_QuizArt_text($this, $c, $line, 195.0 - ag_Paint_measureText($this.$p7, $line) / 2.0, $y + 36.0, 46.0, (-15253950));
+        $y = $y + 50.0;
     }
-    var$14 = ju_AbstractList_iterator(cfm_QuizArt_wrap($this, $item.$q1, 320.0 + $enter, 16.0));
-    while (ju_AbstractList$1_hasNext(var$14)) {
-        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$14), 34.0 + $enter, $y, 16.0, (-15253950));
-        $y = $y + 21.0;
+    var$16 = ju_AbstractList_iterator($qlines);
+    while (ju_AbstractList$1_hasNext(var$16)) {
+        cfm_QuizArt_text($this, $c, ju_AbstractList$1_next(var$16), 34.0 + $enter, $y, 19.0, (-15253950));
+        $y = $y + 27.0;
     }
-    $letters = $rt_createArray(jl_String, 3).data;
-    $letters[0] = $rt_s(143);
-    $letters[1] = $rt_s(141);
-    $letters[2] = $rt_s(142);
-    $safe = $y + 6.0;
+    var$17 = $rt_createArray(jl_String, 3).data;
+    var$17[0] = $rt_s(143);
+    var$17[1] = $rt_s(141);
+    var$17[2] = $rt_s(142);
+    $reserved = $y + 12.0;
+    ag_Paint_setTextSize($this.$p7, 18.0);
     $i = 0;
-    $reserved = $bottom - 70.0;
-    while ($i < $item.$o.data.length && $safe < $reserved) {
+    $enter = $bottom - 104.0;
+    while ($i < $item.$o.data.length && $reserved < $enter) {
         $wrongPick = $item.$a;
         $correct = $wrongPick >= 0 ? ($g.$resolved && $i == $wrongPick ? 1 : 0) : $g.$resolved;
         $wrongPick = $g.$resolved && $i == $g.$quizPick && $i != $wrongPick ? 1 : 0;
-        cfm_QuizArt_panel($this, $c, 30.0, $safe, 330.0, 30.0, !$correct ? ($wrongPick ? (-1005400) : (-15253950)) : (-8533084));
-        $line = $letters[$i];
-        $y = $safe + 20.0;
-        cfm_QuizArt_text($this, $c, $line, 44.0, $y, 15.0, !$correct && !$wrongPick ? (-8321) : (-15253950));
-        cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $item.$o.data[$i], 278.0, 13.0), 66.0, $y, 13.0, !$correct && !$wrongPick ? (-1) : (-15253950));
-        $g.$quizRowTop.data[$i] = $safe;
-        $g.$quizRowBottom.data[$i] = $safe + 30.0;
+        $bg = !$correct ? ($wrongPick ? (-1005400) : (-15253950)) : (-8533084);
+        cfm_QuizArt_panel($this, $c, 28.0, $reserved + 3.0, 338.0, 50.0, 773275202);
+        cfm_QuizArt_panel($this, $c, 26.0, $reserved, 338.0, 50.0, $bg);
+        $badge = !$correct && !$wrongPick ? (-8321) : (-15253950);
+        $ink = !$correct && !$wrongPick ? (-15253950) : (-655367);
+        ag_Paint_setColor($this.$p7, $badge);
+        ag_Canvas_drawCircle($c, 57.0, $reserved + 25.0, 17.0, $this.$p7);
+        $line = var$17[$i];
+        $height = 57.0 - ag_Paint_measureText($this.$p7, var$17[$i]) / 2.0;
+        $y = $reserved + 32.0;
+        cfm_QuizArt_text($this, $c, $line, $height, $y, 18.0, $ink);
+        cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, $item.$o.data[$i], 252.0, 18.0), 88.0, $y, 18.0, !$correct && !$wrongPick ? (-1) : (-15253950));
+        $g.$quizRowTop.data[$i] = $reserved;
+        $g.$quizRowBottom.data[$i] = $reserved + 50.0;
         $i = $i + 1 | 0;
         $g.$quizRows = $i;
-        $safe = $safe + 36.0;
+        $reserved = $reserved + 62.0;
     }
     $item = $g.$resolved ? $g.$feedback : $g.$quizStatus;
-    cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, cfm_QuizShow_local($ctx, $item), 320.0, 13.0), 34.0, $bottom - 52.0, 13.0, $g.$earnedCoin ? (-14385581) : (-15253950));
-    cfm_QuizArt_panel($this, $c, 30.0, $bottom - 37.0, 330.0, 29.0, (-15253950));
-    cfm_QuizArt_text($this, $c, $g.$quizListening ? ac_Context_getString($ctx, 203, $rt_createArray(jl_Object, 0)) : ac_Context_getString($ctx, 204, $rt_createArray(jl_Object, 0)), 43.0, $bottom - 17.0, 12.0, (-1));
+    cfm_QuizArt_text($this, $c, cfm_QuizArt_fit($this, cfm_QuizShow_local($ctx, $item), 320.0, 15.0), 34.0, $bottom - 72.0, 15.0, $g.$earnedCoin ? (-14385581) : (-15253950));
+    cfm_QuizArt_panel($this, $c, 26.0, $bottom - 48.0, 338.0, 40.0, (-15253950));
+    cfm_QuizArt_text($this, $c, $g.$quizListening ? ac_Context_getString($ctx, 203, $rt_createArray(jl_Object, 0)) : ac_Context_getString($ctx, 204, $rt_createArray(jl_Object, 0)), 43.0, $bottom - 22.0, 15.0, (-1));
 },
 cfm_QuizArt_tutorial = ($this, $ctx, $c, $w, $h) => {
     let var$5, var$6, var$7;
@@ -14992,7 +14996,7 @@ let ju_AbstractList_iterator = $this => {
     var$1 = new ju_AbstractList$1;
     var$1.$this$0 = $this;
     var$1.$modCount1 = $this.$modCount;
-    var$1.$size0 = $this.$size;
+    var$1.$size1 = $this.$size0;
     var$1.$removeIndex = (-1);
     return var$1;
 },
@@ -15000,7 +15004,7 @@ ju_RandomAccess = $rt_classWithoutFields(0);
 function ju_ArrayList() {
     let a = this; ju_AbstractList.call(a);
     a.$array = null;
-    a.$size = 0;
+    a.$size0 = 0;
 }
 let ju_ArrayList__init_1 = $this => {
     ju_ArrayList__init_0($this, 10);
@@ -15028,6 +15032,9 @@ ju_ArrayList_get = ($this, $index) => {
     ju_ArrayList_checkIndex($this, $index);
     return $this.$array.data[$index];
 },
+ju_ArrayList_size = $this => {
+    return $this.$size0;
+},
 ju_ArrayList_set = ($this, $index, $element) => {
     let var$3, $old;
     ju_ArrayList_checkIndex($this, $index);
@@ -15038,22 +15045,22 @@ ju_ArrayList_set = ($this, $index, $element) => {
 },
 ju_ArrayList_add = ($this, $element) => {
     let var$2, var$3, var$4, var$5;
-    var$2 = $this.$size + 1 | 0;
+    var$2 = $this.$size0 + 1 | 0;
     var$3 = $this.$array.data.length;
     if (var$3 < var$2) {
         var$2 = var$3 < 1073741823 ? jl_Math_max0(var$2, jl_Math_max0(var$3 * 2 | 0, 5)) : 2147483647;
         $this.$array = ju_Arrays_copyOf0($this.$array, var$2);
     }
     var$4 = $this.$array.data;
-    var$5 = $this.$size;
-    $this.$size = var$5 + 1 | 0;
+    var$5 = $this.$size0;
+    $this.$size0 = var$5 + 1 | 0;
     var$4[var$5] = $element;
     $this.$modCount = $this.$modCount + 1 | 0;
     return 1;
 },
 ju_ArrayList_checkIndex = ($this, $index) => {
     let var$2;
-    if ($index >= 0 && $index < $this.$size)
+    if ($index >= 0 && $index < $this.$size0)
         return;
     var$2 = new jl_IndexOutOfBoundsException;
     jl_Throwable__init_(var$2);
@@ -15072,7 +15079,7 @@ ju_Collections_shuffle = ($list, $rnd) => {
         if (!$rt_isInstance($list, ju_RandomAccess)) {
             var$3 = new ju_ArrayList;
             var$4 = $list;
-            ju_ArrayList__init_0(var$3, var$4.$size);
+            ju_ArrayList__init_0(var$3, var$4.$size0);
             var$5 = ju_AbstractList_iterator($list);
             var$6 = 0;
             while (true) {
@@ -15083,11 +15090,11 @@ ju_Collections_shuffle = ($list, $rnd) => {
                 var$7[var$6] = ju_AbstractList$1_next(var$5);
                 var$6 = var$6 + 1 | 0;
             }
-            var$3.$size = var$8;
+            var$3.$size0 = var$8;
             ju_Collections_shuffleRandomAccess(var$3, $rnd);
             var$9 = var$4.$array;
             var$6 = 0;
-            var$8 = var$4.$size;
+            var$8 = var$4.$size0;
             $rnd = null;
             if (var$6 <= var$8) {
                 while (var$6 < var$8) {
@@ -15096,7 +15103,7 @@ ju_Collections_shuffle = ($list, $rnd) => {
                     var$7[var$6] = $rnd;
                     var$6 = var$10;
                 }
-                var$4.$size = 0;
+                var$4.$size0 = 0;
                 var$4.$modCount = var$4.$modCount + 1 | 0;
                 $list = $list;
                 var$4 = ju_AbstractList_iterator(var$3);
@@ -15117,7 +15124,7 @@ ju_Collections_shuffle = ($list, $rnd) => {
 ju_Collections_shuffleRandomAccess = ($list, $rnd) => {
     let $i, $j, var$5;
     $list = $list;
-    $i = $list.$size - 1 | 0;
+    $i = $list.$size0 - 1 | 0;
     while ($i > 0) {
         $j = jur_RandomGenerator_nextInt($rnd, $i + 1 | 0);
         var$5 = ju_ArrayList_get($list, $i);
@@ -15465,7 +15472,7 @@ let jur_Matcher_processReplacement = ($this, $replacement) => {
             $i = 0;
             while (true) {
                 $replacement = $this.$replacementParts;
-                if ($i >= $replacement.$size)
+                if ($i >= $replacement.$size0)
                     break;
                 jl_StringBuilder_append($sb, ju_ArrayList_get($replacement, $i));
                 $i = $i + 1 | 0;
@@ -18397,12 +18404,12 @@ function ju_AbstractList$1() {
     let a = this; jl_Object.call(a);
     a.$index1 = 0;
     a.$modCount1 = 0;
-    a.$size0 = 0;
+    a.$size1 = 0;
     a.$removeIndex = 0;
     a.$this$0 = null;
 }
 let ju_AbstractList$1_hasNext = $this => {
-    return $this.$index1 < $this.$size0 ? 1 : 0;
+    return $this.$index1 < $this.$size1 ? 1 : 0;
 },
 ju_AbstractList$1_next = $this => {
     let var$1, var$2, var$3;
@@ -21192,10 +21199,10 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
         var$6 = jt_DecimalFormat$TextField__init_(jl_AbstractStringBuilder_toString($sb));
         ju_ArrayList_add($fields, var$6);
     }
-    var$8 = $rt_createArray(jt_DecimalFormat$FormatField, $fields.$size);
+    var$8 = $rt_createArray(jt_DecimalFormat$FormatField, $fields.$size0);
     var$9 = var$8.data;
     $fields = $fields;
-    $c = $fields.$size;
+    $c = $fields.$size0;
     $suffix = var$9.length;
     if ($suffix >= $c)
         while ($c < $suffix) {
