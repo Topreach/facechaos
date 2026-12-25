@@ -144,6 +144,12 @@ EAS Submit for upload, iPad support stays on.
   to 64px to fix icon/text overlap, card sizes to content up to 70% of
   height) uploaded via eas submit 2026-12-25, VALID as
   04934685-1e4c-45d4-8629-19bc376c8b98, swapped into the version-1.0 slot.
+- Build 29 (commit 1cfb896: quiz card made adaptive - on-device the
+  controls footer reserves more height than previews assumed, so the
+  y-clip dropped option C; card now picks a compact layout under tight
+  space and computes row height from available room, drawing every
+  option every time) uploaded via eas submit 2026-12-25, VALID as
+  7e2391d3-f541-4006-a052-df77e1df66cb, swapped into the version-1.0 slot.
   Review submission cb56554d-c9f1-4870-8700-e3ccc20ca5dc state
   UNRESOLVED_ISSUES - waiting on user's Resolution Center reply + video.
 
