@@ -1,5 +1,4 @@
-/** Verbatim port of Android MainActivity.showGameBrief (English branch) and
-    GameSections routes. The Android source is the reference - keep text identical. */
+/** Android tutorial artwork and routes, with copy adapted to iOS hands-free controls. */
 
 export type StepArt={mode:number;action:number};
 export type BriefStep={n:string;title:string;copy:string;color:string;art?:StepArt;afterArt?:StepArt};
@@ -43,28 +42,28 @@ export function tutorialBody(mode:number,color:string,goal:number,stageRules:str
    {n:'3',title:'Eyes wide open',copy:'Open both eyes wide while keeping your mouth relaxed. Hold briefly, then relax.',color:C.mint,afterArt:{mode:0,action:3}},
    {n:'4',title:'Face squeeze',copy:'Gently scrunch your face: squeeze both eyes shut and bunch your cheeks or nose for a brief moment, then relax. A normal blink does not count. Keep it comfortable.',color:C.peach,afterArt:{mode:0,action:4}}]};
   case 1:return {intro:{text:'Follow each face popup. Every correct response earns 1 coin. You have 3 lives.',color:'#713E2B'},steps:[
-   {n:'1',title:'Sound-powered jumps',copy:'Make a short soft sound for low hurdles, a stronger comfortable sound for tall hurdles. Wait for the highlighted window; go quiet between jumps. Without a microphone, tap for low jumps or hold briefly and release for high jumps during the window.',color,art:{mode:1,action:0}},
-   {n:'2',title:'Smile with lips closed',copy:'When the smile popup appears, smile with lips together to block the incoming projectiles. Face mode detects this expression; with face mode off, tap when the popup lights up.',color:C.mint,art:{mode:1,action:1}},
-   {n:'3',title:'Show your teeth',copy:'When the teeth popup appears, show your teeth comfortably to bite the biscuit. Face mode detects this expression; with face mode off, tap when the popup lights up.',color:C.lilac,art:{mode:1,action:2}}]};
+   {n:'1',title:'Sound-powered jumps',copy:'Make a short soft sound for low hurdles, a stronger comfortable sound for tall hurdles. Wait for the highlighted window; go quiet between jumps.',color,art:{mode:1,action:0}},
+   {n:'2',title:'Smile with lips closed',copy:'When the smile popup appears, smile with lips together to block the incoming projectiles. Relax between cues.',color:C.mint,art:{mode:1,action:1}},
+   {n:'3',title:'Show your teeth',copy:'When the teeth popup appears, make your front teeth visible comfortably to bite the biscuit. Relax between cues.',color:C.lilac,art:{mode:1,action:2}}]};
   case 3:return {intro:{text:'Explore five worlds. Clear the stage target from eight obstacles; later stages speed up and add moving hazards. Each safe gap earns one coin.',color:'#214F67'},steps:[
-   {n:'1',title:'Hum gently to rise',copy:'A quiet mmm lifts your aviator. Use short sounds to steer toward the star. In touch practice, hold the screen instead.',color:C.sky,art:{mode:3,action:0}},
-   {n:'2',title:'Stay quiet to drift down',copy:'Stop humming and let the aviator float down. In touch practice, release the screen. Avoid shouting or holding your breath.',color:C.plum,art:{mode:3,action:1}},
+   {n:'1',title:'Hum gently to rise',copy:'A quiet mmm lifts your aviator. Use short sounds to steer toward the star.',color:C.sky,art:{mode:3,action:0}},
+   {n:'2',title:'Stay quiet to drift down',copy:'Stop humming and let the aviator float down. Avoid shouting or holding your breath.',color:C.plum,art:{mode:3,action:1}},
    {n:'3',title:'Clear each world',copy:'Cloud Meadow has hoops; Jungle Ruins has vines and thorns; Clockwork Canyon has pistons and wind; Frost Caverns has drifting ice; Ember Keep has lava and firebars. Follow each safe gap. Collect a coin for every clear.',color:C.lemon,art:{mode:3,action:2}}]};
   case 4:return {steps:[
    {n:'1',title:'Listen to your jump',copy:'Microphone starts enabled. Stay quiet briefly to calibrate, then make a soft short sound for a low hop or a stronger comfortable sound for a high hop. Volume controls height, not musical pitch.',color},
    {n:'2',title:'Wait, sound, then quiet',copy:'Make your short sound during the highlighted window. Go quiet between hops so the next jump can respond.',color},
    {n:'3',title:'Clear the higher notes',copy:'The course moves toward you: ember gaps, steps, twin fire pits, towers and drifting ledges. Increase sound power gradually as platform heights rise. Some later steps have an overhang, so too much power can also cause a fall. Cross the fire and reach the next platform. A weak, missing or mistimed jump falls into the flames and costs one life. Timing and comfortable sound strength both matter. No shouting is needed.',color}]};
   case 5:return {intro:{text:'Complete 3 duets: smile, then sound. Six cues in total. Each completed pair earns 1 coin; three missed cues ends the round.',color:'#5E3979'},steps:[
-   {n:'1',title:'Smile for a spark',copy:'Smile with lips together. Facial recognition is still a preview: tap your character to create the spark.',color:C.rose,art:{mode:5,action:0}},
-   {n:'2',title:'Then hum for a star',copy:'Wait for the sound cue. Be quiet briefly, then make one gentle mmm to light the star. If microphone mode is off, tap the star to simulate the hum.',color:C.violet,art:{mode:5,action:1}},
+   {n:'1',title:'Smile for a spark',copy:'Smile with lips together when the smile cue appears, then relax to prepare for the sound cue.',color:C.rose,art:{mode:5,action:0}},
+   {n:'2',title:'Then hum for a star',copy:'Wait for the sound cue. Be quiet briefly, then make one gentle mmm to light the star.',color:C.violet,art:{mode:5,action:1}},
    {n:'3',title:'Light the constellation',copy:'Alternate smile and sound, one cue at a time. Complete three pairs to win. Each pair shows Good job! and earns a saved coin.',color:C.lemon,art:{mode:5,action:2}}]};
   case 6:return {steps:[
-   {n:'1',title:'Catch the strawberries',copy:'Open your mouth only when a strawberry reaches the catch window. In this preview, tap at the right time.',color,art:{mode:6,action:0}},
-   {n:'2',title:'Avoid the peppers',copy:'Keep your mouth closed and do nothing for peppers. Tapping a pepper costs a heart.',color:C.salmon,art:{mode:6,action:1}},
+   {n:'1',title:'Catch the strawberries',copy:'Open your mouth only when a strawberry reaches the catch window, then close it again.',color,art:{mode:6,action:0}},
+   {n:'2',title:'Avoid the peppers',copy:'Keep your mouth closed and do nothing for peppers. Opening your mouth for a pepper costs a heart.',color:C.salmon,art:{mode:6,action:1}},
    {n:'3',title:'Fill your snack bowl',copy:`Catch at least ${goal} of 6 treats. There are 3 peppers to avoid. Watch your remaining lives; every treat earns one coin.`,color:C.gold,art:{mode:6,action:2}}]};
   case 7:return {steps:[
    {n:'1',title:'Watch the block',copy:'A new block slides across your tower. Wait until it overlaps the gold centre mark.',color,art:{mode:7,action:0}},
-   {n:'2',title:'Smile to place it',copy:'Smile with lips together when the block is aligned. In this preview, tap to simulate the smile.',color:C.sage,art:{mode:7,action:1}},
+   {n:'2',title:'Smile to place it',copy:'Smile with lips together when the block is aligned. Relax before placing the next block.',color:C.sage,art:{mode:7,action:1}},
    {n:'3',title:'Build your tower',copy:`Place at least ${goal} of 8 blocks. Watch your remaining lives. Each placed block earns one coin.`,color:C.gold,art:{mode:7,action:2}}]};
   case 8:return {steps:[
    {n:'1',title:'Hum to charge',copy:'This game uses sound only. Stay quiet for calibration, then hum mmm to fill the power meter. No shouting and nothing to hold.',color,art:{mode:8,action:0}},
@@ -76,7 +75,7 @@ export function tutorialBody(mode:number,color:string,goal:number,stageRules:str
    {n:'3',title:'Bird: three tweets',copy:`Meet 12 animals as you progress. Match ${goal} of ${Math.min(12,4+1*2)} patterns in this stage. Mixed short/long calls arrive later. Each match earns one coin.`,color:C.fern,art:{mode:9,action:2}}]};
   case 10:return {steps:[
    {n:'1',title:'Watch the faces',copy:'Remember each expression in order. Sequence lengths are shown in the stage target above; later stages use longer sequences.',color,art:{mode:10,action:0}},
-   {n:'2',title:'Repeat the order',copy:'When the pictures disappear, tap the illustrated face cards below to repeat the sequence. There is no automatic facial detection yet.',color:C.mauve,art:{mode:10,action:1}},
+   {n:'2',title:'Repeat the order',copy:'When the pictures disappear, repeat the expressions in order: open mouth, closed-lip smile or show teeth. Return to neutral between expressions.',color:C.mauve,art:{mode:10,action:1}},
    {n:'3',title:'Remember all three',copy:'Complete three sequences to win. A wrong face or timeout costs a heart and replays the sequence. Each completed sequence earns one coin.',color:C.gold,art:{mode:10,action:2}}]};
   case 11:return {steps:[
    {n:'1',title:'Hum to fly',copy:'Stay quiet for the first second to calibrate. Then make a soft mmm or aaa. Your sound moves the firefly toward the glowing lantern; no touching.',color,art:{mode:11,action:0}},
@@ -85,11 +84,11 @@ export function tutorialBody(mode:number,color:string,goal:number,stageRules:str
   case 12:return {steps:[
    {n:'1',title:'Your sound is the accelerator',copy:'A soft sound gives less power. A stronger comfortable sound gives more speed. Quiet lets your car coast; no shouting is required.',color},
    {n:'2',title:'Beat the computer',copy:'The coral CPU car changes its pace. Watch both progress bars and cross the finish first. You earn a coin at every quarter of the track.',color:C.coral},
-   {n:'3',title:'Race your way',copy:'Sound controls start enabled. Stay quiet for the first second to calibrate, then make a comfortable hum to accelerate. Without a microphone, hold to accelerate and release to coast. Each stage is faster and the CPU gets stronger.',color:C.jade}]};
+   {n:'3',title:'Race your way',copy:'Stay quiet for the first second to calibrate, then make a comfortable hum to accelerate. Go quiet to coast. Each stage is faster and the CPU gets stronger.',color:C.jade}]};
   case 13:return {steps:[
    {n:'1',title:'Calibrate your centred head',copy:'Look at the front camera and hold your head comfortably centred. Head steering has its own calibration; you do not need to smile or open your mouth.',color},
    {n:'2',title:'Move toward the clear lane',copy:'Move your head left or right to dodge oncoming cars. Return to centre for the middle lane. Follow the clear-lane popup above your head.',color:C.foam},
-   {n:'3',title:'Survive the traffic',copy:'Later stages bring faster cars and two blocked lanes. Camera tracking loss freezes traffic; a short recovery pause lets you steer when tracking returns. Turn head mode off for touch steering.',color:C.peach}]};
+   {n:'3',title:'Survive the traffic',copy:'Later stages bring faster cars and two blocked lanes. Camera tracking loss freezes traffic; a short recovery pause lets you steer when tracking returns.',color:C.peach}]};
   case 14:return {steps:[
    {n:'1',title:'See the flag',copy:'A country flag arrives below your face. The answer stays hidden. Watch the time bar and name the country in English.',color},
    {n:'2',title:'Say the country name',copy:'Wait for Listening, then say one country clearly. A correct answer shows Good job!, earns one coin and brings the next flag. Tap the card to retry speech or type.',color:C.cream},
@@ -101,26 +100,26 @@ export function tutorialBody(mode:number,color:string,goal:number,stageRules:str
  }
 }
 
-/** The ALL-CAPS note Android appends under the tutorial cards (English only). */
+/** Platform-specific control notes; artwork and game rules remain shared. */
 export function previewNote(mode:number):string {
  switch(mode){
-  case 14:return 'SPOKEN COUNTRY NAMES: Android speech recognition checks words, not loudness. On-device recognition is preferred; otherwise your phone speech provider may process audio online. English only for this first version. No audio is saved by Face Chaos. Typed answers always work without a microphone.';
-  case 12:return 'SOUND RACE: live microphone is enabled by default for this game. Keep quiet for the first second, then hum or say aaa. Sound volume controls speed. Touch mode: hold the accelerator. You race a local computer opponent, not an online player.';
-  case 13:return 'HEAD STEERING: calibrate centred, then move left/right. Touch mode: tap a screen third to choose a lane. Reverse steering is available in Game options > Input method.';
-  case 9:return 'ANIMAL RHYTHM: microphone starts enabled for this game. Stay quiet for calibration, then copy the current animal rhythm. There are twelve animals and later stages mix short and long calls. Hear pattern pauses the round and microphone. This checks rhythm, not animal identity; touch rhythm practice is available when sound is off.';
-  case 10:return 'FACE MEMORY: repeat by making each expression, returning to neutral between faces. Switch face mode off to use the illustrated cards.';
-  case 11:return 'SOUND ONLY: your phone microphone controls the firefly. Hum in the gold range to fly to a lantern. Go quiet to rest. Touching the screen does not move it.';
-  case 5:return 'FACE + OPTIONAL SOUND: smile for a spark, then make a fresh sound. With face or sound off, use touch for that action.';
-  case 8:return 'COMET LAUNCH - SOUND ONLY: hum gently to charge, then go quiet in gold. Watch the full flight and landing before earning a coin. Nothing to hold or press during play.';
-  case 3:return 'VOICE MODE: optional microphone sound-level control. Touch practice: hold to rise, release to drift down.';
-  case 0:case 1:case 2:case 4:return mode===0||mode===2?'FACE CONTROLS: enable facial expressions below, or switch off for touch. Teeth baring is experimental.':'JUMP CONTROLS: touch is ready by default: quick tap = low jump; hold briefly and release = high jump. Optional sound: soft = low; stronger = high. Keep quiet for the first second to set the noise baseline. No shouting. Expression Escape supports face controls; teeth detection is experimental.';
-  default:return mode>=15?'SPOKEN QUIZ ANSWERS: tap the card, choose Speak answer, then say A, B or C clearly - or speak the full answer. On-device speech recognition is preferred; English only for this first version. No audio is saved by Face Chaos. Typed answers always work without a microphone. Questions are general knowledge for fun - not professional advice.':mode===6||mode===7?'FACE MODE: open mouth for treats or smile to place blocks. Switch face mode off for touch control.':'Choose face, optional sound or touch controls below.';
+  case 14:return 'SPOKEN COUNTRY NAMES: say the country in English. Recognition runs on this iPhone; if unavailable, use Type answer. Recording a video can also save microphone audio.';
+  case 12:return 'SOUND RACE: stay quiet to calibrate, then hum comfortably. Sound volume controls speed; quiet lets you coast. You race a local computer opponent.';
+  case 13:return 'HEAD STEERING: calibrate centred, then move left or right. Reverse steering is available in Game options. Tracking loss freezes traffic.';
+  case 9:return 'ANIMAL RHYTHM: copy the short and long calls after quiet calibration. Hear pattern pauses the round and microphone. This checks rhythm, not animal identity.';
+  case 10:return 'FACE MEMORY: repeat by making each expression, returning to neutral between faces.';
+  case 11:return 'SOUND ONLY: hum in the gold range to move toward a lantern. Go quiet to rest.';
+  case 5:return 'FACE + SOUND: smile with lips together for a spark, then make a fresh gentle sound for the star.';
+  case 8:return 'COMET LAUNCH: hum gently to charge, then go quiet in gold. Watch the landing before earning a coin. Nothing to hold or press during play.';
+  case 3:return 'VOICE CONTROL: hum gently to rise; go quiet to drift down. Sound level controls movement, not musical pitch.';
+  case 0:case 2:return 'FACE CONTROLS: relax to calibrate, follow the expression cue, then return to neutral. Teeth detection is experimental; compare your expressions in Face check.';
+  case 1:case 4:return 'JUMP CONTROLS: a short soft sound gives a low jump; a stronger comfortable sound gives a higher jump. Go quiet between jumps. No shouting. Expression Escape also uses smile and teeth cues.';
+  default:return mode>=15?'SPOKEN QUIZ ANSWERS: choose Speak answer, then say A, B or C, or the full answer, in English. Recognition runs on this iPhone; Type answer is also available. Recording a video can save microphone audio. Questions are for fun, not professional advice.':mode===6||mode===7?'FACE CONTROLS: open your mouth for treats or smile with lips together to place blocks. Relax between actions.':'Follow the face, head or sound cue. Keep each movement comfortable.';
  }
 }
 
-/** Notes shown under the input switches (English only), verbatim from showGameBrief. */
-export const FACE_NOTE='Look at the front camera and relax for neutral calibration. Return to neutral between expressions. Face tracking loss freezes face actions. Teeth baring is experimental; use Face check to compare it with mouth opening and smiles. Switch off for touch-only play.';
-export const HEAD_NOTE='Keep your head centred during calibration. Move comfortably toward the clear lane. Tracking loss freezes traffic. Switch off for touch steering.';
-export const MIC_REQUIRED_NOTE='Microphone required - sound controls only. Nothing to tap during flight.';
-export const SOUND_NOTE='Stay quiet for the first second to set the sound level. Microphone samples stay on this phone and are discarded. Video clips remain silent. Switch off to play entirely by touch. No external microphone or headset is needed for sound mode; the phone microphone is enough.';
+export const FACE_NOTE='Look at the front camera and relax for neutral calibration. Return to neutral between expressions. Tracking loss freezes face actions. Teeth detection is experimental; use Face check to compare it with mouth opening and smiles.';
+export const HEAD_NOTE='Keep your head centred during calibration. Move comfortably toward the clear lane. Tracking loss freezes traffic.';
+export const MIC_REQUIRED_NOTE='This game needs the phone microphone. Calibrate quietly, then follow the sound cue. No external microphone is needed.';
+export const SOUND_NOTE='Stay quiet briefly to calibrate. Use comfortable sounds and rest between cues. Sound controls use the phone microphone. If you record a video, microphone audio can be included in the saved clip.';
 export const SPOKEN_SWITCH='Say country names (microphone)';
