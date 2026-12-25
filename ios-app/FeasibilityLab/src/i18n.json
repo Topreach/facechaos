@@ -2499,87 +2499,87 @@
   "pt": "Microfone indisponível. Feche outras gravações, verifique a permissão e tente novamente ou salte."
  },
  "camera_connecting": {
-  "en": "Connecting camera?",
-  "ar": "???? ????? ?????????",
-  "fr": "Connexion ? la cam?ra?",
-  "es": "Conectando la c?mara?",
-  "pt": "Conectando a c?mera?"
+  "en": "Connecting camera…",
+  "ar": "جارٍ توصيل الكاميرا…",
+  "fr": "Connexion à la caméra…",
+  "es": "Conectando la cámara…",
+  "pt": "Conectando a câmera…"
  },
  "camera_choose": {
-  "en": "Choose a game ? play with your reactions",
-  "ar": "???? ???? ? ???? ????????",
-  "fr": "Choisissez un jeu ? jouez avec vos r?actions",
-  "es": "Elige un juego ? juega con tus reacciones",
-  "pt": "Escolha um jogo ? jogue com suas rea??es"
+  "en": "Choose a game · play with your reactions",
+  "ar": "اختر لعبة · العب بتعابيرك",
+  "fr": "Choisissez un jeu · jouez avec vos réactions",
+  "es": "Elige un juego · juega con tus reacciones",
+  "pt": "Escolha um jogo · jogue com suas reações"
  },
  "camera_find_face": {
   "en": "Bring your face into view",
-  "ar": "?? ???? ???? ????????",
-  "fr": "Placez votre visage devant la cam?ra",
-  "es": "Coloca tu rostro frente a la c?mara",
-  "pt": "Coloque seu rosto diante da c?mera"
+  "ar": "ضع وجهك أمام الكاميرا",
+  "fr": "Placez votre visage devant la caméra",
+  "es": "Coloca tu rostro frente a la cámara",
+  "pt": "Coloque seu rosto diante da câmera"
  },
  "camera_relax": {
   "en": "Relax your face to get ready",
-  "ar": "???? ???? ?????????",
-  "fr": "D?tendez votre visage pour commencer",
+  "ar": "أرخِ وجهك للاستعداد",
+  "fr": "Détendez votre visage pour commencer",
   "es": "Relaja el rostro para prepararte",
-  "pt": "Relaxe o rosto para come?ar"
+  "pt": "Relaxe o rosto para começar"
  },
  "camera_quiet": {
   "en": "Stay quiet briefly to get ready",
-  "ar": "????? ?????? ?????? ?????????",
+  "ar": "التزم الهدوء قليلاً للاستعداد",
   "fr": "Restez silencieux un instant",
   "es": "Guarda silencio un momento",
-  "pt": "Fique em sil?ncio por um instante"
+  "pt": "Fique em silêncio por um instante"
  },
  "camera_ready": {
-  "en": "Ready ? follow the game cue",
-  "ar": "???? ? ???? ????? ??????",
-  "fr": "Pr?t ? suivez la consigne du jeu",
-  "es": "Listo ? sigue la indicaci?n del juego",
-  "pt": "Pronto ? siga a indica??o do jogo"
+  "en": "Ready · follow the game cue",
+  "ar": "جاهز · اتبع إشارة اللعبة",
+  "fr": "Prêt · suivez la consigne du jeu",
+  "es": "Listo · sigue la indicación del juego",
+  "pt": "Pronto · siga a indicação do jogo"
  },
  "camera_record": {
   "en": "Record",
-  "ar": "?????",
+  "ar": "تسجيل",
   "fr": "Enregistrer",
   "es": "Grabar",
   "pt": "Gravar"
  },
  "camera_end_take": {
   "en": "Save clip",
-  "ar": "??? ??????",
+  "ar": "حفظ المقطع",
   "fr": "Enregistrer le clip",
   "es": "Guardar clip",
   "pt": "Salvar clipe"
  },
  "camera_videos": {
   "en": "Videos",
-  "ar": "??????????",
-  "fr": "Vid?os",
-  "es": "V?deos",
-  "pt": "V?deos"
+  "ar": "الفيديوهات",
+  "fr": "Vidéos",
+  "es": "Vídeos",
+  "pt": "Vídeos"
  },
  "camera_record_hint": {
   "en": "Start or resume the game to record",
-  "ar": "???? ?????? ?? ???????? ???????",
+  "ar": "ابدأ اللعبة أو استأنفها للتسجيل",
   "fr": "Lancez ou reprenez le jeu pour enregistrer",
   "es": "Inicia o reanuda el juego para grabar",
   "pt": "Inicie ou retome o jogo para gravar"
  },
  "camera_listening": {
-  "en": "Listening? say your answer",
-  "ar": "???? ????????? ?? ??????",
-  "fr": "?coute? dites votre r?ponse",
-  "es": "Escuchando? di tu respuesta",
-  "pt": "Ouvindo? diga sua resposta"
+  "en": "Listening… say your answer",
+  "ar": "جارٍ الاستماع… قل إجابتك",
+  "fr": "Écoute… dites votre réponse",
+  "es": "Escuchando… di tu respuesta",
+  "pt": "Ouvindo… diga sua resposta"
  },
  "camera_speak": {
-  "en": "Follow the question ? speak when listening",
-  "ar": "???? ?????? ? ??? ??? ????????",
-  "fr": "Suivez la question ? r?pondez pendant l??coute",
-  "es": "Sigue la pregunta ? responde al escuchar",
-  "pt": "Siga a pergunta ? responda durante a escuta"
+  "en": "Follow the question · speak when listening",
+  "ar": "اتبع السؤال · أجب عند الاستماع",
+  "fr": "Suivez la question · répondez pendant l’écoute",
+  "es": "Sigue la pregunta · responde al escuchar",
+  "pt": "Siga a pergunta · responda durante a escuta"
  }
 }
